@@ -104,6 +104,41 @@ If you prefer a BRB coach, instead of providing your own adult coach, we can pro
 </p>
 </section>
 
+<!-- Drop-off Programs -->
+<section class="lab-section" id="drop-off">
+<h2 class="lab-section-title">Drop-off Programs</h2>
+
+<p class="lab-section-lede">Instructor-led robotics sessions you can drop your child off for. <strong>Included with Unlimited Membership.</strong> Basic Members pay a reduced rate; non-members pay the standard rate. Join a membership to save.</p>
+
+<table class="lab-table lab-table--narrow">
+<thead>
+<tr><th scope="col">Pricing</th><th scope="col">Per Session</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Unlimited Member</th><td class="lab-price-cell">Included</td></tr>
+<tr><th scope="row">Basic Member</th><td class="lab-price-cell">$15</td></tr>
+<tr><th scope="row">Non-Member</th><td class="lab-price-cell">$60</td></tr>
+</tbody>
+</table>
+
+<div id="lab-extras-list">
+<script
+  data-cfasync="false"
+  type="text/javascript"
+  src="https://app.ecwid.com/script.js?106136041&data_platform=code"
+  charset="utf-8"
+></script>
+<script type="text/javascript">
+  xProductBrowser(
+    "views=grid(20,5) list(60) table(60)",
+    "categoryView=grid",
+    "id=my-store-lab-extras-106136041",
+    "defaultCategoryId=209686698"
+  );
+</script>
+</div>
+</section>
+
 <!-- Prominent adult-coach callout (not a disclaimer) -->
 <!-- 
 <aside class="lab-coach-callout">

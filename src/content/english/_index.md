@@ -134,17 +134,6 @@ programs:
     url: "/birthdays/"
     cta_text: "Plan a Party"
 
-  - title: "Homeschooling"
-    description: >-
-      Flexible daytime STEM experiences and collaborative problem-solving.
-    age_range: "Ages 6–14"
-    schedule: "Weekdays"
-    icon: "◇"
-    accent: "green"
-    image: "images/brbhomeschool.jpg"
-    url: "/homeschool/"
-    cta_text: "School Programs"
-
   - title: "Classes by Age"
     description: "Choose classes for your child."
     icon: "◎"

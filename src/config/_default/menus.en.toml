@@ -1,10 +1,10 @@
 # main menu
 
-############ Classes ############
+############ Math (formerly Classes) ############
 [[main]]
     identifier = "classes"
-    name       = "Classes"
-    url        = "/classes/"
+    name       = "Math"
+    url        = "/math/"
     weight     = 6
 
 [[main]]
@@ -108,13 +108,6 @@
     url        = "/test-prep/"
     weight     = 3
 
-############ Homeschool ############
-[[main]]
-    parent     = "classes"
-    name       = "Homeschool"
-    url        = "/homeschool/"
-    weight     = 5
-
 ############ Robotics / Competitions ############
 [[main]]
     identifier  = "robotics"
@@ -133,6 +126,13 @@
     name        = "🏆 WRO"
     url         = "/wro/"
     weight      = 2
+
+############ Computer Lab ############
+[[main]]
+    identifier = "computer-lab"
+    name       = "Computer Lab"
+    url        = "/computer-lab/"
+    weight     = 3
 
 
 

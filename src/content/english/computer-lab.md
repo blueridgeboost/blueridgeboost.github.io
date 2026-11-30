@@ -53,6 +53,17 @@ Pricing is per student, with discounts for larger groups</span>
 <a class="lab-cta" href="mailto:info@blueridgeboost.com?subject=Computer%20Lab%20Membership">Email for Info</a>
 </div>
 
+<!-- Lab Hours -->
+<section class="lab-section">
+<h2 class="lab-section-title">Lab Hours</h2>
+<table class="lab-table lab-table--narrow">
+<tbody>
+<tr><th scope="row">Weekdays (Mon–Fri)</th><td class="lab-price-cell">11:00 AM – 7:00 PM</td></tr>
+<tr><th scope="row">Weekends (Sat–Sun)</th><td class="lab-price-cell">9:00 AM – 5:00 PM</td></tr>
+</tbody>
+</table>
+</section>
+
 
 <!-- How It Works -->
 <section class="lab-section">
@@ -85,9 +96,44 @@ If you prefer a BRB coach, instead of providing your own adult coach, we can pro
 </p>
 </section>
 
-<!-- Software & Activities -->
+<!-- Drop-off Programs -->
+<section class="lab-section" id="drop-off">
+<h2 class="lab-section-title">Drop-off Programs</h2>
+
+<p class="lab-section-lede">Instructor-led gaming and coding sessions you can drop your child off for. <strong>Included with Unlimited Membership.</strong> Basic Members pay a reduced rate; non-members pay the standard rate. Join a membership to save.</p>
+
+<table class="lab-table lab-table--narrow">
+<thead>
+<tr><th scope="col">Pricing</th><th scope="col">Per Session</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Unlimited Member</th><td class="lab-price-cell">Included</td></tr>
+<tr><th scope="row">Basic Member</th><td class="lab-price-cell">$15</td></tr>
+<tr><th scope="row">Non-Member</th><td class="lab-price-cell">$60</td></tr>
+</tbody>
+</table>
+
+<div id="lab-extras-list">
+<script
+  data-cfasync="false"
+  type="text/javascript"
+  src="https://app.ecwid.com/script.js?106136041&data_platform=code"
+  charset="utf-8"
+></script>
+<script type="text/javascript">
+  xProductBrowser(
+    "views=grid(20,5) list(60) table(60)",
+    "categoryView=grid",
+    "id=my-store-lab-extras-106136041",
+    "defaultCategoryId=209684244"
+  );
+</script>
+</div>
+</section>
+
+<!-- Software Included -->
 <section class="lab-section" id="software">
-<h2 class="lab-section-title">Software &amp; Activities</h2>
+<h2 class="lab-section-title">Software Included</h2>
 
 Software and shared peripherals are included with your membership. <strong>Bring your own account</strong> — students sign in with their own Roblox, Minecraft, Steam, Epic, or other service accounts. Personal game licenses are the responsibility of the member.
 
