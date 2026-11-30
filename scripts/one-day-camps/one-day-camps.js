@@ -71,7 +71,7 @@ async function createEcwidProducts() {
             priceModifierType: "ABSOLUTE"
           },
           {
-            text: "Full-Day (8:30 AM to 5:30 PM)",
+            text: "Full-Day (8:30 AM to 5:00 PM)",
             priceModifier: 0,
             priceModifierType: "ABSOLUTE"
           }
