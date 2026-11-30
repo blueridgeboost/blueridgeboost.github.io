@@ -5,11 +5,12 @@ description: "Hands-on coding, robotics, engineering, mathematics, camps, tutori
 ######################## Hero ########################
 
 hero_title: "Big ideas start with"
-hero_highlight: "curious kids."
+hero_highlight: "curious"
+hero_rest_of_title: " kids."
 hero_description: >-
-  Hands-on coding, robotics, and engineering for ages 6–18 in Charlottesville.
-hero_description_two: >-
-  Find your child's next class, camp, or tutoring program.
+  Hands-on coding, robotics, math, and engineering for ages 6–18 in Charlottesville.
+# hero_description_two: >-
+#   Find your child's next class, camp, or tutoring program.
 
 hero_primary_text: "Explore Programs"
 hero_primary_url: "#programs"
@@ -20,7 +21,7 @@ hero_image_alt: "An instructor helping a student with a hands-on STEM project"
 hero_points:
   - "Small-group instruction"
   - "Projects students can be proud of"
-  - "Beginner through advanced programs"
+  - "Beginner through advanced"
 
 ######################## Quick facts ########################
 
@@ -37,10 +38,10 @@ quick_facts:
 ######################## Programs ########################
 
 programs:
-  - title: "Winter Break Camps"
+  - title: "Winter Break"
     description: >-
-      A week of hands-on robotics, coding, game design, and engineering
-      challenges during winter break.
+      Hands-on robotics, coding, and engineering
+      camps.
     age_range: "Ages 6–12"
     schedule: "Winter break"
     icon: "❅"
@@ -49,46 +50,46 @@ programs:
     url: "/winter-break-camps/"
     cta_text: "See Camp Dates"
 
-  - title: "All Camps"
+  - title: "Day Camps"
     description: >-
-      One-day, winter, spring break, and summer STEM camps for every
-      school break and teacher workday.
+      One-day camps for every
+      no-school day.
     age_range: "Ages 6–12"
-    schedule: "School breaks & workdays"
+    schedule: "School off days"
     icon: "⛺"
     accent: "orange"
     image: "images/drone.jpg"
-    url: "/camps/"
-    cta_text: "Browse All Camps"
+    url: "/1-day-camps/"
+    cta_text: "Browse Camps"
 
-  - title: "Weekly STEM Classes"
+
+#  - title: "All Camps"
+#    description: >-
+#      One-day, winter, spring break, and summer STEM camps for every
+#      school break and teacher workday.
+#    age_range: "Ages 6–12"
+#    schedule: "School breaks & workdays"
+#    icon: "⛺"
+#    accent: "orange"
+#    image: "images/drone.jpg"
+#    url: "/camps/"
+#    cta_text: "Browse All Camps"
+
+  - title: "STEM Classes"
     description: >-
-      After-school and weekend classes in coding, robotics, mathematics,
-      engineering, game design, and creative technology.
+      Robotics, math,
+      engineering, and more.
     age_range: "Ages 6–18"
-    schedule: "After-school & weekends"
+    schedule: "After-school, weekends"
     icon: "⌘"
     accent: "green"
     image: "images/classes/computerroom.jpg"
     url: "/classes/"
     cta_text: "View Classes"
 
-  - title: "Robotics Lab"
-    description: >-
-      Equipment, practice space, and activities to support competition
-      teams — engineering, programming, strategy, and teamwork.
-    age_range: "Ages 8–19"
-    schedule: "Weekly lab sessions"
-    icon: "🤖"
-    accent: "cyan"
-    image: "images/classes/wrotable.jpg"
-    url: "/robotics-lab/"
-    cta_text: "Join the Lab"
-
   - title: "Private Tutoring"
     description: >-
-      Personalized mathematics, programming, robotics, test preparation,
-      and academic support for individual students or small groups.
+      Individual or small group tutoring and test preparation.
     age_range: "Ages 8–18"
     schedule: "By appointment"
     icon: "∑"
@@ -97,41 +98,68 @@ programs:
     url: "/tutoring/"
     cta_text: "Explore Tutoring"
 
+  - title: "Robotics Lab"
+    description: >-
+      Equipment, practice space, and activities for robotics enthusiasts
+    age_range: "Ages 8–19"
+    schedule: "Weekly lab sessions"
+    icon: "🤖"
+    accent: "cyan"
+    image: "images/brbrobotics.jpg"
+    url: "/robotics-lab/"
+    cta_text: "Join the Lab"
+
+
   - title: "Gaming Fridays"
     description: >-
-      Welcoming, instructor-led gaming events where students collaborate,
-      communicate, develop strategies, and connect with peers.
+      Instructor-led gaming events to collaborate,
+      strategize, and connect.
     age_range: "Ages 8–16"
     schedule: "Friday evenings"
     icon: "+"
     accent: "pink"
     image: "images/computersibs.jpg"
     url: "/gaming/"
-    cta_text: "Explore Gaming Fridays"
+    cta_text: "Explore Gaming"
 
-  - title: "STEM Birthday Parties"
+  - title: "Birthday Parties"
     description: >-
-      Celebrate with instructor-led gaming, robotics, engineering, or
+      Celebrate with robotics, gaming, and
       science activities designed around your child's interests.
     age_range: "Ages 6+"
     schedule: "Weekends by request"
     icon: "★"
     accent: "blue"
-    image: "images/gamenight.jpg"
+    image: "images/brbbirthday.jpg"
     url: "/birthdays/"
     cta_text: "Plan a Party"
 
-  - title: "Homeschool Programs"
+  - title: "Homeschooling"
     description: >-
-      Flexible daytime STEM experiences with robotics, coding,
-      mathematics, engineering, and collaborative problem-solving.
+      Flexible daytime STEM experiences and collaborative problem-solving.
     age_range: "Ages 6–14"
-    schedule: "Weekday afternoons"
+    schedule: "Weekdays"
     icon: "◇"
     accent: "green"
-    image: "images/sidebyside.jpg"
+    image: "images/brbhomeschool.jpg"
     url: "/homeschool/"
-    cta_text: "Explore Homeschool"
+    cta_text: "School Programs"
+
+  - title: "Classes by Age"
+    description: "Choose classes for your child."
+    icon: "◎"
+    accent: "blue"
+    image: "images/sidebyside.jpg"
+    url: "/classes/"
+    age_links:
+      - label: "6–8"
+        url: "/classes/lower-elementary-explorers/"
+      - label: "9–11"
+        url: "/classes/upper-elementary-builders/"
+      - label: "11–14"
+        url: "/classes/middle-school-innovators/"
+      - label: "14–18"
+        url: "/classes/high-school-scholars/"
 
 ######################## Spotlight ########################
 
@@ -275,10 +303,10 @@ additional_offerings:
 
 final_cta:
   eyebrow: "Need help choosing?"
-  title: "Find the right STEM experience"
+  title: "Find your STEM experience"
   description: >-
-    Tell us about your student's age, interests, experience, and goals.
-    We will help you choose a class, camp, team, or tutoring option.
+    Tell us about your child's age, interests, experience, and goals.
+    We will help you choose a camp, class, or tutoring option.
   primary_text: "Contact Blue Ridge Boost"
   primary_url: "/contact/"
   secondary_text: "Browse every class"

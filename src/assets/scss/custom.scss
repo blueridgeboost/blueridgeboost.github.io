@@ -103,7 +103,7 @@ $mobile-breakpoint: 900px;
 
   min-width: 0;
   margin: 0;
-  padding: 0 10px;
+  padding: 0 10px 0 20px;
 }
 
 .site-header .nav-list {
@@ -111,7 +111,7 @@ $mobile-breakpoint: 900px;
   flex-flow: row nowrap !important;
   align-items: center !important;
 
-  gap: 2px;
+  gap: 8px;
 
   margin: 0 !important;
   padding: 0 !important;
@@ -163,7 +163,7 @@ $mobile-breakpoint: 900px;
   border-radius: 9px !important;
 
   font-family: inherit;
-  font-size: 13px !important;
+  font-size: 1rem !important;
   font-weight: 700 !important;
   line-height: 1 !important;
   letter-spacing: -0.1px;
@@ -348,6 +348,8 @@ $mobile-breakpoint: 900px;
   margin: 0 !important;
   padding: 8px !important;
 
+  font-size: 0.7rem;
+
   list-style: none !important;
 
   background: rgba(255, 255, 255, 0.99) !important;
@@ -439,6 +441,15 @@ $mobile-breakpoint: 900px;
   margin-top: 2px !important;
 }
 
+.site-header .nav-sub > li {
+  font-family: inherit;
+  font-size: 0.9rem !important;
+  font-weight: 650 !important;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none !important;
+}
+
 .site-header .nav-sub > li > a {
   display: flex !important;
   align-items: center !important;
@@ -458,11 +469,9 @@ $mobile-breakpoint: 900px;
   border-radius: 9px !important;
 
   font-family: inherit;
-  font-size: 13px !important;
-  font-weight: 650 !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
   line-height: 1.3;
-  text-align: left;
-  text-decoration: none !important;
 
   box-shadow: none !important;
 
@@ -571,7 +580,7 @@ $mobile-breakpoint: 900px;
   border: 1px solid #dce5f0 !important;
   border-radius: 10px !important;
 
-  font-size: 18px;
+  font-size: 32px; // 18px;
 
   cursor: pointer;
   box-shadow: none !important;
@@ -671,7 +680,7 @@ $mobile-breakpoint: 900px;
 
   border-radius: 10px;
 
-  font-size: 14px;
+  font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.3;
   text-decoration: none;
@@ -679,6 +688,24 @@ $mobile-breakpoint: 900px;
   transition:
     color 150ms ease,
     background-color 150ms ease;
+}
+
+#mobileMenu > a:not(.drawer-sub),
+#mobileMenu > .drawer-heading {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+#mobileMenu > a:not(.drawer-sub) > strong {
+  font-size: inherit;
+}
+
+#mobileMenu > a.drawer-sub {
+  min-height: 40px;
+  padding: 8px 11px 8px 1.75rem;
+  color: $text-secondary;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 #mobileMenu a:hover,
@@ -723,7 +750,7 @@ $mobile-breakpoint: 900px;
 
   color: $text-secondary;
 
-  font-size: 13px;
+  font-size: 0.7rem;
   font-weight: 600;
 }
 
@@ -732,14 +759,33 @@ $mobile-breakpoint: 900px;
    16. Medium desktop adjustments
    ---------------------------------------------------------- */
 
+@media screen and (min-width: $mobile-breakpoint) {
+  .site-header .nav {
+    position: relative;
+    flex-wrap: nowrap !important;
+    padding-right: 52px;
+  }
+
+  .site-header .actions {
+    position: absolute !important;
+    top: 50%;
+    right: 0;
+    margin: 0 !important;
+    transform: translateY(-50%);
+  }
+}
+
 @media screen and (min-width: $mobile-breakpoint) and (max-width: 1180px) {
   .site-header .nav > nav {
+    order: initial !important;
+    width: auto;
+    overflow: visible !important;
     padding-right: 4px;
-    padding-left: 4px;
+    padding-left: 14px;
   }
 
   .site-header .nav-list {
-    gap: 0;
+    gap: 5px;
   }
 
   .site-header .nav-list > li > a,
@@ -751,7 +797,7 @@ $mobile-breakpoint: 900px;
     padding-right: 8px !important;
     padding-left: 8px !important;
 
-    font-size: 12.5px !important;
+    font-size: 11.5px !important;
   }
 }
 
@@ -907,7 +953,6 @@ $mobile-breakpoint: 900px;
   border-radius: 8px !important;
 
   font-family: inherit !important;
-  font-size: 13px !important;
   font-weight: 700 !important;
   line-height: 1 !important;
   text-decoration: none !important;
@@ -991,15 +1036,15 @@ $mobile-breakpoint: 900px;
 .site-header .nav-list .nav-dropdown .dropdown-arrow,
 .site-header .nav-list .nav-link .dropdown-arrow {
   display: inline-block !important;
-  flex: 0 0 10px !important;
+  flex: 0 0 18px !important;
 
-  width: 10px !important;
-  min-width: 10px !important;
-  max-width: 10px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
 
-  height: 10px !important;
-  min-height: 10px !important;
-  max-height: 10px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
 
   margin: 0 0 0 2px !important;
   padding: 0 !important;
@@ -1023,13 +1068,13 @@ $mobile-breakpoint: 900px;
 .site-header .nav-list .dropdown-arrow svg {
   display: block !important;
 
-  width: 10px !important;
-  min-width: 10px !important;
-  max-width: 10px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
 
-  height: 10px !important;
-  min-height: 10px !important;
-  max-height: 10px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
 
   margin: 0 !important;
   padding: 0 !important;
@@ -1043,21 +1088,21 @@ $mobile-breakpoint: 900px;
 .site-header .nav-list .nav-dropdown svg[data-icon="chevron-down"],
 .site-header .nav-list .nav-dropdown svg[data-icon="angle-down"] {
   display: inline-block !important;
-  flex: 0 0 10px !important;
+  flex: 0 0 18px !important;
 
-  width: 10px !important;
-  min-width: 10px !important;
-  max-width: 10px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
 
-  height: 10px !important;
-  min-height: 10px !important;
-  max-height: 10px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-height: 18px !important;
 
   margin: 0 0 0 2px !important;
   padding: 0 !important;
 
-  font-size: 10px !important;
-  line-height: 10px !important;
+  font-size: 18px !important;
+  line-height: 18px !important;
 
   color: currentColor !important;
   background: transparent !important;
@@ -1105,4 +1150,23 @@ $mobile-breakpoint: 900px;
 .site-header .nav-dropdown:focus-within > .nav-link .fa-angle-down,
 .site-header .nav-dropdown.open > .nav-link .fa-angle-down {
   transform: rotate(180deg) !important;
+}
+
+#fb-root,
+.fb-customerchat,
+.fb_iframe_widget,
+.fb_dialog,
+.fb_dialog_content,
+.fb_customer_chat_icon,
+.fb_customer_chat_icon iframe,
+#facebook-messenger-widget,
+iframe[src*="facebook.com/plugins/customerchat"],
+iframe[src*="messenger"],
+iframe[title*="Facebook Messenger"],
+iframe[title*="Chat with us"],
+iframe[id^="facebook"],
+iframe[class*="customer_chat"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }

@@ -1,6 +1,6 @@
 ---
 title: "Robotics & Maker Lab | Blue Ridge Boost"
-description: "A flexible workspace for robotics teams and young makers in Charlottesville. Four hours for $60/student/month or eight hours for $99. Practice tables, 3D printing, and BRB equipment assistance. Bring your adult coach — not a drop-off program."
+description: "A flexible workspace for robotics teams and young makers in Charlottesville with 3D printers, practice robotics tables and fields, and experienced coaches."
 draft: false
 layout: single
 
@@ -24,67 +24,40 @@ robots: "index, follow"
 <!-- Hero -->
 <header class="lab-intro">
 <h1 class="lab-title">Robotics &amp; Maker Lab</h1>
-<p class="lab-subtitle">Build robots. Design parts. Develop your skills.</p>
-<p class="lab-lede">A flexible robotics workspace with practice tables, 3D printing, and equipment help from BRB staff.</p>
-<p class="lab-chips">
-<span class="lab-chip">VEX IQ</span>
-<span class="lab-chip">VEX GO</span>
-<span class="lab-chip">VEX 123</span>
-<span class="lab-chip">LEGO Education SPIKE Prime</span>
-<span class="lab-chip">SPIKE Essential</span>
-<span class="lab-chip">LEGO WeDo</span>
-<span class="lab-chip">Arduino Uno</span>
-<span class="lab-chip">Shield Bot</span>
-<span class="lab-chip">Jetson Bot</span>
-<span class="lab-chip">Orin Jetson Nano</span>
-<span class="lab-chip">GPU Computers</span>
-<span class="lab-chip">3D Printing</span>
-</p>
+<p class="lab-subtitle">Build Robots &middot; Design Parts &middot; Develop Skills</p>
+<div class="lab-top-photos">
+<img src="/images/robotics-lab-team.jpg" alt="Students and coaches working around robotics competition tables in the lab" loading="lazy">
+<img src="/images/robotics-lab-3d-printing.jpg" alt="A 3D printer creating a pink robotics part" loading="lazy">
+</div>
+<p class="lab-lede">A flexible work space with equipment, practice tables, and help from experienced staff.</p>
 </header>
 
 <!-- Pricing cards -->
 <section class="lab-pricing-cards">
 <article class="lab-pricing-card">
-<p class="lab-pricing-card__eyebrow">4-Hour Basic Membership</p>
-<p class="lab-pricing-card__price"><strong>$60</strong> <span>/ student / month</span></p>
-<p class="lab-pricing-card__detail">Two two-hour sessions</p>
-<p class="lab-pricing-card__badge">A flexible starting point</p>
+<p class="lab-pricing-card__eyebrow">Basic Membership</p>
+<p class="lab-pricing-card__price"><strong>$99</strong> <span>per month</span></p>
+<p class="lab-pricing-card__detail">One 90-minute session each week</p>
 </article>
 <article class="lab-pricing-card lab-pricing-card--highlight">
-<p class="lab-pricing-card__eyebrow">8-Hour Basic Membership</p>
-<p class="lab-pricing-card__price"><strong>$99</strong> <span>/ student / month</span></p>
-<p class="lab-pricing-card__detail">Four two-hour sessions</p>
-<p class="lab-pricing-card__badge">Double the lab time for $39 more</p>
+<p class="lab-pricing-card__eyebrow">Unlimited Membership</p>
+<p class="lab-pricing-card__price"><strong>$149</strong> <span>per month</span></p>
+<p class="lab-pricing-card__detail">Unlimited lab time</p>
 </article>
 </section>
 
 <p class="lab-pricing-note">
-<span class="lab-pricing-note__line">Need more time? Add a two-hour session for <strong>$30 / student</strong>.</span>
-<span class="lab-pricing-note__line">Additional time is $15 / student / hour. All sessions require advance reservations.</span>
+<span class="lab-pricing-note__line">
+Pricing is per student, with discounts for larger groups</span>
 </p>
 
-<!-- Prominent adult-coach callout (not a disclaimer) -->
-<aside class="lab-coach-callout">
-<p class="lab-coach-callout__title">Basic Membership Requires Your Own Adult Coach</p>
-<p>Basic lab membership does not include BRB-provided child supervision or childcare. Your designated adult coach must remain present and responsible for the children throughout basic membership sessions.</p>
-<p>BRB employees help with equipment; they do not supervise children under basic membership. Your required adult coach attends at no additional charge.</p>
-<p class="lab-coach-callout__note">Looking for BRB coaching? See the coaching options below for instructional support and the supervision arrangements that apply to each option.</p>
-</aside>
 
 <!-- Primary CTAs -->
 <div class="lab-cta-row lab-cta-row--primary">
-<a class="lab-cta" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Choose Your Membership</a>
-<a class="lab-cta lab-cta--secondary" href="#add-ons">View Coaching &amp; Equipment Options</a>
+<a class="lab-cta" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Email for Info</a>
 </div>
-<p class="lab-cta-note">Bring your own robotics equipment or purchase equipment access separately. Instructional coaching is an optional add-on.</p>
 
-<!-- TODO: Replace with an authentic photo of students, robots, or the lab space.
-<figure class="lab-hero-photo">
-  <img src="/images/robotics-lab-hero.jpg" alt="Students working on robots at the Blue Ridge Boost Robotics Lab" loading="lazy">
-</figure>
--->
-
-<!-- Thanksgiving promo callout -->
+<!-- Thanksgiving promo callout 
 <aside class="promo-callout">
 <p class="promo-callout__title">🦃 Thanksgiving Savings — 20% Off Through November 30, 2026</p>
 <p class="promo-callout__body">
@@ -94,133 +67,127 @@ Applies to every purchase while the promotion is active, including prepaid multi
 Discount applied automatically at checkout. Refunds issued as store credit. Renewals after Nov. 30 return to standard pricing.
 </p>
 </aside>
+-->
 
 <!-- How It Works -->
 <section class="lab-section">
 <h2 class="lab-section-title">How Basic Membership Works</h2>
 <ol class="lab-steps">
-<li><strong>Choose your hours.</strong> Four or eight hours per student each month.</li>
-<li><strong>Reserve your sessions.</strong> Book two-hour blocks within published lab hours.</li>
-<li><strong>Bring your adult coach.</strong> Under basic membership, your coach supervises the children and leads the team.</li>
-<li><strong>Build and explore.</strong> Bring your own equipment or purchase equipment access and instructional support.</li>
+<li><strong>Choose your hours.</strong> Schedule your weekly session within published lab hours. Book additional time ($15 per student per hour) when needed.</li>
+<li><strong>Bring your adult coach.</strong> Your coach supervises the children and leads the team (see below for other options if you want us to provide coaching).</li>
+<li><strong>Build and explore.</strong> Bring your own equipment or rent equipment. Available equipment includes LEGO Education (SPIKE Prime, SPIKE Essential Wedo), VEX (IQ, GO, 123), Arduino Uno, Shield Bot, Jetson Bot, and more.</span>
+</li>
 </ol>
 </section>
 
 <!-- Included With Membership -->
 <section class="lab-section">
-<h2 class="lab-section-title">Included With Basic Membership</h2>
+<h2 class="lab-section-title">Included with Basic Membership</h2>
 <ul class="lab-list lab-list--two-col">
-<li>Robotics practice tables and available competition mats</li>
-<li>BRB equipment assistance</li>
-<li>Scheduled 3D printer access, subject to orientation and staff approval</li>
-<li>Small, standard PLA prints for lab projects</li>
-<li>Access to selected CMRA classes during reserved sessions</li>
+<li>Robotics practice tables, fields, and  competition mats</li>
+<li>Equipment assistance from BRB staff</li>
+<li>3D printing (after orientation and staff approval)</li>
+<li>GPU computers, robotics tools</li>
+</ul>
+
+
+
+<!--<li>Access to selected CMRA classes during reserved sessions</li>-->
+
 </ul>
 </section>
 
+<section class="lab-section">
+<h2 class="lab-section-title">Coaching</h2>
+<p>
+If you prefer a BRB coach, instead of providing your own adult coach, we can provide an experienced coach for your team $75 per hour. Coaching takes place within reserved lab time and does not add lab hours. 
+</p>
+</section>
+
+<!-- Prominent adult-coach callout (not a disclaimer) -->
+<!-- 
+<aside class="lab-coach-callout">
+<p class="lab-coach-callout__title">Basic Membership Requires Your Own Adult Coach</p>
+<p>Basic lab membership includes help from our experienced staff but does not include BRB-provided child supervision. Your designated adult coach must remain present and responsible for the children throughout the sessions.</p>
+<p class="lab-coach-callout__note">Looking for BRB coaching? See the coaching options below for instructional support and the supervision arrangements that apply to each option.</p>
+</aside>
+-->
+
 <!-- Optional Add-Ons -->
-<section class="lab-section" id="add-ons">
-<h2 class="lab-section-title">Optional Add-Ons</h2>
-<p class="lab-section-lede">Add on-site equipment or instructional support when you need it. All prices are per student unless noted.</p>
+<section class="lab-section" id="equipment">
+<h2 class="lab-section-title">Equipment Rental</h2>
 
-<h3 class="lab-subhead">Robotics Equipment &amp; Devices</h3>
-<div class="lab-table-wrap">
+Tools and temporary equipment use are included in your membership. Robotics kits are available to reserve for the season. Assigned robotics equipment remains with your team for the duration of your membership.
+
 <table class="lab-table lab-table--narrow">
 <thead>
-<tr><th scope="col">Equipment add-on</th><th scope="col">Price</th></tr>
+<tr><th scope="col">Equipment</th><th scope="col">Price</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">LEGO Education SPIKE Prime</th><td class="lab-price-cell">$15 / student / month</td></tr>
-<tr><th scope="row">VEX IQ</th><td class="lab-price-cell">$20 / student / month</td></tr>
-<tr><th scope="row">Programming Device</th><td class="lab-price-cell">$5 / student / month</td></tr>
+<tr><th scope="row">LEGO Education SPIKE Prime</th><td class="lab-price-cell">$15 / month</td></tr>
+<tr><th scope="row">VEX IQ</th><td class="lab-price-cell">$20 / month</td></tr>
+<tr><th scope="row">Programming Device</th><td class="lab-price-cell">$5 / month</td></tr>
 </tbody>
 </table>
-</div>
-<p class="lab-note">
-Available with either membership tier during reserved sessions. Robotics kits are shared by teams of up to four students; programming devices may be shared with a teammate. All rental equipment stays at Blue Ridge Boost and is subject to availability. Assigned robotics equipment remains with your team for the duration of your paid access period.
-</p>
-
-<h3 class="lab-subhead">Instructional Coaching</h3>
-<p class="lab-note">
-Each option below spells out the supervision arrangement. BRB coaching options may replace the required adult coach only where explicitly stated.
-</p>
-<div class="lab-table-wrap">
-<table class="lab-table">
-<thead>
-<tr><th scope="col">Option</th><th scope="col">Price</th><th scope="col">Supervision &amp; what's included</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Basic Membership</th><td class="lab-price-cell">Included with membership</td><td><strong>Your adult coach must stay and supervise the children.</strong> BRB staff provide equipment assistance only.</td></tr>
-<tr><th scope="row">Shared Coaching Support</th><td class="lab-price-cell">$25 / student / month</td><td>Occasional building, programming, and troubleshooting guidance, shared among teams. <strong>Your adult coach must remain present</strong> — shared coaching is instructional help, not child supervision.</td></tr>
-<tr><th scope="row">Private Team Coaching</th><td class="lab-price-cell">$50 / student / hour</td><td>Dedicated robotics instruction for a group of at least three students. <strong>During confirmed private coaching sessions, the BRB coach supervises participating students</strong> — families do not need to provide a separate adult coach for the booked coaching time. Advance booking required.</td></tr>
-<tr><th scope="row">One-on-One Coaching</th><td class="lab-price-cell">$75 / student / hour</td><td>Individual robotics instruction focused on the student's goals. <strong>During confirmed one-on-one coaching sessions, the BRB coach supervises the student</strong> — families do not need to provide a separate adult coach for the booked coaching time. Advance booking required.</td></tr>
-</tbody>
-</table>
-</div>
-<p class="lab-note">
-Shared coaching includes up to 20 minutes per team during each booked two-hour session, capped at 80 minutes per team per month, for teams of up to four students. Coaching takes place within reserved lab time and does not add lab hours. Private and one-on-one coaching supervision applies only during the booked coaching time; outside of those confirmed windows, basic-membership supervision rules apply.
-</p>
-
-<h3 class="lab-subhead">CMRA Materials Packages</h3>
-<div class="lab-table-wrap">
-<table class="lab-table lab-table--narrow">
-<thead>
-<tr><th scope="col">Materials package</th><th scope="col">Price</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Mechanical / Electrical / Software Foundations</th><td class="lab-price-cell">$40 / student</td></tr>
-<tr><th scope="row">Autonomy Foundations</th><td class="lab-price-cell">$60 / student / month</td></tr>
-</tbody>
-</table>
-</div>
-<p class="lab-note">
-CMRA packages are separate from membership and do not include additional lab hours, private instructional coaching, or BRB-provided child supervision.
-</p>
-
-<p class="lab-note lab-note--emphasis">
-<strong>Equipment access and instructional coaching cost extra. Shared coaching does not replace your required supervising adult.</strong>
-</p>
 </section>
 
 <!-- Competition Options -->
 <section class="lab-section">
-<h2 class="lab-section-title">Competition Options</h2>
-<p class="lab-section-lede">Use lab sessions to build, program, test, and prepare for your team's competition.</p>
-<p class="lab-note">
-<strong>Eight monthly lab hours are recommended for competition teams.</strong> Your team's adult coach leads preparation and supervises the students; BRB coaching support is available separately.
-</p>
+<h2 class="lab-section-title">Competitions</h2>
 
-<div class="lab-table-wrap">
+<p class="lab-section-lede">Use lab sessions to build, program, test, and prepare for a team robotics competition.</p>
+
+<p class="lab-note">Season starts when the challenge or game is released, but teams can start earlier or later. Membership does not include competition registration, travel, and other required expenses.
+Equipment requirements depend on the competition rules.</p>
+
+
+<h3 class="lab-subhead"><a href="https://wro-association.org/" target="_blank" rel="noopener noreferrer">World Robot Olympiad (WRO)</a></h3>
+<p class="lab-note">The season starts in January.</p>
 <table class="lab-table lab-table--competitions">
-<thead>
-<tr>
-<th scope="col">Competition</th>
-<th scope="col">Event / Division</th>
-<th scope="col">Ages / Grades</th>
-<th scope="col">Season Start</th>
-</tr>
-</thead>
+<thead><tr><th scope="col">Event / Division</th><th scope="col">Ages / Grades</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="8"><a href="https://wro-association.org/" target="_blank" rel="noopener noreferrer">World Robot Olympiad (WRO)</a></th><td>RoboMission — Elementary</td><td>8–12</td><td>January</td></tr>
-<tr><td>RoboMission — Junior</td><td>11–15</td><td>January</td></tr>
-<tr><td>RoboMission — Senior</td><td>14–19</td><td>January</td></tr>
-<tr><td>Future Innovators — Elementary</td><td>8–12</td><td>January</td></tr>
-<tr><td>Future Innovators — Junior</td><td>11–15</td><td>January</td></tr>
-<tr><td>Future Innovators — Senior</td><td>14–19</td><td>January</td></tr>
-<tr><td>RoboSports</td><td>11–19</td><td>January</td></tr>
-<tr><td>Future Engineers</td><td>14–22</td><td>January</td></tr>
-<tr><th scope="rowgroup" rowspan="2"><a href="https://www.vexrobotics.com/iq/competition" target="_blank" rel="noopener noreferrer">VEX IQ Robotics Competition</a></th><td>Elementary School</td><td>Through grade 5; typically ages 8–11</td><td>Spring, typically April–May</td></tr>
-<tr><td>Middle School</td><td>Through grade 8; typically ages 11–14</td><td>Spring, typically April–May</td></tr>
-<tr><th scope="row"><a href="https://www.firstinspires.org/robotics/fll" target="_blank" rel="noopener noreferrer">FIRST K–8 Robotics (FLL)</a></th><td>Program and division details coming over the summer</td><td>Grades K–8, approximately ages 5–14; division eligibility to be announced</td><td>August</td></tr>
-<tr><th scope="row"><a href="https://www.firstinspires.org/robotics/ftc" target="_blank" rel="noopener noreferrer">FIRST Tech Challenge (FTC)</a></th><td>Main competition</td><td>12–18, typically grades 7–12</td><td>September</td></tr>
-<tr><th scope="rowgroup" rowspan="3"><a href="https://junior.robocup.org/" target="_blank" rel="noopener noreferrer">RoboCupJunior</a></th><td>Soccer</td><td>Ages 8–19 (international); U.S. teams qualify via the <a href="https://junior.robocup.org/americas-super-regional/" target="_blank" rel="noopener noreferrer">Americas Super Regional</a> (hosted in Canada)</td><td>Varies by organizer</td></tr>
-<tr><td>Rescue</td><td>Ages 8–19 (international); U.S. teams qualify via the Americas Super Regional</td><td>Varies by organizer</td></tr>
-<tr><td>OnStage</td><td>Ages 8–19 (international); U.S. teams qualify via the Americas Super Regional</td><td>Varies by organizer</td></tr>
+<tr><td>RoboMission — Elementary</td><td>8–12</td></tr>
+<tr><td>RoboMission — Junior</td><td>11–15</td></tr>
+<tr><td>RoboMission — Senior</td><td>14–19</td></tr>
+<tr><td>Future Innovators — Elementary</td><td>8–12</td></tr>
+<tr><td>Future Innovators — Junior</td><td>11–15</td></tr>
+<tr><td>Future Innovators — Senior</td><td>14–19</td></tr>
+<tr><td>RoboSports</td><td>11–19</td></tr>
+<tr><td>Future Engineers</td><td>14–22</td></tr>
 </tbody>
 </table>
-</div>
 
-<p class="lab-note">Season start refers to the release of the new challenge or game — not the first local tournament. Competition registration, field kits, and other required expenses are charged separately; shared team expenses will be presented as a per-student fee before registration or purchase.</p>
+<h3 class="lab-subhead"><a href="https://www.vexrobotics.com/iq/competition" target="_blank" rel="noopener noreferrer">VEX IQ Robotics Competition</a></h3>
+<p class="lab-note">The season typically starts in spring, around April–May.</p>
+<table class="lab-table lab-table--competitions">
+<thead><tr><th scope="col">Division</th><th scope="col">Ages / Grades</th></tr></thead>
+<tbody>
+<tr><td>Elementary School</td><td>Through grade 5; typically ages 8–11</td></tr>
+<tr><td>Middle School</td><td>Through grade 8; typically ages 11–14</td></tr>
+</tbody>
+</table>
+
+<h3 class="lab-subhead">FIRST</h3>
+<p class="lab-note">The FIRST LEGO League season starts in August; FIRST Tech Challenge starts in September.</p>
+<table class="lab-table lab-table--competitions">
+<thead><tr><th scope="col">Competition</th><th scope="col">Ages / Grades</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.firstinspires.org/robotics/fll" target="_blank" rel="noopener noreferrer">FIRST K–8 Robotics (FLL)</a></th><td>Grades K–8, approximately ages 5–14; division eligibility to be announced</td></tr>
+<tr><th scope="row"><a href="https://www.firstinspires.org/robotics/ftc" target="_blank" rel="noopener noreferrer">FIRST Tech Challenge (FTC)</a></th><td>12–18, typically grades 7–12</td></tr>
+</tbody>
+</table>
+
+<h3 class="lab-subhead"><a href="https://junior.robocup.org/" target="_blank" rel="noopener noreferrer">RoboCupJunior</a></h3>
+<p class="lab-note">The season start varies by organizer.</p>
+<table class="lab-table lab-table--competitions">
+<thead><tr><th scope="col">Division</th><th scope="col">Ages / Grades</th></tr></thead>
+<tbody>
+<tr><td>Soccer</td><td>Ages 8–19; U.S. teams qualify via the Americas Super Regional</td></tr>
+<tr><td>Rescue</td><td>Ages 8–19; U.S. teams qualify via the Americas Super Regional</td></tr>
+<tr><td>OnStage</td><td>Ages 8–19; U.S. teams qualify via the Americas Super Regional</td></tr>
+</tbody>
+</table>
+
 
 <details class="lab-details">
 <summary>Eligibility notes</summary>
@@ -230,53 +197,30 @@ CMRA packages are separate from membership and do not include additional lab hou
 <li><strong>FIRST K–8 Robotics:</strong> Specific offerings and age divisions will be added when details become available over the summer.</li>
 <li><strong>RoboCupJunior:</strong> International eligibility is based on age on July 1 of the competition year. There is no current national U.S. organizing body; U.S. teams typically qualify through the <a href="https://junior.robocup.org/americas-super-regional/" target="_blank" rel="noopener noreferrer">RoboCup Americas Super Regional</a> (hosted in Canada — the closest regional qualifier for U.S. teams), with the global pathway managed via <a href="https://junior.robocup.org/" target="_blank" rel="noopener noreferrer">junior.robocup.org</a>. Age minimums can be lower at qualifying events; check each organizer's rules for younger participants.</li>
 </ul>
-<p class="lab-note">Equipment suitability depends on the competition, category, and current rules.</p>
 </details>
 </section>
 
 <!-- Policies -->
 <section class="lab-section">
 <h2 class="lab-section-title">Lab Policies</h2>
-<div class="lab-policies lab-policies--wide">
-<div class="lab-card">
-<h3 class="lab-card-title">Reservations &amp; Monthly Hours</h3>
-<p>Advance reservations are required. Sessions are booked in two-hour blocks within published lab hours.</p>
-<p>Membership requires a minimum purchase of four hours per student each month. Hours cannot be shared or transferred and expire at the end of the membership month. If BRB cancels a session, affected students receive make-up credit.</p>
-</div>
 
-<div class="lab-card lab-card--warning">
-<h3 class="lab-card-title">Adult Coach &amp; Child Supervision</h3>
-<p><strong>Basic membership does not include BRB-provided child supervision or childcare — basic membership is not a drop-off program.</strong></p>
-<p>Every student or team on basic membership must have a designated adult coach present throughout the session. That adult is responsible for supervising the children, managing behavior, and ensuring they follow lab rules.</p>
-<p>BRB employees assist with equipment and enforce equipment-use requirements. They are not the children's supervising adults under basic membership.</p>
-<p>Students may not remain in the lab without their designated adult coach. If the coach leaves, the students must leave with them unless a replacement supervising adult has been arranged and confirmed.</p>
-<p><strong>Private and one-on-one BRB coaching sessions include supervision</strong> by the booked BRB coach during the confirmed coaching time. Supervision ends when the booked session ends; outside those windows, basic-membership rules apply.</p>
-</div>
-
-<div class="lab-card">
-<h3 class="lab-card-title">Equipment Care</h3>
-<p>Equipment damaged through normal, responsible use will be repaired or replaced at no additional charge. Damage caused by misuse or abuse may result in a repair or replacement charge. Please report equipment problems promptly.</p>
-</div>
-
-<div class="lab-card">
-<h3 class="lab-card-title">Safe Equipment Use</h3>
-<p>3D printer use requires safety orientation and staff approval. BRB employees may restrict equipment use or stop unsafe activity. Equipment assistance does not replace the adult coach's responsibility to supervise the children.</p>
-</div>
-</div>
 <p class="lab-note">
-Cancellation and no-show terms follow our standard payment policies. Please give as much advance notice as possible when changing a reservation; late cancellations may consume booked hours.
+<b>Reservations &amp; Weekly Sessions:</b> Advance reservations are required. Sessions are booked in ninety-minute blocks within published lab hours Cancellation and no-show terms follow our standard policies. Please give as much advance notice as possible when changing a reservation; late cancellations may consume booked hours.
+</p><p class="lab-note">
+<b>Child Supervision:</b> Basic membership is not a drop-off program.  A designated adult coach must always be present and is responsible for supervising and ensuring everyone follows lab rules. (BRB coaching includes supervision during the confirmed coaching time.)
+</p><p class="lab-note">
+<b>Equipment Care:</b> Equipment damaged through normal, responsible use will be repaired or replaced at no additional charge. Damage caused by misuse or abuse may result in a repair or replacement charge. Please report equipment problems promptly.
+</p><p class="lab-note">
+<b>Safe Equipment Use:</b> 3D printer use requires safety orientation and staff approval. BRB employees may restrict equipment use or stop unsafe activity. 
 </p>
 </section>
 
 <!-- Closing CTA -->
-<section class="lab-section lab-closing">
-<h2 class="lab-closing-title">Ready to Build?</h2>
-<p class="lab-closing-text">Start with <strong>four hours for $60 / student / month</strong>, or choose <strong>eight hours for $99</strong>.</p>
-<p class="lab-closing-text">Bring your adult coach, reserve your sessions, and add equipment access or instructional support to fit your goals.</p>
-<p class="lab-closing-note"><strong>Basic membership is not a drop-off program</strong> — your adult coach remains responsible for the children. Private and one-on-one BRB coaching sessions include supervision during the booked time.</p>
+<section class="lab-section la<b-closing">
+<h2 class="lab-closing-title"><em>Ready to Build?</em></h2>
+
 <div class="lab-cta-row">
 <a class="lab-cta" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Ask About Membership</a>
-<a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Question">Ask a Question</a>
 </div>
 </section>
 
@@ -318,6 +262,19 @@ section.section:has(.lab-page) {
   font-size: 1.5rem !important;
   font-weight: 600;
   line-height: 1.3;
+}
+.lab-top-photos {
+  display: flex;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto 4px;
+  gap: 12px;
+}
+.lab-top-photos img {
+  width: calc(50% - 6px);
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
 }
 .lab-page .lab-lede {
   max-width: 820px;
@@ -516,6 +473,9 @@ section.section:has(.lab-page) {
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
+.lab-page .lab-section-title::after {
+  width: 120px !important;
+}
 .lab-section-lede {
   max-width: 720px;
   margin: 0 0 0.6rem !important;
@@ -564,10 +524,24 @@ section.section:has(.lab-page) {
   border-radius: 50%;
   background: #3b6ba5;
 }
-.lab-list--two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 1.5rem;
+.lab-page .lab-list--two-col {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.3rem 1.25rem !important;
+  margin: 0 !important;
+  padding: 0.75rem 1rem !important;
+  list-style: none !important;
+  background: #f5f8fc !important;
+  border: 1px solid #d9e1ec;
+  border-radius: 12px;
+}
+.lab-page .lab-list--two-col li {
+  margin: 0 !important;
+  padding: 0.25rem 0 0.25rem 1.1rem !important;
+  line-height: 1.4 !important;
+}
+.lab-page .lab-list--two-col li::before {
+  top: 0.7rem !important;
 }
 
 /* Notes */
@@ -590,7 +564,7 @@ section.section:has(.lab-page) {
 
 /* Tables */
 .lab-table-wrap {
-  margin: 0 0 0.6rem;
+  margin: 0;
   overflow-x: auto;
   border: 1px solid #d9e1ec;
   border-radius: 10px;
@@ -609,8 +583,8 @@ section.section:has(.lab-page) {
   color: #52657a;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   text-align: left;
   border-bottom: 1px solid #d9e1ec;
   white-space: nowrap;
@@ -651,6 +625,17 @@ section.section:has(.lab-page) {
 }
 .lab-table--narrow .lab-price-cell { text-align: right; }
 
+.lab-table--competitions {
+  font-size: 0.78rem;
+  table-layout: fixed;
+}
+.lab-table--competitions th,
+.lab-table--competitions td {
+  padding: 0.45rem 0.6rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 /* Cards (policies) */
 .lab-card {
   padding: 1.25rem 1.4rem;
@@ -674,7 +659,7 @@ section.section:has(.lab-page) {
 .lab-card p {
   margin: 0 0 0.65rem;
   color: #324258;
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   line-height: 1.55;
 }
 .lab-card p:last-child { margin-bottom: 0; }
@@ -707,6 +692,9 @@ section.section:has(.lab-page) {
 .lab-details[open] > summary::before { transform: rotate(90deg); }
 .lab-details[open] > summary { margin-bottom: 0.4rem; }
 .lab-details .lab-list li { font-size: 0.9rem; padding-left: 1.1rem; }
+.lab-details .lab-list li::before {
+  content: none;
+}
 
 /* Closing CTA */
 .lab-closing {
@@ -718,10 +706,18 @@ section.section:has(.lab-page) {
   text-align: center;
 }
 .lab-closing-title {
+  display: table;
   margin: 0 0 0.5rem;
+  margin-right: auto;
+  margin-left: auto;
   color: #0b2545;
   font-size: 1.4rem;
   font-weight: 800;
+}
+.lab-page .lab-closing-title::after {
+  width: 100% !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
 }
 .lab-closing-text {
   max-width: 640px;
@@ -757,6 +753,8 @@ section.section:has(.lab-page) {
 /* Hero-only mobile tightening */
 @media (max-width: 640px) {
   .lab-intro { padding-top: 20px; }
+  .lab-top-photos { flex-direction: column; }
+  .lab-top-photos img { width: 100%; height: 180px; }
   .lab-title { font-size: 1.875rem !important; }        /* 30px */
   .lab-subtitle { font-size: 1.25rem !important; }      /* 20px */
   .lab-lede { font-size: 1.0625rem !important; }        /* 17px */

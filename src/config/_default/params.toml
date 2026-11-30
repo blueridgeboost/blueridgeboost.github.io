@@ -31,7 +31,7 @@ description = "Hands-on STEM classes, robotics, coding, math, and summer camps f
 
 # ── New homepage params ──
 brand_name = "Blue Ridge Boost"
-address = "Charlottesville • 2171 Ivy Rd"
+address = "2171 Ivy Rd • Charlottesville, VA"
 full_address = "2171 Ivy Rd • Charlottesville, VA 22903"
 phone = "(434) 260‑0636"
 phone_raw = "+14342600636"
@@ -44,8 +44,8 @@ campemail = "camps@blueridgeboost.com"
 
 # Promo strip (full-width band under topbar). Shown when promo_text is set.
 # Clear promo_text to hide. promo_expires and promo_url are optional.
-promo_text = "🦃 Thanksgiving savings: 20% off everything · Discount applied at checkout"
-promo_expires = "Ends Nov 30, 2026"
+promo_text = "Black Friday Sale: 20% off everything"
+promo_expires = "Discount applied at checkout · Ends Nov 30, 2026"
 
 ######################### site variables ##############################
 # customize your color and font from here.
