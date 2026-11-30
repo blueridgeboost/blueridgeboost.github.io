@@ -62,7 +62,7 @@ end_time: "5:30"
 <p><strong>Entry Point:</strong> Door labeled "Coding Classroom"</p>
 <p><strong>Teacher:</strong> Kha</p>
 
-<h4>Session 01</h4>
+<h4>Session 1</h4>
 <ul>
   <li><strong>Introduction to computers</strong>
       <ul>

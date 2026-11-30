@@ -8,22 +8,14 @@
         <div class="brand">
           <!-- <div class="logo" aria-hidden="true"></div> -->
           <div>
-            <strong>{{ site.Title | default "Blue Ridge Boost" }}</strong>
+            <strong>Blue Ridge Boost</strong>
             <span>{{ site.Params.tagline | default "Hands-on STEM learning • Ages 6+" }}</span>
           </div>
         </div>
         <address class="footer-contact">
           {{ site.Params.address | default "2171 Ivy Rd, Charlottesville, VA 22903" }}<br/>
-          <a href="tel:{{ site.Params.phone_raw | default "+14342600636" }}">{{ site.Params.phone | default "(434) 260‑0636" }}</a><br/>
-          <a href="mailto:{{ site.Params.email | default "nora@blueridgeboost.com" }}">{{ site.Params.email | default "nora@blueridgeboost.com" }}</a>
+          <a href="mailto:info@blueridgeboost.com">info@blueridgeboost.com</a>
         </address>
-        <div class="footer-social">
-          {{ range site.Params.social }}
-          <a href="{{ .link }}" title="{{ .title }}" aria-label="{{ .title }}">
-            <i class="{{ .icon }}"></i>
-          </a>
-          {{ end }}
-        </div>
       </div>
 
       {{/* Connect column */}}
@@ -33,7 +25,18 @@
           <li><a href="{{ "/open-house/" | relURL }}">Open House</a></li>
           <li><a href="{{ "/instructors/" | relURL }}">Meet the Team</a></li>
           <li><a href="{{ "/contact/" | relURL }}">Contact Us</a></li>
+          <li><a href="tel:{{ site.Params.phone_raw | default "+14342600636" }}">{{ site.Params.phone | default "(434) 260‑0636" }}</a></li>
         </ul>
+        <div class="footer-social">
+          <a href="mailto:info@blueridgeboost.com" title="Email" aria-label="Email Blue Ridge Boost">
+            <i class="fas fa-envelope"></i>
+          </a>
+          {{ range site.Params.social }}
+          <a href="{{ .link }}" title="{{ .title }}" aria-label="{{ .title }}">
+            <i class="{{ .icon }}"></i>
+          </a>
+          {{ end }}
+        </div>
       </div>
 
       {{/* Menu columns */}}
@@ -62,9 +65,10 @@
       </div>
 
     </div>
-
+<!--
     <div class="footer-bottom">
       © {{ now.Year }} {{ site.Title | default "Blue Ridge Boost" }} • 2171 Ivy Rd, Charlottesville, VA 22903
     </div>
+    -->
   </div>
 </footer>

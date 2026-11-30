@@ -22,8 +22,8 @@ robots: "index, follow"
 
 <header class="camps-hub__intro">
 <h1>STEM Camps in Charlottesville</h1>
-<p class="camps-hub__intro-tagline">Build robots. Create games. Explore engineering.</p>
-<p class="camps-hub__intro-desc">Camps for ages 6–12 on school days off, during school breaks, and throughout summer.</p>
+<p class="camps-hub__intro-tagline">Build Robots &middot; Create Games &middot; Explore Engineering</p>
+<p class="camps-hub__intro-desc">Camps for ages 6–12 on school days off, breaks, and summer.</p>
 <p class="camps-hub__intro-meta"><span><strong>Half day:</strong> 8:30 AM – 1 PM</span><span class="camps-hub__intro-sep" aria-hidden="true">|</span><span><strong>Full day:</strong> 8:30 AM – 5 PM</span></p>
 <p class="camps-hub__intro-reassure">Equipment included · No experience needed</p>
 </header>
@@ -49,10 +49,10 @@ robots: "index, follow"
 </section>
 
 <aside class="promo-callout">
-<p class="promo-callout__title">🦃 Thanksgiving savings — 20% off through Nov. 30, 2026</p>
+<p class="promo-callout__title">Black Friday Sale — 20% off through 30 November 2026</p>
 <p class="promo-callout__body">
 Applies to every purchase while the promotion is active — <strong>book now to lock in the discount.</strong>
-Discount applied automatically at checkout. Refunds issued as store credit.
+Discount applied automatically at checkout.
 </p>
 </aside>
 
@@ -335,7 +335,7 @@ Discount applied automatically at checkout. Refunds issued as store credit.
 .camps-hub__facts > div {
   display: grid;
   grid-template-columns: 90px minmax(0, 1fr);
-  gap: 0.75rem;
+  gap: 1.1rem;
   font-size: 0.9375rem !important;
   line-height: 1.4;
 }
@@ -346,9 +346,11 @@ Discount applied automatically at checkout. Refunds issued as store credit.
 }
 
 .camps-hub__facts dd {
+  min-width: 0;
   margin: 0;
   color: var(--hub-text);
   font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
 .camps-hub__facts s {

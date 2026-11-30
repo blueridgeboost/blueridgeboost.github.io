@@ -278,7 +278,7 @@ async function generateEcwidSummerCamps(camp) {
                 },
                 {
                     name: "end_time",
-                    value: "1:00 PM/5:30 PM",
+                    value: "1:00 PM/5:00 PM",
                 },
                 {
                     name: "grades",

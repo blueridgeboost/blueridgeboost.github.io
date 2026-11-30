@@ -46,7 +46,7 @@
 
         <h1 id="home-hero-title" class="home-hero__title">
           <span>{{ .Params.hero_title }}</span>
-          <strong>{{ .Params.hero_highlight }}</strong>
+          <span class="home-hero__highlight-line"><strong>{{ .Params.hero_highlight }}</strong>{{ .Params.hero_rest_of_title }}</span>
         </h1>
 
         {{ with .Params.hero_description }}
@@ -59,6 +59,17 @@
           <p class="home-hero__description home-hero__description--two">
             {{ . }}
           </p>
+        {{ end }}
+
+        {{ with .Params.hero_points }}
+          <ul class="home-hero__points" aria-label="Program highlights">
+            {{ range . }}
+              <li>
+                <span class="home-check" aria-hidden="true">✓</span>
+                {{ . }}
+              </li>
+            {{ end }}
+          </ul>
         {{ end }}
 
         <div class="home-hero__actions">
@@ -79,17 +90,6 @@
             </a>
           {{ end }}
         </div>
-
-        {{ with .Params.hero_points }}
-          <ul class="home-hero__points" aria-label="Program highlights">
-            {{ range . }}
-              <li>
-                <span class="home-check" aria-hidden="true">✓</span>
-                {{ . }}
-              </li>
-            {{ end }}
-          </ul>
-        {{ end }}
       </div>
 
       <div class="home-hero__visual">
@@ -157,9 +157,6 @@
             Find the right program for your child
           </h2>
 
-          <p class="home-section__description">
-            Explore classes, camps, and tutoring by age, interest, and schedule.
-          </p>
         </header>
 
         <div class="home-program-grid">
@@ -209,69 +206,23 @@
                   <p class="home-program-card__schedule">{{ . }}</p>
                 {{ end }}
 
-                <a
-                  class="home-text-link"
-                  href="{{ .url | relURL }}"
-                >
-                  {{ .cta_text }}
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </article>
-          {{ end }}
-        </div>
-      </div>
-    </section>
-  {{ end }}
-
-
-  {{/* =========================================================
-     Age pathways
-  ========================================================== */}}
-
-  {{ with .Params.age_groups }}
-    <section
-      class="home-section home-age-groups"
-      aria-labelledby="age-groups-heading"
-    >
-      <div class="home-shell">
-        <header class="home-section__header">
-          <div>
-            <h2 id="age-groups-heading" class="home-section__title">
-              Find Your Child's Starting Level
-            </h2>
-          </div>
-
-          <a class="home-button home-button--secondary" href="/classes/">
-            Browse every class
-          </a>
-        </header>
-
-        <div class="home-age-grid">
-          {{ range . }}
-            <article class="home-age-card">
-              <span class="home-age-card__number" aria-hidden="true">
-                {{ .number }}
-              </span>
-
-              <p class="home-age-card__ages">
-                {{ .ages }}
-              </p>
-
-              <h3>{{ .title }}</h3>
-
-              <p>{{ .description }}</p>
-
-              <div class="home-age-card__links">
-                <a class="home-text-link" href="{{ .url | relURL }}">
-                  {{ .cta_text }}
-                  <span aria-hidden="true">→</span>
-                </a>
-                {{ if .url2 }}
-                <a class="home-text-link" href="{{ .url2 | relURL }}">
-                  {{ .cta_text2 }}
-                  <span aria-hidden="true">→</span>
-                </a>
+                {{ if .age_links }}
+                  <div class="home-program-card__age-links">
+                    {{ range .age_links }}
+                      <a class="home-text-link" href="{{ .url | relURL }}">
+                        {{ .label }}
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    {{ end }}
+                  </div>
+                {{ else }}
+                  <a
+                    class="home-text-link"
+                    href="{{ .url | relURL }}"
+                  >
+                    {{ .cta_text }}
+                    <span aria-hidden="true">→</span>
+                  </a>
                 {{ end }}
               </div>
             </article>
@@ -280,6 +231,8 @@
       </div>
     </section>
   {{ end }}
+
+
 
 
   {{/* =========================================================

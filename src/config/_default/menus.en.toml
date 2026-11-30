@@ -3,31 +3,31 @@
 ############ Classes ############
 [[main]]
     identifier = "classes"
-    name       = "🧩 Winter Classes"
+    name       = "Classes"
     url        = "/classes/"
     weight     = 6
 
 [[main]]
-    name       = "Ages 6-8: Lower Elementary Explorers"
+    name       = "Ages 6-8"
     url        = "/classes/lower-elementary-explorers/"
     weight     = 1
     parent     = "classes"
 
 [[main]]
-    name       = "Ages 9-11: Upper Elementary Builders"
+    name       = "Ages 9-11"
     url        = "/classes/upper-elementary-builders/"
     weight     = 2
     parent     = "classes"
 
 [[main]]
     parent     = "classes"
-    name       = "Ages 11-14: Middle School Innovators"
+    name       = "Ages 11-14"
     url        = "/classes/middle-school-innovators/"
     weight     = 3
 
 [[main]]
     parent     = "classes"
-    name       = "Ages 14-18: High School Scholars"
+    name       = "Ages 14-18"
     url        = "/classes/high-school-scholars/"
     weight     = 4
 
@@ -35,7 +35,7 @@
 
 [[main]]
     identifier  = "camps"
-    name        = "⛺ Camps"
+    name        = "Camps"
     url         = "/camps/"
     weight      = 1
 
@@ -66,7 +66,7 @@
 ############ Birthdays and Gaming ############
 [[main]]
     identifier  = "fun"
-    name        = "🎉 Parties & Gaming"
+    name        = "Parties"
     # url         = "/fun/"
     weight      = 4
 ############ Birthdays ############
@@ -86,7 +86,7 @@
 
 [[main]]
     identifier = "academic-support"
-    name       = "✏️ Tutoring & Test Prep"
+    name       = "Tutoring"
     # url        = "/tutoring/"
     weight     = 5
 
@@ -98,7 +98,7 @@
 
 [[main]]
     parent     = "academic-support"
-    name       = "SAT & ACT Math Prep"
+    name       = "SAT/ACT Math Prep"
     url        = "/test-prep/sat-act-math/"
     weight     = 2
 
@@ -110,20 +110,29 @@
 
 ############ Homeschool ############
 [[main]]
-    name       = "🏠 Homeschool"
+    parent     = "classes"
+    name       = "Homeschool"
     url        = "/homeschool/"
-    weight     = 7
+    weight     = 5
 
 ############ Robotics / Competitions ############
 [[main]]
-    name        = "🤖 Robotics Lab"
+    identifier  = "robotics"
+    name        = "Robotics"
     url         = "/robotics-lab/"
     weight      = 2
 
 [[main]]
+    parent      = "robotics"
+    name        = "Robotics Lab"
+    url         = "/robotics-lab/"
+    weight      = 1
+
+[[main]]
+    parent      = "robotics"
     name        = "🏆 WRO"
     url         = "/wro/"
-    weight      = 3
+    weight      = 2
 
 
 

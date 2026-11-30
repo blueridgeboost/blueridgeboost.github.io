@@ -1,7 +1,7 @@
 ---
 title: "Winter Break Camps | Blue Ridge Boost"
 page_title: "Winter Break STEM Camps"
-page_subtitle: "A week of hands-on coding, robotics, and engineering for ages 6–12 in Charlottesville."
+page_subtitle: "Hands-on robotics and engineering for ages 6–12"
 description: "Enroll your child (ages 6-12) in Winter Break Camps at Blue Ridge Boost in Charlottesville, VA! Hands-on learning in robotics, coding, and STEM activities. Half-day and full-day options available."
 draft: false
 layout: camp-page
