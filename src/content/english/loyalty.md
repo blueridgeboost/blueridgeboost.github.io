@@ -139,24 +139,10 @@ robots: "index, follow"
 
 <section class="loyalty-cta">
 <p>Questions about your tier? <a href="mailto:office@blueridgeboost.com?subject=Loyalty%20Tier%20Question">Email us</a> and we'll pull up your household history. Already a member? <a href="/account/#!/~/signin">Sign in</a> to see your current tier at checkout.</p>
-<p><a href="#terms">Jump to the full Official Loyalty Program Terms &amp; Conditions ↓</a></p>
+<p><a href="#loyalty-terms">Jump to the full Official Loyalty Program Terms &amp; Conditions ↓</a></p>
 </section>
 
-<section class="loyalty-terms" id="terms">
-<h2>Official Loyalty Program Terms &amp; Conditions</h2>
-<ol>
-<li><strong>Household pooling.</strong> All siblings at the same primary address pool under one parent login. Subscription months and camp/event spend are summed across the household.</li>
-<li><strong>Hard cap.</strong> No stacking of promotions, codes, or multi-week package discounts. The tier % applies to a single eligible item at checkout and never exceeds {{< price path="loyalty.hard_cap_percent" plain="true" suffix="%" >}}.</li>
-<li><strong>Path A — consecutive months.</strong> Each active calendar month of any Monthly Subscription (Maker Lab, Core Robotics, Plus Robotics) counts as one month. June-August Summer Billing Pause months <em>do</em> count toward the consecutive-months streak.</li>
-<li><strong>Path B — rolling 12-month spend.</strong> Camp registrations, Gaming Fridays, Birthday Party base packages, and one-off workshops count. Camp Pack and Extended Care purchases also count toward Path B, even though the discount does not apply to those items.</li>
-<li><strong>Best path wins.</strong> The higher of the two tiers is applied automatically; you do not need to choose.</li>
-<li><strong>May Lock-In.</strong> A subscription active on May 31 enters the $0/month Summer Pause (June 1 – August 31). Your current tier is preserved; billing resumes September 1.</li>
-<li><strong>September 15 Fall Bridge.</strong> A household that reached a Path B tier during summer locks that tier through the following May by enrolling in a recurring Fall class on or before September 15 of the same year.</li>
-<li><strong>Excluded items.</strong> Monthly subscriptions, $25 Trial sessions, 3- and 6-Week Upfront Camp Packs, Extended Care, Mobile Parties, competition registration/travel fees, and merchandise are sold at net rate and do not receive the loyalty discount.</li>
-<li><strong>Sign in first.</strong> The discount applies only when the correct Blue Ridge Boost customer account is signed in at checkout.</li>
-<li><strong>Program changes.</strong> Blue Ridge Boost may adjust tier thresholds, perks, or eligibility with notice to active households. Existing commitments honored through the current billing cycle.</li>
-</ol>
-</section>
+{{< loyalty-terms >}}
 
 </div>
 
@@ -351,15 +337,13 @@ robots: "index, follow"
 
 .loyalty-tiers,
 .loyalty-perks,
-.loyalty-eligibility,
-.loyalty-terms {
+.loyalty-eligibility {
   margin: 0 0 2.5rem;
 }
 
 .loyalty-tiers h2,
 .loyalty-perks h2,
 .loyalty-eligibility h2,
-.loyalty-terms h2,
 .loyalty-calc h2 {
   margin: 0 0 1rem;
   color: var(--loy-navy);
@@ -651,16 +635,6 @@ robots: "index, follow"
 
 .loyalty-cta p:last-child { margin-bottom: 0; }
 .loyalty-cta a { color: var(--loy-blue); font-weight: 600; }
-
-.loyalty-terms ol {
-  padding-left: 1.25rem;
-  color: var(--loy-text);
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-.loyalty-terms li { padding: 0.4rem 0; }
-.loyalty-terms strong { color: var(--loy-navy); }
 
 @media (max-width: 760px) {
   .loyalty-tier-grid,

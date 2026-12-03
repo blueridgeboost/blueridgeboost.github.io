@@ -1,0 +1,262 @@
+{{- /*
+  loyalty-terms.html — Blue Ridge Boost Loyalty Program Terms & Conditions.
+
+  Used verbatim on both /loyalty/#loyalty-terms and /terms/#loyalty-terms so
+  the two pages stay identical. All amounts, dates, and tier % values come
+  from hugo.Data.pricing (src/data/pricing.toml). Edit the SSOT, not this.
+
+  Shortcodes DO NOT execute inside partials, so helpers below format values
+  with pure Go templating.
+*/ -}}
+
+{{- $p   := hugo.Data.pricing -}}
+{{- $l   := $p.loyalty -}}
+{{- $t1  := $l.tier1 -}}
+{{- $t2  := $l.tier2 -}}
+{{- $t3  := $l.tier3 -}}
+{{- $mli := $l.may_lock_in -}}
+{{- $fb  := $l.fall_bridge -}}
+
+<section class="loyalty-terms" id="loyalty-terms" aria-labelledby="loyalty-terms-heading">
+
+  <header class="loyalty-terms__header">
+    <p class="loyalty-terms__eyebrow">Official Program Document</p>
+    <h2 id="loyalty-terms-heading" class="loyalty-terms__title">Blue Ridge Boost Loyalty Program — Terms &amp; Conditions</h2>
+    <p class="loyalty-terms__meta">Updated {{ $p.updated }} · Governs all tier awards, discounts, and household pooling. All dollar amounts are USD.</p>
+  </header>
+
+  {{/* ───────────────────────── 1. Eligibility & Household Pooling ─────────── */}}
+  <article class="loyalty-term" id="loyalty-terms-1">
+    <h3>1. Eligibility &amp; Household Pooling</h3>
+    <ol>
+      <li><strong>Who qualifies.</strong> The Blue Ridge Boost Loyalty Program is open to any customer with an active Blue Ridge Boost account used to purchase tuition, camps, parties, or events for a child in their household.</li>
+      <li><strong>One household, one account.</strong> {{ $l.household_pooling.rule }} Each family is expected to use a single parent login to track tier progress — not a separate account per child.</li>
+      <li><strong>Pooling of history.</strong> Under a single household account, consecutive active <em>subscription months</em> (Path A) and rolling 12-month camp/event <em>spend</em> (Path B) are summed across all siblings at the same primary address.</li>
+      <li><strong>Higher of the two paths.</strong> A household earns the <em>higher</em> of the tier it has achieved under Path A and the tier it has achieved under Path B. Paths are not added together.</li>
+      <li><strong>Accurate records.</strong> Tier calculations reflect the household account on file at the time of purchase. Blue Ridge Boost may request reasonable verification of household address when merging or correcting pooled history.</li>
+    </ol>
+  </article>
+
+  {{/* ────────── 2. Eligible Purchases, Exclusions & Non-Stacking 15% Cap ─── */}}
+  <article class="loyalty-term" id="loyalty-terms-2">
+    <h3>2. Eligible Purchases, Exclusions &amp; Non-Stacking {{ $l.hard_cap_percent }}% Hard Cap</h3>
+
+    <p><strong>Eligible for the Loyalty discount:</strong></p>
+    <ul class="loyalty-terms__list">
+      {{- range $l.eligibility.eligible }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ul>
+
+    <p><strong>Excluded from the Loyalty discount:</strong></p>
+    <ul class="loyalty-terms__list">
+      {{- range $l.eligibility.excluded }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ul>
+    <p class="loyalty-terms__note">Note: {{ $l.eligibility.excluded_note }}</p>
+
+    <p><strong>Hard cap &amp; non-stacking rule.</strong></p>
+    <ol>
+      <li>The maximum loyalty discount any household can receive on a single eligible SKU is <strong>{{ $l.hard_cap_percent }}%</strong>.</li>
+      <li>The Explorer, Builder, and Innovator tier discounts <strong>do not stack</strong> with any other coupon, promo code, package deal (3-week or 6-week Upfront Camp Pack), employee discount, or sibling discount.</li>
+      <li>When an item is purchased with a package rate or promotional code, the loyalty % is not applied on top. You receive whichever price is lower; you do not receive both.</li>
+      <li>Items marked excluded above are <strong>never</strong> discounted under the Loyalty Program — this includes monthly subscriptions, $25 Trial sessions, Extended Care, mobile parties, competition fees, and merchandise.</li>
+    </ol>
+  </article>
+
+  {{/* ────────────────── 3. How Tiers Are Calculated & Applied ─────────────── */}}
+  <article class="loyalty-term" id="loyalty-terms-3">
+    <h3>3. How Tiers Are Calculated &amp; Applied</h3>
+
+    <p>There are two ways to earn a tier. A household receives whichever tier is <em>higher</em>.</p>
+
+    <div class="loyalty-terms__tier-table-wrap">
+      <table class="loyalty-terms__tier-table">
+        <thead>
+          <tr>
+            <th scope="col">Tier</th>
+            <th scope="col">Discount</th>
+            <th scope="col">Path A — Consecutive Active Subscription Months</th>
+            <th scope="col">Path B — Rolling 12-Month Camp/Event Spend</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">{{ $t1.label }}</th>
+            <td>{{ $t1.percent }}% off</td>
+            <td>{{ $t1.path_a_months }} months</td>
+            <td>{{ partial "_lt-money" $t1.path_b_spend_min }}+ ({{ $t1.path_b_equiv }})</td>
+          </tr>
+          <tr>
+            <th scope="row">{{ $t2.label }}</th>
+            <td>{{ $t2.percent }}% off</td>
+            <td>{{ $t2.path_a_months }} months</td>
+            <td>{{ partial "_lt-money" $t2.path_b_spend_min }}+ ({{ $t2.path_b_equiv }})</td>
+          </tr>
+          <tr>
+            <th scope="row">{{ $t3.label }}</th>
+            <td>{{ $t3.percent }}% off</td>
+            <td>{{ $t3.path_a_months }} months</td>
+            <td>{{ partial "_lt-money" $t3.path_b_spend_min }}+ ({{ $t3.path_b_equiv }})</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ol>
+      <li><strong>Path A — Subscription Months.</strong> Each month a household's monthly subscription (Maker Lab, Core Robotics, or Plus Robotics) bills successfully counts as one active month. Months in the automatic <strong>$0 Summer Pause</strong> (June–August) also count, so long as the subscription remains active on June 1 and resumes on September 1.</li>
+      <li><strong>Path B — Rolling 12-Month Spend.</strong> Qualifying spend on items listed as Eligible in Section 2, accumulated across the household over the most recent {{ $l.path_b_window_days }} days, determines the Path B tier. Camp Pack and Extended Care spend still <em>counts</em> toward Path B even though those items are not themselves discounted.</li>
+      <li><strong>How the discount is applied.</strong> At checkout, the current tier % is subtracted from the standard price of an eligible SKU, up to the {{ $l.hard_cap_percent }}% hard cap. The discount is reflected on the order confirmation.</li>
+      <li><strong>Tier awards are prospective.</strong> A tier upgrade earned on a given date applies to purchases made <em>after</em> that date. We do not retroactively re-price prior orders when a household crosses a Path B threshold.</li>
+      <li><strong>Refunds &amp; adjustments.</strong> If an eligible order is refunded or partially adjusted, the corresponding spend is removed from the household's rolling Path B total. This may cause a Path B tier to drop if the adjustment moves the 12-month spend below the threshold.</li>
+    </ol>
+  </article>
+
+  {{/* ───────── 4. May Lock-In, $0 Summer Pause & Early Cancellation Rules ── */}}
+  <article class="loyalty-term" id="loyalty-terms-4">
+    <h3>4. May Lock-In, $0 Summer Pause &amp; Early Cancellation Rules</h3>
+    <ol>
+      <li><strong>May Lock-In.</strong> {{ $mli.description }} Households whose monthly subscription is active and in good standing through the May billing cycle automatically preserve their earned Path A streak through the summer.</li>
+      <li><strong>Automatic $0 Summer Pause.</strong> Monthly subscriptions bill at <strong>$0</strong> during June, July, and August ({{ partial "_lt-date" $mli.pause_start }} through {{ partial "_lt-date" $mli.pause_end }}). No action is required on the household's part. The subscription resumes automatically at the standard monthly rate on <strong>{{ partial "_lt-date" $mli.resume_date }}</strong>.</li>
+      <li><strong>Opting out of the auto-resume.</strong> To stop the September 1 auto-resume, the household must cancel their subscription on or before <strong>{{ partial "_lt-date" $mli.cancel_by_date }}</strong>. Cancellations received after that date will be billed for the September cycle and refunds are governed by the posted <a href="/refund-policy/">Refund Policy</a>.</li>
+      <li><strong>Optional extended pause.</strong> A household that wishes to extend the pause into September and/or October (up to three summer-months total) must confirm this request by <strong>{{ partial "_lt-date" $mli.pause_confirm_by }}</strong>. Extended pause maintains Path A tier credit so long as the subscription resumes by the agreed restart date.</li>
+      <li><strong>Early Summer Booking Clawback.</strong> Loyalty tier discounts applied to summer camps booked during the winter or spring (prior to the May billing cycle) are conditional on the household remaining an active subscriber through the May bill. If a household cancels their monthly subscription prior to the May billing cycle after having booked discounted summer camps at a Path A tier, Blue Ridge Boost reserves the right to re-price those camp orders to the appropriate Guest, Camp Pack, or Path B rate and charge the difference to the card on file.</li>
+      <li><strong>Lapsed subscriptions.</strong> A subscription that cancels (outside the $0 Summer Pause) and later restarts begins a new Path A streak at month 1. Path B rolling spend is not affected by a subscription lapse.</li>
+    </ol>
+  </article>
+
+  {{/* ─────── 5. September 15 Bridge & Multi-Year Tier 3 Maintenance ─────── */}}
+  <article class="loyalty-term" id="loyalty-terms-5">
+    <h3>5. September 15 Summer-to-Fall Bridge &amp; Multi-Year Tier 3 Maintenance</h3>
+    <ol>
+      <li><strong>September 15 Bridge.</strong> {{ $fb.description }} Qualifying households that enroll in a Fall class on or before <strong>{{ partial "_lt-date" $fb.deadline }}</strong> lock their Path B tier (up to {{ $fb.fast_track_percent }}%) for the entire September–May school year, even if their rolling 12-month spend would otherwise drop them to a lower tier mid-year.</li>
+      <li><strong>Fast-track to Innovator.</strong> A household whose summer spend qualifies them for Tier 2 (Builder) or higher, and who enrolls in a Fall class by <strong>{{ partial "_lt-date" $fb.deadline }}</strong>, is fast-tracked to the <strong>Innovator ({{ $fb.fast_track_percent }}% off)</strong> tier for the school year.</li>
+      <li><strong>Tier 3 (Innovator) multi-year maintenance.</strong> Once a household reaches Tier 3, that status is maintained in subsequent years by either (a) continuing to meet Path A — {{ $t3.path_a_months }} consecutive active subscription months — or (b) continuing to meet Path B — <strong>{{ partial "_lt-money" $t3.path_b_spend_min }}+</strong> in rolling 12-month eligible spend. A household that drops below both thresholds is moved to the tier they currently qualify for at the next purchase.</li>
+      <li><strong>Documented status.</strong> A household's current tier, qualifying path, and (for Path A) consecutive month count are visible on the Loyalty dashboard in their member account.</li>
+    </ol>
+  </article>
+
+  {{/* ─────────────────────── 6. General Administration ────────────────────── */}}
+  <article class="loyalty-term" id="loyalty-terms-6">
+    <h3>6. General Program Administration</h3>
+    <ol>
+      <li><strong>Not cash.</strong> Loyalty tier discounts have no cash value, are non-transferable outside the household, and cannot be sold, assigned, or redeemed for cash or store credit.</li>
+      <li><strong>Program changes.</strong> Blue Ridge Boost may modify, suspend, or terminate the Loyalty Program, or adjust tier thresholds, percentages, eligibility, or exclusions, with reasonable prior notice posted at <a href="/loyalty/">/loyalty/</a>. Previously-applied discounts on completed orders are not revoked by a prospective change.</li>
+      <li><strong>Fraud &amp; abuse.</strong> Blue Ridge Boost reserves the right to suspend or revoke loyalty benefits, and to adjust pricing on prior orders, in cases of material misrepresentation, duplicate accounts used to inflate household history, chargeback abuse, or other conduct inconsistent with the spirit of the program.</li>
+      <li><strong>Account in good standing.</strong> Loyalty discounts are applied only to orders paid from a household account in good standing. Outstanding NSF (<strong>{{ partial "_lt-money" $p.fees.nsf }}</strong>) or late-payment (<strong>{{ partial "_lt-money" $p.fees.late_payment }}</strong>) fees must be resolved before the next discounted purchase.</li>
+      <li><strong>Precedence.</strong> If any portion of these Terms conflicts with an older promotional communication, these Terms govern. The current version — Updated <strong>{{ $p.updated }}</strong> — supersedes all prior versions.</li>
+      <li><strong>Questions.</strong> Program questions may be directed to <a href="mailto:office@blueridgeboost.com">office@blueridgeboost.com</a> or (434) 260-0636.</li>
+    </ol>
+  </article>
+
+</section>
+
+<style>
+.loyalty-terms {
+  --lt-navy: #0b2545;
+  --lt-blue: #0866E8;
+  --lt-text: #0f1b2d;
+  --lt-muted: #52657a;
+  --lt-border: #d9e1ec;
+  --lt-soft: #f5f8fc;
+  --lt-bg: #ffffff;
+  max-width: 920px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: var(--lt-text);
+}
+
+.loyalty-terms__header {
+  margin: 0 0 1.5rem;
+  padding: 1.5rem 1.25rem;
+  background: linear-gradient(145deg, var(--lt-navy) 0%, #143a6b 100%);
+  border-radius: 14px;
+  color: #fff;
+  text-align: center;
+}
+.loyalty-terms__eyebrow { margin: 0 0 0.35rem; color: #a9c7ff; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.loyalty-terms__title   { margin: 0 0 0.5rem; color: #fff; font-size: clamp(1.25rem, 2.6vw, 1.7rem); font-weight: 800; line-height: 1.2; }
+.loyalty-terms__meta    { margin: 0; color: #d8e4f5; font-size: 0.85rem; }
+
+.loyalty-term {
+  margin: 0 0 1rem;
+  padding: 1.2rem 1.25rem;
+  background: var(--lt-bg);
+  border: 1px solid var(--lt-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(11, 31, 63, 0.04);
+}
+
+.loyalty-term h3 {
+  margin: 0 0 0.75rem;
+  color: var(--lt-navy);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.loyalty-term p,
+.loyalty-term li {
+  color: var(--lt-text);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.loyalty-term p { margin: 0.5rem 0; }
+
+.loyalty-term ol,
+.loyalty-term ul.loyalty-terms__list {
+  margin: 0.4rem 0 0.75rem;
+  padding-left: 1.3rem;
+}
+
+.loyalty-term li { padding: 0.2rem 0; }
+
+.loyalty-terms__list { list-style: disc; }
+
+.loyalty-terms__note {
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--lt-soft);
+  border-left: 3px solid var(--lt-blue);
+  border-radius: 4px;
+  color: var(--lt-muted);
+  font-size: 0.85rem;
+}
+
+.loyalty-terms__tier-table-wrap { overflow-x: auto; margin: 0.75rem 0 1rem; }
+
+.loyalty-terms__tier-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.loyalty-terms__tier-table th,
+.loyalty-terms__tier-table td {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--lt-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.loyalty-terms__tier-table thead th {
+  background: var(--lt-soft);
+  color: var(--lt-navy);
+  font-weight: 700;
+}
+
+.loyalty-terms__tier-table tbody th {
+  background: #fcfdff;
+  color: var(--lt-navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .loyalty-terms__tier-table { font-size: 0.82rem; }
+  .loyalty-terms__tier-table th,
+  .loyalty-terms__tier-table td { padding: 0.4rem 0.5rem; }
+}
+</style>

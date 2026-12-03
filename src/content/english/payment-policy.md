@@ -47,12 +47,36 @@ robots: "index, follow"
 
 <div class="policy-section">
 <h2>Payment Due Date</h2>
-<p>All payments for classes are due upon registration. Your child's spot in the class will not be reserved until payment is received in full. Subscriptions will be charged on the current date. Future payments will be drawn at the beginning of each month, starting with the second class.</p>
+<p>All one-time payments for classes, camps, parties, and events are due <strong>at the time of registration</strong>. Your child's spot is not reserved until payment is received in full.</p>
+<p>Monthly subscriptions (Maker Lab, Core Robotics, Plus Robotics) bill on the <strong>1st of each month, September through May</strong>. The first charge is prorated or billed in full at the time of enrollment, and the recurring cycle begins the following 1st of the month.</p>
 </div>
 
 <div class="policy-section">
-<h2>Recurring Payments (Subscriptions)</h2>
-<p>For your convenience, we offer subscription-based enrollment. By enrolling in a subscription, you authorize Blue Ridge Boost LLC to automatically charge your chosen payment method on a recurring basis (e.g., monthly or quarterly). Subscription payments will be processed on the same day of each billing period.</p>
+<h2>Recurring Payments (Monthly Subscriptions)</h2>
+<p>By enrolling in a monthly subscription, you authorize Blue Ridge Boost LLC to automatically charge your payment method on file on the <strong>1st of every month</strong> during the September–May school season, at the subscription's posted monthly rate.</p>
+<ul class="policy-list">
+<li><strong>Season window:</strong> September 1 – May 31.</li>
+<li><strong>Billing day:</strong> 1st of each month.</li>
+<li><strong>Price:</strong> The posted monthly rate for your tier (Maker Lab {{< price "subscriptions.maker_lab.monthly" >}} / Core Robotics {{< price "subscriptions.core_robotics.monthly" >}} / Plus Robotics {{< price "subscriptions.plus_robotics.monthly" >}}).</li>
+<li><strong>Member tier benefits:</strong> Each successfully billed month adds one month to your household's Path A streak toward <a href="/loyalty/">Loyalty tier</a> discounts on camps and events.</li>
+</ul>
+</div>
+
+<div class="policy-section policy-highlight">
+<h2>Automatic $0 Summer Pause (June – August)</h2>
+<p>From <strong>June 1 through August 31</strong>, all active monthly subscriptions are automatically paused at <strong>$0</strong>. You are not billed during these months. The subscription <strong>resumes automatically at your standard monthly rate on September 1</strong> — no action is required on your part.</p>
+<p>During the Summer Pause, our facility pivots to Summer Camps. Your household keeps its Loyalty tier through the pause so long as the subscription remains active on June 1.</p>
+<h3>Stopping the September 1 auto-resume</h3>
+<p>If you do <strong>not</strong> want your subscription to resume on September 1, you must cancel on or before <strong>{{< price path="loyalty.may_lock_in.cancel_by_date" plain="true" >}}</strong> (August 25). Cancellations received after that date will be billed for the September cycle; refunds are governed by our <a href="/refund-policy/">Refund Policy</a>.</p>
+<h3>Optional extended pause (fall)</h3>
+<p>Households that want to extend the pause 1–3 months into the fall (through September and/or October) must confirm the request in writing by <strong>{{< price path="loyalty.may_lock_in.pause_confirm_by" plain="true" >}}</strong> (May 15). Extended pause maintains Path A tier credit so long as the subscription resumes on the agreed restart date.</p>
+</div>
+
+<div class="policy-section policy-highlight">
+<h2>May Lock-In &amp; Early Summer Booking Clawback</h2>
+<p>A monthly subscription that is active and in good standing through the <strong>May billing cycle</strong> preserves your household's earned Path A Loyalty tier through the entire summer — the <strong>May Lock-In</strong>.</p>
+<p><strong>Clawback rule:</strong> Loyalty tier discounts applied to summer camps booked during the winter or spring (prior to the May billing cycle) are conditional on your household remaining an active subscriber through the May bill. If you cancel your monthly subscription prior to the May billing cycle after having booked discounted summer camps at a Path A tier, Blue Ridge Boost reserves the right to re-price those camp orders at the appropriate <strong>Guest, Camp Pack, or Path B rate</strong> and charge the difference to the card on file.</p>
+<p>In short: if Path A earned the discount, Path A must still be active when the camp bills, or we true up to whichever non-Path-A rate applies.</p>
 </div>
 
 <div class="policy-cards-grid">
@@ -78,7 +102,8 @@ robots: "index, follow"
 
 <div class="policy-section">
 <h2>Subscription Cancellation</h2>
-<p>You may cancel your subscription at any time. However, no refund will be issued for the remaining portion of the current payment period. Cancellations must be submitted in writing at least <strong>10 business days</strong> prior to the next billing date to avoid being charged for the upcoming period.</p>
+<p>You may cancel your monthly subscription at any time. However, no refund will be issued for the remaining portion of the current billing month. Cancellations must be submitted in writing at least <strong>{{< price path="fees.grace_days" plain="true" >}} business days</strong> prior to the next 1st-of-month billing date to avoid being charged for the upcoming cycle.</p>
+<p>Exception during the summer: to stop the automatic September 1 resume, you must cancel on or before <strong>{{< price path="loyalty.may_lock_in.cancel_by_date" plain="true" >}}</strong> (August 25). See <em>Automatic $0 Summer Pause</em> above, and note the <em>May Lock-In &amp; Early Summer Booking Clawback</em> rule if you have already booked discounted summer camps.</p>
 </div>
 
 <div class="policy-section">

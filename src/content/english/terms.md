@@ -22,6 +22,9 @@ keywords:
   - STEM class terms Charlottesville
   - Blue Ridge Boost liability disclaimer
   - changes to terms and conditions
+  - loyalty program terms
+  - household pooling policy
+  - May Lock-In clawback
 robots: "index, follow"
 
 ---
@@ -135,6 +138,8 @@ robots: "index, follow"
 </div>
 
 </div>
+
+{{< loyalty-terms >}}
 
 <div class="policy-notice">
 <p>By enrolling your child in classes provided by Blue Ridge Boost LLC, you agree to be bound by these terms and conditions. If you do not agree to these terms, please do not enroll your child. If you have any questions, please contact us before enrolling.</p>

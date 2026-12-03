@@ -22,7 +22,21 @@ layout: "single"
 <details class="faq-item" open>
 <summary>How does a monthly subscription work?</summary>
 <div class="faq-answer">
-You will be charged a fixed monthly fee from September to November. Makeup sessions will be provided for any classes that fall on holidays. After the three-month period, you'll receive a 10% discount on all non-subscription products purchased.
+Monthly subscriptions (Maker Lab, Core Robotics, or Plus Robotics) bill on the <strong>1st of each month, September through May</strong>. Summer months (June, July, and August) bill automatically at <strong>$0</strong> — this is our free Summer Pause — and the subscription resumes at your standard rate on September 1. To stop that September auto-resume, cancel on or before <strong>{{< price path="loyalty.may_lock_in.cancel_by_date" plain="true" >}}</strong>. See the <a href="/payment-policy/">Payment Policy</a> for details, and <a href="/loyalty/">Loyalty &amp; Rewards</a> for how active months build toward tier discounts.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>What's the $25 Trial Class — and does it count toward tuition?</summary>
+<div class="faq-answer">
+Each student may take <strong>one {{< price "trial_class.price" >}} Intro Trial</strong> (Junior, Core, Math, or Teen Coding) to get a feel for our classroom. If you enroll in a monthly subscription within <strong>{{< price path="trial_class.credit_window_hours" plain="true" >}} hours</strong> of that trial, the full {{< price "trial_class.price" >}} is credited toward your Month 1 tuition. One trial per student, not per subject. More in the <a href="/classes/">classes overview</a>.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>How do loyalty discounts and member sign-in work?</summary>
+<div class="faq-answer">
+We run a <strong>3-tier household loyalty program</strong> — Explorer ({{< price path="loyalty.tier1.percent" plain="true" suffix="%" >}}), Builder ({{< price path="loyalty.tier2.percent" plain="true" suffix="%" >}}), and Innovator ({{< price path="loyalty.tier3.percent" plain="true" suffix="%" >}}) — with a <strong>{{< price path="loyalty.hard_cap_percent" plain="true" suffix="%" >}} hard cap and no stacking</strong>. Siblings at the same address pool their history under one parent login. Your current tier shows up at checkout once you're signed in — use <strong>Member Sign In</strong> in the header, or go directly to <a href="/account/">/account/</a>. Full rules are on the <a href="/loyalty/">Loyalty page</a>.
 </div>
 </details>
 
@@ -67,6 +81,13 @@ We accept credit cards (Visa, Mastercard, American Express, Discover), debit car
 <summary>Do you offer financial assistance?</summary>
 <div class="faq-answer">
 Yes! We offer scholarships through the Aicha Amira Wade, Marieme Imane Wade, and Omar Wade Memorial Scholarships. Visit our <a href="/scholarships">scholarships page</a> to learn more and apply.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>How do I stop my subscription before summer?</summary>
+<div class="faq-answer">
+Monthly subscriptions pause automatically at <strong>$0</strong> in June, July, and August. If you do <em>not</em> want to resume on September 1, cancel on or before <strong>{{< price path="loyalty.may_lock_in.cancel_by_date" plain="true" >}}</strong>. Staying active through the May billing cycle protects your Path A loyalty streak all summer (the <strong>May Lock-In</strong>). If you want a 1–3 month extended pause into the fall, let us know by <strong>{{< price path="loyalty.may_lock_in.pause_confirm_by" plain="true" >}}</strong>.
 </div>
 </details>
 

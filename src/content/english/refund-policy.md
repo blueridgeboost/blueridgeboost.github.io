@@ -78,6 +78,18 @@ robots: "index, follow"
 <p>In the event that Blue Ridge Boost LLC cancels an event due to unforeseen circumstances (e.g., instructor illness, inclement weather, facility issues), we will make every effort to reschedule the event. If rescheduling is not possible, a refund will be issued for the value of the cancelled event.</p>
 </div>
 
+<div class="policy-section policy-highlight">
+<h2>Impact on Loyalty Tier (Path B Rolling Spend)</h2>
+<p>Any order that is refunded, credited, or otherwise adjusted — whether by Blue Ridge Boost or by the customer — is <strong>removed from the household's rolling 12-month Path B spend</strong> as of the date the adjustment is processed.</p>
+<ul class="policy-list">
+<li><strong>Path B tier may drop</strong> if the adjustment moves the household's rolling 12-month eligible spend below a tier threshold ({{< price "loyalty.tier1.path_b_spend_min" >}} Explorer / {{< price "loyalty.tier2.path_b_spend_min" >}} Builder / {{< price "loyalty.tier3.path_b_spend_min" >}} Innovator).</li>
+<li><strong>Tier awards already applied</strong> to prior completed orders are <em>not</em> clawed back when a Path B tier drops — the rule is prospective. Future purchases are priced at the household's new tier.</li>
+<li><strong>Path A (subscription months)</strong> is unaffected by refunds of one-off purchases. A full subscription-month refund removes that month from the Path A streak.</li>
+<li><strong>Early Summer Booking Clawback (Path A).</strong> Separate from refunds, if a household cancels its monthly subscription prior to the May billing cycle after booking discounted summer camps at a Path A tier, Blue Ridge Boost may re-price those camps at the appropriate Guest / Camp Pack / Path B rate and charge the difference. See <a href="/payment-policy/">Payment Policy</a> for details.</li>
+</ul>
+<p>Full rules — including how Camp Pack and Extended Care spend still counts toward Path B — are in the <a href="/loyalty/#loyalty-terms">Official Loyalty Program Terms &amp; Conditions</a>.</p>
+</div>
+
 <div class="policy-section policy-highlight-warning">
 <h2>Exceptions</h2>
 <p><strong>Exceptions to this policy may be made at the sole discretion of Blue Ridge Boost LLC. Such exceptions will be determined on a case-by-case basis and will require approval from a company director.</strong></p>

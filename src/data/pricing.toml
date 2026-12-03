@@ -278,10 +278,12 @@ path_b_window_days = 365
 
   # ── May Lock-In + Free $0 Summer Pause ─────────────────────────────────────
   [loyalty.may_lock_in]
-  description = "Stay active through May -> pay $0 June-August -> keep your discount all summer -> streak resumes Sept 1."
-  pause_start = "06-01"
-  pause_end   = "08-31"
-  resume_date = "09-01"
+  description      = "Stay active through May -> pay $0 June-August -> keep your discount all summer -> streak resumes Sept 1."
+  pause_start      = "06-01"
+  pause_end        = "08-31"
+  resume_date      = "09-01"
+  cancel_by_date   = "08-25"     # cancel by this date to stop the Sept 1 resume
+  pause_confirm_by = "05-15"     # optional 1-3 month summer pause confirmation deadline
 
   # ── Sep 15 Summer-to-Fall Bridge ───────────────────────────────────────────
   [loyalty.fall_bridge]

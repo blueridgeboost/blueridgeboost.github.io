@@ -205,15 +205,15 @@
  &lt;ul class="camp-details-list"&gt;
  &lt;li&gt;
  &lt;span class="detail-label"&gt;Full-day&lt;/span&gt;
- &lt;span class="detail-value"&gt;8:30 AM - 5:30 PM&lt;/span&gt;
+ &lt;span class="detail-value"&gt;8:30 AM – 3:30 PM&lt;/span&gt;
  &lt;/li&gt;
  &lt;li&gt;
  &lt;span class="detail-label"&gt;Half-day AM&lt;/span&gt;
- &lt;span class="detail-value"&gt;8:30 AM - 1:00 PM&lt;/span&gt;
+ &lt;span class="detail-value"&gt;8:30 – 11:30 AM&lt;/span&gt;
  &lt;/li&gt;
  &lt;li&gt;
  &lt;span class="detail-label"&gt;Half-day PM&lt;/span&gt;
- &lt;span class="detail-value"&gt;12:30 - 5:00 PM&lt;/span&gt;
+ &lt;span class="detail-value"&gt;12:30 – 3:30 PM&lt;/span&gt;
  &lt;/li&gt;
  &lt;li&gt;
  &lt;span class="detail-label"&gt;Ratio&lt;/span&gt;
@@ -229,11 +229,11 @@
  &lt;ul class="camp-details-list"&gt;
  &lt;li&gt;
  &lt;span class="detail-label"&gt;Full-day price&lt;/span&gt;
- &lt;span class="detail-value"&gt;$599.99&lt;/span&gt;
+ &lt;span class="detail-value"&gt;$499.99&lt;/span&gt;
  &lt;/li&gt;
  &lt;li&gt;
  &lt;span class="detail-label"&gt;Half-day price&lt;/span&gt;
- &lt;span class="detail-value"&gt;$399.99&lt;/span&gt;
+ &lt;span class="detail-value"&gt;$374.99&lt;/span&gt;
  &lt;/li&gt;
  &lt;li&gt;
  &lt;span class="detail-label"&gt;Bring (half-day)&lt;/span&gt;
@@ -246,11 +246,13 @@
  &lt;/ul&gt;
  &lt;/div&gt;
 &lt;/div&gt;
-&lt;!-- Store Section --&gt;
-&lt;section class="camp-store-section" id="camp-store"&gt;
- &lt;div class="camp-store-header"&gt;
- &lt;h2&gt;Advanced STEM Camps&lt;/h2&gt;
- &lt;p&gt;Select a camp below to register. Questions? &lt;a href="mailto:camps@blueridgeboost.com"&gt;Contact us&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Birthday Parties | Blue Ridge Boost</title><link>https://blueridgeboost.com/birthdays/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/birthdays/</guid><description>&lt;!-- NOTE: Goldmark ends a raw HTML block at the first blank line, and any line
+&lt;!-- Extended Care --&gt;
+&lt;section class="camp-extended-care"&gt;
+ &lt;div class="camp-extended-care__header"&gt;
+ &lt;span class="camp-extended-care__icon"&gt;🌅&lt;/span&gt;
+ &lt;h2&gt;Extended Care&lt;/h2&gt;
+ &lt;/div&gt;
+ &lt;p class="camp-extended-care__lede"&gt;Need earlier drop-off or later pickup? Add extended care by the week or drop in by the day.&lt;/p&gt;</description></item><item><title>Birthday Parties | Blue Ridge Boost</title><link>https://blueridgeboost.com/birthdays/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/birthdays/</guid><description>&lt;!-- NOTE: Goldmark ends a raw HTML block at the first blank line, and any line
  indented 4+ spaces after that becomes a code block. Keep each block below
  contiguous (no blank lines inside) so the HTML renders as HTML. --&gt;
 &lt;div class="container section"&gt;
@@ -383,7 +385,19 @@ Pricing is per student, with discounts for larger groups&lt;/span&gt;
 &lt;details class="faq-item" open&gt;
 &lt;summary&gt;How does a monthly subscription work?&lt;/summary&gt;
 &lt;div class="faq-answer"&gt;
-You will be charged a fixed monthly fee from September to November. Makeup sessions will be provided for any classes that fall on holidays. After the three-month period, you'll receive a 10% discount on all non-subscription products purchased.
+Monthly subscriptions (Maker Lab, Core Robotics, or Plus Robotics) bill on the &lt;strong&gt;1st of each month, September through May&lt;/strong&gt;. Summer months (June, July, and August) bill automatically at &lt;strong&gt;$0&lt;/strong&gt; — this is our free Summer Pause — and the subscription resumes at your standard rate on September 1. To stop that September auto-resume, cancel on or before &lt;strong&gt;08-25&lt;/strong&gt;. See the &lt;a href="https://blueridgeboost.com/payment-policy/"&gt;Payment Policy&lt;/a&gt; for details, and &lt;a href="https://blueridgeboost.com/loyalty/"&gt;Loyalty &amp;amp; Rewards&lt;/a&gt; for how active months build toward tier discounts.
+&lt;/div&gt;
+&lt;/details&gt;
+&lt;details class="faq-item"&gt;
+&lt;summary&gt;What's the $25 Trial Class — and does it count toward tuition?&lt;/summary&gt;
+&lt;div class="faq-answer"&gt;
+Each student may take &lt;strong&gt;one $25 Intro Trial&lt;/strong&gt; (Junior, Core, Math, or Teen Coding) to get a feel for our classroom. If you enroll in a monthly subscription within &lt;strong&gt;48 hours&lt;/strong&gt; of that trial, the full $25 is credited toward your Month 1 tuition. One trial per student, not per subject. More in the &lt;a href="https://blueridgeboost.com/classes/"&gt;classes overview&lt;/a&gt;.
+&lt;/div&gt;
+&lt;/details&gt;
+&lt;details class="faq-item"&gt;
+&lt;summary&gt;How do loyalty discounts and member sign-in work?&lt;/summary&gt;
+&lt;div class="faq-answer"&gt;
+We run a &lt;strong&gt;3-tier household loyalty program&lt;/strong&gt; — Explorer (5%), Builder (10%), and Innovator (15%) — with a &lt;strong&gt;15% hard cap and no stacking&lt;/strong&gt;. Siblings at the same address pool their history under one parent login. Your current tier shows up at checkout once you're signed in — use &lt;strong&gt;Member Sign In&lt;/strong&gt; in the header, or go directly to &lt;a href="https://blueridgeboost.com/account/"&gt;/account/&lt;/a&gt;. Full rules are on the &lt;a href="https://blueridgeboost.com/loyalty/"&gt;Loyalty page&lt;/a&gt;.
 &lt;/div&gt;
 &lt;/details&gt;
 &lt;details class="faq-item"&gt;
@@ -421,6 +435,12 @@ We accept credit cards (Visa, Mastercard, American Express, Discover), debit car
 &lt;summary&gt;Do you offer financial assistance?&lt;/summary&gt;
 &lt;div class="faq-answer"&gt;
 Yes! We offer scholarships through the Aicha Amira Wade, Marieme Imane Wade, and Omar Wade Memorial Scholarships. Visit our &lt;a href="https://blueridgeboost.com/scholarships"&gt;scholarships page&lt;/a&gt; to learn more and apply.
+&lt;/div&gt;
+&lt;/details&gt;
+&lt;details class="faq-item"&gt;
+&lt;summary&gt;How do I stop my subscription before summer?&lt;/summary&gt;
+&lt;div class="faq-answer"&gt;
+Monthly subscriptions pause automatically at &lt;strong&gt;$0&lt;/strong&gt; in June, July, and August. If you do &lt;em&gt;not&lt;/em&gt; want to resume on September 1, cancel on or before &lt;strong&gt;08-25&lt;/strong&gt;. Staying active through the May billing cycle protects your Path A loyalty streak all summer (the &lt;strong&gt;May Lock-In&lt;/strong&gt;). If you want a 1–3 month extended pause into the fall, let us know by &lt;strong&gt;05-15&lt;/strong&gt;.
 &lt;/div&gt;
 &lt;/details&gt;
 &lt;h2&gt;Policies&lt;/h2&gt;
@@ -461,26 +481,104 @@ Each child may attend a maximum of 25 days of classes within any three-month per
  &lt;/div&gt;
  &lt;/div&gt;
 &lt;/div&gt;
-&lt;hr class="gaming-divider" /&gt;
-&lt;section id="register" class="gaming-register"&gt;
- &lt;p&gt;Limited seats available each Friday. Choose a date below to register.&lt;/p&gt;
- &lt;div class="gaming-store"&gt;
+&lt;section class="gaming-price-panel" aria-label="Gaming Fridays pricing"&gt;
+ &lt;div class="gaming-price-panel__base"&gt;
+ &lt;p class="gaming-price-panel__eyebrow"&gt;Base Admission&lt;/p&gt;
+ &lt;p class="gaming-price-panel__main"&gt;$45 &lt;span&gt;/ night&lt;/span&gt;&lt;/p&gt;
+ &lt;p class="gaming-price-panel__sub"&gt;Fridays, 5:30 PM – 8:30 PM · Free pizza included&lt;/p&gt;
+ &lt;/div&gt;
+ &lt;div class="gaming-price-panel__tiers"&gt;
+ &lt;p class="gaming-price-panel__eyebrow"&gt;Loyalty Member Pricing &lt;small&gt;(sign in at checkout)&lt;/small&gt;&lt;/p&gt;
+ &lt;table class="gaming-tier-table"&gt;
+ &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Tier&lt;/th&gt;&lt;th scope="col"&gt;Discount&lt;/th&gt;&lt;th scope="col"&gt;Price&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;th scope="row"&gt;Explorer (5% off)&lt;/th&gt;
+ &lt;td&gt;5% off&lt;/td&gt;
+ &lt;td&gt;$42.75&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;th scope="row"&gt;Builder (10% off)&lt;/th&gt;
+ &lt;td&gt;10% off&lt;/td&gt;
+ &lt;td&gt;$40.50&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;th scope="row"&gt;Innovator (15% off)&lt;/th&gt;
+ &lt;td&gt;15% off&lt;/td&gt;
+ &lt;td&gt;$38.25&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+ &lt;/table&gt;
+ &lt;p class="gaming-price-panel__footnote"&gt;&lt;a href="https://blueridgeboost.com/loyalty/"&gt;How tiers work →&lt;/a&gt;&lt;/p&gt;</description></item><item><title>High School Scholars Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/high-school-scholars/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/high-school-scholars/</guid><description/></item><item><title>Kids Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/lower-elementary-explorers/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/lower-elementary-explorers/</guid><description/></item><item><title>Loyalty &amp; Rewards | Blue Ridge Boost</title><link>https://blueridgeboost.com/loyalty/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/loyalty/</guid><description>&lt;div class="loyalty-page"&gt;
+&lt;section class="loyalty-hero"&gt;
+ &lt;p class="loyalty-hero__eyebrow"&gt;Loyalty &amp;amp; Rewards&lt;/p&gt;
+ &lt;h2 class="loyalty-hero__headline"&gt;Two Ways to Unlock Up to 15% Off Camps, Parties &amp;amp; Gaming Fridays&lt;/h2&gt;
+ &lt;p class="loyalty-hero__sub"&gt;Pick whichever path puts your household higher — we automatically apply the better one at checkout.&lt;/p&gt;
+ &lt;div class="loyalty-hero__pooling"&gt;
+ &lt;span class="loyalty-hero__pooling-badge"&gt;👨‍👩‍👧‍👦 Household Pooling&lt;/span&gt;
+ &lt;p&gt;All siblings at the same primary address pool under &lt;strong&gt;one parent login&lt;/strong&gt;. Subscription months and camp/event spend are summed across the household.&lt;/p&gt;
+ &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="loyalty-tiers"&gt;
+&lt;h2&gt;The Three Tiers&lt;/h2&gt;
+&lt;div class="loyalty-tier-grid"&gt;
+&lt;article class="loyalty-tier loyalty-tier--1"&gt;
+&lt;h3 class="loyalty-tier__name"&gt;Tier 1 · Explorer&lt;/h3&gt;
+&lt;p class="loyalty-tier__percent"&gt;5% Off&lt;/p&gt;
+&lt;ul class="loyalty-tier__paths"&gt;
+&lt;li&gt;&lt;strong&gt;Path A:&lt;/strong&gt; 3-5 consecutive active subscription months&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Path B:&lt;/strong&gt; $1450+ rolling 12-mo camp/event spend &lt;small&gt;(~3 Full-Day Camps)&lt;/small&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/article&gt;
+&lt;article class="loyalty-tier loyalty-tier--2"&gt;
+&lt;h3 class="loyalty-tier__name"&gt;Tier 2 · Builder&lt;/h3&gt;
+&lt;p class="loyalty-tier__percent"&gt;10% Off&lt;/p&gt;</description></item><item><title>Member Account | Blue Ridge Boost</title><link>https://blueridgeboost.com/account/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/account/</guid><description>&lt;div class="account-page"&gt;
+&lt;section class="account-intro"&gt;
+ &lt;p&gt;
+ Signed in with the email tied to your household? Your Loyalty tier (up to
+ 15% off eligible camps, Gaming Fridays, and birthday parties)
+ applies automatically at checkout.
+ &lt;a href="https://blueridgeboost.com/loyalty/"&gt;See how tiers work →&lt;/a&gt;
+ &lt;/p&gt;
+&lt;/section&gt;
+&lt;div id="brb-account-storefront"&gt;
  &lt;script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&amp;data_platform=code" charset="utf-8"&gt;&lt;/script&gt;
  &lt;script type="text/javascript"&gt;
  xProductBrowser(
  "views=grid(20,5) list(60) table(60)",
  "categoryView=grid",
- "id=my-store-106136041",
- "defaultCategoryId=175336875"
+ "id=my-store-106136041"
  );
  &lt;/script&gt;
- &lt;/div&gt;
-&lt;/section&gt;
-&lt;section id="details" class="gaming-details"&gt;
- &lt;h2&gt;🎮 Level Up Your Friday!&lt;/h2&gt;
- &lt;p&gt;
- Whether you're a Fortnite fan, Robloxian, Crafter, or just love gaming — this is your night to shine! Dive into thrilling multiplayer battles, explore immersive worlds, or take on challenges as a team with our &lt;strong&gt;fully-decked-out gaming setups&lt;/strong&gt;. Plus, &lt;strong&gt;free pizza included!&lt;/strong&gt;
- &lt;/p&gt;</description></item><item><title>High School Scholars Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/high-school-scholars/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/high-school-scholars/</guid><description/></item><item><title>Kids Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/lower-elementary-explorers/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/lower-elementary-explorers/</guid><description/></item><item><title>Middle School Innovators Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/middle-school-innovators/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/middle-school-innovators/</guid><description/></item><item><title>Nora Evans</title><link>https://blueridgeboost.com/author/nora-evans/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/author/nora-evans/</guid><description/></item><item><title>Open House | Blue Ridge Boost</title><link>https://blueridgeboost.com/open-house/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/open-house/</guid><description>&lt;p&gt;Join Us for the Blue Ridge Boost Monthly Open House!&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;style&gt;
+.account-page {
+ max-width: 900px;
+ margin: 1rem auto 3rem;
+ padding: 0 1rem;
+}
+
+.account-intro {
+ margin: 0 0 1.5rem;
+ padding: 1rem 1.25rem;
+ background: #f5f8fc;
+ border-left: 3px solid #0866E8;
+ border-radius: 8px;
+}
+
+.account-intro p {
+ margin: 0;
+ color: #0f1b2d;
+ font-size: 0.95rem;
+ line-height: 1.55;
+}
+
+.account-intro a {
+ color: #0866E8;
+ font-weight: 600;
+}
+&lt;/style&gt;</description></item><item><title>Middle School Innovators Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/middle-school-innovators/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/middle-school-innovators/</guid><description/></item><item><title>Nora Evans</title><link>https://blueridgeboost.com/author/nora-evans/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/author/nora-evans/</guid><description/></item><item><title>Open House | Blue Ridge Boost</title><link>https://blueridgeboost.com/open-house/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/open-house/</guid><description>&lt;p&gt;Join Us for the Blue Ridge Boost Monthly Open House!&lt;/p&gt;
 &lt;p&gt;Join us on the first Sunday of every month to explore our engaging programs in Computer Coding, Robotics, Science, and Math for kids, teens, and adults.&lt;/p&gt;
 &lt;p&gt;📅 When: The 1st Sunday of every month &lt;br&gt;
 🕒 Time: 3:30 PM - 5:30 PM&lt;br&gt;
@@ -519,7 +617,7 @@ Each child may attend a maximum of 25 days of classes within any three-month per
 &lt;/div&gt;
 &lt;div class="policy-section"&gt;
 &lt;h2&gt;Payment Due Date&lt;/h2&gt;
-&lt;p&gt;All payments for classes are due upon registration. Your child's spot in the class will not be reserved until payment is received in full. Subscriptions will be charged on the current date. Future payments will be drawn at the beginning of each month, starting with the second class.&lt;/p&gt;</description></item><item><title>Privacy Policy | Blue Ridge Boost</title><link>https://blueridgeboost.com/privacy-policy/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/privacy-policy/</guid><description>&lt;div class="policy-page"&gt;
+&lt;p&gt;All one-time payments for classes, camps, parties, and events are due &lt;strong&gt;at the time of registration&lt;/strong&gt;. Your child's spot is not reserved until payment is received in full.&lt;/p&gt;</description></item><item><title>Privacy Policy | Blue Ridge Boost</title><link>https://blueridgeboost.com/privacy-policy/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/privacy-policy/</guid><description>&lt;div class="policy-page"&gt;
 &lt;div class="policy-summary"&gt;
 &lt;div class="policy-summary-icon"&gt;&amp;#128274;&lt;/div&gt;
 &lt;div class="policy-summary-content"&gt;
@@ -661,30 +759,81 @@ Each child may attend a maximum of 25 days of classes within any three-month per
 &lt;/div&gt;
 &lt;p class="lab-lede"&gt;A flexible work space with equipment, practice tables, and help from experienced staff.&lt;/p&gt;
 &lt;/header&gt;
-&lt;!-- Pricing cards --&gt;
-&lt;section class="lab-pricing-cards"&gt;
+&lt;!-- Pricing cards — School-Year Subscription Engine (Sep–May) --&gt;
+&lt;section class="lab-pricing-cards lab-pricing-cards--three"&gt;
 &lt;article class="lab-pricing-card"&gt;
-&lt;p class="lab-pricing-card__eyebrow"&gt;Basic Membership&lt;/p&gt;
-&lt;p class="lab-pricing-card__price"&gt;&lt;strong&gt;$99&lt;/strong&gt; &lt;span&gt;per month&lt;/span&gt;&lt;/p&gt;
-&lt;p class="lab-pricing-card__detail"&gt;One 90-minute session each week&lt;/p&gt;
+&lt;p class="lab-pricing-card__eyebrow"&gt;Maker Lab&lt;/p&gt;
+&lt;p class="lab-pricing-card__price"&gt;&lt;strong&gt;$129&lt;/strong&gt; &lt;span&gt;per student / month&lt;/span&gt;&lt;/p&gt;
+&lt;p class="lab-pricing-card__detail"&gt;Lab use only · 4 hrs/mo&lt;/p&gt;
 &lt;/article&gt;
 &lt;article class="lab-pricing-card lab-pricing-card--highlight"&gt;
-&lt;p class="lab-pricing-card__eyebrow"&gt;Unlimited Membership&lt;/p&gt;
-&lt;p class="lab-pricing-card__price"&gt;&lt;strong&gt;$149&lt;/strong&gt; &lt;span&gt;per month&lt;/span&gt;&lt;/p&gt;
-&lt;p class="lab-pricing-card__detail"&gt;Unlimited lab time&lt;/p&gt;
-&lt;/article&gt;
+&lt;p class="lab-pricing-card__eyebrow"&gt;Core Robotics&lt;/p&gt;
+&lt;p class="lab-pricing-card__price"&gt;&lt;strong&gt;$145&lt;/strong&gt; &lt;span&gt;per student / month&lt;/span&gt;&lt;/p&gt;
+&lt;p class="lab-pricing-card__detail"&gt;4 hrs instruction + 4 hrs lab/mo&lt;/p&gt;</description></item><item><title>Robots on the Road — Mobile STEM | Blue Ridge Boost</title><link>https://blueridgeboost.com/mobile-stem/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/mobile-stem/</guid><description>&lt;div class="mobile-stem-page"&gt;
+&lt;section class="mobile-stem-hero"&gt;
+ &lt;p class="mobile-stem-hero__eyebrow"&gt;🚐 Blue Ridge Boost · Off-Site&lt;/p&gt;
+ &lt;h2 class="mobile-stem-hero__title"&gt;We bring the STEM to you.&lt;/h2&gt;
+ &lt;p class="mobile-stem-hero__sub"&gt;Our Mobile Van is fully equipped with robotics kits, laptops, and gaming hardware — staffed by the same instructors who teach at our 2171 Ivy Rd center. Perfect for schools, PTAs, companies, and off-site birthday parties.&lt;/p&gt;
+ &lt;a class="mobile-stem-hero__cta" href="#inquire"&gt;Request a Mobile Booking →&lt;/a&gt;
 &lt;/section&gt;
-&lt;p class="lab-pricing-note"&gt;
-&lt;span class="lab-pricing-note__line"&gt;
-Pricing is per student, with discounts for larger groups&lt;/span&gt;
-&lt;/p&gt;
-&lt;!-- Primary CTAs --&gt;
-&lt;div class="lab-cta-row lab-cta-row--primary"&gt;
-&lt;a class="lab-cta" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership"&gt;Email for Info&lt;/a&gt;
-&lt;/div&gt;
-&lt;!-- Thanksgiving promo callout 
-&lt;aside class="promo-callout"&gt;
-&lt;p class="promo-callout__title"&gt;🦃 Thanksgiving Savings — 20% Off Through November 30, 2026&lt;/p&gt;</description></item><item><title>SAT &amp; ACT Math Prep | Blue Ridge Boost</title><link>https://blueridgeboost.com/sat-act-prep/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/sat-act-prep/</guid><description>&lt;div class="testprep-page"&gt;
+&lt;section class="mobile-stem-audience"&gt;
+ &lt;h2&gt;Who Books Robots on the Road&lt;/h2&gt;
+ &lt;div class="mobile-stem-audience__grid"&gt;
+&lt;pre&gt;&lt;code&gt;&amp;lt;article class=&amp;quot;mobile-audience-card&amp;quot;&amp;gt;
+ &amp;lt;div class=&amp;quot;mobile-audience-card__icon&amp;quot;&amp;gt;🏫&amp;lt;/div&amp;gt;
+ &amp;lt;h3&amp;gt;Schools &amp;amp;amp; Districts&amp;lt;/h3&amp;gt;
+ &amp;lt;p&amp;gt;In-class enrichment visits, after-school clubs, pre-K to high school. Aligned with VA SOL where you ask us to.&amp;lt;/p&amp;gt;
+ &amp;lt;ul&amp;gt;
+ &amp;lt;li&amp;gt;45-minute to half-day sessions&amp;lt;/li&amp;gt;
+ &amp;lt;li&amp;gt;LEGO SPIKE Prime, VEX IQ, Arduino, Scratch&amp;lt;/li&amp;gt;
+ &amp;lt;li&amp;gt;We bring all equipment and WiFi hotspot&amp;lt;/li&amp;gt;
+ &amp;lt;/ul&amp;gt;
+&amp;lt;/article&amp;gt;
+
+&amp;lt;article class=&amp;quot;mobile-audience-card&amp;quot;&amp;gt;
+ &amp;lt;div class=&amp;quot;mobile-audience-card__icon&amp;quot;&amp;gt;📣&amp;lt;/div&amp;gt;
+ &amp;lt;h3&amp;gt;PTA STEM Nights&amp;lt;/h3&amp;gt;
+ &amp;lt;p&amp;gt;Evening family events. Several activity stations rotate so every attendee gets a turn.&amp;lt;/p&amp;gt;
+ &amp;lt;ul&amp;gt;
+ &amp;lt;li&amp;gt;Up to ~100 attendees&amp;lt;/li&amp;gt;
+ &amp;lt;li&amp;gt;Mix of robotics, coding, and gaming stations&amp;lt;/li&amp;gt;
+ &amp;lt;li&amp;gt;We handle setup, breakdown, and supervision&amp;lt;/li&amp;gt;
+ &amp;lt;/ul&amp;gt;
+&amp;lt;/article&amp;gt;
+
+&amp;lt;article class=&amp;quot;mobile-audience-card&amp;quot;&amp;gt;
+ &amp;lt;div class=&amp;quot;mobile-audience-card__icon&amp;quot;&amp;gt;🏢&amp;lt;/div&amp;gt;
+ &amp;lt;h3&amp;gt;Corporate Team-Building&amp;lt;/h3&amp;gt;
+ &amp;lt;p&amp;gt;On-site at your office, retreat venue, or conference. Structured robotics or coding challenges with team rankings.&amp;lt;/p&amp;gt;
+ &amp;lt;ul&amp;gt;
+ &amp;lt;li&amp;gt;60 to 180-minute formats&amp;lt;/li&amp;gt;
+ &amp;lt;li&amp;gt;Groups of 4-6 per team; up to 40 participants&amp;lt;/li&amp;gt;
+ &amp;lt;li&amp;gt;Debrief tie-ins for leadership / collaboration themes&amp;lt;/li&amp;gt;
+ &amp;lt;/ul&amp;gt;
+&amp;lt;/article&amp;gt;
+
+&amp;lt;article class=&amp;quot;mobile-audience-card&amp;quot;&amp;gt;
+ &amp;lt;div class=&amp;quot;mobile-audience-card__icon&amp;quot;&amp;gt;🎂&amp;lt;/div&amp;gt;
+ &amp;lt;h3&amp;gt;Mobile Birthday Parties&amp;lt;/h3&amp;gt;
+ &amp;lt;p&amp;gt;Prefer to host at home, a backyard, or a community space? We bring the robots to you.&amp;lt;/p&amp;gt;
+ &amp;lt;ul&amp;gt;
+ &amp;lt;li&amp;gt;Up to 16 children&amp;lt;/li&amp;gt;
+ &amp;lt;li&amp;gt;Same hands-on activities as our in-center parties&amp;lt;/li&amp;gt;
+ &amp;lt;li&amp;gt;Note: Mobile parties are net rate — &amp;lt;a href=&amp;quot;/loyalty/&amp;quot;&amp;gt;loyalty discounts&amp;lt;/a&amp;gt; apply only to in-center weekend packages&amp;lt;/li&amp;gt;
+ &amp;lt;/ul&amp;gt;
+&amp;lt;/article&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+ &lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="mobile-stem-logistics"&gt;
+ &lt;h2&gt;How It Works&lt;/h2&gt;
+ &lt;ol class="mobile-stem-steps"&gt;
+ &lt;li&gt;&lt;strong&gt;Tell us about your event.&lt;/strong&gt; Date, audience, venue, group size, and what you'd like them to leave with.&lt;/li&gt;
+ &lt;li&gt;&lt;strong&gt;We'll propose a format &amp;amp; quote.&lt;/strong&gt; Pricing varies with staff count, equipment transported, travel distance from Charlottesville, and session length.&lt;/li&gt;
+ &lt;li&gt;&lt;strong&gt;Lock the date.&lt;/strong&gt; A deposit holds your spot; the balance is due the week of the event.&lt;/li&gt;
+ &lt;li&gt;&lt;strong&gt;We show up ready.&lt;/strong&gt; Instructors arrive 30–45 min early to set up. You get a fully-run STEM experience with no prep on your end.&lt;/li&gt;
+ &lt;/ol&gt;
+ &lt;p class="mobile-stem-note"&gt;Typical lead time: 2–3 weeks. We can accommodate shorter windows when staff are available.&lt;/p&gt;</description></item><item><title>SAT &amp; ACT Math Prep | Blue Ridge Boost</title><link>https://blueridgeboost.com/sat-act-prep/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/sat-act-prep/</guid><description>&lt;div class="testprep-page"&gt;
 &lt;div class="testprep-hero"&gt;
  &lt;div class="testprep-hero-badges"&gt;
  &lt;span class="test-badge test-badge--sat"&gt;SAT&lt;/span&gt;
@@ -760,34 +909,28 @@ Pricing is per student, with discounts for larger groups&lt;/span&gt;
 &lt;h1&gt;STEM Camps in Charlottesville&lt;/h1&gt;
 &lt;p class="camps-hub__intro-tagline"&gt;Build Robots &amp;middot; Create Games &amp;middot; Explore Engineering&lt;/p&gt;
 &lt;p class="camps-hub__intro-desc"&gt;Camps for ages 6–12 on school days off, breaks, and summer.&lt;/p&gt;
-&lt;p class="camps-hub__intro-meta"&gt;&lt;span&gt;&lt;strong&gt;Half day:&lt;/strong&gt; 8:30 AM – 1 PM&lt;/span&gt;&lt;span class="camps-hub__intro-sep" aria-hidden="true"&gt;|&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Full day:&lt;/strong&gt; 8:30 AM – 5 PM&lt;/span&gt;&lt;/p&gt;
-&lt;p class="camps-hub__intro-reassure"&gt;Equipment included · No experience needed&lt;/p&gt;
+&lt;p class="camps-hub__intro-meta"&gt;&lt;span&gt;&lt;strong&gt;Summer:&lt;/strong&gt; 8:30 AM – 3:30 PM (full day)&lt;/span&gt;&lt;span class="camps-hub__intro-sep" aria-hidden="true"&gt;|&lt;/span&gt;&lt;span&gt;&lt;strong&gt;Break camps:&lt;/strong&gt; see each camp for schedule&lt;/span&gt;&lt;/p&gt;
+&lt;p class="camps-hub__intro-reassure"&gt;Equipment included · No experience needed · Extended care available for summer&lt;/p&gt;
 &lt;/header&gt;
 &lt;section class="camps-hub__price-panel" aria-label="Camp pricing"&gt;
 &lt;table class="camps-hub__price-table"&gt;
 &lt;thead&gt;
-&lt;tr&gt;&lt;th scope="col"&gt;Duration&lt;/th&gt;&lt;th scope="col"&gt;Half day&lt;/th&gt;&lt;th scope="col"&gt;Full day&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope="col"&gt;Camp&lt;/th&gt;&lt;th scope="col"&gt;Half day&lt;/th&gt;&lt;th scope="col"&gt;Full day&lt;/th&gt;&lt;/tr&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;
 &lt;tr&gt;
-&lt;th scope="row"&gt;Per day&lt;/th&gt;
-&lt;td&gt;&lt;span class="was"&gt;$115&lt;/span&gt;&lt;span class="now"&gt;$92&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="was"&gt;$165&lt;/span&gt;&lt;span class="now"&gt;$132&lt;/span&gt;&lt;/td&gt;
+&lt;th scope="row"&gt;Break camps (per day)&lt;/th&gt;
+&lt;td&gt;$115&lt;/td&gt;
+&lt;td&gt;$165&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;th scope="row"&gt;Per week&lt;/th&gt;
-&lt;td&gt;&lt;span class="was"&gt;$399&lt;/span&gt;&lt;span class="now"&gt;$319.20&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span class="was"&gt;$599&lt;/span&gt;&lt;span class="now"&gt;$479.20&lt;/span&gt;&lt;/td&gt;
+&lt;th scope="row"&gt;Summer camps (per week)&lt;/th&gt;
+&lt;td&gt;$374.99&lt;/td&gt;
+&lt;td&gt;$499.99&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;/section&gt;
-&lt;aside class="promo-callout"&gt;
-&lt;p class="promo-callout__title"&gt;Black Friday Sale — 20% off through 30 November 2026&lt;/p&gt;
-&lt;p class="promo-callout__body"&gt;
-Applies to every purchase while the promotion is active — &lt;strong&gt;book now to lock in the discount.&lt;/strong&gt;
-Discount applied automatically at checkout.
-&lt;/p&gt;</description></item><item><title>Terms and Conditions | Blue Ridge Boost</title><link>https://blueridgeboost.com/terms/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/terms/</guid><description>&lt;div class="policy-page"&gt;
+&lt;p class="camps-hub__price-note"&gt;Summer camps include multi-week packages and loyalty-member discounts — see &lt;a href="https://blueridgeboost.com/summer-camps/"&gt;Summer Camps&lt;/a&gt; for full pricing.&lt;/p&gt;</description></item><item><title>Terms and Conditions | Blue Ridge Boost</title><link>https://blueridgeboost.com/terms/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/terms/</guid><description>&lt;div class="policy-page"&gt;
 &lt;div class="policy-summary"&gt;
 &lt;div class="policy-summary-icon"&gt;&amp;#128220;&lt;/div&gt;
 &lt;div class="policy-summary-content"&gt;
@@ -927,22 +1070,5 @@ Discount applied automatically at checkout.
 &lt;a class="wro-program-cta wro-program-cta--secondary" href="#events-2027"&gt;Event Details&lt;/a&gt;
 &lt;/div&gt;
 &lt;p class="wro-program-note"&gt;Dates, locations, and registration details are being finalized. Contact us to be notified.&lt;/p&gt;
-&lt;/header&gt;
-&lt;!-- 2027 Events we're organizing --&gt;
-&lt;section class="wro-section" id="events-2027"&gt;
- &lt;h2 class="wro-section-title"&gt;Upcoming 2027 Events&lt;/h2&gt;
- &lt;div class="championship-cards"&gt;
- &lt;div class="championship-card"&gt;
- &lt;div class="championship-icon"&gt;🏫&lt;/div&gt;
- &lt;h3&gt;WRO School Competition&lt;/h3&gt;
- &lt;p class="championship-location"&gt;May 2027 · Charlottesville&lt;/p&gt;
- &lt;ul&gt;
- &lt;li&gt;&lt;strong&gt;Who:&lt;/strong&gt; School teams from the region&lt;/li&gt;
- &lt;li&gt;&lt;strong&gt;Format:&lt;/strong&gt; WRO RoboMission and Future Engineers categories&lt;/li&gt;
- &lt;li&gt;&lt;strong&gt;Register:&lt;/strong&gt; Contact us for school registration&lt;/li&gt;
- &lt;/ul&gt;
- &lt;/div&gt;
- &lt;div class="championship-card"&gt;
- &lt;div class="championship-icon"&gt;🏆&lt;/div&gt;
- &lt;h3&gt;WRO Open Championship&lt;/h3&gt;
- &lt;p class="championship-location"&gt;Summer 2027 · Charlottesville&lt;/p&gt;</description></item></channel></rss>
+&lt;aside class="wro-room7-callout"&gt;
+ &lt;p&gt;&lt;strong&gt;🏆 WRO teams train in Room 7 — our Varsity &amp;amp; Teen Sanctum.&lt;/strong&gt; Dedicated space for ages 11–18, locked Pit Crates for each team, and zero interruptions from younger programs. &lt;a href="https://blueridgeboost.com/robotics-lab/"&gt;See the Plus Robotics subscription →&lt;/a&gt;&lt;/p&gt;</description></item></channel></rss>
