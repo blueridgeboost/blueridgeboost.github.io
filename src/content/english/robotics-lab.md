@@ -32,23 +32,28 @@ robots: "index, follow"
 <p class="lab-lede">A flexible work space with equipment, practice tables, and help from experienced staff.</p>
 </header>
 
-<!-- Pricing cards -->
-<section class="lab-pricing-cards">
+<!-- Pricing cards — School-Year Subscription Engine (Sep–May) -->
+<section class="lab-pricing-cards lab-pricing-cards--three">
 <article class="lab-pricing-card">
-<p class="lab-pricing-card__eyebrow">Basic Membership</p>
-<p class="lab-pricing-card__price"><strong>$99</strong> <span>per month</span></p>
-<p class="lab-pricing-card__detail">One 90-minute session each week</p>
+<p class="lab-pricing-card__eyebrow">Maker Lab</p>
+<p class="lab-pricing-card__price"><strong>{{< price "subscriptions.maker_lab.monthly" >}}</strong> <span>per student / month</span></p>
+<p class="lab-pricing-card__detail">Lab use only · {{< price path="subscriptions.maker_lab.lab_hours" plain="true" suffix=" hrs/mo" >}}</p>
 </article>
 <article class="lab-pricing-card lab-pricing-card--highlight">
-<p class="lab-pricing-card__eyebrow">Unlimited Membership</p>
-<p class="lab-pricing-card__price"><strong>$149</strong> <span>per month</span></p>
-<p class="lab-pricing-card__detail">Unlimited lab time</p>
+<p class="lab-pricing-card__eyebrow">Core Robotics</p>
+<p class="lab-pricing-card__price"><strong>{{< price "subscriptions.core_robotics.monthly" >}}</strong> <span>per student / month</span></p>
+<p class="lab-pricing-card__detail">{{< price path="subscriptions.core_robotics.instruction_hours" plain="true" suffix=" hrs instruction" >}} + {{< price path="subscriptions.core_robotics.lab_hours" plain="true" suffix=" hrs lab" >}}/mo</p>
+</article>
+<article class="lab-pricing-card">
+<p class="lab-pricing-card__eyebrow">Plus Robotics</p>
+<p class="lab-pricing-card__price"><strong>{{< price "subscriptions.plus_robotics.monthly" >}}</strong> <span>per student / month</span></p>
+<p class="lab-pricing-card__detail">{{< price path="subscriptions.plus_robotics.instruction_hours" plain="true" suffix=" hrs instruction" >}} + {{< price path="subscriptions.plus_robotics.lab_hours" plain="true" suffix=" hrs lab" >}}/mo</p>
 </article>
 </section>
 
 <p class="lab-pricing-note">
 <span class="lab-pricing-note__line">
-Pricing is per student, with discounts for larger groups</span>
+Pricing is per student. Billed on the 1st, September–May. Automatic $0/month pause June–August.</span>
 </p>
 
 
@@ -57,38 +62,36 @@ Pricing is per student, with discounts for larger groups</span>
 <a class="lab-cta" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Email for Info</a>
 </div>
 
+<!-- Trial Class + Zero-Surprise Guarantee -->
+{{ partial "trial-zero-surprise.html" . }}
+
 <!-- How It Works -->
 <section class="lab-section">
-<h2 class="lab-section-title">How Basic Membership Works</h2>
+<h2 class="lab-section-title">How Your Lab Membership Works</h2>
 <ol class="lab-steps">
-<li><strong>Choose your hours.</strong> Schedule your weekly session within published lab hours. Book additional time ($15 per student per hour) when needed.</li>
-<li><strong>Bring your adult coach.</strong> Your coach supervises the children and leads the team (see below for other options if you want us to provide coaching).</li>
-<li><strong>Build and explore.</strong> Bring your own equipment or rent equipment. Available equipment includes LEGO Education (SPIKE Prime, SPIKE Essential Wedo), VEX (IQ, GO, 123), Arduino Uno, Shield Bot, Jetson Bot, and more.</span>
-</li>
+<li><strong>Pick your plan.</strong> Maker Lab for self-directed makers, Core Robotics for guided instruction, or Plus Robotics for serious team practice. All plans are month-to-month, billed on the 1st, September–May.</li>
+<li><strong>Use your hours.</strong> Schedule within published lab hours each month. Need more time? Book add-on hours at {{< price path="lab_extras.extra_hour" suffix="/student/hour" >}}.</li>
+<li><strong>Build and explore.</strong> LEGO Education (SPIKE Prime, SPIKE Essential, WeDo), VEX (IQ, GO, 123), Arduino Uno, Shield Bot, Jetson Bot, 3D printers, and more — included during every session.</li>
 </ol>
 </section>
 
 <!-- Included With Membership -->
 <section class="lab-section">
-<h2 class="lab-section-title">Included with Basic Membership</h2>
+<h2 class="lab-section-title">Included with Every Membership</h2>
 <ul class="lab-list lab-list--two-col">
-<li>Robotics practice tables, fields, and  competition mats</li>
+<li>Robotics practice tables, fields, and competition mats</li>
 <li>Equipment assistance from BRB staff</li>
 <li>3D printing (after orientation and staff approval)</li>
-<li>GPU computers, robotics tools</li>
-</ul>
-
-
-
-<!--<li>Access to selected CMRA classes during reserved sessions</li>-->
-
+<li>GPU computers and robotics tools</li>
+<li>All $500+ robotics kits and PC hardware during sessions</li>
+<li>Automatic $0/month June–August summer pause</li>
 </ul>
 </section>
 
 <section class="lab-section">
 <h2 class="lab-section-title">Coaching</h2>
 <p>
-If you prefer a BRB coach, instead of providing your own adult coach, we can provide an experienced coach for your team $75 per hour. Coaching takes place within reserved lab time and does not add lab hours. 
+Prefer a BRB coach to your own adult coach? We provide experienced coaches at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}. Coaching takes place within your reserved lab time and does not add lab hours.
 </p>
 </section>
 
@@ -96,18 +99,7 @@ If you prefer a BRB coach, instead of providing your own adult coach, we can pro
 <section class="lab-section" id="drop-off">
 <h2 class="lab-section-title">Drop-off Programs</h2>
 
-<p class="lab-section-lede">Instructor-led robotics sessions you can drop your child off for. <strong>Included with Unlimited Membership.</strong> Basic Members pay a reduced rate; non-members pay the standard rate. Join a membership to save.</p>
-
-<table class="lab-table lab-table--narrow">
-<thead>
-<tr><th scope="col">Pricing</th><th scope="col">Per Session</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Unlimited Member</th><td class="lab-price-cell">Included</td></tr>
-<tr><th scope="row">Basic Member</th><td class="lab-price-cell">$15</td></tr>
-<tr><th scope="row">Non-Member</th><td class="lab-price-cell">$60</td></tr>
-</tbody>
-</table>
+<p class="lab-section-lede">Instructor-led robotics sessions you can drop your child off for. Browse upcoming sessions below — sign in before checkout to see any member pricing that applies to your subscription.</p>
 
 <div id="lab-extras-list">
 <script
@@ -125,33 +117,6 @@ If you prefer a BRB coach, instead of providing your own adult coach, we can pro
   );
 </script>
 </div>
-</section>
-
-<!-- Prominent adult-coach callout (not a disclaimer) -->
-<!-- 
-<aside class="lab-coach-callout">
-<p class="lab-coach-callout__title">Basic Membership Requires Your Own Adult Coach</p>
-<p>Basic lab membership includes help from our experienced staff but does not include BRB-provided child supervision. Your designated adult coach must remain present and responsible for the children throughout the sessions.</p>
-<p class="lab-coach-callout__note">Looking for BRB coaching? See the coaching options below for instructional support and the supervision arrangements that apply to each option.</p>
-</aside>
--->
-
-<!-- Optional Add-Ons -->
-<section class="lab-section" id="equipment">
-<h2 class="lab-section-title">Equipment Rental</h2>
-
-Tools and temporary equipment use are included in your membership. Robotics kits are available to reserve for the season. Assigned robotics equipment remains with your team for the duration of your membership.
-
-<table class="lab-table lab-table--narrow">
-<thead>
-<tr><th scope="col">Equipment</th><th scope="col">Price</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">LEGO Education SPIKE Prime</th><td class="lab-price-cell">$15 / month</td></tr>
-<tr><th scope="row">VEX IQ</th><td class="lab-price-cell">$20 / month</td></tr>
-<tr><th scope="row">Programming Device</th><td class="lab-price-cell">$5 / month</td></tr>
-</tbody>
-</table>
 </section>
 
 <!-- Competition Options -->
@@ -334,6 +299,14 @@ section.section:has(.lab-page) {
   max-width: 1040px;
   margin: 0 auto 12px;
   align-items: stretch;
+}
+.lab-pricing-cards--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .lab-pricing-cards--three {
+    grid-template-columns: 1fr;
+  }
 }
 .lab-pricing-card {
   display: flex;

@@ -11,6 +11,26 @@
 
   <div class="row mt-4">
     <div class="col-12">
+      {{ partial "trial-zero-surprise.html" . }}
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <aside class="classes-seasonal-note">
+        <p>
+          <strong>School-year schedule.</strong> Recurring weekday classes run
+          <strong>September through May</strong> on month-to-month subscriptions.
+          Billing automatically pauses at <strong>$0/month June 1 – August 31</strong>
+          while our facility pivots to Summer Camps — you keep your seat and your
+          Loyalty Tier through the pause.
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12">
       <div id="classes-list">
         <script
           data-cfasync="false"
@@ -30,5 +50,25 @@
     </div>
   </div>
 </div>
+
+<style>
+.classes-seasonal-note {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1.1rem;
+  background: #f5f8fc;
+  border-left: 3px solid #0866E8;
+  border-radius: 8px;
+}
+.classes-seasonal-note p {
+  margin: 0;
+  color: #0f1b2d;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.classes-seasonal-note strong {
+  color: #0b2545;
+  font-weight: 700;
+}
+</style>
 
 {{ end }}

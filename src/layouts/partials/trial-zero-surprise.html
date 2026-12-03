@@ -1,0 +1,208 @@
+{{- /*
+  Trial Class CTA + Zero-Surprise Guarantee banner.
+  Reusable across /classes/* and /robotics-lab/.
+  Pulls price, subjects, credit window, subscription season, and loyalty
+  entry-month from hugo.Data.pricing. Marketing copy for guarantees
+  (kits included, no reg fees) is inline — not a number, so no SSOT entry.
+*/ -}}
+{{- $trial := hugo.Data.pricing.trial_class -}}
+{{- $subs  := hugo.Data.pricing.subscriptions -}}
+{{- $loy1  := hugo.Data.pricing.loyalty.tier1 -}}
+{{- $loy3  := hugo.Data.pricing.loyalty.tier3 -}}
+<section class="trial-zero-surprise">
+  <div class="trial-zero-surprise__grid">
+
+    <aside class="trial-cta">
+      <p class="trial-cta__eyebrow">Try us first</p>
+      <h2 class="trial-cta__headline">${{ $trial.price }} Intro Trial Class</h2>
+      <p class="trial-cta__subjects">
+        Available for
+        {{- range $i, $s := $trial.subjects -}}
+          {{- if gt $i 0 }},{{ end }} <strong>{{ $s }}</strong>
+        {{- end -}}
+        .
+      </p>
+      <p class="trial-cta__terms">
+        {{ $trial.credit_percent }}% credited toward your Month 1 tuition when you enroll within <strong>{{ $trial.credit_window_hours }} hours</strong>. Limit one trial per student.
+      </p>
+      <a class="trial-cta__btn" href="mailto:office@blueridgeboost.com?subject=Book%20a%20%24{{ $trial.price }}%20Intro%20Trial%20Class">Book a Trial Class</a>
+    </aside>
+
+    <div class="zero-surprise">
+      <h3 class="zero-surprise__headline">Our Zero-Surprise Guarantee</h3>
+      <ul class="zero-surprise__list">
+        <li>
+          <strong>$0 registration or assessment fees.</strong>
+          You never pay to be considered, placed, or re-evaluated.
+        </li>
+        <li>
+          <strong>All $500+ robotics kits &amp; high-powered PC hardware included</strong> during every session — no rental fees, no "bring your own" asterisk.
+        </li>
+        <li>
+          <strong>Month-to-month flexibility.</strong> Billed on the <strong>1st of the month</strong>, September–May. Cancel anytime.
+        </li>
+        <li>
+          <strong>Automatic $0/month Summer Billing Pause</strong> (June 1 – August 31) — you keep your Loyalty Tier all summer while our facility pivots to Summer Camps.
+        </li>
+        <li>
+          <strong>Automatic Path A Loyalty Rewards</strong> ({{ $loy1.percent }}%–{{ $loy3.percent }}% off camps, Gaming Fridays &amp; Birthday Parties) starting at <strong>Month {{ $loy1.path_a_min }}</strong>.
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.trial-zero-surprise {
+  --tzs-navy: #0b2545;
+  --tzs-blue: #0866E8;
+  --tzs-text: #0f1b2d;
+  --tzs-muted: #52657a;
+  --tzs-border: #d9e1ec;
+  --tzs-soft: #f5f8fc;
+  --tzs-accent: #ffd60a;
+
+  margin: 1.5rem 0;
+}
+
+.trial-zero-surprise__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.trial-cta {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.4rem;
+  background: linear-gradient(145deg, var(--tzs-navy) 0%, #143a6b 100%);
+  border-radius: 14px;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(11, 31, 63, 0.18);
+}
+
+.trial-cta__eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--tzs-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trial-cta__headline {
+  margin: 0 0 0.75rem;
+  color: #fff;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.trial-cta__subjects {
+  margin: 0 0 0.75rem;
+  color: #e3eaf3;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.trial-cta__subjects strong {
+  color: #fff;
+}
+
+.trial-cta__terms {
+  margin: 0 0 1.1rem;
+  color: #c9d4e2;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.trial-cta__terms strong {
+  color: #fff;
+}
+
+.trial-cta__btn {
+  display: inline-flex;
+  justify-content: center;
+  margin-top: auto;
+  padding: 0.75rem 1.25rem;
+  background: var(--tzs-accent);
+  border-radius: 10px;
+  color: var(--tzs-navy) !important;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  text-align: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.trial-cta__btn:hover {
+  background: #ffdc3a;
+  transform: translateY(-1px);
+  color: var(--tzs-navy) !important;
+}
+
+.zero-surprise {
+  padding: 1.5rem 1.4rem;
+  background: #fff;
+  border: 1px solid var(--tzs-border);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06);
+}
+
+.zero-surprise__headline {
+  margin: 0 0 1rem;
+  color: var(--tzs-navy);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.zero-surprise__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zero-surprise__list li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 1.6rem;
+  border-bottom: 1px solid var(--tzs-border);
+  color: var(--tzs-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.zero-surprise__list li::before {
+  content: "✓";
+  position: absolute;
+  top: 0.6rem;
+  left: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--tzs-blue);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+.zero-surprise__list li:last-child {
+  border-bottom: none;
+}
+
+.zero-surprise__list strong {
+  color: var(--tzs-navy);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .trial-zero-surprise__grid {
+    grid-template-columns: 1fr;
+  }
+  .trial-cta__headline { font-size: 1.5rem; }
+}
+</style>

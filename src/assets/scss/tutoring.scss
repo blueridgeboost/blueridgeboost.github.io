@@ -154,3 +154,62 @@
     transform: none !important;
   }
 }
+
+/* ---------- Quiet Academic Zone (Room 4) ---------- */
+.tutoring-quiet-zone {
+  .tutoring-section-title::before {
+    content: "🤫 ";
+  }
+}
+
+.quiet-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 0;
+}
+
+.quiet-zone-card {
+  padding: 1.5rem 1.4rem;
+  background: #ffffff;
+  border: 1px solid #d9e1ec;
+  border-left: 4px solid #0866E8;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06);
+
+  h3 {
+    margin: 0 0 0.25rem;
+    color: #0b2545;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0 0 0.6rem;
+    color: #0f1b2d;
+    font-size: 0.95rem;
+    line-height: 1.55;
+
+    &:last-child { margin-bottom: 0; }
+  }
+}
+
+.quiet-zone-card__icon {
+  margin: 0 0 0.6rem;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.quiet-zone-card__ratio {
+  color: #0866E8 !important;
+  font-size: 0.85rem !important;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .quiet-zone-grid {
+    grid-template-columns: 1fr;
+  }
+}

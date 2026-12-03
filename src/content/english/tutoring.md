@@ -80,7 +80,7 @@ robots: "index, follow"
         <span class="pricing-grades">Grades K-5</span>
       </div>
       <div class="pricing-card-body">
-        <p class="pricing-amount"><span class="from">From</span> $75<span class="per">/hr</span></p>
+        <p class="pricing-amount"><span class="from">From</span> {{< price "tutoring.elementary.hourly_from" >}}<span class="per">/hr</span></p>
         <p class="pricing-note">Build strong foundations</p>
       </div>
     </div>
@@ -91,7 +91,7 @@ robots: "index, follow"
         <span class="pricing-grades">Grades 6-8</span>
       </div>
       <div class="pricing-card-body">
-        <p class="pricing-amount"><span class="from">From</span> $85<span class="per">/hr</span></p>
+        <p class="pricing-amount"><span class="from">From</span> {{< price "tutoring.middle.hourly_from" >}}<span class="per">/hr</span></p>
         <p class="pricing-note">Bridge to advanced topics</p>
       </div>
     </div>
@@ -102,10 +102,29 @@ robots: "index, follow"
         <span class="pricing-grades">Grades 9-12 & College</span>
       </div>
       <div class="pricing-card-body">
-        <p class="pricing-amount"><span class="from">From</span> $95<span class="per">/hr</span></p>
+        <p class="pricing-amount"><span class="from">From</span> {{< price "tutoring.high.hourly_from" >}}<span class="per">/hr</span></p>
         <p class="pricing-note">AP, honors & college prep</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="tutoring-section tutoring-quiet-zone">
+  <h2 class="tutoring-section-title">Room 4: The Quiet Academic Zone</h2>
+  <p class="section-subtitle">A distraction-free space built for focused academic work — zero loud robots, zero gaming noise.</p>
+  <div class="quiet-zone-grid">
+    <article class="quiet-zone-card">
+      <div class="quiet-zone-card__icon">👥</div>
+      <h3>Small-Pod Math</h3>
+      <p class="quiet-zone-card__ratio">Max 4:1 ratio</p>
+      <p>Four students, one tutor, one shared whiteboard. Students move at their own pace with individualized problem sets and the benefit of seeing peers work through concepts.</p>
+    </article>
+    <article class="quiet-zone-card">
+      <div class="quiet-zone-card__icon">🎯</div>
+      <h3>1-on-1 Private Tutoring</h3>
+      <p class="quiet-zone-card__ratio">Dedicated attention</p>
+      <p>Private sessions in Room 4 — the same calm environment we use for Small-Pod Math, now entirely focused on one student. Ideal for test prep, catching up, or pushing ahead.</p>
+    </article>
   </div>
 </section>
 
