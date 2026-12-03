@@ -206,6 +206,7 @@ robots: "index, follow"
 <h2>Available Summer Camps</h2>
 <p>Select a week below to register. Questions? <a href="mailto:camps@blueridgeboost.com">Contact us</a></p>
 </div>
+{{ partial "member-signin-badge.html" . }}
 <div class="camp-store-container">
 <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&data_platform=code" charset="utf-8"></script>
 <script type="text/javascript">

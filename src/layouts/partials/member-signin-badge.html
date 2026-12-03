@@ -1,0 +1,91 @@
+{{- /*
+  Member sign-in badge for display immediately above an Ecwid product browser
+  on loyalty-eligible pages.
+
+  Call pattern:
+    {{ partial "member-signin-badge.html" . }}
+      -> href defaults to "#!/~/signin" (works when the page has an Ecwid
+         product browser loaded right below this partial)
+    {{ partial "member-signin-badge.html" (dict "href" "/account/#!/~/signin") }}
+      -> override, e.g. for pages without an in-page Ecwid embed
+
+  The shortcode is called from a layout, so we read loyalty.hard_cap_percent
+  directly from hugo.Data.pricing (not via the {{< price >}} shortcode).
+*/ -}}
+{{- $href := "#!/~/signin" -}}
+{{- if reflect.IsMap . }}{{ with .href }}{{ $href = . }}{{ end }}{{ end -}}
+{{- $cap := hugo.Data.pricing.loyalty.hard_cap_percent -}}
+<aside class="member-signin-badge" aria-label="Loyalty member sign-in">
+  <div class="member-signin-badge__icon" aria-hidden="true">⭐</div>
+  <div class="member-signin-badge__body">
+    <p class="member-signin-badge__headline"><strong>Loyalty Member?</strong> Sign in first so your 5%–{{ $cap }}% discount applies automatically.</p>
+    <p class="member-signin-badge__sub">New here? <a href="/loyalty/">See how tiers work</a> — then sign in to lock in your household's rate.</p>
+  </div>
+  <a class="member-signin-badge__btn" href="{{ $href }}">Sign In</a>
+</aside>
+<style>
+.member-signin-badge {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(145deg, #f9f6e3 0%, #fff6d3 100%);
+  border: 1px solid #ffd60a;
+  border-left: 4px solid #ffd60a;
+  border-radius: 12px;
+}
+.member-signin-badge__icon {
+  width: 2.1rem;
+  height: 2.1rem;
+  background: #ffd60a;
+  border-radius: 50%;
+  color: #0b2545;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 2.1rem;
+  text-align: center;
+}
+.member-signin-badge__body { min-width: 0; }
+.member-signin-badge__headline {
+  margin: 0;
+  color: #0b2545;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.member-signin-badge__headline strong { font-weight: 800; }
+.member-signin-badge__sub {
+  margin: 0.2rem 0 0;
+  color: #52657a;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.member-signin-badge__sub a { color: #0866E8; font-weight: 600; }
+.member-signin-badge__btn {
+  display: inline-flex;
+  padding: 0.6rem 1.1rem;
+  background: #0b2545;
+  border-radius: 10px;
+  color: #fff !important;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.member-signin-badge__btn:hover {
+  background: #143a6b;
+  transform: translateY(-1px);
+  color: #fff !important;
+}
+@media (max-width: 640px) {
+  .member-signin-badge {
+    grid-template-columns: auto 1fr;
+  }
+  .member-signin-badge__btn {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+}
+</style>

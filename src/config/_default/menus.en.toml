@@ -134,6 +134,13 @@
     url        = "/computer-lab/"
     weight     = 3
 
+############ Loyalty ############
+[[main]]
+    identifier = "loyalty"
+    name       = "Loyalty"
+    url        = "/loyalty/"
+    weight     = 9
+
 
 
 

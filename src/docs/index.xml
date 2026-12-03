@@ -466,6 +466,7 @@ Each child may attend a maximum of 25 days of classes within any three-month per
 &lt;hr class="gaming-divider" /&gt;
 &lt;section id="register" class="gaming-register"&gt;
  &lt;p&gt;Limited seats available each Friday. Choose a date below to register.&lt;/p&gt;
+ {{ partial "member-signin-badge.html" . }}
  &lt;div class="gaming-store"&gt;
  &lt;script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&amp;data_platform=code" charset="utf-8"&gt;&lt;/script&gt;
  &lt;script type="text/javascript"&gt;
@@ -482,32 +483,76 @@ Each child may attend a maximum of 25 days of classes within any three-month per
  &lt;h2&gt;🎮 Level Up Your Friday!&lt;/h2&gt;
  &lt;p&gt;
  Whether you're a Fortnite fan, Robloxian, Crafter, or just love gaming — this is your night to shine! Dive into thrilling multiplayer battles, explore immersive worlds, or take on challenges as a team with our &lt;strong&gt;fully-decked-out gaming setups&lt;/strong&gt;. Plus, &lt;strong&gt;free pizza included!&lt;/strong&gt;
- &lt;/p&gt;</description></item><item><title>High School Scholars Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/high-school-scholars/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/high-school-scholars/</guid><description/></item><item><title>Kids Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/lower-elementary-explorers/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/lower-elementary-explorers/</guid><description/></item><item><title>Loyalty Program | Blue Ridge Boost</title><link>https://blueridgeboost.com/loyalty/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/loyalty/</guid><description>&lt;div class="loyalty-page"&gt;
-&lt;section class="loyalty-intro"&gt;
-&lt;p class="loyalty-lede"&gt;Three tiers. Two ways to qualify. One simple rule: whichever path puts you higher is the one you get. Loyalty is capped at 15% off and never stacks with other discounts.&lt;/p&gt;
+ &lt;/p&gt;</description></item><item><title>High School Scholars Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/high-school-scholars/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/high-school-scholars/</guid><description/></item><item><title>Kids Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/lower-elementary-explorers/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/lower-elementary-explorers/</guid><description/></item><item><title>Loyalty &amp; Rewards | Blue Ridge Boost</title><link>https://blueridgeboost.com/loyalty/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/loyalty/</guid><description>&lt;div class="loyalty-page"&gt;
+&lt;section class="loyalty-hero"&gt;
+ &lt;p class="loyalty-hero__eyebrow"&gt;Loyalty &amp;amp; Rewards&lt;/p&gt;
+ &lt;h2 class="loyalty-hero__headline"&gt;Two Ways to Unlock Up to 15% Off Camps, Parties &amp;amp; Gaming Fridays&lt;/h2&gt;
+ &lt;p class="loyalty-hero__sub"&gt;Pick whichever path puts your household higher — we automatically apply the better one at checkout.&lt;/p&gt;
+ &lt;div class="loyalty-hero__pooling"&gt;
+ &lt;span class="loyalty-hero__pooling-badge"&gt;👨‍👩‍👧‍👦 Household Pooling&lt;/span&gt;
+ &lt;p&gt;All siblings at the same primary address pool under &lt;strong&gt;one parent login&lt;/strong&gt;. Subscription months and camp/event spend are summed across the household.&lt;/p&gt;
+ &lt;/div&gt;
 &lt;/section&gt;
 &lt;section class="loyalty-tiers"&gt;
 &lt;h2&gt;The Three Tiers&lt;/h2&gt;
 &lt;div class="loyalty-tier-grid"&gt;
 &lt;article class="loyalty-tier loyalty-tier--1"&gt;
-&lt;h3 class="loyalty-tier__name"&gt;Explorer&lt;/h3&gt;
-&lt;p class="loyalty-tier__percent"&gt;5% off&lt;/p&gt;
+&lt;h3 class="loyalty-tier__name"&gt;Tier 1 · Explorer&lt;/h3&gt;
+&lt;p class="loyalty-tier__percent"&gt;5% Off&lt;/p&gt;
 &lt;ul class="loyalty-tier__paths"&gt;
 &lt;li&gt;&lt;strong&gt;Path A:&lt;/strong&gt; 3-5 consecutive active subscription months&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Path B:&lt;/strong&gt; $1450+ in rolling 12-month camp &amp;amp; event spend&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Path B:&lt;/strong&gt; $1450+ rolling 12-mo camp/event spend &lt;small&gt;(~3 Full-Day Camps)&lt;/small&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/article&gt;
 &lt;article class="loyalty-tier loyalty-tier--2"&gt;
-&lt;h3 class="loyalty-tier__name"&gt;Builder&lt;/h3&gt;
-&lt;p class="loyalty-tier__percent"&gt;10% off&lt;/p&gt;
-&lt;ul class="loyalty-tier__paths"&gt;
-&lt;li&gt;&lt;strong&gt;Path A:&lt;/strong&gt; 6-11 consecutive active subscription months&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Path B:&lt;/strong&gt; $2450+ in rolling 12-month camp &amp;amp; event spend&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/article&gt;
-&lt;article class="loyalty-tier loyalty-tier--3"&gt;
-&lt;h3 class="loyalty-tier__name"&gt;Innovator&lt;/h3&gt;
-&lt;p class="loyalty-tier__percent"&gt;15% off&lt;/p&gt;</description></item><item><title>Middle School Innovators Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/middle-school-innovators/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/middle-school-innovators/</guid><description/></item><item><title>Nora Evans</title><link>https://blueridgeboost.com/author/nora-evans/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/author/nora-evans/</guid><description/></item><item><title>Open House | Blue Ridge Boost</title><link>https://blueridgeboost.com/open-house/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/open-house/</guid><description>&lt;p&gt;Join Us for the Blue Ridge Boost Monthly Open House!&lt;/p&gt;
+&lt;h3 class="loyalty-tier__name"&gt;Tier 2 · Builder&lt;/h3&gt;
+&lt;p class="loyalty-tier__percent"&gt;10% Off&lt;/p&gt;</description></item><item><title>Member Account | Blue Ridge Boost</title><link>https://blueridgeboost.com/account/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/account/</guid><description>&lt;div class="account-page"&gt;
+&lt;section class="account-intro"&gt;
+ &lt;p&gt;
+ Signed in with the email tied to your household? Your Loyalty tier (up to
+ 15% off eligible camps, Gaming Fridays, and birthday parties)
+ applies automatically at checkout.
+ &lt;a href="https://blueridgeboost.com/loyalty/"&gt;See how tiers work →&lt;/a&gt;
+ &lt;/p&gt;
+&lt;/section&gt;
+&lt;div id="brb-account-storefront"&gt;
+ &lt;script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&amp;data_platform=code" charset="utf-8"&gt;&lt;/script&gt;
+ &lt;script type="text/javascript"&gt;
+ xProductBrowser(
+ "views=grid(20,5) list(60) table(60)",
+ "categoryView=grid",
+ "id=my-store-106136041"
+ );
+ &lt;/script&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;style&gt;
+.account-page {
+ max-width: 900px;
+ margin: 1rem auto 3rem;
+ padding: 0 1rem;
+}
+
+.account-intro {
+ margin: 0 0 1.5rem;
+ padding: 1rem 1.25rem;
+ background: #f5f8fc;
+ border-left: 3px solid #0866E8;
+ border-radius: 8px;
+}
+
+.account-intro p {
+ margin: 0;
+ color: #0f1b2d;
+ font-size: 0.95rem;
+ line-height: 1.55;
+}
+
+.account-intro a {
+ color: #0866E8;
+ font-weight: 600;
+}
+&lt;/style&gt;</description></item><item><title>Middle School Innovators Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/middle-school-innovators/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/middle-school-innovators/</guid><description/></item><item><title>Nora Evans</title><link>https://blueridgeboost.com/author/nora-evans/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/author/nora-evans/</guid><description/></item><item><title>Open House | Blue Ridge Boost</title><link>https://blueridgeboost.com/open-house/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/open-house/</guid><description>&lt;p&gt;Join Us for the Blue Ridge Boost Monthly Open House!&lt;/p&gt;
 &lt;p&gt;Join us on the first Sunday of every month to explore our engaging programs in Computer Coding, Robotics, Science, and Math for kids, teens, and adults.&lt;/p&gt;
 &lt;p&gt;📅 When: The 1st Sunday of every month &lt;br&gt;
 🕒 Time: 3:30 PM - 5:30 PM&lt;br&gt;

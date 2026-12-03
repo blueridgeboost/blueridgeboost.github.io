@@ -49,6 +49,8 @@ robots: "index, follow"
 <p class="camps-hub__price-note">Summer camps include multi-week packages and loyalty-member discounts — see <a href="/summer-camps/">Summer Camps</a> for full pricing.</p>
 </section>
 
+{{ partial "member-signin-badge.html" (dict "href" "/account/#!/~/signin") }}
+
 <div class="camps-hub__grid">
 
 <article class="camps-hub__card">

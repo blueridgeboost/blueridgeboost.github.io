@@ -233,6 +233,7 @@ path_b_window_days = 365
   path_a_min       = 3
   path_a_max       = 5
   path_b_spend_min = 1450       # rolling 12-mo camp/event spend (USD)
+  path_b_equiv     = "~3 Full-Day Camps"
 
   [loyalty.tier2]
   key              = "builder"
@@ -242,6 +243,7 @@ path_b_window_days = 365
   path_a_min       = 6
   path_a_max       = 11
   path_b_spend_min = 2450
+  path_b_equiv     = "~5 Full-Day Camps"
 
   [loyalty.tier3]
   key              = "innovator"
@@ -250,6 +252,46 @@ path_b_window_days = 365
   path_a_months    = "12+"
   path_a_min       = 12
   path_b_spend_min = 3300
+  path_b_equiv     = "~7 Full-Day Camps"
+
+  # ── Household pooling ──────────────────────────────────────────────────────
+  [loyalty.household_pooling]
+  enabled    = true
+  rule       = "All siblings at the same primary address pool under one parent login. Subscription months and camp/event spend are summed across the household."
+
+  # ── May Lock-In + Free $0 Summer Pause ─────────────────────────────────────
+  [loyalty.may_lock_in]
+  description = "Stay active through May -> pay $0 June-August -> keep your discount all summer -> streak resumes Sept 1."
+  pause_start = "06-01"
+  pause_end   = "08-31"
+  resume_date = "09-01"
+
+  # ── Sep 15 Summer-to-Fall Bridge ───────────────────────────────────────────
+  [loyalty.fall_bridge]
+  deadline    = "09-15"
+  description = "Heavy summer campers who unlock a Path B tier can lock it in for the entire school year (and fast-track to 15% off) by enrolling in a Fall class by September 15."
+  fast_track_percent = 15
+
+  # ── Eligibility lists (discount applies vs excluded) ───────────────────────
+  [loyalty.eligibility]
+  eligible = [
+    "Individual Full-Day Summer Camps",
+    "Individual Half-Day Summer Camps",
+    "School-Break One-Day Camps",
+    "2-Week Lab Intensives",
+    "Gaming Fridays",
+    "In-Center Weekend Birthday Party base packages",
+  ]
+  excluded = [
+    "Monthly subscriptions",
+    "$25 Trial sessions",
+    "3-Week and 6-Week Upfront Camp Packs",
+    "Extended Care",
+    "Mobile Parties",
+    "Competition fees",
+    "Merchandise",
+  ]
+  excluded_note = "Camp Pack and Extended Care spend still counts toward Path B cumulative spend."
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Birthday Parties

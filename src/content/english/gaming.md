@@ -55,6 +55,7 @@ keywords:
 
 <section id="register" class="gaming-register">
   <p>Limited seats available each Friday. Choose a date below to register.</p>
+  {{ partial "member-signin-badge.html" . }}
   <div class="gaming-store">
     <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&data_platform=code" charset="utf-8"></script>
     <script type="text/javascript">

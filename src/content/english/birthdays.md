@@ -94,6 +94,8 @@ aliases: ["/celebrations"]
 <p>Every package includes 8 children (the birthday child counts as one), a dedicated instructor, and your chosen theme.</p>
 </div>
 
+{{ partial "member-signin-badge.html" (dict "href" "/account/#!/~/signin") }}
+
 <div class="package-cards">
 <article class="package-card">
 <div class="package-card__head">
