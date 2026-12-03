@@ -123,6 +123,10 @@ season_months = [6, 7, 8]
   [summer_camps.half_day]
   name            = "Summer Camp — Half Day"
   hours_per_day   = 3
+  am_start        = "08:30"
+  am_end          = "11:30"
+  pm_start        = "12:30"
+  pm_end          = "15:30"
   weekly_base     = 374.99
   loyalty_eligible = true
 
@@ -246,3 +250,124 @@ path_b_window_days = 365
   path_a_months    = "12+"
   path_a_min       = 12
   path_b_spend_min = 3300
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Birthday Parties
+#   4 packages + combo add-on; each package includes 8 children, max 16.
+#   loyalty_eligible = false on packages (no stacking with promos).
+# ─────────────────────────────────────────────────────────────────────────────
+[birthdays]
+children_included = 8
+children_max      = 16
+combo_price       = 99.99        # add both gaming + robotics
+loyalty_eligible  = false
+
+  [birthdays.packages.basic]
+  name             = "Basic"
+  icon             = "🎈"
+  price            = 349.99
+  duration_hours   = 2
+  additional_child = 10
+
+  [birthdays.packages.level_up]
+  name             = "Level-Up"
+  icon             = "🚀"
+  price            = 499.99
+  duration_hours   = 2
+  additional_child = 15
+
+  [birthdays.packages.power_up]
+  name             = "Power-Up"
+  icon             = "🍄"
+  price            = 599.99
+  duration_hours   = 2
+  additional_child = 18
+
+  [birthdays.packages.super_star]
+  name             = "Super-Star"
+  icon             = "🌟"
+  price            = 799.99
+  duration_hours   = 3
+  additional_child = 25
+  featured         = true          # "Most Popular" badge
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Tutoring — per-hour by grade band ("from" rates)
+# ─────────────────────────────────────────────────────────────────────────────
+[tutoring]
+loyalty_eligible = false
+
+  [tutoring.elementary]
+  label        = "Elementary"
+  grades       = "K-5"
+  hourly_from  = 75
+
+  [tutoring.middle]
+  label        = "Middle School"
+  grades       = "6-8"
+  hourly_from  = 85
+
+  [tutoring.high]
+  label        = "High School"
+  grades       = "9-12 & College"
+  hourly_from  = 95
+
+# ─────────────────────────────────────────────────────────────────────────────
+# AP Test Prep
+# ─────────────────────────────────────────────────────────────────────────────
+[test_prep]
+label            = "AP Test Prep"
+hourly_rate      = 125
+loyalty_eligible = false
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Fees (Terms / Payment Policy)
+# ─────────────────────────────────────────────────────────────────────────────
+[fees]
+nsf              = 25              # returned check
+late_payment     = 25              # overdue invoice
+grace_days       = 10              # business days before dismissal risk
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Fire Sale (promotional — noindex page)
+# ─────────────────────────────────────────────────────────────────────────────
+[fire_sale]
+one_week_discount = 75
+two_week_discount = 250
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Lab Extras — hourly add-ons on top of a lab membership
+# ─────────────────────────────────────────────────────────────────────────────
+[lab_extras]
+extra_hour       = 15              # per student per hour beyond scheduled time
+coaching_hour    = 75              # BRB coach provided in lieu of parent coach
+loyalty_eligible = false
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Lab Drop-off Program — per-session pricing
+#   NOTE: labels reference the current Basic / Unlimited membership tiers.
+#   When lab pages move to Maker / Core / Plus (3-tier), revisit this mapping.
+# ─────────────────────────────────────────────────────────────────────────────
+[lab_drop_off]
+unlimited_member = 0               # included
+basic_member     = 15
+non_member       = 60
+loyalty_eligible = false
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Equipment Rental — monthly, assigned for the season
+# ─────────────────────────────────────────────────────────────────────────────
+[equipment_rental]
+loyalty_eligible = false
+
+  [equipment_rental.spike_prime]
+  label   = "LEGO Education SPIKE Prime"
+  monthly = 15
+
+  [equipment_rental.vex_iq]
+  label   = "VEX IQ"
+  monthly = 20
+
+  [equipment_rental.programming_device]
+  label   = "Programming Device"
+  monthly = 5

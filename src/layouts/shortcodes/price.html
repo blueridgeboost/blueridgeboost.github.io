@@ -1,0 +1,37 @@
+{{- /*
+  price — look up a value in site.Data.pricing and render it as USD.
+
+  Usage:
+    {{< price "subscriptions.maker_lab.monthly" >}}        → $129
+    {{< price "trial_class.price" >}}                      → $25
+    {{< price "summer_camps.full_day.weekly_base" >}}      → $499.99
+    {{< price path="gaming_fridays.base_admission" suffix="/night" >}}
+
+  Flags:
+    path    — dotted key into site.Data.pricing (positional arg 0 also accepted)
+    suffix  — appended after the amount (e.g. "/mo", "/hr", "/wk")
+    prefix  — rendered before the amount (e.g. "from ")
+    plain   — if "true", omit the leading "$" (just number + suffix)
+
+  Fails the build (errorf) if the key is missing — surfaces drift fast.
+*/ -}}
+{{- $path   := or (.Get "path")   (.Get 0) -}}
+{{- $suffix := or (.Get "suffix") "" -}}
+{{- $prefix := or (.Get "prefix") "" -}}
+{{- $plain  := eq (.Get "plain") "true" -}}
+{{- if not $path -}}
+  {{- errorf "price shortcode: missing path (file %q)" .Page.File.Path -}}
+{{- end -}}
+{{- $value := hugo.Data.pricing -}}
+{{- range split $path "." -}}
+  {{- if reflect.IsMap $value -}}
+    {{- $value = index $value . -}}
+  {{- else -}}
+    {{- $value = nil -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq $value nil -}}
+  {{- errorf "price shortcode: key %q not found in site.Data.pricing (file %q)" $path .Page.File.Path -}}
+{{- end -}}
+{{- $amount := printf "%v" $value -}}
+{{- if $plain -}}{{ $prefix }}{{ $amount }}{{ $suffix }}{{- else -}}{{ $prefix }}${{ $amount }}{{ $suffix }}{{- end -}}

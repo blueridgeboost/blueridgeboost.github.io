@@ -81,15 +81,15 @@ robots: "index, follow"
     <ul class="camp-details-list">
       <li>
         <span class="detail-label">Full-day</span>
-        <span class="detail-value">8:30 AM - 5:30 PM</span>
+        <span class="detail-value">8:30 AM – 3:30 PM</span>
       </li>
       <li>
         <span class="detail-label">Half-day AM</span>
-        <span class="detail-value">8:30 AM - 1:00 PM</span>
+        <span class="detail-value">8:30 – 11:30 AM</span>
       </li>
       <li>
         <span class="detail-label">Half-day PM</span>
-        <span class="detail-value">12:30 - 5:00 PM</span>
+        <span class="detail-value">12:30 – 3:30 PM</span>
       </li>
       <li>
         <span class="detail-label">Ratio</span>
@@ -106,11 +106,11 @@ robots: "index, follow"
     <ul class="camp-details-list">
       <li>
         <span class="detail-label">Full-day price</span>
-        <span class="detail-value">$599.99</span>
+        <span class="detail-value">{{< price "summer_camps.full_day.weekly_base" >}}</span>
       </li>
       <li>
         <span class="detail-label">Half-day price</span>
-        <span class="detail-value">$399.99</span>
+        <span class="detail-value">{{< price "summer_camps.half_day.weekly_base" >}}</span>
       </li>
       <li>
         <span class="detail-label">Bring (half-day)</span>
@@ -124,6 +124,22 @@ robots: "index, follow"
   </div>
 
 </div>
+
+<!-- Extended Care -->
+<section class="camp-extended-care">
+  <div class="camp-extended-care__header">
+    <span class="camp-extended-care__icon">🌅</span>
+    <h2>Extended Care</h2>
+  </div>
+  <p class="camp-extended-care__lede">Need earlier drop-off or later pickup? Add extended care by the week or drop in by the day.</p>
+  <ul class="camp-details-list">
+    <li><span class="detail-label">Morning (7:30–8:30 AM)</span><span class="detail-value">{{< price path="extended_care.morning.weekly" suffix="/wk" >}}</span></li>
+    <li><span class="detail-label">Afternoon (3:30–5:30 PM)</span><span class="detail-value">{{< price path="extended_care.afternoon.weekly" suffix="/wk" >}}</span></li>
+    <li><span class="detail-label">AM + PM Bundle</span><span class="detail-value">{{< price path="extended_care.bundle_am_pm.weekly" suffix="/wk" >}} <small>(save {{< price path="extended_care.bundle_am_pm.savings" suffix="/wk" >}})</small></span></li>
+    <li><span class="detail-label">Drop-in AM</span><span class="detail-value">{{< price path="extended_care.drop_in_am.daily" suffix="/day" >}}</span></li>
+    <li><span class="detail-label">Drop-in PM</span><span class="detail-value">{{< price path="extended_care.drop_in_pm.daily" suffix="/day" >}}</span></li>
+  </ul>
+</section>
 
 <!-- Store Section -->
 <section class="camp-store-section" id="camp-store">

@@ -423,6 +423,218 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Phase 2 sections: tracks, packages, loyalty, extended care, timeline bookends
+   ========================================================================== */
+
+/* Shared section container */
+.camp-tracks,
+.camp-packages,
+.camp-loyalty,
+.camp-extended-care {
+  margin: 0 0 2rem;
+  padding: 1.5rem 1.4rem 1.4rem;
+  background: var(--camp-bg);
+  border: 1px solid var(--camp-border);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06);
+}
+
+.camp-tracks__header,
+.camp-packages__header,
+.camp-loyalty__header,
+.camp-extended-care__header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.9rem;
+}
+
+.camp-tracks__icon,
+.camp-packages__icon,
+.camp-loyalty__icon,
+.camp-extended-care__icon {
+  font-size: 1.15rem;
+}
+
+.camp-tracks__header h2,
+.camp-packages__header h2,
+.camp-loyalty__header h2,
+.camp-extended-care__header h2 {
+  margin: 0;
+  color: var(--camp-navy);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.camp-tracks__lede,
+.camp-packages__lede,
+.camp-loyalty__lede,
+.camp-extended-care__lede {
+  margin: 0 0 1rem;
+  color: var(--camp-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* Track cards — 3 across on desktop */
+.camp-tracks__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.camp-track {
+  padding: 1.1rem 1rem;
+  background: var(--camp-soft);
+  border: 1px solid var(--camp-border);
+  border-radius: 12px;
+}
+
+.camp-track__name {
+  margin: 0 0 0.3rem;
+  color: var(--camp-navy);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.camp-track__meta {
+  margin: 0 0 0.5rem;
+  color: var(--camp-blue);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.camp-track__desc {
+  margin: 0;
+  color: var(--camp-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.camp-track--core { border-left: 3px solid #0866E8; }
+.camp-track--quiet { border-left: 3px solid #6b8ab8; }
+.camp-track--teen { border-left: 3px solid #0b2545; }
+
+/* Packages — two tables side by side */
+.camp-packages__tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.camp-packages__col-title {
+  margin: 0 0 0.5rem;
+  color: var(--camp-navy);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.camp-packages-table,
+.camp-loyalty-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.camp-packages-table th,
+.camp-packages-table td,
+.camp-loyalty-table th,
+.camp-loyalty-table td {
+  padding: 0.5rem 0.5rem;
+  border-bottom: 1px solid #e3e9f1;
+}
+
+.camp-packages-table thead th,
+.camp-loyalty-table thead th {
+  color: var(--camp-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.camp-packages-table tbody th,
+.camp-loyalty-table tbody th {
+  color: var(--camp-navy);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.camp-packages-table tbody td,
+.camp-loyalty-table tbody td {
+  color: var(--camp-text);
+}
+
+.camp-packages__note,
+.camp-loyalty__note {
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--camp-soft);
+  border-left: 3px solid #0866E8;
+  border-radius: 6px;
+  color: var(--camp-text);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.camp-loyalty__note a {
+  color: #0866E8;
+  font-weight: 600;
+}
+
+/* Extended Care — uses camp-details-list; override top border since it's inside the section */
+.camp-extended-care .camp-details-list {
+  margin-top: 0.3rem;
+}
+
+/* Timeline bookends — mark optional vs core */
+.camp-timeline .schedule-row--optional .time,
+.camp-timeline .schedule-row--optional .activity {
+  color: var(--camp-muted);
+  font-style: italic;
+}
+
+.camp-timeline .schedule-row--optional .activity small {
+  color: var(--camp-blue);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.camp-timeline .schedule-row--core-start,
+.camp-timeline .schedule-row--core-end {
+  background: var(--camp-soft);
+  border-radius: 6px;
+}
+
+.camp-timeline .schedule-row--core-start .activity,
+.camp-timeline .schedule-row--core-end .activity {
+  font-weight: 700;
+}
+
+/* Responsive stacking */
+@media (max-width: 760px) {
+  .camp-tracks__grid,
+  .camp-packages__tables {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-packages-table,
+  .camp-loyalty-table {
+    font-size: 0.82rem;
+  }
+
+  .camp-packages-table th,
+  .camp-packages-table td,
+  .camp-loyalty-table th,
+  .camp-loyalty-table td {
+    padding: 0.45rem 0.35rem;
+  }
+}
 </style>
 
 {{end}}
