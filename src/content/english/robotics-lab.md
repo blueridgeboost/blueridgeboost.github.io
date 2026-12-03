@@ -57,18 +57,6 @@ Pricing is per student, with discounts for larger groups</span>
 <a class="lab-cta" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Email for Info</a>
 </div>
 
-<!-- Thanksgiving promo callout 
-<aside class="promo-callout">
-<p class="promo-callout__title">🦃 Thanksgiving Savings — 20% Off Through November 30, 2026</p>
-<p class="promo-callout__body">
-Purchase a four-hour membership for <strong>$48</strong> or an eight-hour membership for <strong>$79.20</strong> per student.
-Applies to every purchase while the promotion is active, including prepaid multi-month memberships —
-<strong>buy multiple months now to lock in the discount.</strong>
-Discount applied automatically at checkout. Refunds issued as store credit. Renewals after Nov. 30 return to standard pricing.
-</p>
-</aside>
--->
-
 <!-- How It Works -->
 <section class="lab-section">
 <h2 class="lab-section-title">How Basic Membership Works</h2>

@@ -1,0 +1,248 @@
+# =============================================================================
+# Blue Ridge Boost — Master Operations & Pricing (Single Source of Truth)
+# -----------------------------------------------------------------------------
+# Hugo auto-loads anything under src/data/*.toml into `site.Data.<basename>`.
+# Reference from any template with:
+#   {{ site.Data.pricing.subscriptions.core.monthly }}
+# or iterate:
+#   {{ range site.Data.pricing.summer_camps.full_day.loyalty }} … {{ end }}
+#
+# Loyalty rule: 15% HARD CAP, ZERO STACKING. The Explorer/Builder/Innovator
+# percent applies to a single eligible SKU at a time. Items flagged
+# `loyalty_eligible = false` are NEVER discounted (package deals, extended
+# care, monthly subscriptions).
+#
+# All dollar values are USD. Currency formatting lives in templates.
+# =============================================================================
+
+currency = "USD"
+updated  = "2026-12-03"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Monthly Subscriptions (September–May)
+#   • Billed on the 1st of each month
+#   • $0 Summer Pause (June–August)
+#   • Excluded from Loyalty % (loyalty_eligible = false)
+#   • DO count toward "consecutive active subscription months" for Path A
+# ─────────────────────────────────────────────────────────────────────────────
+[subscriptions]
+billing_cycle          = "monthly"
+billing_day            = 1
+season_start_month     = 9          # September
+season_end_month       = 5          # May
+summer_pause_months    = [6, 7, 8]  # Jun–Aug billed at $0
+summer_pause_amount    = 0
+loyalty_eligible       = false
+counts_toward_path_a   = true
+
+  [subscriptions.maker_lab]
+  name              = "Maker Lab"
+  description       = "Lab use only — supervised open workshop time."
+  monthly           = 129
+  lab_hours         = 4
+  instruction_hours = 0
+
+  [subscriptions.core_robotics]
+  name              = "Core Robotics"
+  description       = "4 hrs instruction + 4 hrs lab per month."
+  monthly           = 145
+  lab_hours         = 4
+  instruction_hours = 4
+
+  [subscriptions.plus_robotics]
+  name              = "Plus Robotics"
+  description       = "8 hrs instruction + 4 hrs lab per month."
+  monthly           = 195
+  lab_hours         = 4
+  instruction_hours = 8
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Front-End Hook — Trial Class
+#   100% credited toward Month 1 tuition if student enrolls within 48 hours.
+#   Limit: 1 trial per student per subject.
+# ─────────────────────────────────────────────────────────────────────────────
+[trial_class]
+price                = 25
+subjects             = ["Junior", "Core", "Math", "Teen Coding"]
+credit_window_hours  = 48
+credit_percent       = 100
+limit_per_subject    = 1
+loyalty_eligible     = false
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Summer Camps (June–August)
+#   Full-day: 8:30 AM – 3:30 PM (7 hours)
+#   Half-day: 3 hours
+# ─────────────────────────────────────────────────────────────────────────────
+[summer_camps]
+season_months = [6, 7, 8]
+
+  # ── Full-day ────────────────────────────────────────────────────────────────
+  [summer_camps.full_day]
+  name            = "Summer Camp — Full Day"
+  hours_per_day   = 7
+  day_start       = "08:30"
+  day_end         = "15:30"
+  weekly_base     = 499.99
+  loyalty_eligible = true  # base weekly rate only; packages below are excluded
+
+    [summer_camps.full_day.loyalty.tier1]
+    label   = "Explorer (5% off)"
+    percent = 5
+    price   = 474.99
+    savings = 25.00
+
+    [summer_camps.full_day.loyalty.tier2]
+    label   = "Builder (10% off)"
+    percent = 10
+    price   = 449.99
+    savings = 50.00
+
+    [summer_camps.full_day.loyalty.tier3]
+    label   = "Innovator (15% off)"
+    percent = 15
+    price   = 424.99
+    savings = 75.00
+
+    # Package deals — Excluded from Loyalty % (zero stacking)
+    [summer_camps.full_day.packages.weeks_3]
+    weeks            = 3
+    price            = 1455
+    per_week         = 485
+    savings          = 45
+    loyalty_eligible = false
+
+    [summer_camps.full_day.packages.weeks_6]
+    weeks            = 6
+    price            = 2850
+    per_week         = 475
+    savings          = 150
+    loyalty_eligible = false
+
+  # ── Half-day ────────────────────────────────────────────────────────────────
+  [summer_camps.half_day]
+  name            = "Summer Camp — Half Day"
+  hours_per_day   = 3
+  weekly_base     = 374.99
+  loyalty_eligible = true
+
+    [summer_camps.half_day.loyalty.tier1]
+    label   = "Explorer (5% off)"
+    percent = 5
+    price   = 356.24
+    savings = 18.75
+
+    [summer_camps.half_day.loyalty.tier2]
+    label   = "Builder (10% off)"
+    percent = 10
+    price   = 337.49
+    savings = 37.50
+
+    [summer_camps.half_day.loyalty.tier3]
+    label   = "Innovator (15% off)"
+    percent = 15
+    price   = 318.74
+    savings = 56.25
+
+    [summer_camps.half_day.packages.weeks_3]
+    weeks            = 3
+    price            = 1095
+    per_week         = 365
+    savings          = 30
+    loyalty_eligible = false
+
+    [summer_camps.half_day.packages.weeks_6]
+    weeks            = 6
+    price            = 2130
+    per_week         = 355
+    savings          = 120
+    loyalty_eligible = false
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Extended Care — Summer only
+#   Excluded from Loyalty % (loyalty_eligible = false on every row).
+# ─────────────────────────────────────────────────────────────────────────────
+[extended_care]
+loyalty_eligible = false
+
+  [extended_care.morning]
+  label         = "Morning Extended Care"
+  start         = "07:30"
+  end           = "08:30"
+  hours_per_wk  = 5
+  weekly        = 49
+  hourly_rate   = 9.80
+
+  [extended_care.afternoon]
+  label         = "Afternoon Extended Care"
+  start         = "15:30"
+  end           = "17:30"
+  hours_per_wk  = 10
+  weekly        = 99
+  hourly_rate   = 9.90
+
+  [extended_care.bundle_am_pm]
+  label         = "AM + PM Bundle"
+  schedule      = "7:30–8:30 AM & 3:30–5:30 PM"
+  hours_per_wk  = 15
+  weekly        = 129
+  savings       = 19
+  hourly_rate   = 8.60
+
+  [extended_care.drop_in_am]
+  label         = "Single-Day AM Drop-In"
+  time          = "07:30–08:30"
+  daily         = 15
+
+  [extended_care.drop_in_pm]
+  label         = "Single-Day PM Drop-In"
+  time          = "15:30–17:30"
+  daily         = 25
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Gaming Fridays
+# ─────────────────────────────────────────────────────────────────────────────
+[gaming_fridays]
+label             = "Gaming Fridays"
+day               = "Friday"
+start             = "17:30"
+end               = "20:30"
+base_admission    = 45
+loyalty_eligible  = true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 3-Tier Dual-Path Loyalty Model
+#   Hard cap: 15%. Zero stacking across any eligible SKU.
+#   A customer qualifies via Path A OR Path B — whichever is higher.
+#   Path B spend is a ROLLING 12-month window of camp + event spend.
+# ─────────────────────────────────────────────────────────────────────────────
+[loyalty]
+hard_cap_percent   = 15
+stacking_allowed   = false
+path_b_window_days = 365
+
+  [loyalty.tier1]
+  key              = "explorer"
+  label            = "Explorer"
+  percent          = 5
+  path_a_months    = "3-5"      # consecutive active subscription months
+  path_a_min       = 3
+  path_a_max       = 5
+  path_b_spend_min = 1450       # rolling 12-mo camp/event spend (USD)
+
+  [loyalty.tier2]
+  key              = "builder"
+  label            = "Builder"
+  percent          = 10
+  path_a_months    = "6-11"
+  path_a_min       = 6
+  path_a_max       = 11
+  path_b_spend_min = 2450
+
+  [loyalty.tier3]
+  key              = "innovator"
+  label            = "Innovator"
+  percent          = 15
+  path_a_months    = "12+"
+  path_a_min       = 12
+  path_b_spend_min = 3300

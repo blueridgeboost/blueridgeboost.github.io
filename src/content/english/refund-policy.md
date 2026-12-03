@@ -96,5 +96,3 @@ robots: "index, follow"
 </div>
 
 </div>
-
-<script id="CookieDeclaration" src="https://consent.cookiebot.com/30dbd489-8a0c-4d55-a0c7-df0aa25bce64/cd.js" type="text/javascript" async></script>

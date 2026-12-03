@@ -48,14 +48,6 @@ robots: "index, follow"
 </table>
 </section>
 
-<aside class="promo-callout">
-<p class="promo-callout__title">Black Friday Sale — 20% off through 30 November 2026</p>
-<p class="promo-callout__body">
-Applies to every purchase while the promotion is active — <strong>book now to lock in the discount.</strong>
-Discount applied automatically at checkout.
-</p>
-</aside>
-
 <div class="camps-hub__grid">
 
 <article class="camps-hub__card">
