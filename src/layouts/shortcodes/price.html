@@ -33,5 +33,16 @@
 {{- if eq $value nil -}}
   {{- errorf "price shortcode: key %q not found in site.Data.pricing (file %q)" $path .Page.File.Path -}}
 {{- end -}}
+{{- $type := printf "%T" $value -}}
 {{- $amount := printf "%v" $value -}}
+{{- /* Floats need explicit %.2f so $40.50 doesn't render as $40.5.
+       Integers already render cleanly via %v ("129" → "129"). */ -}}
+{{- if eq $type "float64" -}}
+  {{- $f := printf "%.2f" $value -}}
+  {{- if hasSuffix $f ".00" -}}
+    {{- $amount = strings.TrimSuffix ".00" $f -}}
+  {{- else -}}
+    {{- $amount = $f -}}
+  {{- end -}}
+{{- end -}}
 {{- if $plain -}}{{ $prefix }}{{ $amount }}{{ $suffix }}{{- else -}}{{ $prefix }}${{ $amount }}{{ $suffix }}{{- end -}}

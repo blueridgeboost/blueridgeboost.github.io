@@ -212,7 +212,24 @@ day               = "Friday"
 start             = "17:30"
 end               = "20:30"
 base_admission    = 45
+pizza_included    = true
 loyalty_eligible  = true
+
+  # Tiered admission (base × (1 - tier%)) — mirrors the loyalty model
+  [gaming_fridays.loyalty.tier1]
+  label   = "Explorer (5% off)"
+  percent = 5
+  price   = 42.75
+
+  [gaming_fridays.loyalty.tier2]
+  label   = "Builder (10% off)"
+  percent = 10
+  price   = 40.50
+
+  [gaming_fridays.loyalty.tier3]
+  label   = "Innovator (15% off)"
+  percent = 15
+  price   = 38.25
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 3-Tier Dual-Path Loyalty Model
@@ -413,3 +430,43 @@ loyalty_eligible = false
   [equipment_rental.programming_device]
   label   = "Programming Device"
   monthly = 5
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Campus Zoning — 4 operational zones at 2171 Ivy Rd + the Mobile Van
+#   Used by the campus-zoning partial on the home page and classes pages.
+# ─────────────────────────────────────────────────────────────────────────────
+[campus]
+address = "2171 Ivy Rd, Charlottesville, VA 22903"
+
+  [campus.quiet_academic]
+  room        = "Room 4"
+  name        = "Quiet Academic Zone"
+  tagline     = "Distraction-free. Zero loud robots or gaming noise."
+  uses        = ["Small-Pod Math (4:1 ratio)", "1-on-1 Private Tutoring", "Structured quiet STEM camps in summer"]
+  age_range   = "All ages"
+  icon        = "🤫"
+
+  [campus.core_maker]
+  room        = "Rooms 5 & 6"
+  name        = "Core Maker & Social Arena"
+  tagline     = "The main hands-on build floor."
+  uses        = ["Coding & robotics for ages 5-11", "Main check-in", "Holiday Day Camps", "Gaming Fridays", "Weekend Birthday Parties"]
+  age_range   = "Ages 5-11"
+  icon        = "🛠️"
+
+  [campus.varsity_teen]
+  room        = "Room 7"
+  name        = "Varsity & Teen Sanctum"
+  tagline     = "Strictly ages 11-18 and official competition teams."
+  uses        = ["Teen AI / Game Dev / CAD", "FIRST (FLL / FTC)", "WRO (RoboMission / Future Engineers)", "Locked Pit Crates"]
+  age_range   = "Ages 11-18 only"
+  exclusions  = "Zero young kids. Zero birthday parties."
+  icon        = "🏆"
+
+  [campus.mobile_van]
+  room        = "Mobile Van"
+  name        = "Robots on the Road"
+  tagline     = "We bring the STEM to you."
+  uses        = ["Off-site school enrichment", "PTA STEM Nights", "Corporate team-building", "Mobile Birthday Parties"]
+  age_range   = "Any audience"
+  icon        = "🚐"
