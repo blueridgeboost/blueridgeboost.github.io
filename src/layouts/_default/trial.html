@@ -1,0 +1,565 @@
+{{ define "main" }}
+
+{{- $p         := hugo.Data.pricing -}}
+{{- $trial     := $p.trial_class -}}
+{{- $price     := $trial.price     | default 25 -}}
+{{- $credit    := $trial.credit_percent | default 100 -}}
+
+{{/* NOTE: baseof.html already wraps this block in <main>, so the top-
+     level element here is a <div>. Do not put another <main> here. */}}
+<div class="trial-page" id="main-content">
+
+  {{/* ================================================================
+       1. Above-the-fold split hero
+     ================================================================ */}}
+  <section class="trial-hero" aria-labelledby="trial-hero-title">
+    <div class="trial-shell trial-hero__grid">
+
+      {{/* ---- Left: Value & reassurance ---- */}}
+      <div class="trial-hero__value">
+        <span class="trial-pill">AGES 6–18 · ${{ $price }} CREDITED TOWARD TUITION</span>
+
+        <h1 id="trial-hero-title" class="trial-hero__title">
+          Try a hands-on session for just&nbsp;${{ $price }}.
+        </h1>
+
+        <p class="trial-hero__sub">
+          See which program clicks for your child before committing to a full
+          month. Your student will jump into a real small-group session in the
+          lab built for their age and interests — and if you decide to join,
+          your ${{ $price }} goes right toward your first month's tuition.
+        </p>
+
+        <ul class="trial-checks">
+          <li><span class="trial-check" aria-hidden="true">✓</span> 60-minute hands-on session with expert instructors (all gear provided)</li>
+          <li><span class="trial-check" aria-hidden="true">✓</span> ${{ $price }} trial fee is {{ $credit }}% credited toward your first month when you enroll</li>
+          <li><span class="trial-check" aria-hidden="true">✓</span> Quick parent chat &amp; personalized level recommendation after class</li>
+          <li><span class="trial-check" aria-hidden="true">✓</span> Zero obligation or automatic billing</li>
+        </ul>
+
+        <p class="trial-hero__note">
+          <span aria-hidden="true">📍</span>
+          In-person at 2171 Ivy Rd, Charlottesville <span class="trial-dim">· Free easy parking</span>
+        </p>
+      </div>
+
+      {{/* ---- Right: Booking card ---- */}}
+      <aside class="trial-card" aria-labelledby="trial-form-title">
+        <header class="trial-card__head">
+          <div>
+            <h2 id="trial-form-title" class="trial-card__title">Reserve your spot</h2>
+            <p class="trial-card__credit">
+              <span aria-hidden="true">✨</span>
+              Credited toward your 1st month if you enroll!
+            </p>
+          </div>
+          <div class="trial-card__price" aria-label="Trial price">
+            <strong>${{ $price }}</strong>
+            <span>/ child</span>
+          </div>
+        </header>
+
+        {{/*
+          Success banner shown at the top of the card when the parent
+          returns from Stripe with ?success=true in the URL.
+        */}}
+        <div class="trial-success-banner" id="trial-success-banner" hidden role="status" aria-live="polite">
+          <div class="trial-success-banner__icon" aria-hidden="true">🎉</div>
+          <div class="trial-success-banner__body">
+            <strong>Your $25 Trial is Reserved!</strong>
+            <span>
+              We received your details and payment. Our team will reach out
+              shortly to confirm your exact session time — keep an eye on your
+              email (and spam folder, just in case).
+            </span>
+          </div>
+        </div>
+
+        {{/*
+          Posts to Jotform (form id 263366951856067) via fetch no-cors so
+          CORS never blocks the submission. Immediately after the POST is
+          dispatched, the parent is redirected to our Stripe Payment Link
+          with their email prefilled. Field names map 1:1 to the Jotform
+          field schema — do NOT rename without updating the Jotform form.
+        */}}
+        <form
+          class="trial-form"
+          id="trial-form"
+          action="https://submit.jotform.com/submit/263366951856067"
+          method="POST"
+          enctype="multipart/form-data"
+          data-stripe-url="https://buy.stripe.com/aFa7sM0di3VQeaJdKmfAd0E"
+          novalidate
+        >
+          {{/* Jotform hidden fields (keep values as published by the form) */}}
+          <input type="hidden" name="formID"         value="263366951856067">
+          <input type="hidden" name="website"        value="">
+          {{/* Jotform's silent anti-spam check requires the FORMID-FORMID
+               shape on simple_spc. Shorter values are accepted by the
+               endpoint but the submission is silently dropped. */}}
+          <input type="hidden" name="simple_spc"     value="263366951856067-263366951856067">
+          <input type="hidden" name="submitSource"   value="brb-trial-page">
+          <input type="hidden" name="buildDate"      value="1796344298611">
+          <input type="hidden" name="eventObserver"  value="1">
+
+          {{/* Hidden mirror of the sibling counter → q16_addingA on Jotform. */}}
+          <input type="hidden" name="q16_addingA" id="trial-sibling-hidden"
+                 value="No additional siblings">
+
+          {{/* Step 1 — Interest track (Jotform q7_chooseAn) */}}
+          <fieldset class="trial-step">
+            <legend>
+              <span class="trial-step__num" aria-hidden="true">1</span>
+              Choose an interest track
+            </legend>
+            <div class="trial-pill-group" role="radiogroup" aria-label="Interest track">
+              <label class="trial-pill-card">
+                <input type="radio" name="q7_chooseAn" value="Coding & Robotics (Ages 6–11)" required>
+                <span class="trial-pill-card__inner">
+                  <strong>Coding &amp; Robotics</strong>
+                  <small>Ages 6–11</small>
+                </span>
+              </label>
+              <label class="trial-pill-card">
+                <input type="radio" name="q7_chooseAn" value="Math & Tutoring (Ages 6–18 · Quiet Lab)">
+                <span class="trial-pill-card__inner">
+                  <strong>Math &amp; Tutoring</strong>
+                  <small>Ages 6–18 · Quiet Lab</small>
+                </span>
+              </label>
+              <label class="trial-pill-card">
+                <input type="radio" name="q7_chooseAn" value="Teen Tech Lab (Ages 11–18 · AI, Coding, Game Dev & Robotics)">
+                <span class="trial-pill-card__inner">
+                  <strong>Teen Tech Lab</strong>
+                  <small>Ages 11–18 · AI, Coding, Game Dev &amp; Robotics</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          {{/* Step 2 — Age / Grade & experience level */}}
+          <fieldset class="trial-step">
+            <legend>
+              <span class="trial-step__num" aria-hidden="true">2</span>
+              Student's age &amp; experience
+            </legend>
+
+            <div class="trial-grid-2">
+              <label class="trial-field">
+                <span class="trial-field__label">Age or grade</span>
+                <input type="text" name="q9_ageOr" required placeholder="e.g. Age 9 / 4th grade">
+              </label>
+
+              <label class="trial-field">
+                <span class="trial-field__label">Experience level</span>
+                <select name="q10_experienceLevel" required>
+                  <option value="" disabled selected>Select one…</option>
+                  <option value="Brand New Beginner">Brand new beginner</option>
+                  <option value="Some Experience">Some experience</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          {{/* Step 3 — Preferred day/time + contact */}}
+          <fieldset class="trial-step">
+            <legend>
+              <span class="trial-step__num" aria-hidden="true">3</span>
+              Preferred day &amp; who to contact
+            </legend>
+
+            <label class="trial-field">
+              <span class="trial-field__label">Preferred day / time window</span>
+              <select name="q12_preferredDay" required>
+                <option value="" disabled selected>Select one…</option>
+                <option value="Weekday After School (3:30 PM – 6:30 PM)">Weekday after school (3:30 PM – 6:30 PM)</option>
+                <option value="Saturday Morning">Saturday morning</option>
+                <option value="Saturday Afternoon">Saturday afternoon</option>
+                <option value="Flexible / First Available">Flexible / first available</option>
+              </select>
+            </label>
+
+            <div class="trial-grid-2">
+              <label class="trial-field">
+                <span class="trial-field__label">Student's name</span>
+                <input type="text" name="q13_studentsName" required placeholder="First name">
+              </label>
+              <label class="trial-field">
+                <span class="trial-field__label">Parent's name</span>
+                <input type="text" name="q14_parentsName" required placeholder="Your name">
+              </label>
+              <label class="trial-field">
+                <span class="trial-field__label">Email</span>
+                <input type="email" name="q3_q3_email1" required placeholder="you@example.com">
+              </label>
+              <label class="trial-field">
+                <span class="trial-field__label">Phone</span>
+                <input type="tel" name="q15_phone[full]" required placeholder="(434) 555-0123">
+              </label>
+            </div>
+          </fieldset>
+
+          {{/* Sibling add-on. The visible counter drives the hidden
+               q16_addingA input above — Jotform receives one tidy string
+               like "Adding 2 sibling(s) — total $75" in that field. */}}
+          <div class="trial-sibling" aria-live="polite">
+            <div class="trial-sibling__label">
+              <strong>Add a sibling?</strong>
+              <span>Each sibling's ${{ $price }} applies to their own tuition too.</span>
+            </div>
+            <div class="trial-counter" role="group" aria-label="Number of additional siblings">
+              <button type="button" class="trial-counter__btn" data-step="-1" aria-label="Remove sibling">−</button>
+              <output class="trial-counter__value" id="trial-sibling-count">0</output>
+              <button type="button" class="trial-counter__btn" data-step="+1" aria-label="Add sibling">+</button>
+            </div>
+          </div>
+
+          {{/* Stripe-quantity reminder — Stripe Payment Links can't accept
+               a quantity via URL, so we tell the parent what to set on the
+               next screen. Hidden at 0 siblings. */}}
+          <p class="trial-stripe-note" id="trial-stripe-note" hidden>
+            <span aria-hidden="true">💡</span>
+            Note: on the next screen, set the Stripe quantity to
+            <strong><span id="trial-stripe-qty">2</span> students</strong>
+            so your total matches
+            <strong>$<span id="trial-stripe-total">{{ $price }}</span></strong>.
+          </p>
+
+          {{/* Total + submit */}}
+          <div class="trial-total">
+            <span>Total today</span>
+            <strong><span id="trial-total-amount">${{ $price }}</span></strong>
+          </div>
+
+          <button type="submit" class="trial-btn trial-btn--primary trial-submit" id="trial-submit">
+            Reserve ${{ $price }} Trial <span aria-hidden="true">→</span>
+          </button>
+
+          <p class="trial-reassure">
+            No auto-enrollment. Apply your ${{ $price }} credit only if your child loves it!
+          </p>
+        </form>
+
+      </aside>
+
+    </div>
+  </section>
+
+
+  {{/* ================================================================
+       2. How your trial visit works — 3 steps
+     ================================================================ */}}
+  <section class="trial-how" aria-labelledby="trial-how-title">
+    <div class="trial-shell">
+      <header class="trial-section-head">
+        <span class="trial-eyebrow">HOW IT WORKS</span>
+        <h2 id="trial-how-title">Your trial visit in three simple steps.</h2>
+      </header>
+
+      <ol class="trial-steps">
+        <li class="trial-step-card">
+          <div class="trial-step-card__num">1</div>
+          <h3>Pick Your Track</h3>
+          <p>Tell us your child's age and interest. We'll match them to the right small-group lab.</p>
+        </li>
+        <li class="trial-step-card">
+          <div class="trial-step-card__num">2</div>
+          <h3>Build, Solve &amp; Explore</h3>
+          <p>Drop off (or take a quick peek at our spaces!) while your child builds a project or tackles tailored math challenges.</p>
+        </li>
+        <li class="trial-step-card">
+          <div class="trial-step-card__num">3</div>
+          <h3>Love It? Apply Your ${{ $price }} Credit</h3>
+          <p>After class, our instructor shares feedback and a placement recommendation. If you decide to enroll, we apply your ${{ $price }} directly toward your first month!</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  {{/* ================================================================
+       3. Not sure which track? — 3 lab helper
+     ================================================================ */}}
+  <section class="trial-helper" aria-labelledby="trial-helper-title">
+    <div class="trial-shell">
+      <header class="trial-section-head">
+        <span class="trial-eyebrow">PICKING A TRACK</span>
+        <h2 id="trial-helper-title">Not sure which track to pick?</h2>
+        <p>Here's the quickest way to decide — based on what your child loves right now.</p>
+      </header>
+
+      <div class="trial-helper__grid">
+        <article class="trial-helper-card trial-helper-card--robotics">
+          <span class="trial-helper-card__icon" aria-hidden="true">🤖</span>
+          <h3>Robotics &amp; Gaming Studio</h3>
+          <p><strong>Best for kids 6–11</strong> who love LEGOs, movement, hands-on building, and creative coding.</p>
+        </article>
+
+        <article class="trial-helper-card trial-helper-card--math">
+          <span class="trial-helper-card__icon" aria-hidden="true">🧮</span>
+          <h3>Quiet Math &amp; Tutoring Lab</h3>
+          <p><strong>Best for ages 6–18</strong> looking for calm, confidence-building math enrichment or homework mastery.</p>
+        </article>
+
+        <article class="trial-helper-card trial-helper-card--teen">
+          <span class="trial-helper-card__icon" aria-hidden="true">💻</span>
+          <h3>Teen-Only Tech Lab</h3>
+          <p><strong>Best for ages 11–18</strong> ready for Python, AI, 3D printing, game design, or robotics teams alongside peers their own age.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  {{/* ================================================================
+       4. Quick Trial FAQs
+     ================================================================ */}}
+  <section class="trial-faqs" aria-labelledby="trial-faqs-title">
+    <div class="trial-shell">
+      <header class="trial-section-head">
+        <span class="trial-eyebrow">TRIAL FAQS</span>
+        <h2 id="trial-faqs-title">Quick answers before you book.</h2>
+      </header>
+
+      <div class="trial-faq-list">
+
+        <details class="trial-faq">
+          <summary>
+            How does the ${{ $price }} tuition credit work?
+            <span class="trial-faq__chev" aria-hidden="true">+</span>
+          </summary>
+          <div class="trial-faq__body">
+            <p>
+              Your ${{ $price }} reserves your child's spot in a small-group session.
+              If your child loves it and you enroll in a monthly program, we
+              deduct the full ${{ $price }} from your first month's tuition —
+              making your trial essentially free! And if you decide not to
+              continue, there is zero further obligation.
+            </p>
+          </div>
+        </details>
+
+        <details class="trial-faq">
+          <summary>
+            Does my child need prior experience or a laptop?
+            <span class="trial-faq__chev" aria-hidden="true">+</span>
+          </summary>
+          <div class="trial-faq__body">
+            <p>
+              No experience needed, and we provide all computers, robots, and
+              materials! Just show up ready to build and learn.
+            </p>
+          </div>
+        </details>
+
+        <details class="trial-faq">
+          <summary>
+            Can parents see the labs when we arrive?
+            <span class="trial-faq__chev" aria-hidden="true">+</span>
+          </summary>
+          <div class="trial-faq__body">
+            <p>
+              Yes! Arrive 5 minutes early and we'll happily show you your
+              child's learning lab before class begins.
+            </p>
+          </div>
+        </details>
+
+        <details class="trial-faq">
+          <summary>
+            Can siblings try classes at the same time?
+            <span class="trial-faq__chev" aria-hidden="true">+</span>
+          </summary>
+          <div class="trial-faq__body">
+            <p>
+              Often yes — because we have separate labs for robotics, quiet
+              math, and teens, we do our best to coordinate sibling trial
+              times, and each sibling's ${{ $price }} trial applies toward
+              their tuition too.
+            </p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+
+{{/* ────────────────────────────────────────────────────────────────
+     Form behavior:
+       • pill-card radio visuals
+       • sibling counter (0–5) — updates visible total AND the hidden
+         q16_addingA input so Jotform receives the sibling info
+       • submit flow:
+           1. Validate (HTML5)
+           2. Button → "Reserving spot…" + disabled
+           3. POST FormData to Jotform via `fetch(..., {mode: 'no-cors'})`
+              so CORS never blocks (opaque response — fire-and-forget)
+           4. Redirect to Stripe Payment Link with ?prefilled_email set
+       • return flow: if the URL contains ?success=true (Stripe redirect
+         back), hide the form and show the top-of-card success banner.
+   ──────────────────────────────────────────────────────────────── */}}
+<script>
+(function () {
+  var PRICE = {{ $price }};
+  var MAX_SIBLINGS = 5;
+
+  var form       = document.getElementById('trial-form');
+  var countEl    = document.getElementById('trial-sibling-count');
+  var totalEl    = document.getElementById('trial-total-amount');
+  var hiddenSib  = document.getElementById('trial-sibling-hidden');
+  var successEl  = document.getElementById('trial-success-banner');
+  var stripeNote = document.getElementById('trial-stripe-note');
+  var stripeQty  = document.getElementById('trial-stripe-qty');
+  var stripeTot  = document.getElementById('trial-stripe-total');
+  var submitBtn  = document.getElementById('trial-submit');
+  if (!form) return;
+
+  // ── Return-from-Stripe success state ─────────────────────────
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    if (qs.get('success') === 'true' && successEl) {
+      successEl.hidden = false;
+      form.hidden = true;
+      // Keep the URL clean so a refresh doesn't keep showing the banner
+      // if the parent navigates away and back.
+      if (window.history && window.history.replaceState) {
+        var clean = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, document.title, clean);
+      }
+      successEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  } catch (_) { /* no-op */ }
+
+  // ── Pill-card radio visual state ─────────────────────────────
+  form.querySelectorAll('.trial-pill-card input').forEach(function (input) {
+    input.addEventListener('change', function () {
+      form.querySelectorAll('.trial-pill-card').forEach(function (card) {
+        card.classList.toggle('is-selected', card.querySelector('input').checked);
+      });
+    });
+  });
+
+  // ── Sibling counter → total + hidden Jotform field +
+  //    Stripe-quantity reminder + submit-button text
+  //    (Stripe Payment Links can't take a qty via URL, so we tell the
+  //     parent what to set on the next screen.) ─────────────────────
+  var siblingCount = 0;
+
+  function renderSiblings() {
+    var totalKids = 1 + siblingCount;
+    var total     = PRICE * totalKids;
+
+    countEl.textContent = siblingCount;
+    totalEl.textContent = '$' + total;
+
+    // Hidden q16_addingA payload for the Jotform email notification.
+    hiddenSib.value = siblingCount === 0
+      ? 'No additional siblings'
+      : 'Adding ' + siblingCount + ' sibling' + (siblingCount === 1 ? '' : 's')
+        + ' — total $' + total;
+
+    // Stripe-quantity helper note.
+    if (stripeNote) {
+      stripeNote.hidden = siblingCount === 0;
+      if (stripeQty) stripeQty.textContent = totalKids;
+      if (stripeTot) stripeTot.textContent = total;
+    }
+
+    // Submit-button text reflects what happens next.
+    updateSubmitButton();
+  }
+
+  // Keep the resting button label in one place so both the initial
+  // paint and the post-submit reset path stay in sync.
+  function updateSubmitButton() {
+    if (!submitBtn || submitBtn.dataset.state === 'submitting') return;
+    var totalKids = 1 + siblingCount;
+    var total     = PRICE * totalKids;
+    if (siblingCount === 0) {
+      submitBtn.innerHTML = 'Reserve $' + PRICE + ' Trial <span aria-hidden="true">→</span>';
+    } else {
+      submitBtn.innerHTML = 'Continue to Payment ($' + total + ' for '
+                          + totalKids + ' kids) <span aria-hidden="true">→</span>';
+    }
+  }
+
+  form.querySelectorAll('.trial-counter__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var step = parseInt(btn.dataset.step, 10) || 0;
+      siblingCount = Math.max(0, Math.min(MAX_SIBLINGS, siblingCount + step));
+      renderSiblings();
+    });
+  });
+  renderSiblings();
+
+  // ── Submit: validate → Jotform POST → Stripe redirect ───────
+  function buildStripeURL(email) {
+    var base = form.dataset.stripeUrl || '';
+    if (!base) return '';
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    return base + sep + 'prefilled_email=' + encodeURIComponent(email || '');
+  }
+
+  function goToStripe(email) {
+    var url = buildStripeURL(email);
+    if (url) {
+      window.location.href = url;
+    } else if (submitBtn) {
+      // Payment link not configured — fall back to the on-page banner.
+      submitBtn.disabled = false;
+      submitBtn.dataset.state = '';
+      updateSubmitButton();
+      if (successEl) {
+        successEl.hidden = false;
+        form.hidden = true;
+      }
+    }
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    // Button → in-flight state (the `data-state` flag keeps
+    // updateSubmitButton() from stomping on the "Reserving spot…" text
+    // if the sibling counter somehow fires after submit.)
+    if (submitBtn) {
+      submitBtn.dataset.state = 'submitting';
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Reserving spot… <span aria-hidden="true">⏳</span>';
+    }
+
+    var email = (form.querySelector('[name="q3_q3_email1"]') || {}).value || '';
+    var payload = new FormData(form);
+
+    // Fire-and-forget POST to Jotform. `no-cors` means we get an opaque
+    // response we can't inspect — that's fine, Jotform's server-side
+    // email notification fires regardless of what we read back.
+    fetch(form.action, {
+      method: 'POST',
+      body: payload,
+      mode: 'no-cors',
+      credentials: 'omit',
+      keepalive: true   // let the request survive the navigation below
+    })
+    .catch(function () { /* swallow — we still want to redirect */ })
+    .finally(function () {
+      goToStripe(email);
+    });
+
+    // Safety net: if the fetch hangs for >2.5 s, redirect anyway.
+    // `keepalive: true` lets the in-flight POST survive the navigation.
+    setTimeout(function () { goToStripe(email); }, 2500);
+  });
+})();
+</script>
+
+{{ end }}

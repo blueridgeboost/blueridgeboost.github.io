@@ -25,28 +25,17 @@
       <p class="trial-cta__terms">
         {{ $trial.credit_percent }}% credited toward your Month 1 tuition when you enroll within <strong>{{ $trial.credit_window_hours }} hours</strong>. Limit one trial per student.
       </p>
-      <a class="trial-cta__btn" href="mailto:office@blueridgeboost.com?subject=Book%20a%20%24{{ $trial.price }}%20Intro%20Trial%20Class">Book a Trial Class</a>
+      <a class="trial-cta__btn" href="{{ "/trial/" | relLangURL }}">Book a Trial Class</a>
     </aside>
 
     <div class="zero-surprise">
       <h3 class="zero-surprise__headline">Our Zero-Surprise Guarantee</h3>
       <ul class="zero-surprise__list">
-        <li>
-          <strong>$0 registration or assessment fees.</strong>
-          You never pay to be considered, placed, or re-evaluated.
-        </li>
-        <li>
-          <strong>All $500+ robotics kits &amp; high-powered PC hardware included</strong> during every session — no rental fees, no "bring your own" asterisk.
-        </li>
-        <li>
-          <strong>Month-to-month flexibility.</strong> Billed on the <strong>1st of the month</strong>, September–May. Cancel anytime.
-        </li>
-        <li>
-          <strong>Automatic $0/month Summer Billing Pause</strong> (June 1 – August 31) — you keep your Loyalty Tier all summer while our facility pivots to Summer Camps.
-        </li>
-        <li>
-          <strong>Automatic Path A Loyalty Rewards</strong> ({{ $loy1.percent }}%–{{ $loy3.percent }}% off camps, Gaming Fridays &amp; Birthday Parties) starting at <strong>Month {{ $loy1.path_a_min }}</strong>.
-        </li>
+        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>$0 registration or assessment fees.</strong> You never pay to be considered, placed, or re-evaluated.</div></li>
+        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>All $500+ robotics kits &amp; high-powered PC hardware included</strong> during every session — no rental fees, no "bring your own" asterisk.</div></li>
+        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Month-to-month flexibility.</strong> Billed on the <strong>1st of the month</strong>, September–May. Cancel anytime.</div></li>
+        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Automatic $0/month Summer Billing Pause</strong> (June 1 – August 31) — you keep your Loyalty Tier all summer while our facility pivots to Summer Camps.</div></li>
+        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Automatic Path A Loyalty Rewards</strong> ({{ $loy1.percent }}%–{{ $loy3.percent }}% off camps, Gaming Fridays &amp; Birthday Parties) starting at <strong>Month {{ $loy1.path_a_min }}</strong>.</div></li>
       </ul>
     </div>
 
@@ -54,6 +43,15 @@
 </section>
 
 <style>
+/* ===========================================================================
+   Trial + Zero-Surprise component
+   Every rule is scoped under `.trial-zero-surprise` so it wins specificity
+   over the theme's `.content` typography rules (`.content h2`, `.content ul`,
+   `.content ul:not(.unstyled) li`, etc.) on every page that embeds this
+   component — whether via the shortcode wrapper from a markdown page or by
+   calling the partial directly from an .html layout.
+   =========================================================================== */
+
 .trial-zero-surprise {
   --tzs-navy: #0b2545;
   --tzs-blue: #0866E8;
@@ -66,6 +64,17 @@
   margin: 1.5rem 0;
 }
 
+/* Kill every theme-added decorative pseudo (underline bars, ::marker, etc.)
+   anywhere inside the component. Belt-and-suspenders against future theme
+   additions that target generic h2/h3/li selectors. */
+.trial-zero-surprise h2::before,
+.trial-zero-surprise h2::after,
+.trial-zero-surprise h3::before,
+.trial-zero-surprise h3::after {
+  content: none !important;
+  display: none !important;
+}
+
 .trial-zero-surprise__grid {
   display: grid;
   grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
@@ -73,7 +82,9 @@
   align-items: stretch;
 }
 
-.trial-cta {
+/* ---------- Left column: Trial CTA (dark navy card) ---------- */
+
+.trial-zero-surprise .trial-cta {
   display: flex;
   flex-direction: column;
   padding: 1.5rem 1.4rem;
@@ -83,8 +94,9 @@
   box-shadow: 0 6px 18px rgba(11, 31, 63, 0.18);
 }
 
-.trial-cta__eyebrow {
+.trial-zero-surprise .trial-cta__eyebrow {
   margin: 0 0 0.4rem;
+  max-width: none;
   color: var(--tzs-accent);
   font-size: 0.78rem;
   font-weight: 700;
@@ -92,37 +104,40 @@
   text-transform: uppercase;
 }
 
-.trial-cta__headline {
-  margin: 0 0 0.75rem;
-  color: #fff;
-  font-size: 1.75rem;
+/* Explicit `!important` + scoped selector beats `.content h2 { color }` (0,1,1).
+   This selector is (0,2,0) + !important — it cannot lose. */
+.trial-zero-surprise .trial-cta__headline {
+  margin: 0 0 0.75rem !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  font-size: 1.75rem !important;
   font-weight: 800;
   line-height: 1.15;
 }
 
-.trial-cta__subjects {
+.trial-zero-surprise .trial-cta__subjects,
+.trial-zero-surprise .trial-cta__terms {
+  max-width: none;
+  line-height: 1.5;
+}
+
+.trial-zero-surprise .trial-cta__subjects {
   margin: 0 0 0.75rem;
   color: #e3eaf3;
   font-size: 0.95rem;
-  line-height: 1.5;
 }
 
-.trial-cta__subjects strong {
-  color: #fff;
-}
+.trial-zero-surprise .trial-cta__subjects strong { color: #fff; }
 
-.trial-cta__terms {
+.trial-zero-surprise .trial-cta__terms {
   margin: 0 0 1.1rem;
   color: #c9d4e2;
   font-size: 0.85rem;
-  line-height: 1.5;
 }
 
-.trial-cta__terms strong {
-  color: #fff;
-}
+.trial-zero-surprise .trial-cta__terms strong { color: #fff; }
 
-.trial-cta__btn {
+.trial-zero-surprise .trial-cta__btn {
   display: inline-flex;
   justify-content: center;
   margin-top: auto;
@@ -137,13 +152,15 @@
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.trial-cta__btn:hover {
+.trial-zero-surprise .trial-cta__btn:hover {
   background: #ffdc3a;
   transform: translateY(-1px);
   color: var(--tzs-navy) !important;
 }
 
-.zero-surprise {
+/* ---------- Right column: Zero-Surprise Guarantee ---------- */
+
+.trial-zero-surprise .zero-surprise {
   padding: 1.5rem 1.4rem;
   background: #fff;
   border: 1px solid var(--tzs-border);
@@ -151,58 +168,84 @@
   box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06);
 }
 
-.zero-surprise__headline {
-  margin: 0 0 1rem;
-  color: var(--tzs-navy);
-  font-size: 1.25rem;
+.trial-zero-surprise .zero-surprise__headline {
+  margin: 0 0 1rem !important;
+  padding: 0 !important;
+  color: var(--tzs-navy) !important;
+  font-size: 1.25rem !important;
   font-weight: 800;
   line-height: 1.2;
 }
 
-.zero-surprise__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* UL reset — (0,2,1) beats theme's `.content ul` (0,1,1) without !important.
+   Keeping !important as a guardrail against future theme CSS increases. */
+.trial-zero-surprise .zero-surprise__list {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
 }
 
-.zero-surprise__list li {
-  position: relative;
-  padding: 0.55rem 0 0.55rem 1.6rem;
+/* Grid layout on each <li> — 22px icon column + 1fr text column.
+   Immune to the theme's `.content ul:not(.unstyled) li { padding-left: 0.25rem }`
+   because the checkmark is now a real child element, not an absolute-positioned
+   pseudo that lives at `left: 0` of a padding-less parent. */
+.trial-zero-surprise .zero-surprise__list li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 12px;
+  align-items: start;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0.65rem 0 !important;
   border-bottom: 1px solid var(--tzs-border);
   color: var(--tzs-text);
   font-size: 0.9rem;
   line-height: 1.5;
 }
 
-.zero-surprise__list li::before {
-  content: "✓";
-  position: absolute;
-  top: 0.6rem;
-  left: 0;
-  width: 1.1rem;
-  height: 1.1rem;
+/* Explicitly suppress both pseudo markers so no theme adds a bullet on top. */
+.trial-zero-surprise .zero-surprise__list li::before,
+.trial-zero-surprise .zero-surprise__list li::after {
+  content: none !important;
+  display: none !important;
+}
+.trial-zero-surprise .zero-surprise__list li::marker {
+  content: "" !important;
+  color: transparent !important;
+}
+
+.trial-zero-surprise .zero-surprise__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
   background: var(--tzs-blue);
   border-radius: 50%;
-  color: #fff;
-  font-size: 0.72rem;
+  color: #ffffff;
+  font-size: 0.78rem;
   font-weight: 800;
-  line-height: 1.1rem;
-  text-align: center;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
-.zero-surprise__list li:last-child {
-  border-bottom: none;
+.trial-zero-surprise .zero-surprise__text {
+  min-width: 0;
 }
 
-.zero-surprise__list strong {
+.trial-zero-surprise .zero-surprise__list li:last-child { border-bottom: none; }
+
+.trial-zero-surprise .zero-surprise__list strong {
   color: var(--tzs-navy);
   font-weight: 700;
 }
 
+/* ---------- Responsive: stack columns below 760px ---------- */
 @media (max-width: 760px) {
-  .trial-zero-surprise__grid {
-    grid-template-columns: 1fr;
-  }
-  .trial-cta__headline { font-size: 1.5rem; }
+  .trial-zero-surprise__grid { grid-template-columns: 1fr; }
+  .trial-zero-surprise .trial-cta,
+  .trial-zero-surprise .zero-surprise { padding: 1.25rem 1.1rem; }
+  .trial-zero-surprise .trial-cta__headline { font-size: 1.5rem !important; }
 }
 </style>

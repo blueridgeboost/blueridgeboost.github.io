@@ -452,8 +452,8 @@ address = "2171 Ivy Rd, Charlottesville, VA 22903"
   room        = "Rooms 5 & 6"
   name        = "Core Maker & Social Arena"
   tagline     = "The main hands-on build floor."
-  uses        = ["Coding & robotics for ages 5-11", "Main check-in", "Holiday Day Camps", "Gaming Fridays", "Weekend Birthday Parties"]
-  age_range   = "Ages 5-11"
+  uses        = ["Coding & robotics for ages 6-11", "Main check-in", "Holiday Day Camps", "Gaming Fridays", "Weekend Birthday Parties"]
+  age_range   = "Ages 6-11"
   icon        = "🛠️"
 
   [campus.varsity_teen]

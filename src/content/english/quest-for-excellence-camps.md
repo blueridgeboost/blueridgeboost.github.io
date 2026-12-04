@@ -1,32 +1,27 @@
 ---
 title: "Quest for Excellence Camps | Blue Ridge Boost"
 page_title: "Quest for Excellence Camps"
-description: "Explore the Quest for Excellence Camps at Blue Ridge Boost in Charlottesville, VA. Two-week programs focused on robotics and coding, offering industry-recognized SMART Robotics Certifications endorsed by the ARM Institute and Virginia Department of Education."
+description: "Two-week intensive robotics and coding camp in Charlottesville, VA. Advanced hands-on projects, pro-grade hardware, and optional prep for AP Computer Science exams and WRO robotics team entries."
 draft: false
 layout: camp-page
 section: "qfc-camps"
 
 keywords:
   - Quest for Excellence Camps
-  - robotics certification camps
+  - advanced robotics camp Charlottesville
+  - advanced coding camp Charlottesville
+  - two-week robotics camp
   - summer robotics camps
+  - summer coding camps
   - Blue Ridge Boost camps
-  - Carnegie Mellon Robotics Academy certified instructors
-  - SMART Robotics Technician certification
   - STEM camps Charlottesville
-  - advanced robotics programs
-  - robotics education camps
-  - Virginia Department of Education robotics certification
   - robotics and coding camps
-  - robotics certification for kids
-  - robotics careers for students
-  - Charlottesville robotics camps
-  - advanced manufacturing training
+  - WRO robotics prep Charlottesville
+  - AP Computer Science prep summer
+  - GitHub portfolio summer camp
   - hands-on robotics learning
-  - robotics micro-certifications
-  - robotics camps with industry credentials
+  - Charlottesville robotics camps
   - STEM summer camps Virginia
-  - coding and engineering camps
 robots: "index, follow"
 ---
 
@@ -41,19 +36,19 @@ robots: "index, follow"
     <span>2171 Ivy Road</span>
   </div>
   <div class="camp-fact">
-    <strong>Certification</strong>
-    <span>Industry-recognized</span>
+    <strong>Small Groups</strong>
+    <span>Max 4 students per track</span>
   </div>
   <div class="camp-fact">
-    <strong>Exam Included</strong>
-    <span>In camp cost</span>
+    <strong>All Gear Provided</strong>
+    <span>Pro PCs &amp; $500+ kits</span>
   </div>
 </div>
 
 <!-- Promo Banner -->
 <div class="camp-promo-banner">
-  <span class="camp-promo-badge">Certification</span>
-  <p>Earn a <strong>SMART Robotics Technician</strong> credential from Carnegie Mellon Robotics Academy</p>
+  <span class="camp-promo-badge">Advanced Projects</span>
+  <p>Build real software, AI projects, and robots — artifacts that go straight on a <strong>GitHub portfolio</strong> or college application.</p>
 </div>
 
 <!-- Info Cards -->
@@ -111,21 +106,21 @@ robots: "index, follow"
 
   <div class="camp-info-card">
     <div class="camp-info-header">
-      <span class="camp-info-icon">🏆</span>
-      <h2>Certification</h2>
+      <span class="camp-info-icon">🚀</span>
+      <h2>Projects &amp; Prep</h2>
     </div>
     <ul class="camp-details-list">
       <li>
-        <span class="detail-label">Required courses</span>
-        <span class="detail-value">5 micro-certs</span>
+        <span class="detail-label">Portfolio</span>
+        <span class="detail-value">GitHub + resume artifacts</span>
       </li>
       <li>
-        <span class="detail-label">Passing score</span>
-        <span class="detail-value">70% on each exam</span>
+        <span class="detail-label">Optional WRO prep</span>
+        <span class="detail-value">Robotics team entries</span>
       </li>
       <li>
-        <span class="detail-label">Finish early?</span>
-        <span class="detail-value">Start another course</span>
+        <span class="detail-label">Optional AP CS prep</span>
+        <span class="detail-value">AP CS A &amp; CSP alongside</span>
       </li>
     </ul>
   </div>
@@ -135,18 +130,18 @@ robots: "index, follow"
 <!-- Additional Info Card -->
 <div class="camp-info-card" style="margin-bottom: 2rem;">
   <div class="camp-info-header">
-    <span class="camp-info-icon">🎓</span>
+    <span class="camp-info-icon">🧰</span>
     <h2>About the Program</h2>
   </div>
   <div style="padding: 1.25rem;">
     <p style="margin: 0 0 1rem; color: var(--camp-text); font-size: 0.95rem; line-height: 1.6;">
-      All instructors are fully certified through the <strong>Carnegie Mellon Robotics Academy</strong>, ensuring top-tier robotics education. The certification exam is included in the camp cost.
+      Quest for Excellence is Blue Ridge Boost's <strong>two-week intensive</strong> for students ready to go deeper than a typical one-week camp. Each track pairs a small cohort (max 4) with an experienced coach and the same pro-grade hardware we use in our Robotics &amp; Maker Lab.
     </p>
     <p style="margin: 0 0 1rem; color: var(--camp-text); font-size: 0.95rem; line-height: 1.6;">
-      The SMART Robotics Technician courses are endorsed by the <strong>ARM Institute</strong> and approved by the <strong>Virginia Department of Education</strong>, making them valuable for students pursuing careers in robotics and advanced manufacturing.
+      The two weeks focus on <strong>shipping real work</strong>: software projects you can push to GitHub, AI experiments and game-dev builds for a technical portfolio, and robotics prototypes that double as early practice for <strong>WRO</strong> team entries in the fall.
     </p>
     <p style="margin: 0; color: var(--camp-text); font-size: 0.95rem; line-height: 1.6;">
-      Participants receive an industry-recognized certification plus a completion diploma from Blue Ridge Boost.
+      Students targeting <strong>AP Computer Science A</strong> or <strong>AP CSP</strong> can use the camp to front-load content and build exam-ready fluency alongside their project. Every camper leaves with a <strong>Blue Ridge Boost completion diploma</strong>.
     </p>
   </div>
 </div>
@@ -168,8 +163,8 @@ robots: "index, follow"
 <!-- Help Banner -->
 <div class="camp-help-banner">
   <div class="camp-help-content">
-    <strong>Questions about the certification program?</strong>
-    <p>We're happy to explain the requirements and career benefits.</p>
+    <strong>Questions about Quest for Excellence?</strong>
+    <p>We're happy to walk through the tracks, projects, and optional WRO/AP CS add-ons.</p>
   </div>
   <a href="mailto:camps@blueridgeboost.com" class="camp-help-btn">Contact Us</a>
 </div>

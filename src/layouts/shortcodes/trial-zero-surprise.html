@@ -1,0 +1,9 @@
+{{- /*
+  Shortcode wrapper for the trial-zero-surprise partial.
+  Goldmark doesn't execute `{{ partial ... }}` inside .md files — only
+  shortcodes work there — so this shortcode exists to let content pages
+  include the Trial + Zero-Surprise block with `{{< trial-zero-surprise >}}`.
+  We pass .Page so the partial has full Page context (matches how the
+  partial is called from .html layout files with `.`).
+*/ -}}
+{{ partial "trial-zero-surprise.html" .Page }}

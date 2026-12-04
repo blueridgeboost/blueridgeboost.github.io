@@ -103,7 +103,7 @@ robots: "index, follow"
   <div class="camp-tracks__grid">
     <article class="camp-track camp-track--core">
       <h3 class="camp-track__name">Core Camps</h3>
-      <p class="camp-track__meta"><strong>Ages 5–12</strong> · Rooms 5 &amp; 6</p>
+      <p class="camp-track__meta"><strong>Ages 6–12</strong> · Rooms 5 &amp; 6</p>
       <p class="camp-track__desc">Hands-on robotics, coding, game design, and engineering. Mixed-interest groups led by energetic instructors.</p>
     </article>
     <article class="camp-track camp-track--quiet">
@@ -217,7 +217,7 @@ xProductBrowser("views=grid(20,5) list(60) table(60)","categoryView=grid","id=my
 
 <!-- Related programs for older students -->
 <div class="camp-notice">
-<p><strong>Older students:</strong> Also available — <a href="/advanced-stem-camps/">Advanced STEM Camps (Ages 13+)</a> and <a href="/bootcamps/">Certification Bootcamps (Ages 13+)</a></p>
+<p><strong>Older students:</strong> Also available — <a href="/advanced-stem-camps/">Advanced STEM Camps (Ages 13+)</a>.</p>
 </div>
 
 <!-- Help Banner -->

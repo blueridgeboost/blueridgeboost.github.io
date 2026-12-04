@@ -1,112 +1,134 @@
 
 {{/*
-  Combined header: New design (topbar + frosted glass nav) with old functionality
-  (active states, dropdowns, language selector, theme switcher, Ecwid cart)
+  Site header — single clean 3-part flex row.
+  Styling lives in src/assets/scss/_header.scss (authoritative).
+  Do not add header layout rules to custom.scss.
 */}}
 
-{{/* ── Sticky header ── */}}
 <header class="site-header">
-  <div class="wrap">
-    <div class="nav">
+  <div class="header-inner">
 
-       {{/* ── Brand / Logo ── */}}
-     {{ $logo := resources.Get "images/brand/logo_notext.webp" }}
-      <a class="brand" href="{{ "/" | relLangURL }}" aria-label="{{ site.Params.brand_name | default site.Title }} Home">
-          <div class="logo"><img src="{{ $logo.RelPermalink }}" alt="{{ site.Params.brand_name | default site.Title }}" width="512" height="512" fetchpriority="high" decoding="async"></div>
-          <div>
-            <strong>Blue Ridge Boost</strong>
-            <span>Hands-on STEM learning</span>
-          </div>
-      </a>
+    {{/* ── Child 1: brand/logo ── */}}
+    {{ $logo := resources.Get "images/brand/logo_notext.webp" }}
+    <a class="brand" href="{{ "/" | relLangURL }}" aria-label="{{ site.Params.brand_name | default site.Title }} Home">
+      <div class="logo">
+        <img src="{{ $logo.RelPermalink }}" alt="{{ site.Params.brand_name | default site.Title }}" width="512" height="512" fetchpriority="high" decoding="async">
+      </div>
+      <div class="brand-text">
+        <strong>Blue Ridge Boost</strong>
+        <span>Hands-on STEM learning</span>
+      </div>
+    </a>
 
-      {{/* ── Desktop navigation ── */}}
-      <nav aria-label="Primary">
-        <ul class="nav-list">
-          {{ $currentPage := . }}
-          {{ range site.Menus.main }}
-            {{ $menuURL := .URL | absLangURL }}
-            {{ $pageURL := $currentPage.Permalink | absLangURL }}
-            {{ $active := eq $menuURL $pageURL }}
+    {{/* ── Child 2: desktop navigation ── */}}
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        {{ $currentPage := . }}
+        {{ range site.Menus.main }}
+          {{/* Only treat a top-level link as "active" when it has a non-empty
+               URL that matches the current page. An empty URL on a dropdown
+               parent would otherwise absLangURL to the site root and misfire
+               on the home page. */}}
+          {{ $pageURL := $currentPage.Permalink | absLangURL }}
+          {{ $active := and .URL (eq (.URL | absLangURL) $pageURL) }}
 
-            {{ if .HasChildren }}
-            {{/* ── Dropdown menu item ── */}}
-            <li class="nav-dropdown{{ range .Children }}{{ $childURL := .URL | absLangURL }}{{ if eq $childURL $pageURL }} active{{ end }}{{ end }}">
-              <a class="nav-link has-dropdown{{ if $active }} active{{ end }}" href="{{ if .URL }}{{ .URL | relLangURL }}{{ else }}#{{ end }}" {{ if not .URL }}role="button"{{ end }}>
-                {{ .Name }}
-                <svg class="dropdown-arrow" viewBox="0 0 12 12" fill="none"><path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-              <ul class="nav-sub">
-                {{ range .Children }}
-                {{ $childURL := .URL | absLangURL }}
-                {{ $childActive := eq $childURL $pageURL }}
-                <li>
-                  <a href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else if findRE `^#` .URL }}{{ if not $currentPage.IsHome }}{{ site.BaseURL | relLangURL }}{{ end }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}"
-                     {{ if findRE `^http` .URL }}target="_blank" rel="noopener"{{ end }}
-                     class="{{ if $childActive }}active{{ end }}">
-                    {{ .Pre }}{{ .Name }}{{ .Post }}
-                  </a>
-                </li>
-                {{ end }}
-              </ul>
-            </li>
-
-            {{ else }}
-            {{/* ── Simple menu item ── */}}
-            <li>
-              <a class="nav-link{{ if $active }} active{{ end }}"
-                 href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else if findRE `^#` .URL }}{{ if not $currentPage.IsHome }}{{ site.BaseURL | relLangURL }}{{ end }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}"
-                 {{ if findRE `^http` .URL }}target="_blank" rel="noopener"{{ end }}>
-                {{ .Name }}
-              </a>
-            </li>
-            {{ end }}
+          {{ if .HasChildren }}
+          <li class="nav-dropdown{{ range .Children }}{{ if and .URL (eq (.URL | absLangURL) $pageURL) }} active{{ end }}{{ end }}">
+            <a class="nav-link has-dropdown{{ if $active }} active{{ end }}" href="{{ if .URL }}{{ .URL | relLangURL }}{{ else }}#{{ end }}" {{ if not .URL }}role="button"{{ end }}>
+              {{ .Name }}
+              <svg class="dropdown-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <ul class="nav-sub">
+              {{ range .Children }}
+              {{ $childActive := and .URL (eq (.URL | absLangURL) $pageURL) }}
+              <li>
+                <a href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else if findRE `^#` .URL }}{{ if not $currentPage.IsHome }}{{ site.BaseURL | relLangURL }}{{ end }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}"
+                   {{ if findRE `^http` .URL }}target="_blank" rel="noopener"{{ end }}
+                   class="{{ if $childActive }}active{{ end }}">
+                  {{ .Pre }}{{ .Name }}{{ .Post }}
+                </a>
+              </li>
+              {{ end }}
+            </ul>
+          </li>
+          {{ else }}
+          <li>
+            <a class="nav-link{{ if $active }} active{{ end }}"
+               href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else if findRE `^#` .URL }}{{ if not $currentPage.IsHome }}{{ site.BaseURL | relLangURL }}{{ end }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}"
+               {{ if findRE `^http` .URL }}target="_blank" rel="noopener"{{ end }}>
+              {{ .Name }}
+            </a>
+          </li>
           {{ end }}
+        {{ end }}
+      </ul>
+    </nav>
 
-        </ul>
-      </nav>
-
-      {{/* ── Right side actions ── */}}
-      <div class="actions">
-        <a class="header-signin" href="{{ "/account/#!/~/signin" | relLangURL }}" aria-label="Sign in to your member account">
-          <i class="fas fa-user-circle" aria-hidden="true"></i>
-          <span>Member Sign In</span>
-        </a>
-        <div class="ec-cart-widget" data-icon="CART" data-fixed="FALSE"></div>
-        {{/* Mobile menu button */}}
-        <button class="btn-new ghost small menuBtn" id="menuBtn" type="button"
+    {{/* ── Child 3: right-side actions ── */}}
+    <div class="header-actions">
+      <a class="cta-trial" href="{{ "/trial/" | relLangURL }}" aria-label="Book a $25 trial class">
+        <i class="fas fa-rocket" aria-hidden="true"></i>
+        Book a $25 Trial
+      </a>
+      <a class="header-signin" href="{{ "/account/#!/~/signin" | relLangURL }}" aria-label="Sign in to your member account">
+        <i class="fas fa-user-circle" aria-hidden="true"></i>
+        <span>Sign In</span>
+      </a>
+      <div class="ec-cart-widget" data-icon="CART" data-fixed="FALSE"></div>
+      <button class="menuBtn" id="menuBtn" type="button"
               aria-expanded="false"
               aria-controls="mobileMenu"
               aria-label="Open navigation menu">
-          <i class="fas fa-bars" aria-hidden="true"></i>
-          <i class="fas fa-xmark" aria-hidden="true" style="display:none"></i>
-        </button>
-      </div>
+        <i class="fas fa-bars" aria-hidden="true"></i>
+        <i class="fas fa-xmark" aria-hidden="true" style="display:none"></i>
+      </button>
     </div>
+  </div>
 
-    {{/* ── Mobile menu drawer ── */}}
-    <div class="drawer" id="mobileMenu" aria-label="Mobile menu">
-      {{ $currentPage := . }}
-      {{ range site.Menus.main }}
-        {{ if .HasChildren }}
-          {{ if .URL }}
-          <a href="{{ .URL | relLangURL }}"><strong>{{ .Name }}</strong></a>
-          {{ else }}
-          <div class="drawer-heading">{{ .Name }}</div>
-          {{ end }}
-          {{ range .Children }}
-          <a href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}" class="drawer-sub"
-             {{ if findRE `^http` .URL }}target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
-          {{ end }}
-        {{ else }}
+  {{/* ── Mobile drawer (< 1240px) ──
+       Trial CTA + Sign In pinned at the top; dropdowns collapse as
+       <details> accordions so the whole menu fits on one phone screen. */}}
+  <div class="drawer" id="mobileMenu" aria-label="Mobile menu">
+    <a href="{{ "/trial/" | relLangURL }}" class="drawer-cta">
+      <i class="fas fa-rocket" aria-hidden="true"></i>
+      Book a $25 Trial Class
+    </a>
+
+    <a href="{{ "/account/#!/~/signin" | relLangURL }}" class="drawer-signin">
+      <i class="fas fa-user-circle" aria-hidden="true"></i>
+      Sign In
+    </a>
+
+    {{ $currentPage := . }}
+    {{ $pageURL := $currentPage.Permalink | absLangURL }}
+    {{ range site.Menus.main }}
+      {{ if .HasChildren }}
+        {{ $groupActive := false }}
+        {{ range .Children }}{{ if eq (.URL | absLangURL) $pageURL }}{{ $groupActive = true }}{{ end }}{{ end }}
+        <details class="drawer-group"{{ if $groupActive }} open{{ end }}>
+          <summary>
+            {{ .Name }}
+            <svg class="drawer-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="drawer-sublist">
+            {{ if .URL }}
+            <a href="{{ .URL | relLangURL }}">{{ .Name }} overview</a>
+            {{ end }}
+            {{ range .Children }}
+            <a href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}"
+               {{ if findRE `^http` .URL }}target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+            {{ end }}
+          </div>
+        </details>
+      {{ else }}
         <a href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}"
            {{ if findRE `^http` .URL }}target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
-        {{ end }}
       {{ end }}
-    </div>
+    {{ end }}
   </div>
 </header>
 
-{{/* ── Mobile menu toggle script ── */}}
+{{/* ── Mobile menu toggle ── */}}
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('menuBtn');
@@ -115,7 +137,6 @@
       btn.addEventListener('click', () => {
         const isOpen = menu.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(isOpen));
-        // Toggle icon between bars and X
         const barsIcon = btn.querySelector('.fa-bars');
         const xIcon = btn.querySelector('.fa-xmark');
         if (barsIcon) barsIcon.style.display = isOpen ? 'none' : '';
@@ -127,7 +148,6 @@
 
 <script>
 // Load Ecwid after first paint so it doesn't block the LCP.
-// Falls back to DOMContentLoaded if 'load' has already fired.
 (function () {
   function loadEcwid() {
     var s = document.createElement("script");

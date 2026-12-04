@@ -291,7 +291,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(0.5rem, 1vw, 1rem) 0 clamp(2rem, 3vw, 3rem);
+  // Trimmed bottom padding so the hero doesn't leave dead space between
+  // the text/image and the next section.
+  padding: clamp(0.5rem, 1vw, 1rem) 0 clamp(0.5rem, 1vw, 1rem);
 
   background:
     radial-gradient(
@@ -401,8 +403,9 @@
 
 .home-hero__visual {
   position: relative;
-  min-height: 520px;
-  padding-top: 3rem;
+  // Lowered from 520px — removes ~60px of empty column below the image.
+  min-height: 460px;
+  padding-top: 1.5rem;
 }
 
 .home-hero__picture {
@@ -1535,5 +1538,101 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* ==========================================================================
+   What's New — compact 2-column highlight strip
+   Sits between the hero and the program finder. Stays short so the
+   "Find the right program for your child" header remains near the top.
+   ========================================================================== */
+
+.whats-new {
+  max-width: 1200px;
+  margin: 28px auto 12px;
+  padding: 0 24px;
+}
+
+.whats-new__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 820px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.whats-new__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  background: #ffffff;
+  border: 1px solid #dde7f5;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(11, 31, 63, 0.05);
+  transition: box-shadow 160ms ease, border-color 160ms ease, transform 160ms ease;
+
+  &:hover {
+    border-color: #c6d6ee;
+    box-shadow: 0 8px 20px rgba(11, 31, 63, 0.09);
+    transform: translateY(-1px);
+  }
+}
+
+.whats-new__badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &--spaces {
+    color: #b84a0d;
+    background: #ffe7d4;
+  }
+
+  &--rewards {
+    color: #0b2f6b;
+    background: #dceaff;
+  }
+}
+
+.whats-new__title {
+  margin: 0;
+  color: #0b2545;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.whats-new__body {
+  margin: 0;
+  color: #40516f;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.whats-new__link {
+  margin-top: 4px;
+  color: #1554d1;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+
+  span { margin-left: 2px; transition: transform 160ms ease; display: inline-block; }
+
+  &:hover,
+  &:focus-visible {
+    color: #0b2f6b;
+    text-decoration: underline;
+    outline: none;
+
+    span { transform: translateX(3px); }
   }
 }

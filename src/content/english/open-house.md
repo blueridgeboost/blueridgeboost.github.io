@@ -2,7 +2,7 @@
 title: "Open House | Blue Ridge Boost"
 page_title: "Open House"
 # meta description
-description: "Discover hands-on learning at Blue Ridge Boost's Open House! Join us on the first Sunday of every month from 3:30 PM to 5:30 PM in Charlottesville, VA. Explore programs in coding, robotics, math, and science for all ages. Meet our instructors and learn about certifications, gaming clubs, and more!"
+description: "Discover hands-on learning at Blue Ridge Boost's Open House! Join us on the first Sunday of every month from 3:30 PM to 5:30 PM in Charlottesville, VA. Explore programs in coding, robotics, math, and science for all ages. Meet our instructors and learn about our classes, camps, gaming clubs, and more!"
 draft: false
 # content section
 section: "open-house"
@@ -15,7 +15,6 @@ keywords:
   - STEM education for teens and adults
   - gaming clubs Minecraft Roblox Fortnite Charlottesville
   - Blue Ridge Boost monthly events
-  - Charlottesville STEM certifications
   - coding and robotics classes Charlottesville
   - STEM learning for grades 1-12
   - enrichment programs Charlottesville
@@ -40,7 +39,7 @@ At our Open House, you’ll have the opportunity to:
 <ul>
 <li>Learn about our classes and camps for grades 1-12</li>
 <li>Explore our gaming clubs like Minecraft, Roblox, and Fortnite</li>
-<li>Get details on our certifications in coding and robotics for teens and adults</li>
+<li>Get details on our coding and robotics programs for teens and adults</li>
 <li>Meet our expert instructors and see how we inspire and empower students through robotics competitions and innovative enrichment programs!
 
 </li>

@@ -1,34 +1,48 @@
-{{/* Top bar: slim contact row + optional centered promo strip */}}
-<div class="topbar">
-  {{/* <div class="wrap">
-    <div class="topbar-row">
-      <span class="topbar-item">
-        {{ site.Params.address | default "Charlottesville • 2171 Ivy Rd" }}
-      </span>
-      <span class="topbar-sep" aria-hidden="true">·</span>
-      <a class="topbar-item" href="tel:{{ site.Params.phone_raw | default "+14342600636" }}">
-        {{ site.Params.phone | default "(434) 260‑0636" }}
-      </a>
-      <span class="topbar-sep" aria-hidden="true">·</span>
-      <a class="topbar-item" href="mailto:{{ site.Params.email | default "info@blueridgeboost.com" }}">
-        {{ site.Params.email | default "info@blueridgeboost.com" }}
-      </a>
-    </div> */}}
-  </div>
+{{/*
+  Slim utility / announcement bar that sits ABOVE the white main header.
+  Dark navy background; announcement on the left, utility links on the right.
+  Below 768px, the right-side links hide (they live in the mobile drawer) and
+  the announcement collapses to a shorter centered line.
 
-  {{ with site.Params.promo_text }}
-  <div class="promo-strip" role="region" aria-label="Current promotion">
-    <div class="wrap promo-strip__inner">
-      <span class="promo-strip__text">{{ . | safeHTML }}</span>
-      {{ with site.Params.promo_expires }}
-      <span class="promo-strip__meta">· {{ . }}</span>
-      {{ end }}
-      {{ with site.Params.promo_url }}
-      <a class="promo-strip__link" href="{{ . }}">
-        {{ site.Params.promo_url_text | default "Details" }}
+  An optional per-release promo strip still renders below when
+  site.Params.promo_text is set (currently empty — no-op).
+*/}}
+<div class="utility-bar" role="region" aria-label="Announcements">
+  <div class="utility-bar__inner">
+    <a class="utility-bar__announce" href="{{ "/loyalty/" | relLangURL }}">
+      <span class="utility-bar__announce-full">
+        ✨ NEW: Specialized Teen &amp; Quiet Math Labs + Family Loyalty Tiers (Save up to 15%) →
+      </span>
+      <span class="utility-bar__announce-short">
+        ✨ New Labs + Save up to 15% with Loyalty →
+      </span>
+    </a>
+    <div class="utility-bar__links">
+      <a class="utility-bar__link" href="{{ "/account/#!/~/signin" | relLangURL }}">
+        <i class="fas fa-user-circle" aria-hidden="true"></i>
+        Loyalty Sign In
       </a>
-      {{ end }}
+      <a class="utility-bar__link" href="{{ "/account/#!/~/cart" | relLangURL }}">
+        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+        Cart
+      </a>
     </div>
   </div>
-  {{ end }}
 </div>
+
+{{/* Optional centered promo strip — hidden when promo_text is empty. */}}
+{{ with site.Params.promo_text }}
+<div class="promo-strip" role="region" aria-label="Current promotion">
+  <div class="wrap promo-strip__inner">
+    <span class="promo-strip__text">{{ . | safeHTML }}</span>
+    {{ with site.Params.promo_expires }}
+    <span class="promo-strip__meta">· {{ . }}</span>
+    {{ end }}
+    {{ with site.Params.promo_url }}
+    <a class="promo-strip__link" href="{{ . }}">
+      {{ site.Params.promo_url_text | default "Details" }}
+    </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

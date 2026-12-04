@@ -1,18 +1,19 @@
 ---
 title: "Robotics & Maker Lab | Blue Ridge Boost"
-description: "A flexible workspace for robotics teams and young makers in Charlottesville with 3D printers, practice robotics tables and fields, and experienced coaches."
+description: "A flexible robotics and maker workspace in Charlottesville with 3D printers, competition fields, drop-off coaching, and a Tuesday High School Homeschool STEM & Math cohort."
 draft: false
 layout: single
 
 keywords:
   - Robotics Lab Charlottesville
-  - Maker Lab
+  - Maker Lab Charlottesville
+  - Homeschool STEM Charlottesville
+  - High school homeschool math and engineering Charlottesville
   - WRO team practice
-  - robotics practice Charlottesville
+  - FIRST Tech Challenge Charlottesville
   - LEGO SPIKE Prime practice
-  - VEX IQ practice
+  - VEX Robotics Charlottesville
   - 3D printing Charlottesville
-  - CMRA classes
   - Blue Ridge Boost robotics
   - robotics membership Charlottesville
   - robotics competition coaching
@@ -26,52 +27,62 @@ robots: "index, follow"
 <h1 class="lab-title">Robotics &amp; Maker Lab</h1>
 <p class="lab-subtitle">Build Robots &middot; Design Parts &middot; Develop Skills</p>
 <div class="lab-top-photos">
-<img src="/images/robotics-lab-team.jpg" alt="Students and coaches working around robotics competition tables in the lab" loading="lazy">
-<img src="/images/robotics-lab-3d-printing.jpg" alt="A 3D printer creating a pink robotics part" loading="lazy">
+<img src="/images/robotics-lab-team.jpg" alt="Students and coaches working around robotics competition tables in the lab" fetchpriority="high" decoding="async">
+<img src="/images/robotics-lab-3d-printing.jpg" alt="A 3D printer creating a custom robotics part" decoding="async">
 </div>
-<p class="lab-lede">A flexible work space with equipment, practice tables, and help from experienced staff.</p>
+<p class="lab-lede">A flexible workspace in Charlottesville equipped with competition fields, 3D printers, GPU workstations, and guidance from experienced coaches.</p>
 </header>
 
 <!-- Pricing cards — School-Year Subscription Engine (Sep–May) -->
-<section class="lab-pricing-cards lab-pricing-cards--three">
+<section class="lab-pricing-cards lab-pricing-cards--three" aria-label="Monthly lab membership plans">
 <article class="lab-pricing-card">
 <p class="lab-pricing-card__eyebrow">Maker Lab</p>
 <p class="lab-pricing-card__price"><strong>{{< price "subscriptions.maker_lab.monthly" >}}</strong> <span>per student / month</span></p>
-<p class="lab-pricing-card__detail">Lab use only · {{< price path="subscriptions.maker_lab.lab_hours" plain="true" suffix=" hrs/mo" >}}</p>
+<p class="lab-pricing-card__detail">Open lab access &middot; {{< price path="subscriptions.maker_lab.lab_hours" plain="true" suffix=" hrs/mo" >}}</p>
+<p class="lab-pricing-card__meta">Self-directed &middot; Adult supervision required</p>
 </article>
+
 <article class="lab-pricing-card lab-pricing-card--highlight">
+<span class="lab-pricing-card__ribbon">Most Popular</span>
 <p class="lab-pricing-card__eyebrow">Core Robotics</p>
 <p class="lab-pricing-card__price"><strong>{{< price "subscriptions.core_robotics.monthly" >}}</strong> <span>per student / month</span></p>
 <p class="lab-pricing-card__detail">{{< price path="subscriptions.core_robotics.instruction_hours" plain="true" suffix=" hrs instruction" >}} + {{< price path="subscriptions.core_robotics.lab_hours" plain="true" suffix=" hrs lab" >}}/mo</p>
+<p class="lab-pricing-card__badge">Drop-off instruction + open lab practice</p>
 </article>
+
 <article class="lab-pricing-card">
 <p class="lab-pricing-card__eyebrow">Plus Robotics</p>
 <p class="lab-pricing-card__price"><strong>{{< price "subscriptions.plus_robotics.monthly" >}}</strong> <span>per student / month</span></p>
 <p class="lab-pricing-card__detail">{{< price path="subscriptions.plus_robotics.instruction_hours" plain="true" suffix=" hrs instruction" >}} + {{< price path="subscriptions.plus_robotics.lab_hours" plain="true" suffix=" hrs lab" >}}/mo</p>
+<p class="lab-pricing-card__badge">Best for competition &amp; serious builders</p>
 </article>
 </section>
 
 <p class="lab-pricing-note">
-<span class="lab-pricing-note__line">
-Pricing is per student. Billed on the 1st, September–May. Automatic $0/month pause June–August.</span>
+<span class="lab-pricing-note__line">Pricing is per student. Month-to-month, billed on the 1st (September–May) with an <strong>automatic $0/month summer pause</strong> (June–August).</span>
 </p>
 
+<!-- Homeschool & Custom Plans Quick-Jump Banner -->
+<aside class="lab-custom-plans" aria-label="Homeschool cohorts and custom team plans">
+<p><strong>Homeschoolers &amp; Competition Teams:</strong> Teens (14+) can join our <a href="#homeschool">Tuesday Engineering, Math &amp; Robotics Cohort &darr;</a> &mdash; or <a href="mailto:info@blueridgeboost.com?subject=Custom%20Plan%20Inquiry%20%E2%80%94%20Homeschool%20or%20Competition%20Team">ask us about custom daytime pods &amp; 12+ hr team plans</a>.</p>
+</aside>
 
 <!-- Primary CTAs -->
 <div class="lab-cta-row lab-cta-row--primary">
-<a class="lab-cta" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Email for Info</a>
+<a class="lab-cta" href="/trial/">Try a $25 Trial Class</a>
+<a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Email for Info</a>
 </div>
 
 <!-- Trial Class + Zero-Surprise Guarantee -->
-{{ partial "trial-zero-surprise.html" . }}
+{{< trial-zero-surprise >}}
 
 <!-- How It Works -->
 <section class="lab-section">
 <h2 class="lab-section-title">How Your Lab Membership Works</h2>
 <ol class="lab-steps">
-<li><strong>Pick your plan.</strong> Maker Lab for self-directed makers, Core Robotics for guided instruction, or Plus Robotics for serious team practice. All plans are month-to-month, billed on the 1st, September–May.</li>
-<li><strong>Use your hours.</strong> Schedule within published lab hours each month. Need more time? Book add-on hours at {{< price path="lab_extras.extra_hour" suffix="/student/hour" >}}.</li>
-<li><strong>Build and explore.</strong> LEGO Education (SPIKE Prime, SPIKE Essential, WeDo), VEX (IQ, GO, 123), Arduino Uno, Shield Bot, Jetson Bot, 3D printers, and more — included during every session.</li>
+<li><strong>Pick your plan.</strong> Choose <em>Maker Lab</em> for parent-supervised open building, <em>Core Robotics</em> for weekly guided instruction, or <em>Plus Robotics</em> for deeper skill-building and competition prep.</li>
+<li><strong>Book your sessions.</strong> Reserve 60- or 90-minute blocks within published lab hours. Need extra time or 1-on-1 team support? Add lab hours at {{< price path="lab_extras.extra_hour" suffix="/student/hour" >}} or book a BRB coach at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}.</li>
+<li><strong>Build with pro-grade gear.</strong> Work hands-on with LEGO Education (SPIKE Prime &amp; Essential), VEX Robotics, Arduino, Shield Bot, Jetson Bot, CAD workstations, and 3D printers—all included during sessions.</li>
 </ol>
 </section>
 
@@ -80,135 +91,152 @@ Pricing is per student. Billed on the 1st, September–May. Automatic $0/month p
 <h2 class="lab-section-title">Included with Every Membership</h2>
 <ul class="lab-list lab-list--two-col">
 <li>Robotics practice tables, fields, and competition mats</li>
-<li>Equipment assistance from BRB staff</li>
-<li>3D printing (after orientation and staff approval)</li>
-<li>GPU computers and robotics tools</li>
-<li>All $500+ robotics kits and PC hardware during sessions</li>
+<li>Equipment orientation and assistance from BRB staff</li>
+<li>3D printing access (after safety orientation &amp; staff approval)</li>
+<li>GPU computers, CAD software, and electronics tools</li>
+<li>Use of $500+ robotics kits and hardware during sessions</li>
 <li>Automatic $0/month June–August summer pause</li>
 </ul>
-</section>
-
-<section class="lab-section">
-<h2 class="lab-section-title">Coaching</h2>
-<p>
-Prefer a BRB coach to your own adult coach? We provide experienced coaches at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}. Coaching takes place within your reserved lab time and does not add lab hours.
+<p class="lab-note lab-note--emphasis" style="margin-top: 0.75rem;">
+<strong>Need a dedicated coach during open lab?</strong> Add an experienced BRB coach to any reserved open-lab session for <strong>{{< price path="lab_extras.coaching_hour" suffix="/hour" >}}</strong> (converts open-lab time into a supervised drop-off session; uses your existing lab hours).
 </p>
 </section>
 
-<!-- Drop-off Programs -->
-<section class="lab-section" id="drop-off">
-<h2 class="lab-section-title">Drop-off Programs</h2>
-
-<p class="lab-section-lede">Instructor-led robotics sessions you can drop your child off for. Browse upcoming sessions below — sign in before checkout to see any member pricing that applies to your subscription.</p>
-
-<div id="lab-extras-list">
-<script
-  data-cfasync="false"
-  type="text/javascript"
-  src="https://app.ecwid.com/script.js?106136041&data_platform=code"
-  charset="utf-8"
-></script>
-<script type="text/javascript">
-  xProductBrowser(
-    "views=grid(20,5) list(60) table(60)",
-    "categoryView=grid",
-    "id=my-store-lab-extras-106136041",
-    "defaultCategoryId=209686698"
-  );
-</script>
+<!-- High School Homeschool Cohort Spotlight -->
+<section class="lab-section lab-homeschool" id="homeschool" aria-labelledby="homeschool-title">
+<article class="lab-homeschool__card">
+<p class="lab-homeschool__eyebrow">High School Homeschool Cohort (Ages 14+) &middot; Capped at 6 Students</p>
+<h2 class="lab-homeschool__title" id="homeschool-title">Tuesday Engineering, Math &amp; Robotics Lab</h2>
+<div class="lab-homeschool__meta">
+<div class="lab-homeschool__meta-item"><span>Schedule</span><strong>Tuesdays &middot; 8:00 AM – 2:00 PM</strong></div>
+<div class="lab-homeschool__meta-item"><span>Tuition</span><strong>$345<small> / student / month</small></strong></div>
+<div class="lab-homeschool__meta-item"><span>School Year</span><strong>Sept–May &middot; $0 summer pause</strong></div>
 </div>
+<p class="lab-homeschool__lede">A full 6-hour weekly drop-off academy (~24 hrs/month) for teen homeschoolers (14+) combining individualized high school math mentorship with college- and career-ready engineering. Ideal for logging high school STEM &amp; Math transcript hours and building a standout technical portfolio. <em>(Students bring a packed lunch and water bottle.)</em></p>
+<h3 class="lab-homeschool__breakdown-title">Weekly 6-Hour Breakdown</h3>
+<ul class="lab-homeschool__breakdown">
+<li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Engineering &amp; Robotics Instruction</strong><span>VEX Robotics &middot; Arduino &amp; Electronics &middot; Python/C++ &middot; 3D CAD &amp; 3D Printing</span></div></li>
+<li><span class="lab-homeschool__hours">2 hrs</span><div><strong>High School &amp; Applied Math</strong><span>Individualized mentorship across Algebra, Geometry, Pre-Calculus, and Physics/Engineering math</span></div></li>
+<li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Guided Maker Lab &amp; Midday Lunch Break</strong><span>Independent prototyping, 3D printing, competition field testing &amp; portfolio builds</span></div></li>
+</ul>
+<div class="lab-cta-row lab-cta-row--left">
+<a class="lab-cta" href="/trial/">Book a $25 Trial Visit</a>
+<a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Tuesday%20Homeschool%20Cohort%20(14%2B)%20%E2%80%94%20Interest">Reserve / Ask About Tuesday</a>
+</div>
+</article>
 </section>
 
 <!-- Competition Options -->
-<section class="lab-section">
-<h2 class="lab-section-title">Competitions</h2>
+<section class="lab-section" id="competitions">
+<h2 class="lab-section-title">Robotics Competitions</h2>
+<p class="lab-section-lede">Teams can use lab memberships to design, program, test on regulation tables, and prepare for regional and international robotics competitions.</p>
+<p class="lab-note" style="margin-bottom: 0.9rem;">Seasons kick off when official game rules are released, though teams can form and train year-round. Lab membership does not include event registration fees, travel, or competition-specific team kits.</p>
 
-<p class="lab-section-lede">Use lab sessions to build, program, test, and prepare for a team robotics competition.</p>
+<div class="lab-competitions-grid">
+  <div class="lab-comp-block">
+    <h3 class="lab-subhead"><a href="https://wro-association.org/" target="_blank" rel="noopener noreferrer">World Robot Olympiad (WRO)</a></h3>
+    <p class="lab-note">Season starts in January.</p>
+    <div class="lab-table-wrap">
+      <table class="lab-table lab-table--competitions">
+        <thead><tr><th scope="col">Division</th><th scope="col">Ages</th></tr></thead>
+        <tbody>
+          <tr><td>RoboMission (Elem / Jr / Sr)</td><td>8–12 · 11–15 · 14–19</td></tr>
+          <tr><td>Future Innovators (Elem / Jr / Sr)</td><td>8–12 · 11–15 · 14–19</td></tr>
+          <tr><td>RoboSports</td><td>11–19</td></tr>
+          <tr><td>Future Engineers</td><td>14–22</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-<p class="lab-note">Season starts when the challenge or game is released, but teams can start earlier or later. Membership does not include competition registration, travel, and other required expenses.
-Equipment requirements depend on the competition rules.</p>
+  <div class="lab-comp-block">
+    <h3 class="lab-subhead">FIRST Robotics</h3>
+    <p class="lab-note">FLL starts in August; FTC starts in September.</p>
+    <div class="lab-table-wrap">
+      <table class="lab-table lab-table--competitions">
+        <thead><tr><th scope="col">Competition</th><th scope="col">Ages / Grades</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://www.firstinspires.org/robotics/fll" target="_blank" rel="noopener noreferrer">FIRST LEGO League (FLL)</a></th><td>Grades K–8 (approx. ages 5–14)</td></tr>
+          <tr><th scope="row"><a href="https://www.firstinspires.org/robotics/ftc" target="_blank" rel="noopener noreferrer">FIRST Tech Challenge (FTC)</a></th><td>Grades 7–12 (ages 12–18)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
+  <div class="lab-comp-block">
+    <h3 class="lab-subhead"><a href="https://www.vexrobotics.com/iq/competition" target="_blank" rel="noopener noreferrer">VEX IQ Robotics Competition</a></h3>
+    <p class="lab-note">New season typically launches April–May.</p>
+    <div class="lab-table-wrap">
+      <table class="lab-table lab-table--competitions">
+        <thead><tr><th scope="col">Division</th><th scope="col">Ages / Grades</th></tr></thead>
+        <tbody>
+          <tr><td>Elementary School</td><td>Through grade 5 (ages 8–11)</td></tr>
+          <tr><td>Middle School</td><td>Through grade 8 (ages 11–14)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-<h3 class="lab-subhead"><a href="https://wro-association.org/" target="_blank" rel="noopener noreferrer">World Robot Olympiad (WRO)</a></h3>
-<p class="lab-note">The season starts in January.</p>
-<table class="lab-table lab-table--competitions">
-<thead><tr><th scope="col">Event / Division</th><th scope="col">Ages / Grades</th></tr></thead>
-<tbody>
-<tr><td>RoboMission — Elementary</td><td>8–12</td></tr>
-<tr><td>RoboMission — Junior</td><td>11–15</td></tr>
-<tr><td>RoboMission — Senior</td><td>14–19</td></tr>
-<tr><td>Future Innovators — Elementary</td><td>8–12</td></tr>
-<tr><td>Future Innovators — Junior</td><td>11–15</td></tr>
-<tr><td>Future Innovators — Senior</td><td>14–19</td></tr>
-<tr><td>RoboSports</td><td>11–19</td></tr>
-<tr><td>Future Engineers</td><td>14–22</td></tr>
-</tbody>
-</table>
+  <div class="lab-comp-block">
+    <h3 class="lab-subhead"><a href="https://junior.robocup.org/" target="_blank" rel="noopener noreferrer">RoboCupJunior</a></h3>
+    <p class="lab-note">U.S. teams qualify via the Americas Super Regional.</p>
+    <div class="lab-table-wrap">
+      <table class="lab-table lab-table--competitions">
+        <thead><tr><th scope="col">League</th><th scope="col">Ages</th></tr></thead>
+        <tbody>
+          <tr><td>Soccer · Rescue · OnStage</td><td>Ages 8–19</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
 
-<h3 class="lab-subhead"><a href="https://www.vexrobotics.com/iq/competition" target="_blank" rel="noopener noreferrer">VEX IQ Robotics Competition</a></h3>
-<p class="lab-note">The season typically starts in spring, around April–May.</p>
-<table class="lab-table lab-table--competitions">
-<thead><tr><th scope="col">Division</th><th scope="col">Ages / Grades</th></tr></thead>
-<tbody>
-<tr><td>Elementary School</td><td>Through grade 5; typically ages 8–11</td></tr>
-<tr><td>Middle School</td><td>Through grade 8; typically ages 11–14</td></tr>
-</tbody>
-</table>
-
-<h3 class="lab-subhead">FIRST</h3>
-<p class="lab-note">The FIRST LEGO League season starts in August; FIRST Tech Challenge starts in September.</p>
-<table class="lab-table lab-table--competitions">
-<thead><tr><th scope="col">Competition</th><th scope="col">Ages / Grades</th></tr></thead>
-<tbody>
-<tr><th scope="row"><a href="https://www.firstinspires.org/robotics/fll" target="_blank" rel="noopener noreferrer">FIRST K–8 Robotics (FLL)</a></th><td>Grades K–8, approximately ages 5–14; division eligibility to be announced</td></tr>
-<tr><th scope="row"><a href="https://www.firstinspires.org/robotics/ftc" target="_blank" rel="noopener noreferrer">FIRST Tech Challenge (FTC)</a></th><td>12–18, typically grades 7–12</td></tr>
-</tbody>
-</table>
-
-<h3 class="lab-subhead"><a href="https://junior.robocup.org/" target="_blank" rel="noopener noreferrer">RoboCupJunior</a></h3>
-<p class="lab-note">The season start varies by organizer.</p>
-<table class="lab-table lab-table--competitions">
-<thead><tr><th scope="col">Division</th><th scope="col">Ages / Grades</th></tr></thead>
-<tbody>
-<tr><td>Soccer</td><td>Ages 8–19; U.S. teams qualify via the Americas Super Regional</td></tr>
-<tr><td>Rescue</td><td>Ages 8–19; U.S. teams qualify via the Americas Super Regional</td></tr>
-<tr><td>OnStage</td><td>Ages 8–19; U.S. teams qualify via the Americas Super Regional</td></tr>
-</tbody>
-</table>
-
-
-<details class="lab-details">
-<summary>Eligibility notes</summary>
+<details class="lab-details" style="margin-top: 0.85rem;">
+<summary>Competition age &amp; eligibility notes</summary>
 <ul class="lab-list">
-<li><strong>WRO:</strong> Age is based on the age the student turns during the competition calendar year. U.S. event offerings and rules may differ.</li>
-<li><strong>VEX IQ:</strong> Grade and age ranges above are general guidance. Official division eligibility uses the current season's birthdate cutoffs.</li>
-<li><strong>FIRST K–8 Robotics:</strong> Specific offerings and age divisions will be added when details become available over the summer.</li>
-<li><strong>RoboCupJunior:</strong> International eligibility is based on age on July 1 of the competition year. There is no current national U.S. organizing body; U.S. teams typically qualify through the <a href="https://junior.robocup.org/americas-super-regional/" target="_blank" rel="noopener noreferrer">RoboCup Americas Super Regional</a> (hosted in Canada — the closest regional qualifier for U.S. teams), with the global pathway managed via <a href="https://junior.robocup.org/" target="_blank" rel="noopener noreferrer">junior.robocup.org</a>. Age minimums can be lower at qualifying events; check each organizer's rules for younger participants.</li>
+<li><strong>WRO:</strong> Age is based on the age the student turns during the competition calendar year. U.S. event offerings and rules may vary.</li>
+<li><strong>VEX IQ:</strong> Grade and age ranges above are general guidance; official division eligibility uses the current season's birthdate cutoffs.</li>
+<li><strong>FIRST K–8 Robotics (FLL):</strong> Specific division details are updated each summer upon official season release.</li>
+<li><strong>RoboCupJunior:</strong> International eligibility is based on age as of July 1 of the competition year. U.S. teams typically qualify through the <a href="https://junior.robocup.org/americas-super-regional/" target="_blank" rel="noopener noreferrer">RoboCup Americas Super Regional</a> (hosted in Canada), with global rules at <a href="https://junior.robocup.org/" target="_blank" rel="noopener noreferrer">junior.robocup.org</a>.</li>
 </ul>
 </details>
 </section>
 
 <!-- Policies -->
-<section class="lab-section">
+<section class="lab-section" id="policies">
 <h2 class="lab-section-title">Lab Policies</h2>
+<div class="lab-policies lab-policies--wide">
+  <article class="lab-card lab-card--warning">
+    <h3 class="lab-card-title">Supervision &amp; Drop-off Rules</h3>
+    <p><strong>Drop-off included:</strong> Scheduled instructor-led hours (<em>Core Robotics</em>, <em>Plus Robotics</em>, and the <em>Tuesday Homeschool Cohort</em>) include full staff supervision.</p>
+    <p><strong>Adult required:</strong> Open-lab hours (<em>Maker Lab</em> in full, plus the open-lab portion of <em>Core</em> and <em>Plus</em>) require a designated adult on-site—unless upgraded with paid BRB coaching.</p>
+  </article>
 
-<p class="lab-note">
-<b>Reservations &amp; Weekly Sessions:</b> Advance reservations are required. Sessions are booked in ninety-minute blocks within published lab hours Cancellation and no-show terms follow our standard policies. Please give as much advance notice as possible when changing a reservation; late cancellations may consume booked hours.
-</p><p class="lab-note">
-<b>Child Supervision:</b> Basic membership is not a drop-off program.  A designated adult coach must always be present and is responsible for supervising and ensuring everyone follows lab rules. (BRB coaching includes supervision during the confirmed coaching time.)
-</p><p class="lab-note">
-<b>Equipment Care:</b> Equipment damaged through normal, responsible use will be repaired or replaced at no additional charge. Damage caused by misuse or abuse may result in a repair or replacement charge. Please report equipment problems promptly.
-</p><p class="lab-note">
-<b>Safe Equipment Use:</b> 3D printer use requires safety orientation and staff approval. BRB employees may restrict equipment use or stop unsafe activity. 
-</p>
+  <article class="lab-card">
+    <h3 class="lab-card-title">Reservations &amp; Cancellations</h3>
+    <p>Advance reservations are required. Open-lab and instruction sessions are booked in 60- or 90-minute blocks within published hours.</p>
+    <p>Please give advance notice when rescheduling; late cancellations or no-shows may consume booked hours under our standard policies.</p>
+  </article>
+
+  <article class="lab-card">
+    <h3 class="lab-card-title">Equipment Care</h3>
+    <p>Normal wear and tear from responsible building is always covered at no charge. Damage caused by misuse or ignoring staff guidance may incur a repair or replacement fee. Please report any issues right away.</p>
+  </article>
+
+  <article class="lab-card">
+    <h3 class="lab-card-title">3D Printing &amp; Lab Safety</h3>
+    <p>3D printer use requires a quick safety orientation and staff approval before starting prints. BRB staff may pause or restrict equipment use if an activity becomes unsafe.</p>
+  </article>
+</div>
 </section>
 
 <!-- Closing CTA -->
-<section class="lab-section la<b-closing">
+<section class="lab-section lab-closing">
 <h2 class="lab-closing-title"><em>Ready to Build?</em></h2>
-
+<p class="lab-closing-text">Start with a hands-on <strong>$25 Trial Visit</strong>—meet our coaches, tour the lab, and find the right plan for your builder.</p>
 <div class="lab-cta-row">
-<a class="lab-cta" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Ask About Membership</a>
+<a class="lab-cta" href="/trial/">Try a $25 Trial Class</a>
+<a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Ask About Membership</a>
 </div>
 </section>
 
@@ -221,6 +249,7 @@ Equipment requirements depend on the competition rules.</p>
   margin: 0 auto;
   padding: 0 1rem 2rem;
   color: #0f1b2d;
+  scroll-behavior: smooth;
 }
 
 /* Collapse the global .section wrapper's generous padding on this page. */
@@ -255,7 +284,7 @@ section.section:has(.lab-page) {
   display: flex;
   width: 100%;
   max-width: 1040px;
-  margin: 0 auto 4px;
+  margin: 0 auto 10px;
   gap: 12px;
 }
 .lab-top-photos img {
@@ -266,47 +295,20 @@ section.section:has(.lab-page) {
 }
 .lab-page .lab-lede {
   max-width: 820px;
-  margin: 0 auto 16px !important;
+  margin: 0 auto 18px !important;
   color: #324258;
-  font-size: 1.25rem !important;
-  line-height: 1.4;
-}
-.lab-chips {
-  max-width: 1040px;
-  margin: 0 auto 20px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-.lab-chip {
-  display: inline-block;
-  padding: 6px 10px;
-  background: #f5f8fc;
-  border: 1px solid #d9e1ec;
-  border-radius: 999px;
-  color: #0b2545;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: 1.18rem !important;
+  line-height: 1.45;
 }
 
 /* Pricing cards */
 .lab-pricing-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   max-width: 1040px;
   margin: 0 auto 12px;
   align-items: stretch;
-}
-.lab-pricing-cards--three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-@media (max-width: 760px) {
-  .lab-pricing-cards--three {
-    grid-template-columns: 1fr;
-  }
 }
 .lab-pricing-card {
   display: flex;
@@ -319,13 +321,31 @@ section.section:has(.lab-page) {
   text-align: left;
 }
 .lab-pricing-card--highlight {
+  position: relative;
   border-color: #0b2545;
-  box-shadow: 0 4px 14px rgba(11, 31, 63, 0.08);
+  border-width: 2px;
+  box-shadow: 0 6px 18px rgba(11, 31, 63, 0.12);
+}
+.lab-pricing-card__ribbon {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  background: #ffd60a;
+  border-radius: 999px;
+  color: #0b2545;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(11, 31, 63, 0.12);
 }
 .lab-pricing-card__eyebrow {
   margin: 0 0 8px !important;
   color: #52657a;
-  font-size: 1rem !important;
+  font-size: 0.95rem !important;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -334,77 +354,199 @@ section.section:has(.lab-page) {
 .lab-pricing-card__price {
   margin: 0 0 6px !important;
   color: #0b2545;
-  font-size: 1.0625rem !important;
+  font-size: 1.05rem !important;
   font-weight: 500;
   line-height: 1.1;
 }
 .lab-pricing-card__price strong {
-  font-size: 2.625rem;
+  font-size: 2.5rem;
   font-weight: 900;
   color: #0b2545;
   line-height: 1.1;
 }
-.lab-pricing-card__price span { color: #52657a; font-size: 1.0625rem; line-height: 1.35; }
+.lab-pricing-card__price span { color: #52657a; font-size: 1rem; line-height: 1.35; }
 .lab-pricing-card__detail {
-  margin: 0 0 10px !important;
+  margin: 0 0 8px !important;
   color: #0f1b2d;
-  font-size: 1.125rem !important;
+  font-size: 1.05rem !important;
+  font-weight: 600;
   line-height: 1.35;
 }
 .lab-pricing-card__badge {
-  margin: 0 !important;
+  margin: auto 0 0 !important;
+  padding-top: 8px;
+  border-top: 1px solid #eef2f7;
   color: #0866E8;
-  font-size: 1.0625rem !important;
+  font-size: 0.88rem !important;
   font-weight: 700;
+  line-height: 1.35;
+}
+.lab-pricing-card__meta {
+  margin: auto 0 0 !important;
+  padding-top: 8px;
+  border-top: 1px solid #eef2f7;
+  color: #52657a;
+  font-size: 0.88rem !important;
+  font-weight: 600;
   line-height: 1.35;
 }
 
 .lab-page .lab-pricing-note {
   max-width: 1040px;
-  margin: 0 auto 1rem !important;
+  margin: 0 auto 0.85rem !important;
   color: #324258;
-  font-size: 1.0625rem !important;
+  font-size: 1rem !important;
   line-height: 1.4;
   text-align: center;
 }
 .lab-pricing-note strong { color: #0b2545; }
-.lab-pricing-note__line {
-  display: block;
-}
-.lab-pricing-note__line + .lab-pricing-note__line {
-  margin-top: 0.15rem;
-  color: #52657a;
-  font-size: 0.85rem;
-}
+.lab-pricing-note__line { display: block; }
 
-/* Adult-coach callout — prominent, not a disclaimer */
-.lab-coach-callout {
-  max-width: 1000px;
+/* Custom-plans & Homeschool callout */
+.lab-custom-plans {
+  max-width: 1040px;
   margin: 0 auto 1rem;
-  padding: 1rem 1.25rem;
-  background: #fff7e6;
-  border: 1px solid #f0c67a;
-  border-left: 4px solid #d97706;
+  padding: 0.7rem 1.05rem;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-left: 4px solid #4f46e5;
   border-radius: 10px;
   text-align: left;
 }
-.lab-coach-callout__title {
-  margin: 0 0 0.35rem !important;
-  color: #92400e;
-  font-size: 0.95rem !important;
-  font-weight: 800;
-}
-.lab-coach-callout p {
-  margin: 0 0 0.35rem;
-  color: #0f1b2d;
-  font-size: 0.88rem;
+.lab-custom-plans p {
+  margin: 0 !important;
+  color: #1e1b4b;
+  font-size: 0.92rem;
   line-height: 1.5;
 }
-.lab-coach-callout__note {
-  margin: 0 !important;
-  color: #92400e !important;
-  font-size: 0.85rem !important;
-  font-weight: 600;
+.lab-custom-plans strong { color: #312e81; }
+.lab-custom-plans a {
+  color: #4338ca;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.lab-custom-plans a:hover { color: #3730a3; }
+
+/* High School Homeschool Cohort spotlight — standout card with teal accent */
+.lab-homeschool__card {
+  padding: 1.5rem 1.6rem;
+  background: #fff;
+  border: 1px solid #d9e1ec;
+  border-top: 5px solid #0d9488;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(11, 31, 63, 0.08);
+  text-align: left;
+}
+.lab-page .lab-homeschool__eyebrow {
+  display: inline-block;
+  margin: 0 0 0.6rem !important;
+  padding: 0.3rem 0.75rem;
+  background: #ccfbf1;
+  border-radius: 999px;
+  color: #115e59;
+  font-size: 0.74rem !important;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.lab-page .lab-homeschool__title {
+  margin: 0 0 0.9rem !important;
+  color: #0b2545;
+  font-size: 1.5rem !important;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.lab-homeschool__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  background: #f5f8fc;
+  border-radius: 10px;
+}
+.lab-homeschool__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.lab-homeschool__meta-item span {
+  color: #52657a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lab-homeschool__meta-item strong {
+  color: #0b2545;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.lab-homeschool__meta-item strong small {
+  color: #52657a;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.lab-homeschool__lede {
+  margin: 0 0 1.1rem;
+  color: #0f1b2d;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.lab-homeschool__lede em { color: #52657a; font-style: italic; }
+.lab-page .lab-homeschool__breakdown-title {
+  margin: 0 0 0.5rem !important;
+  color: #0b2545;
+  font-size: 0.82rem !important;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lab-homeschool__breakdown {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+.lab-homeschool__breakdown li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  background: #fbfcfe;
+  border: 1px solid #e3e9f1;
+  border-radius: 10px;
+}
+.lab-homeschool__breakdown li::before { content: none; }
+.lab-homeschool__hours {
+  padding: 0.35rem 0;
+  background: #0866E8;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.1;
+}
+.lab-homeschool__breakdown li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.lab-homeschool__breakdown li strong {
+  color: #0b2545;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.lab-homeschool__breakdown li span {
+  color: #52657a;
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
 
 /* CTAs */
@@ -412,28 +554,19 @@ section.section:has(.lab-page) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 .lab-cta-row--primary {
   max-width: 1000px;
-  margin: 0 auto 0.6rem;
+  margin: 0 auto 0.75rem;
 }
 .lab-cta-row--left { justify-content: flex-start; }
-.lab-cta-note {
-  max-width: 1000px;
-  margin: 0 auto 1.25rem;
-  padding: 0 0.5rem;
-  color: #52657a;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  text-align: center;
-}
 .lab-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 0.85rem 1.4rem;
+  min-height: 50px;
+  padding: 0.8rem 1.4rem;
   background: #0866E8;
   color: #FFFFFF !important;
   border: 2px solid #0866E8;
@@ -458,107 +591,120 @@ section.section:has(.lab-page) {
 /* Sections */
 .lab-section {
   max-width: 960px;
-  margin: 0 auto 1.25rem;
+  margin: 0 auto 1.75rem;
   scroll-margin-top: 5rem;
 }
 .lab-section-title {
-  margin: 0 0 0.5rem !important;
+  margin: 0 0 0.55rem !important;
   color: #0b2545;
-  font-size: 1.2rem !important;
+  font-size: 1.3rem !important;
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
-.lab-page .lab-section-title::after {
-  width: 120px !important;
-}
+.lab-page .lab-section-title::after { width: 120px !important; }
 .lab-section-lede {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 0 0.6rem !important;
   color: #324258;
-  font-size: 0.92rem !important;
+  font-size: 0.95rem !important;
   line-height: 1.5;
 }
 .lab-subhead {
-  margin: 0.9rem 0 0.4rem !important;
+  margin: 0 0 0.25rem !important;
   color: #0b2545;
   font-size: 0.98rem !important;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-.lab-subhead:first-of-type { margin-top: 0.3rem !important; }
 
 /* How-it-works steps */
 .lab-steps {
   margin: 0;
-  padding: 0 0 0 1.2rem;
+  padding: 0 0 0 1.25rem;
   color: #0f1b2d;
 }
 .lab-steps li {
-  padding: 0.2rem 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  padding: 0.25rem 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
 .lab-steps li strong { color: #0b2545; font-weight: 700; margin-right: 0.15rem; }
 
-/* Included list — two columns on desktop */
+/* Included list — two columns on desktop, single column on mobile.
+   NOTE on selector specificity: the theme's `.content ul:not(.unstyled) li`
+   rule (specificity 0,2,2) forces `padding-left: 0.25rem` on any <li> inside
+   `.content`, which strips our left padding and makes the absolute-positioned
+   ::before dot overlap the first character of each line. We beat it by
+   qualifying our selectors with the `ul` tag + `.lab-page` scope so they also
+   reach 0,2,2 and win on cascade order (inline <style> loads after main CSS). */
 .lab-list { margin: 0 0 0.6rem; padding: 0; list-style: none; }
-.lab-list li {
+.lab-page ul.lab-list li {
   position: relative;
+  margin: 0;
   padding: 0.2rem 0 0.2rem 1.2rem;
   color: #0f1b2d;
   font-size: 0.92rem;
   line-height: 1.5;
 }
-.lab-list li::before {
+.lab-page ul.lab-list li::before {
   content: "";
   position: absolute;
   left: 0.2rem;
-  top: 0.9rem;
+  top: 0.75rem;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: #3b6ba5;
 }
-.lab-page .lab-list--two-col {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 0.3rem 1.25rem !important;
-  margin: 0 !important;
-  padding: 0.75rem 1rem !important;
-  list-style: none !important;
-  background: #f5f8fc !important;
+.lab-page ul.lab-list--two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  list-style: none;
+  background: #f5f8fc;
   border: 1px solid #d9e1ec;
   border-radius: 12px;
 }
-.lab-page .lab-list--two-col li {
-  margin: 0 !important;
-  padding: 0.25rem 0 0.25rem 1.1rem !important;
-  line-height: 1.4 !important;
+.lab-page ul.lab-list--two-col li {
+  padding: 0.25rem 0 0.25rem 1.1rem;
+  line-height: 1.45;
 }
-.lab-page .lab-list--two-col li::before {
-  top: 0.7rem !important;
-}
+.lab-page ul.lab-list--two-col li::before { top: 0.7rem; }
 
 /* Notes */
 .lab-note {
   margin: 0 0 0.45rem;
   color: #52657a;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   line-height: 1.5;
 }
 .lab-note:last-child { margin-bottom: 0; }
 .lab-note strong { color: #0b2545; }
 .lab-note--emphasis {
-  padding: 0.55rem 0.85rem;
+  padding: 0.65rem 0.95rem;
   background: #f5f8fc;
   border-left: 3px solid #0866E8;
-  border-radius: 6px;
+  border-radius: 8px;
   color: #0f1b2d;
-  font-style: normal;
+  font-size: 0.88rem;
 }
 
-/* Tables */
+/* Competitions 2x2 Grid & Tables */
+.lab-competitions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.lab-comp-block {
+  display: flex;
+  flex-direction: column;
+}
+.lab-comp-block .lab-note {
+  margin-bottom: 0.4rem;
+}
 .lab-table-wrap {
   margin: 0;
   overflow-x: auto;
@@ -570,24 +716,21 @@ section.section:has(.lab-page) {
 .lab-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   line-height: 1.4;
 }
 .lab-table thead th {
-  padding: 0.5rem 0.85rem;
+  padding: 0.45rem 0.75rem;
   background: #f5f8fc;
   color: #52657a;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
   text-align: left;
   border-bottom: 1px solid #d9e1ec;
-  white-space: nowrap;
 }
 .lab-table tbody th,
 .lab-table tbody td {
-  padding: 0.55rem 0.85rem;
+  padding: 0.5rem 0.75rem;
   border-bottom: 1px solid #e3e9f1;
   color: #0f1b2d;
   vertical-align: top;
@@ -603,7 +746,6 @@ section.section:has(.lab-page) {
   color: #0866E8;
   text-decoration: none;
   border-bottom: 1px solid rgba(8, 102, 232, 0.35);
-  transition: color 0.15s ease, border-color 0.15s ease;
 }
 .lab-table tbody th a:hover,
 .lab-table tbody td a:hover {
@@ -614,59 +756,45 @@ section.section:has(.lab-page) {
 .lab-table tbody tr:last-child td {
   border-bottom: none;
 }
-.lab-price-cell {
-  color: #0b2545;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.lab-table--narrow .lab-price-cell { text-align: right; }
-
-.lab-table--competitions {
-  font-size: 0.78rem;
-  table-layout: fixed;
-}
 .lab-table--competitions th,
 .lab-table--competitions td {
-  padding: 0.45rem 0.6rem;
   overflow-wrap: anywhere;
   white-space: normal;
 }
 
-/* Cards (policies) */
+/* Policy Cards */
+.lab-policies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
 .lab-card {
-  padding: 1.25rem 1.4rem;
+  padding: 1.1rem 1.25rem;
   background: #fff;
   border: 1px solid #d9e1ec;
-  border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(11, 31, 63, 0.04);
   text-align: left;
 }
 .lab-card--warning {
-  border-color: rgba(217, 119, 6, 0.35);
+  border-color: rgba(217, 119, 6, 0.4);
   background: #fffaf2;
 }
 .lab-card-title {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.45rem !important;
   color: #0b2545;
-  font-size: 1.05rem;
+  font-size: 1rem !important;
   font-weight: 800;
   line-height: 1.25;
 }
 .lab-card p {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.5rem;
   color: #324258;
-  font-size: 0.84rem;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 .lab-card p:last-child { margin-bottom: 0; }
 .lab-card p strong { color: #0b2545; }
-
-.lab-policies {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-.lab-policies--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* Details disclosure */
 .lab-details {
@@ -680,22 +808,23 @@ section.section:has(.lab-page) {
   cursor: pointer;
   padding: 0.4rem 0;
   color: #0866E8;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 700;
   list-style: none;
 }
-.lab-details > summary::before { content: "▸ "; display: inline-block; margin-right: 0.2rem; transition: transform 0.15s ease; }
+.lab-details > summary::before { content: "▸ "; display: inline-block; margin-right: 0.25rem; transition: transform 0.15s ease; }
 .lab-details[open] > summary::before { transform: rotate(90deg); }
 .lab-details[open] > summary { margin-bottom: 0.4rem; }
-.lab-details .lab-list li { font-size: 0.9rem; padding-left: 1.1rem; }
-.lab-details .lab-list li::before {
-  content: none;
-}
+/* Details-accordion list uses the native disc marker, no custom dot.
+   Selector specificity (0,2,2) matches the bumped base rule above so this
+   wins on cascade order and restores the tighter padding. */
+.lab-details ul.lab-list li { font-size: 0.86rem; padding-left: 0.25rem; }
+.lab-details ul.lab-list li::before { content: none; }
 
 /* Closing CTA */
 .lab-closing {
   margin-top: 2rem;
-  padding: 1.5rem 1.5rem;
+  padding: 1.6rem 1.5rem;
   background: #f5f8fc;
   border: 1px solid #d9e1ec;
   border-radius: 14px;
@@ -703,59 +832,57 @@ section.section:has(.lab-page) {
 }
 .lab-closing-title {
   display: table;
-  margin: 0 0 0.5rem;
-  margin-right: auto;
-  margin-left: auto;
+  margin: 0 auto 0.5rem !important;
   color: #0b2545;
-  font-size: 1.4rem;
+  font-size: 1.45rem !important;
   font-weight: 800;
 }
 .lab-page .lab-closing-title::after {
   width: 100% !important;
-  margin-right: auto !important;
-  margin-left: auto !important;
+  margin-inline: auto !important;
 }
 .lab-closing-text {
-  max-width: 640px;
-  margin: 0 auto 0.6rem;
+  max-width: 600px;
+  margin: 0 auto 1rem;
   color: #324258;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.5;
 }
 .lab-closing-text strong { color: #0b2545; }
-.lab-closing-note {
-  margin: 0.4rem 0 1rem;
-  color: #6b7a91;
-  font-size: 0.9rem;
-}
-.lab-closing-note strong { color: #0b2545; }
 
 /* Responsive */
 @media (max-width: 760px) {
-  .lab-policies,
-  .lab-policies--wide,
   .lab-pricing-cards,
-  .lab-list--two-col { grid-template-columns: 1fr; }
+  .lab-policies,
+  .lab-competitions-grid,
+  .lab-page .lab-list--two-col {
+    grid-template-columns: 1fr;
+  }
 
-  .lab-cta-row--primary { flex-direction: column; align-items: stretch; }
-  .lab-cta-row--primary .lab-cta { width: 100%; justify-content: center; }
-
-  .lab-section { margin-bottom: 1.5rem; }
-  .lab-table thead th,
-  .lab-table tbody th,
-  .lab-table tbody td { padding: 0.55rem 0.75rem; font-size: 0.9rem; }
+  .lab-cta-row--primary,
+  .lab-cta-row--left {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lab-cta-row--primary .lab-cta,
+  .lab-cta-row--left .lab-cta {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
-/* Hero-only mobile tightening */
+/* Mobile tightening */
 @media (max-width: 640px) {
-  .lab-intro { padding-top: 20px; }
+  .lab-intro { padding-top: 16px; }
   .lab-top-photos { flex-direction: column; }
-  .lab-top-photos img { width: 100%; height: 180px; }
-  .lab-title { font-size: 1.875rem !important; }        /* 30px */
-  .lab-subtitle { font-size: 1.25rem !important; }      /* 20px */
-  .lab-lede { font-size: 1.0625rem !important; }        /* 17px */
-  .lab-chip { font-size: 0.875rem; padding: 6px 10px; } /* 14px */
-  .lab-pricing-cards { gap: 12px; }
+  .lab-top-photos img { width: 100%; height: 190px; }
+  .lab-title { font-size: 1.875rem !important; }
+  .lab-subtitle { font-size: 1.25rem !important; }
+  .lab-page .lab-lede { font-size: 1.05rem !important; }
+  .lab-pricing-cards { gap: 14px; }
   .lab-pricing-card { padding: 18px 20px; }
+  .lab-homeschool__meta { grid-template-columns: 1fr; gap: 0.45rem; }
+  .lab-homeschool__card { padding: 1.25rem 1.1rem; }
+  .lab-page .lab-homeschool__title { font-size: 1.3rem !important; }
 }
 </style>

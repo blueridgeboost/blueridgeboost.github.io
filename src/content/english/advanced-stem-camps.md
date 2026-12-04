@@ -159,7 +159,7 @@ robots: "index, follow"
 <div class="camp-help-banner">
   <div class="camp-help-content">
     <strong>Looking for other camp options?</strong>
-    <p>We also offer camps for younger students and certification bootcamps.</p>
+    <p>We also offer camps for younger students and our Quest for Excellence 2-week intensive.</p>
   </div>
   <a href="/camps/" class="camp-help-btn">View All Camps</a>
 </div>
