@@ -15,6 +15,9 @@ hero_description: >-
 hero_primary_text: "Explore Programs"
 hero_primary_url: "#programs"
 
+hero_secondary_text: "Book a $25 Trial"
+hero_secondary_url: "/trial/"
+
 hero_image: "images/classes/coach.jpg"
 hero_image_alt: "An instructor helping a student with a hands-on STEM project"
 
@@ -77,9 +80,8 @@ programs:
 
   - title: "STEM Classes"
     description: >-
-      Robotics, math,
-      engineering, and more.
-    age_range: "Ages 6–18"
+      Robotics, coding, math, and engineering. Use your Lab instruction
+      hours to attend, or enroll directly as a non-lab member.
     schedule: "After-school, weekends"
     icon: "⌘"
     accent: "green"
@@ -98,16 +100,16 @@ programs:
     url: "/tutoring/"
     cta_text: "Explore Tutoring"
 
-  - title: "Robotics Lab"
+  - title: "Maker Lab"
     description: >-
-      Equipment, practice space, and activities for robotics enthusiasts
-    age_range: "Ages 8–19"
-    schedule: "Weekly lab sessions"
+      Coding, robotics, gaming & 3D printing — flexible drop-in hours plus
+      dedicated instruction hours (valid toward STEM classes).
+    schedule: "Open studio + coach-led"
     icon: "🤖"
     accent: "cyan"
     image: "images/brbrobotics.jpg"
-    url: "/robotics-lab/"
-    cta_text: "Join the Lab"
+    url: "/maker-lab/"
+    cta_text: "Explore the Lab"
 
 
   - title: "Gaming Fridays"
@@ -134,22 +136,6 @@ programs:
     url: "/birthdays/"
     cta_text: "Plan a Party"
 
-  - title: "Classes by Age"
-    description: "Choose classes for your child."
-    icon: "◎"
-    accent: "blue"
-    image: "images/sidebyside.jpg"
-    url: "/classes/"
-    age_links:
-      - label: "6–8"
-        url: "/classes/lower-elementary-explorers/"
-      - label: "9–11"
-        url: "/classes/upper-elementary-builders/"
-      - label: "11–14"
-        url: "/classes/middle-school-innovators/"
-      - label: "14–18"
-        url: "/classes/high-school-scholars/"
-
 ######################## Spotlight ########################
 
 spotlight:
@@ -167,45 +153,6 @@ spotlight:
     - "Programs for beginners, experienced students, and competitors"
   url: "/classes/"
   cta_text: "Explore current classes"
-
-######################## Age groups ########################
-
-age_groups:
-  - number: "01"
-    ages: "Ages 6–8 · Grades 1–3"
-    title: "Lower Elementary Explorers"
-    description: >-
-      Introduce coding, LEGO robotics, mathematics, and science
-      through playful, hands-on projects.
-    url: "/classes/lower-elementary-explorers/"
-    cta_text: "View classes"
-
-  - number: "02"
-    ages: "Ages 9–11 · Grades 4–5"
-    title: "Upper Elementary Builders"
-    description: >-
-      Build on foundational skills with more advanced coding, robotics,
-      and engineering challenges.
-    url: "/classes/upper-elementary-builders/"
-    cta_text: "View classes"
-
-  - number: "03"
-    ages: "Ages 11–14 · Grades 6–8"
-    title: "Middle School Innovators"
-    description: >-
-      Develop confidence through programming, robotics, game development,
-      competition math, and design.
-    url: "/classes/middle-school-innovators/"
-    cta_text: "View classes"
-
-  - number: "04"
-    ages: "Ages 14–18 · Grades 9–12"
-    title: "High School Scholars"
-    description: >-
-      Take on advanced technology, mathematics, exam preparation,
-      and competition-level challenges.
-    url: "/classes/high-school-scholars/"
-    cta_text: "View classes"
 
 ######################## Experience ########################
 

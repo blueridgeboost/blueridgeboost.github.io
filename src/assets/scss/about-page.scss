@@ -256,6 +256,44 @@ $about-radius-sm:   12px;
     letter-spacing: 0.02em;
     backdrop-filter: blur(4px);
   }
+
+  // Corner ribbon for a lab that's still in build-out — paired with
+  // .about-feature--coming-soon on the feature article.
+  &__coming-soon {
+    position: absolute;
+    top: 14px;
+    right: -34px;
+    transform: rotate(35deg);
+    padding: 0.35rem 2.6rem;
+    background: #fbbf24;
+    color: #422006;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  }
+}
+
+// Visual cue on the feature wrapper when a lab is in build-out
+.about-feature--coming-soon .about-media-frame {
+  outline: 2px dashed rgba(251, 191, 36, 0.6);
+  outline-offset: -4px;
+}
+
+// Inline "build-out in progress" chip next to the Teen Lab heading
+.about-coming-soon-pill {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.18rem 0.55rem;
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
 }
 
 .about-badge {
