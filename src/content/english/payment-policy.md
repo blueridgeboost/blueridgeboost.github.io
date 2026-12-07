@@ -83,14 +83,14 @@ robots: "index, follow"
 <div class="policy-card policy-card-warning">
 <div class="policy-card-header">Returned Checks</div>
 <div class="policy-card-body">
-<p>If a check is returned due to insufficient funds or any other reason, a <strong>$25 fee</strong> will be assessed. You will be notified of the returned check and the outstanding balance, which must be paid within <strong>10 business days</strong>. Failure to pay may result in your child's dismissal from the program.</p>
+<p>If a check is returned due to insufficient funds or any other reason, a <strong>{{< price "fees.nsf" >}} fee</strong> will be assessed. You will be notified of the returned check and the outstanding balance, which must be paid within <strong>{{< price path="fees.grace_days" plain="true" >}} business days</strong>. Failure to pay may result in your child's dismissal from the program.</p>
 </div>
 </div>
 
 <div class="policy-card policy-card-warning">
 <div class="policy-card-header">Late Payments</div>
 <div class="policy-card-body">
-<p>If payment is not received by the due date, a <strong>late fee of $25</strong> will be assessed. If payment is not received within <strong>10 business days</strong> of the due date, your child may be dismissed from the program.</p>
+<p>If payment is not received by the due date, a <strong>late fee of {{< price "fees.late_payment" >}}</strong> will be assessed. If payment is not received within <strong>{{< price path="fees.grace_days" plain="true" >}} business days</strong> of the due date, your child may be dismissed from the program.</p>
 </div>
 </div>
 </div>

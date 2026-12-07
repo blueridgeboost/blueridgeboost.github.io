@@ -200,6 +200,11 @@ robots: "index, follow"
 <li><strong>RoboCupJunior:</strong> International eligibility is based on age as of July 1 of the competition year. U.S. teams typically qualify through the <a href="https://junior.robocup.org/americas-super-regional/" target="_blank" rel="noopener noreferrer">RoboCup Americas Super Regional</a> (hosted in Canada), with global rules at <a href="https://junior.robocup.org/" target="_blank" rel="noopener noreferrer">junior.robocup.org</a>.</li>
 </ul>
 </details>
+
+<p class="lab-affiliation-note">
+  <strong>Please note:</strong>
+  Blue Ridge Boost coaches teams for WRO, FIRST (FLL &amp; FTC), VEX, and RoboCupJunior programs. Competition rules, team registration, and eligibility are governed by each respective organization.
+</p>
 </section>
 
 <!-- Policies -->
@@ -820,6 +825,20 @@ section.section:has(.lab-page) {
    wins on cascade order and restores the tighter padding. */
 .lab-details ul.lab-list li { font-size: 0.86rem; padding-left: 0.25rem; }
 .lab-details ul.lab-list li::before { content: none; }
+
+/* Affiliation disclaimer below the competitions block */
+.lab-affiliation-note {
+  margin: 0.85rem 0 0;
+  padding: 0.65rem 0.9rem;
+  background: #f5f8fc;
+  border: 1px solid #d9e1ec;
+  border-radius: 8px;
+  color: #52657a;
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+.lab-affiliation-note strong { color: #324258; font-style: normal; font-weight: 700; }
 
 /* Closing CTA */
 .lab-closing {

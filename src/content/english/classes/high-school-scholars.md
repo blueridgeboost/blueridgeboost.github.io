@@ -118,15 +118,11 @@ keywords:
 </div>
 </section>
 
-</div>
-
-<!-- Trial Class + Zero-Surprise Guarantee -->
-{{< trial-zero-surprise >}}
-
-<div class="hs-page">
-
 <!-- ================================================================
      Closing CTA
+     NOTE: the shared trial-zero-surprise block is auto-appended by
+     layouts/classes/list.html after .Content — do NOT also call the
+     shortcode here or it renders twice.
 ================================================================ -->
 <section class="hs-section hs-closing" aria-label="Final CTA">
 <h2 class="hs-section__title hs-closing__title">Not sure which lane fits?</h2>

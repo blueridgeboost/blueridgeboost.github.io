@@ -15,7 +15,7 @@ aliases: ["/celebrations"]
 <div class="birthday-hero-intro">
 <h1 class="birthday-hero-title">Robotics &amp; Gaming Birthday Parties in Charlottesville</h1>
 <p class="birthday-tagline">Robot challenges or favorite games — birthday fun for ages 6+.</p>
-<p class="birthday-hero-facts"><strong>From $349.99</strong> · 8 children included · Up to 16 total</p>
+<p class="birthday-hero-facts"><strong>From {{< price "birthdays.packages.basic.price" >}}</strong> · 8 children included · Up to 16 total</p>
 <div class="birthday-cta-wrapper">
 <a class="birthday-cta-btn" href="#book">Check Availability</a>
 <a class="birthday-cta-btn birthday-cta-btn--secondary" href="#packages">View Packages</a>
@@ -114,7 +114,7 @@ aliases: ["/celebrations"]
 </article>
 </div>
 <aside class="combo-banner">
-<p class="combo-banner__text"><strong>Want both?</strong> Combine gaming + robotics. Add both experiences for $99.99.</p>
+<p class="combo-banner__text"><strong>Want both?</strong> Combine gaming + robotics. Add both experiences for {{< price "birthdays.combo_price" >}}.</p>
 <a class="combo-banner__cta" href="#book">Explore Combo →</a>
 </aside>
 </div>
@@ -131,7 +131,7 @@ aliases: ["/celebrations"]
 <article class="package-card">
 <div class="package-card__head">
 <h4 class="package-card__name"><span aria-hidden="true">🎈</span> Basic</h4>
-<p class="package-card__price">$349.99</p>
+<p class="package-card__price">{{< price "birthdays.packages.basic.price" >}}</p>
 <p class="package-card__meta">8 children included · 2 hours</p>
 </div>
 <p class="package-card__summary">Instructor-led gaming or robotics. Bring your own food, cake, and decorations.</p>
@@ -139,13 +139,13 @@ aliases: ["/celebrations"]
 <li>Gaming or robotics theme</li>
 <li>Dedicated instructor</li>
 </ul>
-<p class="package-card__note">Additional children: $10 each · Maximum 16 children total</p>
+<p class="package-card__note">Additional children: {{< price "birthdays.packages.basic.additional_child" >}} each · Maximum 16 children total</p>
 <a class="package-card__cta" href="#book" data-package="basic">Choose Basic</a>
 </article>
 <article class="package-card">
 <div class="package-card__head">
 <h4 class="package-card__name"><span aria-hidden="true">🚀</span> Level-Up</h4>
-<p class="package-card__price">$499.99</p>
+<p class="package-card__price">{{< price "birthdays.packages.level_up.price" >}}</p>
 <p class="package-card__meta">8 children included · 2 hours</p>
 </div>
 <p class="package-card__summary">Simple party supplies and food so you can show up and relax.</p>
@@ -156,13 +156,13 @@ aliases: ["/celebrations"]
 <li>Cupcakes</li>
 <li>Papa John's pizza and soda</li>
 </ul>
-<p class="package-card__note">Additional children: $15 each · Maximum 16 children total</p>
+<p class="package-card__note">Additional children: {{< price "birthdays.packages.level_up.additional_child" >}} each · Maximum 16 children total</p>
 <a class="package-card__cta" href="#book" data-package="level-up">Choose Level-Up</a>
 </article>
 <article class="package-card">
 <div class="package-card__head">
 <h4 class="package-card__name"><span aria-hidden="true">🍄</span> Power-Up</h4>
-<p class="package-card__price">$599.99</p>
+<p class="package-card__price">{{< price "birthdays.packages.power_up.price" >}}</p>
 <p class="package-card__meta">8 children included · 2 hours</p>
 </div>
 <p class="package-card__summary">Themed decor, balloons, and goodie bags — a fully dressed party.</p>
@@ -174,14 +174,14 @@ aliases: ["/celebrations"]
 <li>Juice or lemonade</li>
 <li>Goodie bags</li>
 </ul>
-<p class="package-card__note">Additional children: $18 each · Maximum 16 children total</p>
+<p class="package-card__note">Additional children: {{< price "birthdays.packages.power_up.additional_child" >}} each · Maximum 16 children total</p>
 <a class="package-card__cta" href="#book" data-package="power-up">Choose Power-Up</a>
 </article>
 <article class="package-card package-card--featured">
 <span class="package-card__badge">Most Popular</span>
 <div class="package-card__head">
 <h4 class="package-card__name"><span aria-hidden="true">🌟</span> Super-Star</h4>
-<p class="package-card__price">$799.99</p>
+<p class="package-card__price">{{< price "birthdays.packages.super_star.price" >}}</p>
 <p class="package-card__meta">8 children included · 3 hours</p>
 </div>
 <p class="package-card__summary">An extra hour, premium food, and a personalized digital invitation.</p>
@@ -193,7 +193,7 @@ aliases: ["/celebrations"]
 <li>Organic fruit platter</li>
 <li>Personalized digital invitation</li>
 </ul>
-<p class="package-card__note">Additional children: $25 each · Maximum 16 children total</p>
+<p class="package-card__note">Additional children: {{< price "birthdays.packages.super_star.additional_child" >}} each · Maximum 16 children total</p>
 <a class="package-card__cta" href="#book" data-package="super-star">Choose Super-Star</a>
 </article>
 </div>
@@ -207,16 +207,16 @@ aliases: ["/celebrations"]
 <thead>
 <tr>
 <th scope="col" class="feature-col"></th>
-<th scope="col" class="pkg-col pkg-basic"><span class="pkg-icon">🎈</span><span class="pkg-name">Basic</span><span class="pkg-price">$349.99</span></th>
-<th scope="col" class="pkg-col pkg-levelup"><span class="pkg-icon">🚀</span><span class="pkg-name">Level-Up</span><span class="pkg-price">$499.99</span></th>
-<th scope="col" class="pkg-col pkg-powerup"><span class="pkg-icon">🍄</span><span class="pkg-name">Power-Up</span><span class="pkg-price">$599.99</span></th>
-<th scope="col" class="pkg-col pkg-superstar"><span class="pkg-badge">Most Popular</span><span class="pkg-icon">🌟</span><span class="pkg-name">Super-Star</span><span class="pkg-price">$799.99</span></th>
+<th scope="col" class="pkg-col pkg-basic"><span class="pkg-icon">🎈</span><span class="pkg-name">Basic</span><span class="pkg-price">{{< price "birthdays.packages.basic.price" >}}</span></th>
+<th scope="col" class="pkg-col pkg-levelup"><span class="pkg-icon">🚀</span><span class="pkg-name">Level-Up</span><span class="pkg-price">{{< price "birthdays.packages.level_up.price" >}}</span></th>
+<th scope="col" class="pkg-col pkg-powerup"><span class="pkg-icon">🍄</span><span class="pkg-name">Power-Up</span><span class="pkg-price">{{< price "birthdays.packages.power_up.price" >}}</span></th>
+<th scope="col" class="pkg-col pkg-superstar"><span class="pkg-badge">Most Popular</span><span class="pkg-icon">🌟</span><span class="pkg-name">Super-Star</span><span class="pkg-price">{{< price "birthdays.packages.super_star.price" >}}</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-pricing"><th scope="row">Children included</th><td>8</td><td>8</td><td>8</td><td>8</td></tr>
 <tr class="row-pricing"><th scope="row">Max children</th><td>16</td><td>16</td><td>16</td><td>16</td></tr>
-<tr class="row-pricing"><th scope="row">Additional child</th><td>+$10</td><td>+$15</td><td>+$18</td><td>+$25</td></tr>
+<tr class="row-pricing"><th scope="row">Additional child</th><td>{{< price path="birthdays.packages.basic.additional_child" prefix="+" >}}</td><td>{{< price path="birthdays.packages.level_up.additional_child" prefix="+" >}}</td><td>{{< price path="birthdays.packages.power_up.additional_child" prefix="+" >}}</td><td>{{< price path="birthdays.packages.super_star.additional_child" prefix="+" >}}</td></tr>
 <tr class="row-pricing"><th scope="row">Party duration</th><td>2 hours</td><td>2 hours</td><td>2 hours</td><td><strong>3 hours</strong></td></tr>
 <tr class="row-divider"><th scope="row" colspan="5">Features</th></tr>
 <tr><th scope="row">Gaming or robotics</th><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td></tr>

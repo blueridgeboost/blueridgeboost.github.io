@@ -141,7 +141,7 @@ robots: "index, follow"
       The two weeks focus on <strong>shipping real work</strong>: software projects you can push to GitHub, AI experiments and game-dev builds for a technical portfolio, and robotics prototypes that double as early practice for <strong>WRO</strong> team entries in the fall.
     </p>
     <p style="margin: 0; color: var(--camp-text); font-size: 0.95rem; line-height: 1.6;">
-      Students targeting <strong>AP Computer Science A</strong> or <strong>AP CSP</strong> can use the camp to front-load content and build exam-ready fluency alongside their project. Every camper leaves with a <strong>Blue Ridge Boost completion diploma</strong>.
+      Students targeting <strong>AP Computer Science A</strong> or <strong>AP CSP</strong> can use the camp to front-load content and build exam-ready fluency alongside their project. Every camper leaves with a <strong>Blue Ridge Boost camp completion certificate</strong>.
     </p>
   </div>
 </div>
@@ -168,3 +168,8 @@ robots: "index, follow"
   </div>
   <a href="mailto:camps@blueridgeboost.com" class="camp-help-btn">Contact Us</a>
 </div>
+
+<p style="max-width: 820px; margin: 1.25rem auto 0; padding: 0.65rem 0.9rem; background: #f5f8fc; border: 1px solid #d9e1ec; border-radius: 8px; color: #52657a; font-size: 0.78rem; font-style: italic; line-height: 1.5;">
+  <strong style="color: #324258; font-style: normal;">Please note:</strong>
+  Blue Ridge Boost is an independent learning center and is <strong style="color: #324258; font-style: normal;">not affiliated with, endorsed by, or an authorized provider for</strong> the College Board or the World Robot Olympiad Association. AP exam registration and WRO team registration are governed by each respective organization.
+</p>
