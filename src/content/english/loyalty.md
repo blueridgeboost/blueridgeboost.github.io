@@ -124,7 +124,7 @@ robots: "index, follow"
 <h3>⛔ Net-Rate Programs</h3>
 <ul>
 <li>Monthly subscriptions</li>
-<li>{{< price "trial_class.price" >}} Trial sessions</li>
+<li>Free Intro Visit</li>
 <li>3-Week and 6-Week Upfront Camp Packs</li>
 <li>Extended Care</li>
 <li>Mobile Parties</li>

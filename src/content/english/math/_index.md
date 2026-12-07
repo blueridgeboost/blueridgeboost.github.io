@@ -30,7 +30,7 @@ category: 209686699
 <p class="lab-subtitle">Small-group competition prep &middot; 1-on-1 tutoring &middot; Grades 1–12 &amp; adults</p>
 <p class="lab-lede">Whether your student is preparing for Math Kangaroo, AMC 8/10/12, or just needs steady support with algebra, geometry, or pre-calculus — our Charlottesville math team runs small groups capped at <strong>4 students</strong> and offers private tutoring for every grade.</p>
 <div class="lab-cta-row lab-cta-row--primary">
-<a class="lab-cta" href="/trial/">Try a $25 Trial Class</a>
+<a class="lab-cta" href="/trial/">Book a Free Intro Visit</a>
 <a class="lab-cta lab-cta--secondary" href="/tutoring/">Explore 1-on-1 Tutoring →</a>
 </div>
 </header>
@@ -154,15 +154,15 @@ category: 209686699
 </div>
 </section>
 
-<!-- Trial Class + Zero-Surprise Guarantee -->
+<!-- Free Intro Visit + Zero-Surprise Guarantee -->
 {{< trial-zero-surprise >}}
 
 <!-- Closing CTA -->
 <section class="lab-section lab-closing">
 <h2 class="lab-closing-title"><em>Not sure where to start?</em></h2>
-<p class="lab-closing-text">Placement is based on each student's <strong>readiness and problem-solving fluency</strong> — not strictly their school grade. A quick chat (or the $25 trial class) tells us exactly where to start.</p>
+<p class="lab-closing-text">Placement is based on each student's <strong>readiness and problem-solving fluency</strong> — not strictly their school grade. A quick chat (or a free intro visit &amp; skill check) tells us exactly where to start.</p>
 <div class="lab-cta-row">
-<a class="lab-cta" href="/trial/">Book a $25 Trial Class</a>
+<a class="lab-cta" href="/trial/">Book a Free Intro Visit</a>
 <a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Math%20Placement%20Recommendation%20Request">Request a Placement Recommendation</a>
 </div>
 </section>

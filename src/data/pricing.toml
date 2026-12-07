@@ -123,13 +123,13 @@ seasonal_note = "Regular lab hours may change during summer break (June-August) 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Front-End Hook — Trial Class
-#   100% credited toward Month 1 tuition if student enrolls within 48 hours.
-#   Limit: 1 trial per student per subject.
+#   100% credited toward Month 1 tuition if student enrolls within 5 business
+#   days. Limit: 1 trial per student per subject.
 # ─────────────────────────────────────────────────────────────────────────────
 [trial_class]
 price                = 25
 subjects             = ["Coding & Robotics", "Math"]
-credit_window_hours  = 48
+credit_window        = "5 business days"
 credit_percent       = 100
 limit_per_student    = 1       # one trial total per student, not per subject
 loyalty_eligible     = false
@@ -368,7 +368,7 @@ path_b_window_days = 365
   ]
   excluded = [
     "Monthly subscriptions",
-    "$25 Trial sessions",
+    "Free Intro Visit",
     "3-Week and 6-Week Upfront Camp Packs",
     "Extended Care",
     "Mobile Parties",

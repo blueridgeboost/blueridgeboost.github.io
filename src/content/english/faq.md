@@ -27,9 +27,9 @@ Monthly subscriptions (Maker Lab, Core Robotics, or Plus Robotics) bill on the <
 </details>
 
 <details class="faq-item">
-<summary>What's the $25 Trial Class — and does it count toward tuition?</summary>
+<summary>What's the Free 30-Minute Intro Visit — and how does it work?</summary>
 <div class="faq-answer">
-Each student may take <strong>one {{< price "trial_class.price" >}} Intro Trial</strong> (Junior, Core, Math, or Teen Coding) to get a feel for our classroom. If you enroll in a monthly subscription within <strong>{{< price path="trial_class.credit_window_hours" plain="true" >}} hours</strong> of that trial, the full {{< price "trial_class.price" >}} is credited toward your Month 1 tuition. One trial per student, not per subject. More in the <a href="/classes/">classes overview</a>.
+Each student is welcome to one <strong>Free 30-Minute Intro Visit &amp; Skill Check</strong> (Coding &amp; Robotics, Math &amp; Tutoring, Teen Tech, or Homeschool STEM Academy) before enrolling. You and your child tour our studios together, your child tries a hands-on mini-project or friendly math skill check with an instructor, and we wrap up with a quick chat and a placement recommendation. It's 100% free with no credit card required and zero obligation. <a href="/trial/">Book your visit →</a>
 </div>
 </details>
 

@@ -1,6 +1,6 @@
 ---
-title: "Book a $25 Trial Class"
-description: "Try a hands-on session at Blue Ridge Boost in Charlottesville for just $25 — 100% credited toward your first month if you enroll. Coding & robotics, math & tutoring, and a dedicated teen tech lab for ages 6–18."
+title: "Book a Free Intro Visit | Blue Ridge Boost"
+description: "Book a free 30-minute hands-on intro visit and lab tour at Blue Ridge Boost in Charlottesville — coding & robotics, math & tutoring, teen tech lab, and homeschool STEM academy for ages 6–18. Zero pressure, no credit card required."
 draft: false
 layout: "trial"
 url: "/trial/"
