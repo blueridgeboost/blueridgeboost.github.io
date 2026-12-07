@@ -202,6 +202,12 @@ robots: "index, follow"
 <div class="lab-homeschool__meta-item"><span>Tuition</span><strong>{{< price "subscriptions.homeschool.monthly" >}}<small> / student / month</small></strong></div>
 </div>
 <p class="lab-homeschool__lede">A full two-day-per-week drop-off academy (<strong>{{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs instruction + {{< price path="subscriptions.homeschool.lab_hours" plain="true" >}} hrs lab per month</strong>) for homeschool families. Two separate cohorts by age let us tune curriculum pace: <strong>Ages 6–12 Mondays &amp; Wednesdays</strong>, <strong>Ages 13+ Tuesdays &amp; Thursdays</strong> — both running 8:00 AM – 2:00 PM. Ideal for logging STEM &amp; Math transcript hours and building a technical portfolio. <em>(Students bring a packed lunch and water bottle.)</em></p>
+
+<aside class="lab-homeschool__rationale" aria-label="Why we split cohorts by age">
+<p class="lab-homeschool__rationale-eyebrow">💡 Why the age split?</p>
+<p>{{< data "subscriptions.homeschool.cohort_split_rationale" >}}</p>
+</aside>
+
 <h3 class="lab-homeschool__breakdown-title">Daily 6-Hour Breakdown</h3>
 <ul class="lab-homeschool__breakdown">
 <li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Engineering &amp; Robotics Instruction</strong><span>VEX Robotics &middot; LEGO SPIKE Prime &middot; Arduino &amp; Electronics &middot; Python/C++ &middot; 3D CAD &amp; 3D Printing</span></div></li>
@@ -590,6 +596,33 @@ section.section:has(.lab-page) {
   line-height: 1.55;
 }
 .lab-homeschool__lede em { color: #52657a; font-style: italic; }
+
+/* Reassurance callout: age split is for socializing, not learning ceiling */
+.lab-homeschool__rationale {
+  margin: 0 0 1.1rem;
+  padding: 0.85rem 1.05rem;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #d97706;
+  border-radius: 10px;
+}
+.lab-page .lab-homeschool__rationale-eyebrow {
+  margin: 0 0 0.35rem !important;
+  color: #92400e;
+  font-size: 0.78rem !important;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.lab-homeschool__rationale p {
+  margin: 0;
+  color: #0f1b2d;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.lab-homeschool__rationale p + p { margin-top: 0.4rem; }
+
 .lab-page .lab-homeschool__breakdown-title {
   margin: 0 0 0.5rem !important;
   color: #0b2545;

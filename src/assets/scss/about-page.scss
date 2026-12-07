@@ -281,6 +281,42 @@ $about-radius-sm:   12px;
   outline-offset: -4px;
 }
 
+// Brief "First visit?" arrival-doors pointer between labs and mobile van
+.about-arrival-pointer {
+  padding: 1rem 0 2rem;
+}
+.about-arrival-pointer__card {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 1.5rem 1.6rem;
+  background: #f5f8fc;
+  border: 1px solid #d9e1ec;
+  border-left: 4px solid #0866E8;
+  border-radius: 14px;
+  text-align: center;
+}
+.about-arrival-pointer__card h2 {
+  margin: 0.2rem 0 0.5rem;
+  color: #0b2545;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+}
+.about-arrival-pointer__card p {
+  margin: 0 auto 0.85rem;
+  max-width: 640px;
+  color: #324258;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.about-arrival-pointer__eyebrow {
+  margin: 0 0 0.3rem !important;
+  color: #0866E8;
+  font-size: 0.72rem !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 // Inline "build-out in progress" chip next to the Teen Lab heading
 .about-coming-soon-pill {
   display: inline-block;
