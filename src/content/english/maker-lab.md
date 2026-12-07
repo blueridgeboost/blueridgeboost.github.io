@@ -74,7 +74,7 @@ robots: "index, follow"
 
 <!-- Primary CTAs (above pricing) -->
 <div class="lab-cta-row lab-cta-row--primary">
-<a class="lab-cta" href="/trial/">Book a {{< price "trial_class.price" >}} Trial Session</a>
+<a class="lab-cta" href="/trial/">Book a Free Intro Visit</a>
 <a class="lab-cta lab-cta--secondary" href="#pricing">See Lab Hours &amp; Pricing ↓</a>
 </div>
 
@@ -114,11 +114,11 @@ robots: "index, follow"
 
 <!-- Secondary CTAs (under pricing) -->
 <div class="lab-cta-row lab-cta-row--primary">
-<a class="lab-cta" href="/trial/">Book a {{< price "trial_class.price" >}} Trial Session</a>
+<a class="lab-cta" href="/trial/">Book a Free Intro Visit</a>
 <a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Maker%20Lab%20Membership">Email for Info</a>
 </div>
 
-<!-- Trial Class + Zero-Surprise Guarantee -->
+<!-- Free Intro Visit + Zero-Surprise Guarantee -->
 {{< trial-zero-surprise >}}
 
 <!-- How the Lab Format Works -->
@@ -216,10 +216,10 @@ robots: "index, follow"
 <li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Guided Open Lab &amp; Midday Lunch Break</strong><span>Independent prototyping, 3D printing, competition field testing &amp; portfolio builds</span></div></li>
 </ul>
 <div class="lab-cta-row lab-cta-row--left">
-<a class="lab-cta" href="/trial/">Book a {{< price "trial_class.price" >}} Trial Visit</a>
+<a class="lab-cta" href="/trial/?track=homeschool">Book a Free Intro Visit</a>
 <a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Homeschool%20Cohort%20%E2%80%94%20Interest">Reserve / Ask About a Cohort</a>
 </div>
-<p class="lab-homeschool__helper">Looking for fewer hours or a custom co-op group? Ask us about custom daytime pods, or see our flexible <a href="#pricing">{{< price path="subscriptions.open_workshop.monthly" plain="true" prefix="$" >}}&ndash;{{< price path="subscriptions.plus_robotics.monthly" plain="true" prefix="$" >}}/mo memberships &uarr;</a> &mdash; plus your {{< price "trial_class.price" >}} Trial Visit is {{< price path="trial_class.credit_percent" plain="true" suffix="%" >}} credited toward Month 1!</p>
+<p class="lab-homeschool__helper">Looking for fewer hours or a custom co-op group? Ask us about custom daytime pods, or see our flexible <a href="#pricing">{{< price path="subscriptions.open_workshop.monthly" plain="true" prefix="$" >}}&ndash;{{< price path="subscriptions.plus_robotics.monthly" plain="true" prefix="$" >}}/mo memberships &uarr;</a></p>
 </article>
 </section>
 
@@ -335,9 +335,9 @@ robots: "index, follow"
 <!-- Closing CTA -->
 <section class="lab-section lab-closing">
 <h2 class="lab-closing-title"><em>Ready to Build?</em></h2>
-<p class="lab-closing-text">Start with a hands-on <strong>$25 Trial Visit</strong>—meet our coaches, tour the lab, and find the right plan for your builder.</p>
+<p class="lab-closing-text">Start with a <strong>Free 30-Minute Intro Visit</strong>—meet our coaches, tour the lab, and find the right plan for your builder.</p>
 <div class="lab-cta-row">
-<a class="lab-cta" href="/trial/">Try a $25 Trial Class</a>
+<a class="lab-cta" href="/trial/">Book a Free Intro Visit</a>
 <a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Maker%20Lab%20Membership">Ask About Membership</a>
 </div>
 </section>

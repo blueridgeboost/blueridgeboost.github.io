@@ -1,9 +1,9 @@
 {{- /*
-  Trial Class CTA + Zero-Surprise Guarantee banner.
+  Free Intro Visit CTA + Zero-Surprise Guarantee banner.
   Reusable across /classes/* and /maker-lab/.
-  Pulls price, subjects, credit window, subscription season, and loyalty
-  entry-month from hugo.Data.pricing. Marketing copy for guarantees
-  (kits included, no reg fees) is inline — not a number, so no SSOT entry.
+  Pulls subjects from hugo.Data.pricing.trial_class, subscription season,
+  and loyalty entry-month. Marketing copy for guarantees (kits included,
+  no reg fees) is inline — not a number, so no SSOT entry.
 */ -}}
 {{- $trial := hugo.Data.pricing.trial_class -}}
 {{- $subs  := hugo.Data.pricing.subscriptions -}}
@@ -14,7 +14,7 @@
 
     <aside class="trial-cta">
       <p class="trial-cta__eyebrow">Try us first</p>
-      <h2 class="trial-cta__headline">${{ $trial.price }} Intro Trial Class</h2>
+      <h2 class="trial-cta__headline">Free 30-Minute Intro Visit</h2>
       <p class="trial-cta__subjects">
         Available for
         {{- range $i, $s := $trial.subjects -}}
@@ -23,9 +23,9 @@
         .
       </p>
       <p class="trial-cta__terms">
-        {{ $trial.credit_percent }}% credited toward your Month 1 tuition when you enroll within <strong>{{ $trial.credit_window_hours }} hours</strong>. Limit one trial per student.
+        Not sure which tier or cohort fits best? Come in for a free, low-pressure studio tour &amp; hands-on skill check before enrolling. No credit card required.
       </p>
-      <a class="trial-cta__btn" href="{{ "/trial/" | relLangURL }}">Book a Trial Class</a>
+      <a class="trial-cta__btn" href="{{ "/trial/" | relLangURL }}">Book a Free Visit</a>
     </aside>
 
     <div class="zero-surprise">

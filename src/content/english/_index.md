@@ -15,7 +15,7 @@ hero_description: >-
 hero_primary_text: "Explore Programs"
 hero_primary_url: "#programs"
 
-hero_secondary_text: "Book a $25 Trial"
+hero_secondary_text: "Book a Free Visit"
 hero_secondary_url: "/trial/"
 
 hero_image: "images/classes/coach.jpg"
