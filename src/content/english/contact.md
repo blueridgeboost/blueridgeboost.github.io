@@ -44,6 +44,7 @@ keywords:
   <div class="camp-fact">
     <strong>Hours</strong>
     <span>Mon-Sat: By Appointment<br>Sun: Closed</span>
+    <small class="camp-fact__note" style="display:block;margin-top:0.35rem;color:#92400e;font-size:0.78rem;font-style:italic;line-height:1.4;">{{< data "schedule.seasonal_note" >}}</small>
   </div>
 </div>
 

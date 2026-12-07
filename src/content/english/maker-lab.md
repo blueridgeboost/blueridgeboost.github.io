@@ -139,7 +139,7 @@ robots: "index, follow"
 <span class="lab-format-step__num" aria-hidden="true">2</span>
 <div class="lab-format-step__body">
 <h3>Dedicated Instruction Hours</h3>
-<p>Targeted small-group and 1-on-1 teaching sessions with our STEM coaches — <strong>{{< price path="subscriptions.core_robotics.instruction_hours" plain="true" >}} hrs/mo on Core, {{< price path="subscriptions.plus_robotics.instruction_hours" plain="true" >}} hrs/mo on Plus, and {{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs/mo on the <a href="#homeschool">Homeschool Plan</a></strong>. We introduce new concepts, review code and builds, and unlock the next milestone on each student's roadmap. These hours are <strong>also redeemable directly toward our <a href="/classes/">STEM Classes</a></strong> — no extra per-class charge. Open Workshop members and non-members can enroll in classes directly or add coach time at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}.</p>
+<p>Targeted small-group and 1-on-1 teaching sessions with our STEM coaches — <strong>{{< price path="subscriptions.core_robotics.instruction_hours" plain="true" >}} hrs/mo on Core, {{< price path="subscriptions.plus_robotics.instruction_hours" plain="true" >}} hrs/mo on Plus, and {{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs/mo on the <a href="#homeschool">Homeschool Plan</a></strong>. We introduce new concepts, review code and builds, and unlock the next milestone on each student's roadmap. These hours are <strong>also redeemable directly toward our <a href="/classes/">STEM Classes</a></strong> — no extra per-class charge. To claim a class, just <a href="/contact/">message us</a> with which class you'd like to join, ideally at least {{< data "subscriptions.member_class_claim_notice_days" >}} days before the first session (we'll always do our best to accommodate shorter notice). Open Workshop members and non-members can enroll in classes directly or add coach time at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}.</p>
 </div>
 </li>
 
@@ -172,7 +172,8 @@ robots: "index, follow"
 </tbody>
 </table>
 </div>
-<p class="lab-note" style="margin-top: 0.6rem;">Need an off-hours slot for a team or birthday? <a href="mailto:info@blueridgeboost.com?subject=Off-hours%20booking%20inquiry">Email us</a> — we'll check availability.</p>
+<p class="lab-note lab-note--emphasis" style="margin-top: 0.6rem;"><strong>Seasonal heads-up:</strong> {{< data "schedule.seasonal_note" >}}</p>
+<p class="lab-note" style="margin-top: 0.4rem;">Need an off-hours slot for a team or birthday? <a href="mailto:info@blueridgeboost.com?subject=Off-hours%20booking%20inquiry">Email us</a> — we'll check availability.</p>
 </section>
 
 <!-- Included With Membership -->

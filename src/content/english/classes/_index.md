@@ -35,7 +35,8 @@ keywords:
 <p class="classes-hub__access-eyebrow">Lab Members</p>
 <h2 class="classes-hub__access-title">Apply your included instruction hours</h2>
 <p><strong>Core Robotics ({{< price path="subscriptions.core_robotics.instruction_hours" plain="true" >}} hrs), Plus Robotics ({{< price path="subscriptions.plus_robotics.instruction_hours" plain="true" >}} hrs), and the Homeschool Plan ({{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs)</strong> each include coach-led instruction hours per month. Redeem them toward any STEM class here — no extra per-class charge.</p>
-<a class="classes-hub__access-cta" href="/maker-lab/#pricing">See Lab plans →</a>
+<p class="classes-hub__access-howto"><strong>How to claim:</strong> just <a href="/contact/">message us</a> with the class you'd like to join, ideally at least <strong>{{< data "subscriptions.member_class_claim_notice_days" >}} days</strong> before the first session. We'll always do our best to accommodate shorter notice when we can.</p>
+<a class="classes-hub__access-cta" href="/contact/">Message us to claim a class →</a>
 </div>
 <div class="classes-hub__access-card classes-hub__access-card--direct">
 <p class="classes-hub__access-eyebrow">Open Workshop &amp; Non-Members</p>
@@ -43,6 +44,15 @@ keywords:
 <p>Open Workshop ({{< price path="subscriptions.open_workshop.monthly" plain="true" prefix="$" >}}/mo) covers open workshop time only — not instruction hours. Open Workshop members and non-members can register for any class below à la carte, or add coach time at <strong>{{< price path="lab_extras.coaching_hour" suffix="/hour" >}}</strong>. Month-to-month, billed September–May.</p>
 <a class="classes-hub__access-cta" href="/trial/">Book a {{< price "trial_class.price" >}} Trial →</a>
 </div>
+</div>
+</aside>
+
+<aside class="classes-hub__spotlight" aria-label="Math classes and tutoring">
+<div class="classes-hub__spotlight-inner">
+<p class="classes-hub__spotlight-eyebrow">Looking for math?</p>
+<h2 class="classes-hub__spotlight-title">Math Classes, Tutoring &amp; Competition Prep</h2>
+<p>Small-group enrichment, 1-on-1 tutoring, and prep for Math Kangaroo, Math Olympiad, and AMC 8/10/12 — grades 1–12 and adults. All on our dedicated <a href="/math/">Math Classes &amp; Tutoring page</a>.</p>
+<a class="classes-hub__access-cta" href="/math/">Explore Math &amp; Competition Prep →</a>
 </div>
 </aside>
 
@@ -65,10 +75,22 @@ keywords:
 .classes-hub .classes-hub__access-title::after { content: none !important; display: none !important; }
 .classes-hub__access-card p { margin: 0 0 0.6rem; color: #324258; font-size: 0.92rem; line-height: 1.55; }
 .classes-hub__access-card p strong { color: #0b2545; font-weight: 700; }
+.classes-hub__access-howto { padding: 0.55rem 0.75rem; background: #f5f8fc; border-left: 3px solid #0866E8; border-radius: 6px; font-size: 0.88rem !important; }
+.classes-hub__access-howto a { color: #0866E8; font-weight: 700; }
 .classes-hub__access-cta { display: inline-flex; color: #0b2545; font-size: 0.9rem; font-weight: 700; text-decoration: none; border-bottom: 1px solid #0b2545; }
 .classes-hub__access-cta:hover { color: #0866E8; border-bottom-color: #0866E8; }
 
 @media (max-width: 720px) {
   .classes-hub__access-grid { grid-template-columns: 1fr; }
 }
+
+.classes-hub__spotlight { margin: 0 0 1.25rem; }
+.classes-hub__spotlight-inner { padding: 1rem 1.25rem; background: #fff7ed; border: 1px solid #fed7aa; border-left: 4px solid #f47b37; border-radius: 12px; box-shadow: 0 2px 10px rgba(11, 31, 63, 0.05); }
+.classes-hub .classes-hub__spotlight-eyebrow { margin: 0 0 0.35rem !important; color: #c2410c; font-size: 0.72rem !important; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.classes-hub .classes-hub__spotlight-title { margin: 0 0 0.5rem !important; padding: 0 !important; color: #0b2545; font-size: 1.05rem !important; font-weight: 800; line-height: 1.25; }
+.classes-hub .classes-hub__spotlight-title::after { content: none !important; display: none !important; }
+.classes-hub__spotlight-inner p { margin: 0 0 0.6rem; color: #324258; font-size: 0.92rem; line-height: 1.55; }
+.classes-hub__spotlight-inner a { color: #c2410c; font-weight: 700; }
+.classes-hub__spotlight-inner .classes-hub__access-cta { color: #0b2545; border-bottom-color: #0b2545; }
+.classes-hub__spotlight-inner .classes-hub__access-cta:hover { color: #c2410c; border-bottom-color: #c2410c; }
 </style>

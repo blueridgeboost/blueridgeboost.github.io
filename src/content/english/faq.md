@@ -66,7 +66,15 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 <details class="faq-item">
 <summary>How do I enroll my child?</summary>
 <div class="faq-answer">
-You can enroll directly through our website by selecting the class or camp you're interested in and completing the registration process. Payment is due at the time of registration.
+<p>You can enroll directly through our website by selecting the class or camp you're interested in and completing the registration process. Payment is due at the time of registration.</p>
+<p><strong>Already a Lab Member with included instruction hours?</strong> See the next question — you don't need to pay again; just message us to claim a class.</p>
+</div>
+</details>
+
+<details class="faq-item">
+<summary>How do Lab Members claim a class with included instruction hours?</summary>
+<div class="faq-answer">
+{{< data "subscriptions.member_class_claim_note" >}} <a href="/contact/">Contact us →</a>
 </div>
 </details>
 

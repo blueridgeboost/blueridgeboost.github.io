@@ -35,6 +35,13 @@ summer_pause_amount    = 0
 loyalty_eligible       = false
 counts_toward_path_a   = true
 
+# How Lab Members (Core / Plus / Homeschool) redeem their included
+# instruction hours toward a specific STEM class. Rendered on /classes/,
+# in the Maker Lab "How the Lab Format Works" step, and in the enrollment
+# FAQ — SSOT lives here so timing can be updated in one place.
+member_class_claim_notice_days = 7
+member_class_claim_note        = "Already a Lab Member with included instruction hours (Core Robotics, Plus Robotics, or Homeschool)? Just send us a message letting us know which class you'd like to join and we'll save your seat. Please message at least one week before the first session so we can plan — we'll always do our best to accommodate shorter notice when we can."
+
   # NOTE: The $129/mo "Open Workshop" tier was previously named "Maker Lab".
   # Renamed to avoid collision with the overall Maker Lab page/hub umbrella.
   [subscriptions.open_workshop]
@@ -89,7 +96,12 @@ counts_toward_path_a   = true
 #   Used by the Maker Lab, Birthday Parties, and any "what's open when" block.
 # ─────────────────────────────────────────────────────────────────────────────
 [schedule]
-timezone = "America/New_York"
+timezone      = "America/New_York"
+
+# One-line reminder rendered anywhere regular hours are shown (Maker Lab
+# weekly table, /contact/ hours card, About typical hours, etc.). The
+# "SSOT lives here" so changes propagate without hunting through pages.
+seasonal_note = "Regular lab hours may change during summer break (June-August) and school holidays — check the Maker Lab page or call ahead before stopping by."
 
   [schedule.instruction_hours]
   label        = "Dedicated Instruction Hours"
@@ -489,7 +501,7 @@ loyalty_eligible = false
 #
 # Physical layout: every interior space has its own exterior entrance with a
 # numbered sign (4, 5, 6, 7). Two connected suites via interior doors:
-#   Suite A: 4 (Math) ↔ 5 (Robotics/Maker Lab & main check-in)
+#   Suite A: 4 (Math) ↔ 5 (Maker Lab & main check-in)
 #   Suite B: 6 (Computer Lab & Gaming) ↔ 7 (Teen & Competition Lab, build-out)
 #
 # `door_label` is what's on the exterior sign — used by the Arrival-Doors
@@ -510,10 +522,10 @@ address = "2171 Ivy Rd, Charlottesville, VA 22903"
   uses        = ["Math classes & tutoring", "Small-Pod Math (4:1 ratio)", "1-on-1 Private Tutoring", "Quiet STEM camps in summer"]
   age_range   = "All ages"
   icon        = "🤫"
-  connects_to = "Robotics / Maker Lab"
+  connects_to = "Maker Lab"
 
   [campus.robotics_maker_lab]
-  name        = "Robotics / Maker Lab"
+  name        = "Maker Lab"
   door_label  = "5 — Robotics & Office"
   door_number = 5
   tagline     = "Main check-in and primary hands-on build floor — robotics, flexible Maker Lab sessions, camps, and birthday parties."
