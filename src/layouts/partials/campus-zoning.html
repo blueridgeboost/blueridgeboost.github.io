@@ -1,11 +1,12 @@
 {{- /*
-  Campus Zoning — showcase of our 4 interior spaces (grouped as two
-  connected suites via interior doors) + the Mobile Van. Pulls every
-  zone from hugo.Data.pricing.campus; door numbers come from SSOT
+  Campus Zoning — showcase of our 4 interior spaces, grouped as two
+  connected suites via interior doors. Pulls every zone from
+  hugo.Data.pricing.campus; door numbers come from SSOT
   (door_label / door_number) rather than being hardcoded here.
 
-  Layout: two suite rows (Math ↔ Robotics/Maker · Computer ↔ Teen & Comp),
-  then a single wide Mobile Van card.
+  Layout: two suite rows — Math ↔ Robotics/Maker · Computer ↔ Teen & Comp.
+  (The Mobile STEM program has its own card in the homepage program grid
+  and its own page at /mobile-stem/, so it's not duplicated here.)
 */ -}}
 {{- $c := hugo.Data.pricing.campus -}}
 <section class="campus-zoning" aria-labelledby="campus-zoning-heading">
@@ -15,7 +16,7 @@
   </header>
 
   {{/* ── Suite A ──────────────────────────────────────────────────── */}}
-  <div class="campus-suite" aria-label="Connected suite: Math Studio and Robotics / Maker Lab">
+  <div class="campus-suite" aria-label="Connected suite: Math Studio and Maker Lab">
     <p class="campus-suite__label"><span aria-hidden="true">↔</span> Connected inside</p>
     <div class="campus-suite__grid">
 
@@ -76,19 +77,6 @@
 
     </div>
   </div>
-
-  {{/* ── Mobile Van ──────────────────────────────────────────────── */}}
-  <article class="campus-zone campus-zone--mobile campus-zone--wide">
-    <p class="campus-zone__door">{{ $c.mobile_van.door_label }}</p>
-    <div class="campus-zone__icon" aria-hidden="true">{{ $c.mobile_van.icon }}</div>
-    <h3 class="campus-zone__name">{{ $c.mobile_van.name }}</h3>
-    <p class="campus-zone__tagline">{{ $c.mobile_van.tagline }}</p>
-    <ul class="campus-zone__uses">
-      {{- range $c.mobile_van.uses }}<li>{{ . }}</li>{{ end -}}
-    </ul>
-    <p class="campus-zone__age">{{ $c.mobile_van.age_range }}</p>
-    <p class="campus-zone__cta"><a href="/mobile-stem/">Book the Mobile Van →</a></p>
-  </article>
 
   <p class="campus-zoning__arrival-note">
     Parents: see the <a href="/contact/#arrival-doors">Arrival &amp; Drop-Off door guide</a> to match your program to the exact exterior entrance.
@@ -173,12 +161,6 @@
 .campus-zone--core     { border-top-color: var(--cz-blue); }
 .campus-zone--computer { border-top-color: #4f46e5; }
 .campus-zone--varsity  { border-top-color: var(--cz-navy); background: #fafbfe; }
-.campus-zone--mobile   { border-top-color: #10b981; }
-
-.campus-zone--wide {
-  max-width: 820px;
-  margin: 0 auto;
-}
 
 /* Coming-soon dim + badge */
 .campus-zone--coming-soon { position: relative; opacity: 0.72; }
@@ -262,20 +244,6 @@
   font-weight: 700;
   text-align: center;
 }
-
-.campus-zone__cta {
-  margin: 0.5rem 0 0;
-  text-align: center;
-}
-
-.campus-zone__cta a {
-  color: var(--cz-blue);
-  font-size: 0.86rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.campus-zone__cta a:hover { text-decoration: underline; }
 
 .campus-zoning__arrival-note {
   max-width: 820px;

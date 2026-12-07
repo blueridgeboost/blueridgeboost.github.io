@@ -265,34 +265,7 @@
 &lt;a class="birthday-cta-btn birthday-cta-btn--secondary" href="#packages"&gt;View Packages&lt;/a&gt;
 &lt;/div&gt;
 &lt;div class="birthday-hero-support"&gt;
-&lt;p class="birthday-hero-facts--secondary"&gt;2–3 hours, depending on package&lt;/p&gt;</description></item><item><title>Book a $25 Trial Class</title><link>https://blueridgeboost.com/trial/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/trial/</guid><description/></item><item><title>Computer Lab | Blue Ridge Boost</title><link>https://blueridgeboost.com/computer-lab/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/computer-lab/</guid><description>&lt;div class="lab-page"&gt;
-&lt;!-- Hero --&gt;
-&lt;header class="lab-intro"&gt;
-&lt;h1 class="lab-title"&gt;Computer Lab&lt;/h1&gt;
-&lt;p class="lab-subtitle"&gt;Code &amp;middot; Create &amp;middot; Play Together&lt;/p&gt;
-&lt;div class="lab-top-photos"&gt;
-&lt;img src="https://blueridgeboost.com/images/classes/computerroom.jpg" alt="Students working side by side at computers in the Blue Ridge Boost lab" loading="lazy"&gt;
-&lt;img src="https://blueridgeboost.com/images/classes/grouproblox.jpg" alt="A group of students playing and building together on their computers" loading="lazy"&gt;
-&lt;/div&gt;
-&lt;p class="lab-lede"&gt;A flexible computer workspace with 16 gaming PCs, 16 touch-screen stations, and help from experienced staff.&lt;/p&gt;
-&lt;/header&gt;
-&lt;!-- Pricing cards --&gt;
-&lt;section class="lab-pricing-cards"&gt;
-&lt;article class="lab-pricing-card"&gt;
-&lt;p class="lab-pricing-card__eyebrow"&gt;Basic Membership&lt;/p&gt;
-&lt;p class="lab-pricing-card__price"&gt;&lt;strong&gt;$99&lt;/strong&gt; &lt;span&gt;per month&lt;/span&gt;&lt;/p&gt;
-&lt;p class="lab-pricing-card__detail"&gt;One 90-minute session each week&lt;/p&gt;
-&lt;/article&gt;
-&lt;article class="lab-pricing-card lab-pricing-card--highlight"&gt;
-&lt;p class="lab-pricing-card__eyebrow"&gt;Unlimited Membership&lt;/p&gt;
-&lt;p class="lab-pricing-card__price"&gt;&lt;strong&gt;$149&lt;/strong&gt; &lt;span&gt;per month&lt;/span&gt;&lt;/p&gt;
-&lt;p class="lab-pricing-card__detail"&gt;Unlimited lab time&lt;/p&gt;
-&lt;/article&gt;
-&lt;/section&gt;
-&lt;p class="lab-pricing-note"&gt;
-&lt;span class="lab-pricing-note__line"&gt;
-Pricing is per student, with discounts for larger groups&lt;/span&gt;
-&lt;/p&gt;</description></item><item><title>Contact Us</title><link>https://blueridgeboost.com/contact/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/contact/</guid><description>&lt;div class="contact-page"&gt;
+&lt;p class="birthday-hero-facts--secondary"&gt;2–3 hours, depending on package&lt;/p&gt;</description></item><item><title>Book a $25 Trial Class</title><link>https://blueridgeboost.com/trial/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/trial/</guid><description/></item><item><title>Contact Us</title><link>https://blueridgeboost.com/contact/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/contact/</guid><description>&lt;div class="contact-page"&gt;
 &lt;div class="camp-quick-facts contact-facts"&gt;
  &lt;div class="camp-fact"&gt;
  &lt;strong&gt;Address&lt;/strong&gt;
@@ -310,6 +283,7 @@ Pricing is per student, with discounts for larger groups&lt;/span&gt;
  &lt;div class="camp-fact"&gt;
  &lt;strong&gt;Hours&lt;/strong&gt;
  &lt;span&gt;Mon-Sat: By Appointment&lt;br&gt;Sun: Closed&lt;/span&gt;
+ &lt;small class="camp-fact__note" style="display:block;margin-top:0.35rem;color:#92400e;font-size:0.78rem;font-style:italic;line-height:1.4;"&gt;Regular lab hours may change during summer break (June-August) and school holidays — check the Maker Lab page or call ahead before stopping by.&lt;/small&gt;
  &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="contact-cards-grid"&gt;
@@ -335,14 +309,7 @@ Pricing is per student, with discounts for larger groups&lt;/span&gt;
  &lt;div class="camp-info-header"&gt;Scholarships&lt;/div&gt;
  &lt;div class="camp-info-body"&gt;
  &lt;p&gt;Need financial assistance for your child's education?&lt;/p&gt;
- &lt;p&gt;Visit our &lt;a href="https://blueridgeboost.com/scholarships"&gt;scholarships page&lt;/a&gt; to learn about available opportunities and apply.&lt;/p&gt;
- &lt;/div&gt;
- &lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="camp-help-banner"&gt;
- &lt;div class="camp-help-content"&gt;
- &lt;h4&gt;We're Here to Help!&lt;/h4&gt;
- &lt;p&gt;Whether you have questions about classes, camps, or parties, our team is ready to assist you.&lt;/p&gt;</description></item><item><title>Frequently Asked Questions</title><link>https://blueridgeboost.com/faq/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/faq/</guid><description>&lt;div class="faq-page"&gt;
+ &lt;p&gt;Visit our &lt;a href="https://blueridgeboost.com/scholarships"&gt;scholarships page&lt;/a&gt; to learn about available opportunities and apply.&lt;/p&gt;</description></item><item><title>Frequently Asked Questions</title><link>https://blueridgeboost.com/faq/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/faq/</guid><description>&lt;div class="faq-page"&gt;
 &lt;div class="camp-quick-facts"&gt;
  &lt;div class="camp-fact"&gt;&lt;strong&gt;Classes&lt;/strong&gt;&lt;span&gt;Ages 6+&lt;/span&gt;&lt;/div&gt;
  &lt;div class="camp-fact"&gt;&lt;strong&gt;Camps&lt;/strong&gt;&lt;span&gt;Year-round&lt;/span&gt;&lt;/div&gt;
@@ -390,44 +357,7 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 &lt;details class="faq-item"&gt;
 &lt;summary&gt;How do I enroll my child?&lt;/summary&gt;
 &lt;div class="faq-answer"&gt;
-You can enroll directly through our website by selecting the class or camp you're interested in and completing the registration process. Payment is due at the time of registration.
-&lt;/div&gt;
-&lt;/details&gt;
-&lt;details class="faq-item"&gt;
-&lt;summary&gt;What payment methods do you accept?&lt;/summary&gt;
-&lt;div class="faq-answer"&gt;
-We accept credit cards (Visa, Mastercard, American Express, Discover), debit cards, electronic funds transfer (EFT), and checks.
-&lt;/div&gt;
-&lt;/details&gt;
-&lt;details class="faq-item"&gt;
-&lt;summary&gt;Do you offer financial assistance?&lt;/summary&gt;
-&lt;div class="faq-answer"&gt;
-Yes! We offer scholarships through the Aicha Amira Wade, Marieme Imane Wade, and Omar Wade Memorial Scholarships. Visit our &lt;a href="https://blueridgeboost.com/scholarships"&gt;scholarships page&lt;/a&gt; to learn more and apply.
-&lt;/div&gt;
-&lt;/details&gt;
-&lt;details class="faq-item"&gt;
-&lt;summary&gt;How do I stop my subscription before summer?&lt;/summary&gt;
-&lt;div class="faq-answer"&gt;
-Monthly subscriptions pause automatically at &lt;strong&gt;$0&lt;/strong&gt; in June, July, and August. If you do &lt;em&gt;not&lt;/em&gt; want to resume on September 1, cancel on or before &lt;strong&gt;08-25&lt;/strong&gt;. Staying active through the May billing cycle protects your Path A loyalty streak all summer (the &lt;strong&gt;May Lock-In&lt;/strong&gt;). If you want a 1–3 month extended pause into the fall, let us know by &lt;strong&gt;05-15&lt;/strong&gt;.
-&lt;/div&gt;
-&lt;/details&gt;
-&lt;h2&gt;Policies&lt;/h2&gt;
-&lt;details class="faq-item"&gt;
-&lt;summary&gt;What is your refund policy?&lt;/summary&gt;
-&lt;div class="faq-answer"&gt;
-We maintain a no-refund policy for all sales. However, transfers to similar activities may be available. Please see our &lt;a href="https://blueridgeboost.com/refund-policy"&gt;refund policy&lt;/a&gt; for complete details.
-&lt;/div&gt;
-&lt;/details&gt;
-&lt;details class="faq-item"&gt;
-&lt;summary&gt;What are the attendance limits?&lt;/summary&gt;
-&lt;div class="faq-answer"&gt;
-Each child may attend a maximum of 25 days of classes within any three-month period. This is to maintain our exemption from day care licensure and ensure equal access for all students.
-&lt;/div&gt;
-&lt;/details&gt;
-&lt;div class="camp-help-banner"&gt;
- &lt;div class="camp-help-content"&gt;
- &lt;h4&gt;Still Have Questions?&lt;/h4&gt;
- &lt;p&gt;We're here to help!&lt;/p&gt;</description></item><item><title>Gaming Fridays | Blue Ridge Boost</title><link>https://blueridgeboost.com/gaming/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/gaming/</guid><description>&lt;div class="gaming-hero"&gt;
+&lt;p&gt;You can enroll directly through our website by selecting the class or camp you're interested in and completing the registration process. Payment is due at the time of registration.&lt;/p&gt;</description></item><item><title>Gaming Fridays | Blue Ridge Boost</title><link>https://blueridgeboost.com/gaming/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/gaming/</guid><description>&lt;div class="gaming-hero"&gt;
  &lt;p class="gaming-subhead"&gt;
  Ages 6–10 &amp; 10+ • Fridays, 5:30–8:30 PM • Free pizza included
  &lt;/p&gt;
@@ -477,24 +407,7 @@ Each child may attend a maximum of 25 days of classes within any three-month per
  &lt;/tr&gt;
  &lt;/tbody&gt;
  &lt;/table&gt;
- &lt;p class="gaming-price-panel__footnote"&gt;&lt;a href="https://blueridgeboost.com/loyalty/"&gt;How tiers work →&lt;/a&gt;&lt;/p&gt;</description></item><item><title>High School Scholars Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/high-school-scholars/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/high-school-scholars/</guid><description>&lt;div class="hs-page"&gt;
-&lt;!-- ================================================================
- Intro hero
-================================================================ --&gt;
-&lt;header class="hs-intro"&gt;
-&lt;p class="hs-eyebrow"&gt;Grades 9–12 · Ages 14–18&lt;/p&gt;
-&lt;h2 class="hs-intro__title"&gt;Teen Lab, Math &amp;amp; Test Prep — all under one roof.&lt;/h2&gt;
-&lt;p class="hs-intro__lede"&gt;Two tracks for high schoolers: hands-on CS, engineering, and robotics in our &lt;strong&gt;Teen Lab&lt;/strong&gt;, plus small-group competition math and 1-on-1 tutoring from &lt;strong&gt;Algebra through Calculus&lt;/strong&gt;. Every section is capped at &lt;strong&gt;4 students&lt;/strong&gt;.&lt;/p&gt;
-&lt;div class="hs-cta-row"&gt;
-&lt;a class="hs-cta" href="https://blueridgeboost.com/trial/"&gt;Try a $25 Intro Trial Class&lt;/a&gt;
-&lt;a class="hs-cta hs-cta--secondary" href="#teen-lab"&gt;Explore Teen Lab ↓&lt;/a&gt;
-&lt;/div&gt;
-&lt;/header&gt;
-&lt;!-- ================================================================
- Teen Lab — Coding, Robotics &amp; CS for Grades 9–12
-================================================================ --&gt;
-&lt;section class="hs-section" id="teen-lab" aria-labelledby="teen-lab-title"&gt;
-&lt;p class="hs-section__eyebrow"&gt;Teen Lab · Ages 14–18&lt;/p&gt;</description></item><item><title>Kids Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/lower-elementary-explorers/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/lower-elementary-explorers/</guid><description/></item><item><title>Loyalty &amp; Rewards | Blue Ridge Boost</title><link>https://blueridgeboost.com/loyalty/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/loyalty/</guid><description>&lt;div class="loyalty-page"&gt;
+ &lt;p class="gaming-price-panel__footnote"&gt;&lt;a href="https://blueridgeboost.com/loyalty/"&gt;How tiers work →&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Loyalty &amp; Rewards | Blue Ridge Boost</title><link>https://blueridgeboost.com/loyalty/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/loyalty/</guid><description>&lt;div class="loyalty-page"&gt;
 &lt;section class="loyalty-hero"&gt;
  &lt;p class="loyalty-hero__eyebrow"&gt;Loyalty &amp;amp; Rewards&lt;/p&gt;
  &lt;h2 class="loyalty-hero__headline"&gt;Two Ways to Unlock Up to 15% Off Camps, Parties &amp;amp; Gaming Fridays&lt;/h2&gt;
@@ -517,7 +430,20 @@ Each child may attend a maximum of 25 days of classes within any three-month per
 &lt;/article&gt;
 &lt;article class="loyalty-tier loyalty-tier--2"&gt;
 &lt;h3 class="loyalty-tier__name"&gt;Tier 2 · Builder&lt;/h3&gt;
-&lt;p class="loyalty-tier__percent"&gt;10% Off&lt;/p&gt;</description></item><item><title>Member Account | Blue Ridge Boost</title><link>https://blueridgeboost.com/account/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/account/</guid><description>&lt;div class="account-page"&gt;
+&lt;p class="loyalty-tier__percent"&gt;10% Off&lt;/p&gt;</description></item><item><title>Maker Lab | Blue Ridge Boost</title><link>https://blueridgeboost.com/maker-lab/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/maker-lab/</guid><description>&lt;div class="lab-page"&gt;
+&lt;!-- Hero --&gt;
+&lt;header class="lab-intro"&gt;
+&lt;h1 class="lab-title"&gt;Maker Lab&lt;/h1&gt;
+&lt;p class="lab-subtitle"&gt;Coding &amp;middot; Robotics &amp;middot; Gaming &amp;middot; 3D Printing &amp;middot; Engineering&lt;/p&gt;
+&lt;div class="lab-top-photos"&gt;
+&lt;img src="https://blueridgeboost.com/images/robotics-lab-team.jpg" alt="Students and coaches working around robotics competition tables in the lab" fetchpriority="high" decoding="async"&gt;
+&lt;img src="https://blueridgeboost.com/images/robotics-lab-3d-printing.jpg" alt="A 3D printer creating a custom robotics part" decoding="async"&gt;
+&lt;/div&gt;
+&lt;p class="lab-lede"&gt;One hands-on studio for &lt;strong&gt;coding, robotics, gaming, 3D printing &amp;amp; engineering&lt;/strong&gt; — on &lt;em&gt;your&lt;/em&gt; family's schedule. Pair &lt;strong&gt;dedicated coach-led instruction&lt;/strong&gt; with &lt;strong&gt;flexible drop-in open lab hours&lt;/strong&gt;. Pro-grade PCs, $500+ robotics kits, and official competition fields in Charlottesville.&lt;/p&gt;
+&lt;/header&gt;
+&lt;!-- What Changed &amp; Why Families Love It --&gt;
+&lt;section class="lab-whats-changed" aria-label="What's new about the Maker Lab"&gt;
+&lt;p class="lab-whats-changed__eyebrow"&gt;What changed &amp;middot; Why families love it&lt;/p&gt;</description></item><item><title>Member Account | Blue Ridge Boost</title><link>https://blueridgeboost.com/account/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/account/</guid><description>&lt;div class="account-page"&gt;
 &lt;section class="account-intro"&gt;
  &lt;p&gt;
  Signed in with the email tied to your household? Your Loyalty tier (up to
@@ -563,7 +489,7 @@ Each child may attend a maximum of 25 days of classes within any three-month per
  color: #0866E8;
  font-weight: 600;
 }
-&lt;/style&gt;</description></item><item><title>Middle School Innovators Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/middle-school-innovators/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/middle-school-innovators/</guid><description/></item><item><title>Nora Evans</title><link>https://blueridgeboost.com/author/nora-evans/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/author/nora-evans/</guid><description/></item><item><title>Open House | Blue Ridge Boost</title><link>https://blueridgeboost.com/open-house/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/open-house/</guid><description>&lt;p&gt;Join Us for the Blue Ridge Boost Monthly Open House!&lt;/p&gt;
+&lt;/style&gt;</description></item><item><title>Nora Evans</title><link>https://blueridgeboost.com/author/nora-evans/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/author/nora-evans/</guid><description/></item><item><title>Open House | Blue Ridge Boost</title><link>https://blueridgeboost.com/open-house/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/open-house/</guid><description>&lt;p&gt;Join Us for the Blue Ridge Boost Monthly Open House!&lt;/p&gt;
 &lt;p&gt;Join us on the first Sunday of every month to explore our engaging programs in Computer Coding, Robotics, Science, and Math for kids, teens, and adults.&lt;/p&gt;
 &lt;p&gt;📅 When: The 1st Sunday of every month &lt;br&gt;
 🕒 Time: 3:30 PM - 5:30 PM&lt;br&gt;
@@ -733,23 +659,7 @@ Each child may attend a maximum of 25 days of classes within any three-month per
 &lt;li&gt;Program or instructor dissatisfaction&lt;/li&gt;
 &lt;li&gt;Dismissal resulting from conduct violations&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;While we do not offer refunds, we value your feedback. We are committed to continuously improving our programs to meet your expectations. If you have concerns or suggestions, please don't hesitate to share them with us.&lt;/p&gt;</description></item><item><title>Robotics &amp; Maker Lab | Blue Ridge Boost</title><link>https://blueridgeboost.com/robotics-lab/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/robotics-lab/</guid><description>&lt;div class="lab-page"&gt;
-&lt;!-- Hero --&gt;
-&lt;header class="lab-intro"&gt;
-&lt;h1 class="lab-title"&gt;Robotics &amp;amp; Maker Lab&lt;/h1&gt;
-&lt;p class="lab-subtitle"&gt;Build Robots &amp;middot; Design Parts &amp;middot; Develop Skills&lt;/p&gt;
-&lt;div class="lab-top-photos"&gt;
-&lt;img src="https://blueridgeboost.com/images/robotics-lab-team.jpg" alt="Students and coaches working around robotics competition tables in the lab" fetchpriority="high" decoding="async"&gt;
-&lt;img src="https://blueridgeboost.com/images/robotics-lab-3d-printing.jpg" alt="A 3D printer creating a custom robotics part" decoding="async"&gt;
-&lt;/div&gt;
-&lt;p class="lab-lede"&gt;A flexible workspace in Charlottesville equipped with competition fields, 3D printers, GPU workstations, and guidance from experienced coaches.&lt;/p&gt;
-&lt;/header&gt;
-&lt;!-- Pricing cards — School-Year Subscription Engine (Sep–May) --&gt;
-&lt;section class="lab-pricing-cards lab-pricing-cards--three" aria-label="Monthly lab membership plans"&gt;
-&lt;article class="lab-pricing-card"&gt;
-&lt;p class="lab-pricing-card__eyebrow"&gt;Maker Lab&lt;/p&gt;
-&lt;p class="lab-pricing-card__price"&gt;&lt;strong&gt;$129&lt;/strong&gt; &lt;span&gt;per student / month&lt;/span&gt;&lt;/p&gt;
-&lt;p class="lab-pricing-card__detail"&gt;Open lab access &amp;middot; 4 hrs/mo&lt;/p&gt;</description></item><item><title>Robots on the Road — Mobile STEM | Blue Ridge Boost</title><link>https://blueridgeboost.com/mobile-stem/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/mobile-stem/</guid><description>&lt;div class="mobile-stem-page"&gt;
+&lt;p&gt;While we do not offer refunds, we value your feedback. We are committed to continuously improving our programs to meet your expectations. If you have concerns or suggestions, please don't hesitate to share them with us.&lt;/p&gt;</description></item><item><title>Robots on the Road — Mobile STEM | Blue Ridge Boost</title><link>https://blueridgeboost.com/mobile-stem/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/mobile-stem/</guid><description>&lt;div class="mobile-stem-page"&gt;
 &lt;section class="mobile-stem-hero"&gt;
  &lt;p class="mobile-stem-hero__eyebrow"&gt;📍 Blue Ridge Boost · Off-Site&lt;/p&gt;
  &lt;h1 class="mobile-stem-hero__title"&gt;We bring the STEM to you.&lt;/h1&gt;
@@ -959,7 +869,7 @@ Each child may attend a maximum of 25 days of classes within any three-month per
  &lt;/div&gt;
  &lt;div class="pricing-card-body"&gt;
  &lt;p class="pricing-amount"&gt;&lt;span class="from"&gt;From&lt;/span&gt; $95&lt;span class="per"&gt;/hr&lt;/span&gt;&lt;/p&gt;
- &lt;p class="pricing-note"&gt;AP, honors &amp; college prep&lt;/p&gt;</description></item><item><title>Upper Elementary Classes | Blue Ridge Boost</title><link>https://blueridgeboost.com/classes/upper-elementary-builders/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/classes/upper-elementary-builders/</guid><description/></item><item><title>Vision and History | Blue Ridge Boost</title><link>https://blueridgeboost.com/vision/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/vision/</guid><description>&lt;h2 id="history-of-blue-ridge-boost"&gt;History of Blue Ridge Boost&lt;/h2&gt;
+ &lt;p class="pricing-note"&gt;AP, honors &amp; college prep&lt;/p&gt;</description></item><item><title>Vision and History | Blue Ridge Boost</title><link>https://blueridgeboost.com/vision/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/vision/</guid><description>&lt;h2 id="history-of-blue-ridge-boost"&gt;History of Blue Ridge Boost&lt;/h2&gt;
 &lt;p&gt;During the COVID-19 pandemic, I spent a significant amount of time teaching and helping my children learn, and I discovered that I greatly enjoy teaching young students. This newfound passion led me to quit my Ph.D. program in Computer Science to pursue a degree in teaching at the University of Virginia, and I subsequently launched Blue Ridge Boost.&lt;/p&gt;
 &lt;p&gt;During the lockdown, Maxwell and Dorina enrolled in various challenging and exciting classes offered by the Center for Talented Youth at Johns Hopkins and The Art of Problem Solving. Despite the quality of the instructors, the lack of face-to-face interaction was a significant drawback.&lt;/p&gt;</description></item><item><title>Winter Break Camps | Blue Ridge Boost</title><link>https://blueridgeboost.com/winter-break-camps/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/winter-break-camps/</guid><description>&lt;!-- Compact facts strip --&gt;
 &lt;div class="camp-quick-facts camp-quick-facts--slim"&gt;
@@ -1011,4 +921,4 @@ Each child may attend a maximum of 25 days of classes within any three-month per
 &lt;/div&gt;
 &lt;p class="wro-program-note"&gt;Dates, locations, and registration details are being finalized. Contact us to be notified.&lt;/p&gt;
 &lt;aside class="wro-room7-callout"&gt;
- &lt;p&gt;&lt;strong&gt;🏆 WRO teams train in Room 7 — our Varsity &amp;amp; Teen Sanctum.&lt;/strong&gt; Dedicated space for ages 11–18, locked Pit Crates for each team, and zero interruptions from younger programs. &lt;a href="https://blueridgeboost.com/robotics-lab/"&gt;See the Plus Robotics subscription →&lt;/a&gt;&lt;/p&gt;</description></item></channel></rss>
+ &lt;p&gt;&lt;strong&gt;🏆 WRO teams train with us in Charlottesville.&lt;/strong&gt; Our dedicated Teen &amp;amp; Competition Lab — ages 11–18, locked Pit Crates, zero interruptions from younger programs — is &lt;strong&gt;opening with our current build-out&lt;/strong&gt;. In the meantime, WRO teams practice in flexible pods within our main Maker &amp;amp; Computer Labs. &lt;a href="https://blueridgeboost.com/maker-lab/#pricing"&gt;See the Plus Robotics subscription →&lt;/a&gt;&lt;/p&gt;</description></item></channel></rss>

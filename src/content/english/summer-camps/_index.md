@@ -103,7 +103,7 @@ robots: "index, follow"
   <div class="camp-tracks__grid">
     <article class="camp-track camp-track--core">
       <h3 class="camp-track__name">Core Camps</h3>
-      <p class="camp-track__meta"><strong>Ages 6–12</strong> · Robotics / Maker Lab + Computer Lab</p>
+      <p class="camp-track__meta"><strong>Ages 6–12</strong> · Maker Lab + Computer Lab</p>
       <p class="camp-track__desc">Hands-on robotics, coding, game design, and engineering. Mixed-interest groups led by energetic instructors.</p>
     </article>
     <article class="camp-track camp-track--quiet">

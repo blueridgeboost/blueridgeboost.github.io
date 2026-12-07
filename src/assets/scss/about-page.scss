@@ -281,6 +281,16 @@ $about-radius-sm:   12px;
   outline-offset: -4px;
 }
 
+// Small seasonal-hours reminder under the "Typical program hours" row
+.about-hours-note {
+  display: block;
+  margin-top: 0.3rem;
+  color: #92400e;
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
 // Brief "First visit?" arrival-doors pointer between labs and mobile van
 .about-arrival-pointer {
   padding: 1rem 0 2rem;

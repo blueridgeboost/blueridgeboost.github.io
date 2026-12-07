@@ -1,10 +1,14 @@
 # main menu
 #
-# Five top-level pillars:
-#   1. Classes            2. Camps           3. Parties & Events
-#   4. Pricing & Loyalty  5. About
+# Seven top-level pillars:
+#   1. Classes            2. Maker Lab        3. Tutoring
+#   4. Camps              5. Parties & Events 6. Pricing & Loyalty
+#   7. About
 #
-# Parent items without a `url` render as dropdown triggers only.
+# Classes, Maker Lab, Tutoring are our three core offerings and each
+# sit as its own top-level link (no dropdowns) so parents can jump
+# straight to whichever one applies to them. Parent items without a
+# `url` render as dropdown triggers only.
 
 ############ 1. Classes ############
 [[main]]
@@ -13,24 +17,26 @@
     url        = "/classes/"
     weight     = 1
 
+############ 2. Maker Lab ############
 [[main]]
-    parent     = "classes"
+    identifier = "maker-lab"
     name       = "Maker Lab"
     url        = "/maker-lab/"
-    weight     = 1
-
-[[main]]
-    parent     = "classes"
-    name       = "Math & Tutoring"
-    url        = "/math/"
     weight     = 2
 
-############ 2. Camps ############
+############ 3. Tutoring ############
+[[main]]
+    identifier = "tutoring"
+    name       = "Tutoring"
+    url        = "/tutoring/"
+    weight     = 3
+
+############ 4. Camps ############
 [[main]]
     identifier = "camps"
     name       = "Camps"
     url        = "/camps/"
-    weight     = 2
+    weight     = 4
 
 [[main]]
     parent     = "camps"
@@ -56,12 +62,12 @@
     url        = "/summer-camps/"
     weight     = 4
 
-############ 3. Parties & Events ############
+############ 5. Parties & Events ############
 [[main]]
     identifier = "events"
     name       = "Parties & Events"
     # url intentionally empty — dropdown-only
-    weight     = 3
+    weight     = 5
 
 [[main]]
     parent     = "events"
@@ -81,16 +87,16 @@
     url        = "/mobile-stem/"
     weight     = 3
 
-############ 4. Pricing & Loyalty ############
+############ 6. Pricing & Loyalty ############
 [[main]]
     identifier = "pricing"
     name       = "Pricing & Loyalty"
     url        = "/loyalty/"
-    weight     = 4
+    weight     = 6
 
-############ 5. About ############
+############ 7. About ############
 [[main]]
     identifier = "about"
     name       = "About"
     url        = "/about/"
-    weight     = 5
+    weight     = 7
