@@ -17,19 +17,11 @@
 
   <div class="row mt-4">
     <div class="col-12">
-      {{ partial "campus-zoning.html" . }}
-    </div>
-  </div>
-
-  <div class="row mt-4">
-    <div class="col-12">
-      <aside class="classes-seasonal-note">
+      <aside class="classes-arrival-strip">
         <p>
-          <strong>School-year schedule.</strong> Recurring weekday classes run
-          <strong>September through May</strong> on month-to-month subscriptions.
-          Billing automatically pauses at <strong>$0/month June 1 – August 31</strong>
-          while our facility pivots to Summer Camps — you keep your seat and your
-          Loyalty Tier through the pause.
+          Classes meet in our dedicated <strong>Math Studio (Door 4)</strong>,
+          <strong>Maker Lab (Door 5)</strong>, and <strong>Computer Lab (Door 6)</strong>
+          at 2171 Ivy Rd — <a href="/contact/#arrival-doors">see the Arrival &amp; Drop-Off Door Guide →</a>
         </p>
       </aside>
     </div>
@@ -58,23 +50,22 @@
 </div>
 
 <style>
-.classes-seasonal-note {
+.classes-arrival-strip {
   margin: 0 0 1rem;
-  padding: 0.9rem 1.1rem;
+  padding: 0.75rem 1.1rem;
   background: #f5f8fc;
   border-left: 3px solid #0866E8;
   border-radius: 8px;
 }
-.classes-seasonal-note p {
+.classes-arrival-strip p {
   margin: 0;
   color: #0f1b2d;
   font-size: 0.9rem;
   line-height: 1.55;
 }
-.classes-seasonal-note strong {
-  color: #0b2545;
-  font-weight: 700;
-}
+.classes-arrival-strip strong { color: #0b2545; font-weight: 700; }
+.classes-arrival-strip a { color: #0866E8; font-weight: 700; text-decoration: none; }
+.classes-arrival-strip a:hover { text-decoration: underline; }
 </style>
 
 {{ end }}

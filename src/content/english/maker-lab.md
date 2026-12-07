@@ -109,7 +109,7 @@ robots: "index, follow"
 
 <!-- Homeschool & Custom Plans Quick-Jump Banner -->
 <aside class="lab-custom-plans" aria-label="Homeschool cohorts and custom team plans">
-<p><strong>Homeschoolers &amp; Competition Teams:</strong> Join one of our twice-weekly <a href="#homeschool">Homeschool Drop-Off Cohorts (ages 6–12 and 13+) &darr;</a> &mdash; or <a href="mailto:info@blueridgeboost.com?subject=Custom%20Plan%20Inquiry%20%E2%80%94%20Homeschool%20or%20Competition%20Team">ask us about custom daytime pods &amp; 12+ hr team plans</a>.</p>
+<p><strong>Homeschoolers &amp; Competition Teams:</strong> Join one of our full-day <a href="#homeschool">Homeschool Drop-Off Cohorts (ages 6–12 and 13+) &darr;</a> &mdash; or <a href="mailto:info@blueridgeboost.com?subject=Custom%20Plan%20Inquiry%20%E2%80%94%20Homeschool%20or%20Competition%20Team">ask us about custom daytime pods &amp; 12+ hr team plans</a>.</p>
 </aside>
 
 <!-- Secondary CTAs (under pricing) -->
@@ -195,14 +195,14 @@ robots: "index, follow"
 <!-- Homeschool Cohort Spotlight -->
 <section class="lab-section lab-homeschool" id="homeschool" aria-labelledby="homeschool-title">
 <article class="lab-homeschool__card">
-<p class="lab-homeschool__eyebrow">Homeschool Drop-Off Cohorts &middot; Twice Weekly &middot; Capped at 6 Students per Cohort</p>
+<p class="lab-homeschool__eyebrow">Homeschool Drop-Off Cohorts &middot; 1 Full Day/Week &middot; Capped at 6 Students per Cohort</p>
 <h2 class="lab-homeschool__title" id="homeschool-title">Homeschool Engineering, Math &amp; Robotics Academy</h2>
 <div class="lab-homeschool__meta">
-<div class="lab-homeschool__meta-item"><span>Ages 6–12</span><strong>{{< data "subscriptions.homeschool.cohorts.younger.days" >}}<br>{{< data "subscriptions.homeschool.cohorts.younger.time" >}}</strong></div>
-<div class="lab-homeschool__meta-item"><span>Ages 13+</span><strong>{{< data "subscriptions.homeschool.cohorts.older.days" >}}<br>{{< data "subscriptions.homeschool.cohorts.older.time" >}}</strong></div>
-<div class="lab-homeschool__meta-item"><span>Tuition</span><strong>{{< price "subscriptions.homeschool.monthly" >}}<small> / student / month</small></strong></div>
+<div class="lab-homeschool__meta-item"><span>Ages 6–12</span><strong>Choose Monday OR Wednesday<br>{{< data "subscriptions.homeschool.cohorts.younger.time" >}}</strong></div>
+<div class="lab-homeschool__meta-item"><span>Ages 13+</span><strong>Choose Tuesday OR Thursday<br>{{< data "subscriptions.homeschool.cohorts.older.time" >}}</strong></div>
+<div class="lab-homeschool__meta-item"><span>Tuition</span><strong>{{< price "subscriptions.homeschool.monthly" >}}<small> / student / month</small><br><small>1 day/week &middot; 24 hrs/mo</small></strong></div>
 </div>
-<p class="lab-homeschool__lede">A full two-day-per-week drop-off academy (<strong>{{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs instruction + {{< price path="subscriptions.homeschool.lab_hours" plain="true" >}} hrs lab per month</strong>) for homeschool families. Two separate cohorts by age let us tune curriculum pace: <strong>Ages 6–12 Mondays &amp; Wednesdays</strong>, <strong>Ages 13+ Tuesdays &amp; Thursdays</strong> — both running 8:00 AM – 2:00 PM. Ideal for logging STEM &amp; Math transcript hours and building a technical portfolio. <em>(Students bring a packed lunch and water bottle.)</em></p>
+<p class="lab-homeschool__lede">A full-day, once-weekly drop-off academy (<strong>{{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs instruction + {{< price path="subscriptions.homeschool.lab_hours" plain="true" >}} hrs guided lab per month</strong>) for homeschool families. Pick the day that fits your schedule: <strong>Ages 6–12 choose Mondays or Wednesdays</strong>, and <strong>Ages 13+ choose Tuesdays or Thursdays</strong> — all running 8:00 AM – 2:00 PM. Ideal for logging STEM &amp; Math transcript hours and building a technical portfolio. <em>(Students bring a packed lunch and water bottle. Want both days? Ask us about a 2-day/week plan!)</em></p>
 
 <aside class="lab-homeschool__rationale" aria-label="Why we split cohorts by age">
 <p class="lab-homeschool__rationale-eyebrow">💡 Why the age split?</p>
@@ -219,6 +219,7 @@ robots: "index, follow"
 <a class="lab-cta" href="/trial/">Book a {{< price "trial_class.price" >}} Trial Visit</a>
 <a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Homeschool%20Cohort%20%E2%80%94%20Interest">Reserve / Ask About a Cohort</a>
 </div>
+<p class="lab-homeschool__helper">Looking for fewer hours or a custom co-op group? Ask us about custom daytime pods, or see our flexible <a href="#pricing">{{< price path="subscriptions.open_workshop.monthly" plain="true" prefix="$" >}}&ndash;{{< price path="subscriptions.plus_robotics.monthly" plain="true" prefix="$" >}}/mo memberships &uarr;</a> &mdash; plus your {{< price "trial_class.price" >}} Trial Visit is {{< price path="trial_class.credit_percent" plain="true" suffix="%" >}} credited toward Month 1!</p>
 </article>
 </section>
 
@@ -597,6 +598,19 @@ section.section:has(.lab-page) {
   line-height: 1.55;
 }
 .lab-homeschool__lede em { color: #52657a; font-style: italic; }
+
+.lab-homeschool__helper {
+  margin: 0.8rem 0 0;
+  padding: 0.65rem 0.85rem;
+  background: #f5f8fc;
+  border-left: 3px solid #0866E8;
+  border-radius: 6px;
+  color: #324258;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.lab-homeschool__helper a { color: #0866E8; font-weight: 700; text-decoration: none; }
+.lab-homeschool__helper a:hover { text-decoration: underline; }
 
 /* Reassurance callout: age split is for socializing, not learning ceiling */
 .lab-homeschool__rationale {

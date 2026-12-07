@@ -67,7 +67,7 @@ member_class_claim_note        = "Already a Lab Member with included instruction
 
   [subscriptions.homeschool]
   name              = "Homeschool Plan"
-  description       = "16 hrs instruction + 8 hrs lab per month (24 total hrs/mo). Two drop-off cohorts: ages 6-12 on Mon & Wed, ages 13+ on Tue & Thu — both 8:00 AM-2:00 PM."
+  description       = "16 hrs instruction + 8 hrs guided lab per month (24 total hrs/mo), one full 8:00 AM-2:00 PM day per week. Ages 6-12 choose Monday OR Wednesday; ages 13+ choose Tuesday OR Thursday. Want both days? Ask about a custom 2-day plan."
   monthly           = 345
   lab_hours         = 8
   instruction_hours = 16

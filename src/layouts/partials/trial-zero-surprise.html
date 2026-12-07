@@ -33,9 +33,9 @@
       <ul class="zero-surprise__list">
         <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>$0 registration or assessment fees.</strong> You never pay to be considered, placed, or re-evaluated.</div></li>
         <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>All $500+ robotics kits &amp; high-powered PC hardware included</strong> during every session — no rental fees, no "bring your own" asterisk.</div></li>
-        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Month-to-month flexibility.</strong> Billed on the <strong>1st of the month</strong>, September–May. Cancel anytime.</div></li>
-        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Automatic $0/month Summer Billing Pause</strong> (June 1 – August 31) — you keep your Loyalty Tier all summer while our facility pivots to Summer Camps.</div></li>
-        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Automatic Path A Loyalty Rewards</strong> ({{ $loy1.percent }}%–{{ $loy3.percent }}% off camps, Gaming Fridays &amp; Birthday Parties) starting at <strong>Month {{ $loy1.path_a_min }}</strong>.</div></li>
+        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Month-to-month flexibility on monthly memberships.</strong> Memberships are billed on the <strong>1st of the month</strong>, September–May; cancel anytime. Individual classes purchased à la carte are one-time session packs.</div></li>
+        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Automatic $0/month Summer Billing Pause on active memberships</strong> (June 1 – August 31) — you keep your Loyalty Tier all summer while our facility pivots to Summer Camps.</div></li>
+        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Automatic Loyalty Rewards</strong> ({{ $loy1.percent }}%–{{ $loy3.percent }}% off camps, Gaming Fridays &amp; Birthday Parties) starting at <strong>Month {{ $loy1.path_a_min }}</strong> on active memberships, or via cumulative spend on à la carte classes — <a href="/loyalty/">see how tiers work →</a>.</div></li>
       </ul>
     </div>
 
@@ -239,6 +239,18 @@
 .trial-zero-surprise .zero-surprise__list strong {
   color: var(--tzs-navy);
   font-weight: 700;
+}
+
+.trial-zero-surprise .zero-surprise__list a {
+  color: var(--tzs-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.trial-zero-surprise .zero-surprise__list a:hover,
+.trial-zero-surprise .zero-surprise__list a:focus-visible {
+  text-decoration: underline;
+  outline: none;
 }
 
 /* ---------- Responsive: stack columns below 760px ---------- */
