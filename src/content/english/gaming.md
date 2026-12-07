@@ -51,10 +51,92 @@ keywords:
   </div>
 </div>
 
+<section class="gaming-price-panel" aria-label="Gaming Fridays pricing">
+  <div class="gaming-price-panel__base">
+    <p class="gaming-price-panel__eyebrow">Base Admission</p>
+    <p class="gaming-price-panel__main">{{< price "gaming_fridays.base_admission" >}} <span>/ night</span></p>
+    <p class="gaming-price-panel__sub">Fridays, 5:30 PM – 8:30 PM · Free pizza included</p>
+  </div>
+  <div class="gaming-price-panel__tiers">
+    <p class="gaming-price-panel__eyebrow">Loyalty Member Pricing <small>(sign in at checkout)</small></p>
+    <table class="gaming-tier-table">
+      <thead><tr><th scope="col">Tier</th><th scope="col">Discount</th><th scope="col">Price</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">{{< price path="gaming_fridays.loyalty.tier1.label" plain="true" >}}</th>
+          <td>{{< price path="gaming_fridays.loyalty.tier1.percent" plain="true" suffix="% off" >}}</td>
+          <td>{{< price "gaming_fridays.loyalty.tier1.price" >}}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{< price path="gaming_fridays.loyalty.tier2.label" plain="true" >}}</th>
+          <td>{{< price path="gaming_fridays.loyalty.tier2.percent" plain="true" suffix="% off" >}}</td>
+          <td>{{< price "gaming_fridays.loyalty.tier2.price" >}}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{< price path="gaming_fridays.loyalty.tier3.label" plain="true" >}}</th>
+          <td>{{< price path="gaming_fridays.loyalty.tier3.percent" plain="true" suffix="% off" >}}</td>
+          <td>{{< price "gaming_fridays.loyalty.tier3.price" >}}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="gaming-price-panel__footnote"><a href="/loyalty/">How tiers work →</a></p>
+  </div>
+</section>
+
+<style>
+.gaming-price-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(145deg, #fff 0%, #f5f8fc 100%);
+  border: 1px solid #d9e1ec;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06);
+}
+.gaming-price-panel__base { text-align: center; padding-right: 1rem; border-right: 1px solid #d9e1ec; }
+.gaming-price-panel__eyebrow {
+  margin: 0 0 0.3rem;
+  color: #52657a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gaming-price-panel__eyebrow small {
+  text-transform: none;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.gaming-price-panel__main {
+  margin: 0 0 0.4rem;
+  color: #0b2545;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.gaming-price-panel__main span { color: #52657a; font-size: 1rem; font-weight: 500; }
+.gaming-price-panel__sub { margin: 0; color: #52657a; font-size: 0.88rem; line-height: 1.4; }
+.gaming-tier-table { width: 100%; margin: 0.5rem 0 0; border-collapse: collapse; font-size: 0.9rem; }
+.gaming-tier-table th, .gaming-tier-table td { padding: 0.5rem 0.4rem; border-bottom: 1px solid #e3e9f1; text-align: left; }
+.gaming-tier-table thead th { color: #52657a; font-size: 0.78rem; font-weight: 600; }
+.gaming-tier-table tbody th { color: #0b2545; font-weight: 700; }
+.gaming-tier-table tbody td:last-child { color: #0866E8; font-weight: 800; }
+.gaming-price-panel__footnote { margin: 0.5rem 0 0; font-size: 0.82rem; }
+.gaming-price-panel__footnote a { color: #0866E8; font-weight: 600; }
+@media (max-width: 720px) {
+  .gaming-price-panel { grid-template-columns: 1fr; }
+  .gaming-price-panel__base { border-right: none; border-bottom: 1px solid #d9e1ec; padding: 0 0 1rem; }
+}
+</style>
+
 <hr class="gaming-divider" />
 
 <section id="register" class="gaming-register">
   <p>Limited seats available each Friday. Choose a date below to register.</p>
+  {{ partial "member-signin-badge.html" . }}
   <div class="gaming-store">
     <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&data_platform=code" charset="utf-8"></script>
     <script type="text/javascript">

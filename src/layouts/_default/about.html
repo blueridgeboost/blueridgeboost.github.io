@@ -1,0 +1,327 @@
+{{ define "main" }}
+
+<main id="main-content" class="about-page">
+
+  {{/* ================================================================
+       1. Hero
+     ================================================================ */}}
+  <section class="about-hero" aria-labelledby="about-hero-title">
+    <div class="about-shell about-hero__inner">
+      <span class="about-pill">2171 IVY RD · CHARLOTTESVILLE, VA</span>
+      <h1 id="about-hero-title" class="about-hero__title">
+        Purpose-built spaces where kids focus, build, and&nbsp;thrive.
+      </h1>
+      <p class="about-hero__sub">
+        From distraction-free math study to high-energy robotics and a dedicated 
+        teen studio, every space in our center is thoughtfully designed around how kids learn best.
+      </p>
+      <div class="about-hero__ctas">
+        <a class="about-btn about-btn--primary" href="{{ "/trial/" | relLangURL }}">
+          <i class="fas fa-rocket" aria-hidden="true"></i>
+          Book a $25 Trial
+        </a>
+        <a class="about-btn about-btn--outline" href="#visit">
+          <i class="fas fa-map-location-dot" aria-hidden="true"></i>
+          Get Directions / Visit Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  {{/* ================================================================
+       2. The 3 Learning Labs Showcase
+     ================================================================ */}}
+  <section id="spaces" class="about-spaces" aria-labelledby="about-spaces-title">
+    <div class="about-shell">
+      <header class="about-section-head">
+        <span class="about-eyebrow">OUR LEARNING LABS</span>
+        <h2 id="about-spaces-title">Three dedicated spaces, one roof.</h2>
+        <p>Walk through the door and you'll see them side by side — each tuned to a different kind of learner.</p>
+      </header>
+
+      {{/* Lab 1 — Robotics & Gaming Studio (image LEFT) */}}
+      <article class="about-feature about-feature--left">
+        <div class="about-feature__media" aria-hidden="true">
+          <div class="about-media-frame about-media-frame--robotics">
+            <span class="about-media-frame__label">Robotics &amp; Gaming Studio</span>
+          </div>
+        </div>
+        <div class="about-feature__body">
+          <span class="about-badge about-badge--amber">HANDS-ON COLLABORATION</span>
+          <h3>The Robotics &amp; Gaming Studio</h3>
+          <p>
+            Our high-energy maker arena built for testing robots, tackling
+            engineering challenges, and hosting Gaming Fridays and birthday
+            parties.
+          </p>
+          <ul class="about-checks">
+            <li><span class="about-check" aria-hidden="true">✓</span> Full-size robotics competition tables &amp; testing mats</li>
+            <li><span class="about-check" aria-hidden="true">✓</span> Modular team workstations for collaborative building</li>
+            <li><span class="about-check" aria-hidden="true">✓</span> Built for energetic hands-on STEM (Ages 6–11 &amp; weekend events)</li>
+          </ul>
+        </div>
+      </article>
+
+      {{/* Lab 2 — Quiet Math & Tutoring (image RIGHT) */}}
+      <article class="about-feature about-feature--right">
+        <div class="about-feature__media" aria-hidden="true">
+          <div class="about-media-frame about-media-frame--math">
+            <span class="about-media-frame__label">Quiet Math &amp; Tutoring Lab</span>
+          </div>
+        </div>
+        <div class="about-feature__body">
+          <span class="about-badge about-badge--teal">DISTRACTION-FREE FOCUS</span>
+          <h3>The Quiet Math &amp; Tutoring Lab</h3>
+          <p>
+            Completely separated from the buzz of our robotics arena, this calm
+            study environment helps students build confidence without noise or
+            distractions.
+          </p>
+          <ul class="about-checks">
+            <li><span class="about-check" aria-hidden="true">✓</span> Calm, quiet atmosphere designed for deep concentration</li>
+            <li><span class="about-check" aria-hidden="true">✓</span> Small-group math enrichment &amp; 1-on-1 personalized tutoring</li>
+            <li><span class="about-check" aria-hidden="true">✓</span> Structured support from elementary foundations through high school math (Ages 6–18)</li>
+          </ul>
+        </div>
+      </article>
+
+      {{/* Lab 3 — Teen-Only Tech Lab (image LEFT) */}}
+      <article class="about-feature about-feature--left">
+        <div class="about-feature__media" aria-hidden="true">
+          <div class="about-media-frame about-media-frame--teen">
+            <span class="about-media-frame__label">Teen-Only Tech Lab</span>
+          </div>
+        </div>
+        <div class="about-feature__body">
+          <span class="about-badge about-badge--violet">AGES 11–18 ONLY</span>
+          <h3>The Teen-Only Tech Lab</h3>
+          <p>
+            Middle and high schoolers get their own dedicated studio — no little
+            kids underfoot. Equipped with pro-grade tools for real-world coding,
+            engineering, and competition teams.
+          </p>
+          <ul class="about-checks">
+            <li><span class="about-check" aria-hidden="true">✓</span> High-performance PCs for AI, Python, Game Dev &amp; CAD</li>
+            <li><span class="about-check" aria-hidden="true">✓</span> 3D printing, electronics &amp; advanced prototyping gear</li>
+            <li><span class="about-check" aria-hidden="true">✓</span> Home base for our FIRST &amp; WRO Robotics Competition Teams</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+  {{/* ================================================================
+       3. Beyond Our Walls — Mobile STEM Van callout
+     ================================================================ */}}
+  <section class="about-mobile" aria-labelledby="about-mobile-title">
+    <div class="about-shell">
+      <div class="about-mobile__card">
+        <div class="about-mobile__icon" aria-hidden="true">
+          <i class="fas fa-truck-fast"></i>
+        </div>
+        <div class="about-mobile__body">
+          <h2 id="about-mobile-title">We also bring the lab to you!</h2>
+          <p>
+            Our Mobile STEM Van brings hands-on robotics and engineering directly
+            to Charlottesville-area schools, PTA STEM nights, and at-home
+            birthday parties.
+          </p>
+        </div>
+        <a class="about-mobile__cta" href="{{ "/mobile-stem/" | relLangURL }}">
+          Explore Parties &amp; Mobile Events <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  {{/* ================================================================
+       4. Location & Easy Drop-Off
+     ================================================================ */}}
+  <section id="visit" class="about-visit" aria-labelledby="about-visit-title">
+    <div class="about-shell">
+      <header class="about-section-head">
+        <span class="about-eyebrow">PLAN YOUR VISIT</span>
+        <h2 id="about-visit-title">Location &amp; easy drop-off.</h2>
+        <p>Right on Ivy Rd — easy pull-in, easy pull-out, no parking garage to navigate.</p>
+      </header>
+
+      <div class="about-visit__grid">
+
+        <div class="about-visit__card about-visit__card--info">
+          <h3>Blue Ridge Boost</h3>
+          <p class="about-visit__address">
+            2171 Ivy Rd<br>
+            Charlottesville, VA 22903
+          </p>
+
+          <ul class="about-visit__list">
+            <li>
+              <i class="fas fa-car-side" aria-hidden="true"></i>
+              <div>
+                <strong>Easy parent drop-off &amp; pick-up</strong>
+                <span>Pull right up to the entrance — no circling the block.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-square-parking" aria-hidden="true"></i>
+              <div>
+                <strong>Free on-site parking</strong>
+                <span>Dedicated spots directly in front of our space.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fas fa-clock" aria-hidden="true"></i>
+              <div>
+                <strong>Typical program hours</strong>
+                <span>Weekdays 3:00–7:30 PM · Weekends 9:00 AM–5:00 PM · Camps 8:30 AM–5:00 PM</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="about-visit__actions">
+            <a class="about-btn about-btn--primary" href="https://www.google.com/maps/dir/?api=1&destination=2171+Ivy+Rd,+Charlottesville,+VA+22903" target="_blank" rel="noopener">
+              <i class="fas fa-location-arrow" aria-hidden="true"></i>
+              Get Directions
+            </a>
+            <a class="about-btn about-btn--outline" href="tel:+14342600636">
+              <i class="fas fa-phone" aria-hidden="true"></i>
+              (434) 260-0636
+            </a>
+          </div>
+        </div>
+
+        <div class="about-visit__card about-visit__card--map" aria-hidden="true">
+          <div class="about-map-frame">
+            <div class="about-map-pin">
+              <i class="fas fa-location-dot"></i>
+            </div>
+            <div class="about-map-caption">
+              <strong>2171 Ivy Rd</strong>
+              <span>Charlottesville, VA 22903</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=2171+Ivy+Rd,+Charlottesville,+VA+22903" target="_blank" rel="noopener">Open in Google Maps →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  {{/* ================================================================
+       5. Quick Parent FAQs
+     ================================================================ */}}
+  <section id="faqs" class="about-faqs" aria-labelledby="about-faqs-title">
+    <div class="about-shell">
+      <header class="about-section-head">
+        <span class="about-eyebrow">PARENT FAQS</span>
+        <h2 id="about-faqs-title">Quick answers for busy families.</h2>
+      </header>
+
+      <div class="about-faq-list">
+
+        <details class="about-faq">
+          <summary>
+            Can we see the labs before signing up for a monthly class?
+            <span class="about-faq__chev" aria-hidden="true">+</span>
+          </summary>
+          <div class="about-faq__body">
+            <p>
+              Absolutely — the easiest way is to
+              <a href="{{ "/trial/" | relLangURL }}">book a $25 Trial class</a>.
+              Your child experiences the exact lab matched to their age and
+              interest, meets their instructor, and gets hands-on with real
+              materials — so you both know what you're signing up for.
+            </p>
+          </div>
+        </details>
+
+        <details class="about-faq">
+          <summary>
+            What ages do you teach?
+            <span class="about-faq__chev" aria-hidden="true">+</span>
+          </summary>
+          <div class="about-faq__body">
+            <p>
+              Ages 6 through 18. Our age-grouped labs mean younger builders aren't
+              crowded by teens, and teens get a studio sized for their skill
+              level — not elementary school desks.
+            </p>
+          </div>
+        </details>
+
+        <details class="about-faq">
+          <summary>
+            Are beginners welcome?
+            <span class="about-faq__chev" aria-hidden="true">+</span>
+          </summary>
+          <div class="about-faq__body">
+            <p>
+              Yes — most of our students start with zero prior experience in
+              coding or robotics. We run beginner through advanced pathways in
+              every age band, so students join at the right entry point and
+              progress at their own pace.
+            </p>
+          </div>
+        </details>
+
+        <details class="about-faq">
+          <summary>
+            How do Family Loyalty Discounts work?
+            <span class="about-faq__chev" aria-hidden="true">+</span>
+          </summary>
+          <div class="about-faq__body">
+            <p>
+              Households earn <strong>3%, 9%, or 15%</strong> off automatically
+              based on their rolling 12-month history with us — spend across
+              siblings pools into a single household tier, and the discount
+              applies to weekly classes, summer camps, and Gaming Fridays.
+              Full tier thresholds, exclusions, and terms live on our
+              <a href="{{ "/loyalty/" | relLangURL }}">Pricing &amp; Loyalty page</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="about-faq">
+          <summary>
+            Can siblings in different age groups attend at the same time?
+            <span class="about-faq__chev" aria-hidden="true">+</span>
+          </summary>
+          <div class="about-faq__body">
+            <p>
+              Yes — because our labs are physically separate, one child can be
+              doing quiet math enrichment or hands-on kids' robotics while an
+              older sibling works in the Teen-Only Tech Lab, when schedules
+              line up. We'll help you find overlapping time slots when you
+              enroll.
+            </p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+
+  {{/* ================================================================
+       6. Bottom Conversion Banner
+     ================================================================ */}}
+  <section class="about-cta" aria-labelledby="about-cta-title">
+    <div class="about-shell">
+      <div class="about-cta__card">
+        <h2 id="about-cta-title">See your child light up in our labs.</h2>
+        <p>Try a hands-on session for just $25 — no long-term commitment required.</p>
+        <a class="about-btn about-btn--on-dark" href="{{ "/trial/" | relLangURL }}">
+          <i class="fas fa-rocket" aria-hidden="true"></i>
+          Book a $25 Trial
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{{ end }}

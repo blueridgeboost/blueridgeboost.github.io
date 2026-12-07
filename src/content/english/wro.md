@@ -37,7 +37,26 @@ robots: "index, follow"
 <a class="wro-program-cta wro-program-cta--secondary" href="#events-2027">Event Details</a>
 </div>
 <p class="wro-program-note">Dates, locations, and registration details are being finalized. Contact us to be notified.</p>
+
+<aside class="wro-room7-callout">
+  <p><strong>🏆 WRO teams train in Room 7 — our Varsity &amp; Teen Sanctum.</strong> Dedicated space for ages 11–18, locked Pit Crates for each team, and zero interruptions from younger programs. <a href="/robotics-lab/">See the Plus Robotics subscription →</a></p>
+</aside>
 </header>
+
+<style>
+.wro-room7-callout {
+  max-width: 820px;
+  margin: 1.25rem auto 0;
+  padding: 1rem 1.25rem;
+  background: #fafbfe;
+  border: 1px solid #d9e1ec;
+  border-left: 4px solid #0b2545;
+  border-radius: 10px;
+}
+.wro-room7-callout p { margin: 0; color: #0f1b2d; font-size: 0.93rem; line-height: 1.55; }
+.wro-room7-callout strong { color: #0b2545; font-weight: 700; }
+.wro-room7-callout a { color: #0866E8; font-weight: 600; }
+</style>
 
 <!-- 2027 Events we're organizing -->
 <section class="wro-section" id="events-2027">

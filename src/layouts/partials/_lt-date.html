@@ -1,0 +1,12 @@
+{{- /*
+  _lt-date.html — humanize a "MM-DD" string.
+  Call: {{ partial "_lt-date" "08-25" }} → August 25
+  Used by loyalty-terms.html for cancellation / pause / bridge dates.
+*/ -}}
+{{- /* Hugo's `int` calls strconv.ParseInt with base 0, so "08"/"09"
+       are parsed as octal and fail. Strip leading zeros first. */ -}}
+{{- $parts  := split . "-" -}}
+{{- $mm     := int (strings.TrimLeft "0" (index $parts 0)) -}}
+{{- $dd     := int (strings.TrimLeft "0" (index $parts 1)) -}}
+{{- $months := slice "" "January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December" -}}
+{{- printf "%s %d" (index $months $mm) $dd -}}

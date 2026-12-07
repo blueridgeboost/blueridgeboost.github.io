@@ -1,0 +1,19 @@
+{{- /*
+  _lt-money.html — format a dollar amount for the loyalty-terms partial.
+  Call: {{ partial "_lt-money" 129 }}        → $129
+        {{ partial "_lt-money" 499.99 }}     → $499.99
+        {{ partial "_lt-money" 40.50 }}      → $40.50
+  Floats trail .00 → stripped; otherwise 2-decimal; ints render raw.
+*/ -}}
+{{- $v    := . -}}
+{{- $type := printf "%T" $v -}}
+{{- if eq $type "float64" -}}
+  {{- $f := printf "%.2f" $v -}}
+  {{- if hasSuffix $f ".00" -}}
+${{ strings.TrimSuffix ".00" $f }}
+  {{- else -}}
+${{ $f }}
+  {{- end -}}
+{{- else -}}
+${{ $v }}
+{{- end -}}

@@ -1,0 +1,15 @@
+{{/* Minimal redirect page: /classes/ → homepage */}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ .Title }}</title>
+<link rel="canonical" href="{{ "/" | absURL }}">
+<meta http-equiv="refresh" content="0; url={{ "/" | relURL }}">
+<meta name="robots" content="noindex, follow">
+<script>window.location.replace("/");</script>
+</head>
+<body>
+<p>This page has moved. <a href="{{ "/" | relURL }}">Go to the home page</a>.</p>
+</body>
+</html>

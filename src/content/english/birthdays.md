@@ -15,7 +15,7 @@ aliases: ["/celebrations"]
 <div class="birthday-hero-intro">
 <h1 class="birthday-hero-title">Robotics &amp; Gaming Birthday Parties in Charlottesville</h1>
 <p class="birthday-tagline">Robot challenges or favorite games — birthday fun for ages 6+.</p>
-<p class="birthday-hero-facts"><strong>From $349.99</strong> · 8 children included · Up to 16 total</p>
+<p class="birthday-hero-facts"><strong>From {{< price "birthdays.packages.basic.price" >}}</strong> · 8 children included · Up to 16 total</p>
 <div class="birthday-cta-wrapper">
 <a class="birthday-cta-btn" href="#book">Check Availability</a>
 <a class="birthday-cta-btn birthday-cta-btn--secondary" href="#packages">View Packages</a>
@@ -24,6 +24,37 @@ aliases: ["/celebrations"]
 <p class="birthday-hero-facts--secondary">2–3 hours, depending on package</p>
 <p class="birthday-hero-note">Guest counts include the birthday child.</p>
 </div>
+</div>
+</div>
+
+<div class="container section">
+<div class="birthday-section-header">
+<h3>Two Ways to Celebrate</h3>
+<p>Host at our center in Rooms 5 &amp; 6, or let us bring the party to your location.</p>
+</div>
+<div class="party-location-grid">
+<article class="party-location party-location--incenter">
+<p class="party-location__eyebrow">🏢 In-Center Weekend Parties</p>
+<h4 class="party-location__title">Hosted in Rooms 5 &amp; 6 at 2171 Ivy Rd</h4>
+<p class="party-location__blurb">Our main build floor becomes your private party space. All gear, tables, and setup are ours — you bring the guests.</p>
+<ul class="party-location__perks">
+<li>✅ Base package <strong>eligible for 5%–15% Loyalty discount</strong> when booked for a child in your qualifying household</li>
+<li>✅ All robotics kits, gaming PCs, and party setup included</li>
+<li>✅ Private room for up to 16 children</li>
+</ul>
+<a class="party-location__cta" href="#packages">See Weekend Packages ↓</a>
+</article>
+<article class="party-location party-location--mobile">
+<p class="party-location__eyebrow">🚐 Mobile Birthday Parties</p>
+<h4 class="party-location__title">Robots on the Road — we come to you</h4>
+<p class="party-location__blurb">Prefer your home, backyard, or venue? Our Mobile Van brings robotics + gaming activities to your chosen location.</p>
+<ul class="party-location__perks">
+<li>⚠️ <strong>Not eligible</strong> for the Loyalty % (travel-logistics pricing is net rate)</li>
+<li>✅ Same hands-on activities, fully staffed by BRB instructors</li>
+<li>✅ Also books: schools, PTAs, corporate team-building events</li>
+</ul>
+<a class="party-location__cta" href="/mobile-stem/">Learn about Robots on the Road →</a>
+</article>
 </div>
 </div>
 
@@ -83,7 +114,7 @@ aliases: ["/celebrations"]
 </article>
 </div>
 <aside class="combo-banner">
-<p class="combo-banner__text"><strong>Want both?</strong> Combine gaming + robotics. Add both experiences for $99.99.</p>
+<p class="combo-banner__text"><strong>Want both?</strong> Combine gaming + robotics. Add both experiences for {{< price "birthdays.combo_price" >}}.</p>
 <a class="combo-banner__cta" href="#book">Explore Combo →</a>
 </aside>
 </div>
@@ -93,19 +124,14 @@ aliases: ["/celebrations"]
 <h3>Pick Your Package</h3>
 <p>Every package includes 8 children (the birthday child counts as one), a dedicated instructor, and your chosen theme.</p>
 </div>
-<aside class="promo-callout">
-<p class="promo-callout__title">🦃 Thanksgiving savings — 20% off through Nov. 30, 2026</p>
-<p class="promo-callout__body">
-Applies to every purchase while the promotion is active — <strong>book your party now to lock in the discount.</strong>
-Discount applied automatically at checkout. Refunds issued as store credit.
-</p>
-</aside>
+
+{{ partial "member-signin-badge.html" (dict "href" "/account/#!/~/signin") }}
 
 <div class="package-cards">
 <article class="package-card">
 <div class="package-card__head">
 <h4 class="package-card__name"><span aria-hidden="true">🎈</span> Basic</h4>
-<p class="package-card__price">$349.99</p>
+<p class="package-card__price">{{< price "birthdays.packages.basic.price" >}}</p>
 <p class="package-card__meta">8 children included · 2 hours</p>
 </div>
 <p class="package-card__summary">Instructor-led gaming or robotics. Bring your own food, cake, and decorations.</p>
@@ -113,13 +139,13 @@ Discount applied automatically at checkout. Refunds issued as store credit.
 <li>Gaming or robotics theme</li>
 <li>Dedicated instructor</li>
 </ul>
-<p class="package-card__note">Additional children: $10 each · Maximum 16 children total</p>
+<p class="package-card__note">Additional children: {{< price "birthdays.packages.basic.additional_child" >}} each · Maximum 16 children total</p>
 <a class="package-card__cta" href="#book" data-package="basic">Choose Basic</a>
 </article>
 <article class="package-card">
 <div class="package-card__head">
 <h4 class="package-card__name"><span aria-hidden="true">🚀</span> Level-Up</h4>
-<p class="package-card__price">$499.99</p>
+<p class="package-card__price">{{< price "birthdays.packages.level_up.price" >}}</p>
 <p class="package-card__meta">8 children included · 2 hours</p>
 </div>
 <p class="package-card__summary">Simple party supplies and food so you can show up and relax.</p>
@@ -130,13 +156,13 @@ Discount applied automatically at checkout. Refunds issued as store credit.
 <li>Cupcakes</li>
 <li>Papa John's pizza and soda</li>
 </ul>
-<p class="package-card__note">Additional children: $15 each · Maximum 16 children total</p>
+<p class="package-card__note">Additional children: {{< price "birthdays.packages.level_up.additional_child" >}} each · Maximum 16 children total</p>
 <a class="package-card__cta" href="#book" data-package="level-up">Choose Level-Up</a>
 </article>
 <article class="package-card">
 <div class="package-card__head">
 <h4 class="package-card__name"><span aria-hidden="true">🍄</span> Power-Up</h4>
-<p class="package-card__price">$599.99</p>
+<p class="package-card__price">{{< price "birthdays.packages.power_up.price" >}}</p>
 <p class="package-card__meta">8 children included · 2 hours</p>
 </div>
 <p class="package-card__summary">Themed decor, balloons, and goodie bags — a fully dressed party.</p>
@@ -148,14 +174,14 @@ Discount applied automatically at checkout. Refunds issued as store credit.
 <li>Juice or lemonade</li>
 <li>Goodie bags</li>
 </ul>
-<p class="package-card__note">Additional children: $18 each · Maximum 16 children total</p>
+<p class="package-card__note">Additional children: {{< price "birthdays.packages.power_up.additional_child" >}} each · Maximum 16 children total</p>
 <a class="package-card__cta" href="#book" data-package="power-up">Choose Power-Up</a>
 </article>
 <article class="package-card package-card--featured">
 <span class="package-card__badge">Most Popular</span>
 <div class="package-card__head">
 <h4 class="package-card__name"><span aria-hidden="true">🌟</span> Super-Star</h4>
-<p class="package-card__price">$799.99</p>
+<p class="package-card__price">{{< price "birthdays.packages.super_star.price" >}}</p>
 <p class="package-card__meta">8 children included · 3 hours</p>
 </div>
 <p class="package-card__summary">An extra hour, premium food, and a personalized digital invitation.</p>
@@ -167,7 +193,7 @@ Discount applied automatically at checkout. Refunds issued as store credit.
 <li>Organic fruit platter</li>
 <li>Personalized digital invitation</li>
 </ul>
-<p class="package-card__note">Additional children: $25 each · Maximum 16 children total</p>
+<p class="package-card__note">Additional children: {{< price "birthdays.packages.super_star.additional_child" >}} each · Maximum 16 children total</p>
 <a class="package-card__cta" href="#book" data-package="super-star">Choose Super-Star</a>
 </article>
 </div>
@@ -181,16 +207,16 @@ Discount applied automatically at checkout. Refunds issued as store credit.
 <thead>
 <tr>
 <th scope="col" class="feature-col"></th>
-<th scope="col" class="pkg-col pkg-basic"><span class="pkg-icon">🎈</span><span class="pkg-name">Basic</span><span class="pkg-price">$349.99</span></th>
-<th scope="col" class="pkg-col pkg-levelup"><span class="pkg-icon">🚀</span><span class="pkg-name">Level-Up</span><span class="pkg-price">$499.99</span></th>
-<th scope="col" class="pkg-col pkg-powerup"><span class="pkg-icon">🍄</span><span class="pkg-name">Power-Up</span><span class="pkg-price">$599.99</span></th>
-<th scope="col" class="pkg-col pkg-superstar"><span class="pkg-badge">Most Popular</span><span class="pkg-icon">🌟</span><span class="pkg-name">Super-Star</span><span class="pkg-price">$799.99</span></th>
+<th scope="col" class="pkg-col pkg-basic"><span class="pkg-icon">🎈</span><span class="pkg-name">Basic</span><span class="pkg-price">{{< price "birthdays.packages.basic.price" >}}</span></th>
+<th scope="col" class="pkg-col pkg-levelup"><span class="pkg-icon">🚀</span><span class="pkg-name">Level-Up</span><span class="pkg-price">{{< price "birthdays.packages.level_up.price" >}}</span></th>
+<th scope="col" class="pkg-col pkg-powerup"><span class="pkg-icon">🍄</span><span class="pkg-name">Power-Up</span><span class="pkg-price">{{< price "birthdays.packages.power_up.price" >}}</span></th>
+<th scope="col" class="pkg-col pkg-superstar"><span class="pkg-badge">Most Popular</span><span class="pkg-icon">🌟</span><span class="pkg-name">Super-Star</span><span class="pkg-price">{{< price "birthdays.packages.super_star.price" >}}</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-pricing"><th scope="row">Children included</th><td>8</td><td>8</td><td>8</td><td>8</td></tr>
 <tr class="row-pricing"><th scope="row">Max children</th><td>16</td><td>16</td><td>16</td><td>16</td></tr>
-<tr class="row-pricing"><th scope="row">Additional child</th><td>+$10</td><td>+$15</td><td>+$18</td><td>+$25</td></tr>
+<tr class="row-pricing"><th scope="row">Additional child</th><td>{{< price path="birthdays.packages.basic.additional_child" prefix="+" >}}</td><td>{{< price path="birthdays.packages.level_up.additional_child" prefix="+" >}}</td><td>{{< price path="birthdays.packages.power_up.additional_child" prefix="+" >}}</td><td>{{< price path="birthdays.packages.super_star.additional_child" prefix="+" >}}</td></tr>
 <tr class="row-pricing"><th scope="row">Party duration</th><td>2 hours</td><td>2 hours</td><td>2 hours</td><td><strong>3 hours</strong></td></tr>
 <tr class="row-divider"><th scope="row" colspan="5">Features</th></tr>
 <tr><th scope="row">Gaming or robotics</th><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td></tr>
@@ -333,6 +359,24 @@ Discount applied automatically at checkout. Refunds issued as store credit.
   .party-choice-card__cta { display: inline-flex; justify-content: center; align-items: center; margin-top: auto; padding: 0.8rem 1.2rem; background: #0866E8; color: #FFFFFF !important; border: 2px solid #0866E8; border-radius: 10px; font-size: 1rem; font-weight: 700; text-decoration: none !important; transition: background 0.2s ease, transform 0.15s ease; }
   .party-choice-card__cta:hover { background: #0552c3; border-color: #0552c3; color: #FFFFFF !important; text-decoration: none !important; transform: translateY(-1px); }
   .party-choice-card__cta:focus-visible { outline: 3px solid rgba(8, 102, 232, 0.5); outline-offset: 2px; }
+
+  /* Party location grid — In-Center vs Mobile */
+  .party-location-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; max-width: 1200px; margin: 0 auto 1.5rem; }
+  .party-location { padding: 1.5rem 1.4rem; background: #fff; border: 1px solid #d9e1ec; border-top: 4px solid #d9e1ec; border-radius: 14px; box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06); }
+  .party-location--incenter { border-top-color: #0866E8; }
+  .party-location--mobile   { border-top-color: #10b981; }
+  .party-location__eyebrow { margin: 0 0 0.4rem; color: #52657a; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .party-location__title { margin: 0 0 0.6rem; color: #0b2545; font-size: 1.15rem; font-weight: 800; line-height: 1.25; }
+  .party-location__blurb { margin: 0 0 0.9rem; color: #0f1b2d; font-size: 0.95rem; line-height: 1.55; }
+  .party-location__perks { margin: 0 0 1rem; padding: 0; list-style: none; border-top: 1px solid #e3e9f1; }
+  .party-location__perks li { padding: 0.5rem 0; border-bottom: 1px solid #e3e9f1; color: #0f1b2d; font-size: 0.88rem; line-height: 1.5; }
+  .party-location__perks li:last-child { border-bottom: none; }
+  .party-location__perks strong { color: #0b2545; font-weight: 700; }
+  .party-location__cta { display: inline-flex; align-items: center; padding: 0.6rem 1.1rem; background: #0866E8; color: #fff !important; border-radius: 10px; font-size: 0.9rem; font-weight: 700; text-decoration: none !important; }
+  .party-location__cta:hover { background: #0552c3; color: #fff !important; }
+  .party-location--mobile .party-location__cta { background: #10b981; }
+  .party-location--mobile .party-location__cta:hover { background: #0d9668; }
+  @media (max-width: 760px) { .party-location-grid { grid-template-columns: 1fr; } }
 
   /* Combo banner */
   .combo-banner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; max-width: 1100px; margin: 1.25rem auto 0; padding: 1.1rem 1.5rem; background: #f5f8fc; border: 1px solid #d9e1ec; border-radius: 14px; text-align: left; }

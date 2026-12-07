@@ -1,329 +1,585 @@
 // ============================================================
-// Header and navigation
+// _header.scss — single source of truth for the site header.
+//
+// Structure (see src/layouts/partials/header.html):
+//
+//   <header class="site-header">
+//     <div class="header-inner">            ← 3-part flex row
+//       <a class="brand">…</a>              ← child 1
+//       <nav aria-label="Primary">          ← child 2
+//         <ul class="nav-list">…</ul>
+//       </nav>
+//       <div class="header-actions">        ← child 3
+//         [Trial CTA] [Sign In] [Cart] [Hamburger]
+//       </div>
+//     </div>
+//     <div class="drawer" id="mobileMenu">…</div>
+//   </header>
+//
+// Layout contract (enforced below):
+//   • `.header-inner` is `display:flex; justify-content:space-between`
+//   • All 3 children: `flex-shrink: 0` + `min-width: max-content`
+//   • NOTHING in the three children uses `position: absolute`.
+//     (The dropdown PANELS inside `nav` are absolutely positioned
+//     relative to their own `li.nav-dropdown`, which is fine —
+//     those are not the top-level header children.)
 // ============================================================
 
+
+// ── Local design tokens (map onto the global palette) ───────
+$hdr-bg:           $white;
+$hdr-border:       #e7edf5;
+$hdr-text:         #172b4d;
+$hdr-text-muted:   #52647d;
+$hdr-brand:        $color-primary;        // #1554d1
+$hdr-brand-dark:   $darkest-blue;         // #0b2f6b
+$hdr-brand-soft:   #edf5ff;
+$hdr-hover-bg:     #f4f7fb;
+$hdr-active-bg:    #eaf2ff;
+$hdr-ribbon:       #f47b37;               // orange accent on top edge
+
+$hdr-breakpoint:   1240px;                // hamburger kicks in below
+
+
+// ── Shell ───────────────────────────────────────────────────
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba($white, 0.94);
-  border-bottom: 1px solid $border-color;
-  box-shadow: 0 5px 20px rgba(15, 35, 70, 0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: $hdr-bg;
+  border-top: 2px solid $hdr-ribbon;
+  border-bottom: 1px solid $hdr-border;
+  box-shadow: 0 2px 10px rgba(23, 43, 77, 0.04);
 
-  .nav {
-    display: flex;
-    min-height: 74px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
 }
 
-.brand {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 0.7rem;
-  color: $text-dark !important;
-  text-decoration: none !important;
 
-  strong {
-    display: block;
-    color: $text-dark;
+// ── The 3-part flex row ─────────────────────────────────────
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+
+// ── Child 1: brand/logo ─────────────────────────────────────
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  min-width: max-content;
+  white-space: nowrap;
+  color: $hdr-text;
+  text-decoration: none;
+
+  .logo {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    overflow: hidden;
+    place-items: center;
+    background: linear-gradient(135deg, $hdr-brand, $color-secondary);
+    border-radius: 11px;
+    box-shadow: 0 1px 3px rgba(15, 35, 70, 0.08);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand-text strong {
+    color: $hdr-text;
     font-size: 1rem;
     font-weight: 850;
     letter-spacing: -0.02em;
   }
 
-  span {
-    display: block;
-    margin-top: -0.1rem;
-    color: $text-light;
+  .brand-text span {
+    margin-top: 1px;
+    color: $hdr-text-muted;
     font-size: 0.72rem;
     line-height: 1.25;
   }
 }
 
-.logo {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  overflow: hidden;
-  place-items: center;
-  background: linear-gradient(135deg, $color-primary, $color-secondary);
-  border: 1px solid rgba($color-primary, 0.18);
-  border-radius: 13px;
-  box-shadow: $shadow-sm;
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+// ── Child 2: desktop nav ────────────────────────────────────
+.header-inner > nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  min-width: max-content;
+  white-space: nowrap;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list > li {
+  position: relative;      // anchor for the absolute dropdown PANEL
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Top-level links share one resting appearance — dark text, no pill, no
+// background. Hover/focus adds a subtle wash; the active page gets a
+// slim underline instead of a filled pill so the bar stays uniform.
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0.5rem 0.65rem;
+  color: $hdr-text;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  font-size: 0.94rem;       // ~15px
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.1px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $hdr-brand;
+    background: $hdr-hover-bg;
+    outline: none;
+  }
+
+  // Current page: color stays the same as every other link; a thin
+  // underline bar appears below the label. No filled background pill.
+  &.active {
+    color: $hdr-text;
+    background: transparent;
+  }
+
+  &.active::after {
+    content: "";
+    position: absolute;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: $hdr-brand;
   }
 }
 
-.site-header {
-  nav {
-    display: flex;
-    align-items: center;
+
+// ── Dropdown chevron ────────────────────────────────────────
+.dropdown-arrow {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  transition: transform 180ms ease;
+}
+
+.nav-dropdown:hover > .nav-link .dropdown-arrow,
+.nav-dropdown:focus-within > .nav-link .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+
+// ── Dropdown panels (absolute RELATIVE to their own li) ────
+// NOTE: `position: absolute` here is scoped to `.nav-sub` — it is
+// NOT on any of the 3 header-inner children, so it does not violate
+// the layout contract.
+.nav-sub {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 0;
+  z-index: 2000;
+  width: max-content;
+  min-width: 240px;
+  max-width: 320px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: $hdr-bg;
+  border: 1px solid $hdr-border;
+  border-radius: 12px;
+  box-shadow:
+    0 20px 50px rgba(23, 43, 77, 0.14),
+    0 5px 16px rgba(23, 43, 77, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 160ms ease, visibility 160ms ease, transform 160ms ease;
+
+  // Invisible hover bridge between trigger and panel so the cursor
+  // crossing the gap doesn't dismiss the menu.
+  &::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 10px;
   }
 
-  .nav-list {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.15rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
+  li { margin: 0; }
+  li + li { margin-top: 2px; }
 
-  .nav-link {
-    display: inline-flex;
-    min-height: 42px;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.55rem 0.62rem;
-    color: $text-dark !important;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    font-size: 1.0rem !important;
-    font-weight: 720;
-    line-height: 1.2;
-    text-decoration: none !important;
-    white-space: nowrap;
+  a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    color: $hdr-text;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: color 150ms ease, background 150ms ease, padding-left 150ms ease;
 
     &:hover,
+    &:focus-visible,
     &.active {
-      color: $color-primary !important;
-      background: rgba($color-primary, 0.07);
-      border-color: rgba($color-primary, 0.13);
-    }
-
-    &:focus-visible {
+      color: $hdr-brand-dark;
+      background: $hdr-brand-soft;
+      padding-left: 1rem;
       outline: none;
-      box-shadow: $focus-ring;
     }
-  }
-
-  .nav-dropdown {
-    position: relative;
-    list-style: none;
-
-    &:hover > .nav-sub,
-    &:focus-within > .nav-sub {
-      visibility: visible;
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-  }
-
-  .dropdown-arrow {
-    width: 0.7rem;
-    height: 0.7rem;
-    transition: transform 160ms ease;
-  }
-
-  .nav-dropdown:hover .dropdown-arrow,
-  .nav-dropdown:focus-within .dropdown-arrow {
-    transform: rotate(180deg);
-  }
-
-  .nav-sub {
-    position: absolute;
-    top: calc(100% + 0.35rem);
-    left: 0;
-    z-index: 1100;
-    min-width: 245px;
-    margin: 0;
-    padding: 0.5rem;
-    visibility: hidden;
-    list-style: none;
-    background: rgba($white, 0.98);
-    border: 1px solid $border-color;
-    border-radius: $radius-sm;
-    box-shadow: $shadow-lg;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(8px);
-    transition:
-      opacity 150ms ease,
-      transform 150ms ease,
-      visibility 150ms ease;
-
-    li {
-      margin: 0;
-    }
-
-    a {
-      display: block;
-      padding: 0.7rem 0.8rem;
-      color: $text-dark;
-      border-radius: 9px;
-      line-height: 1.35;
-      text-decoration: none;
-      white-space: normal;
-
-      &:hover,
-      &.active {
-        color: $color-primary;
-        background: $lightest-blue;
-        text-decoration: none;
-      }
-    }
-  }
-
-  .actions {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 0.5rem;
   }
 }
 
-.btn-new {
+.nav-dropdown:hover > .nav-sub,
+.nav-dropdown:focus-within > .nav-sub {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+
+// ── Child 3: right-side actions ─────────────────────────────
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  min-width: max-content;
+  white-space: nowrap;
+}
+
+// Primary conversion CTA (high-contrast gradient).
+.cta-trial {
   display: inline-flex;
-  min-height: 42px;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.55rem 1rem;
+  color: $white;
+  background: linear-gradient(135deg, $hdr-brand, #0866e8);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(20, 99, 223, 0.25);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+
+  i { font-size: 0.85rem; }
+
+  &:hover,
+  &:focus-visible {
+    color: $white;
+    filter: brightness(1.05);
+    box-shadow: 0 4px 12px rgba(20, 99, 223, 0.35);
+    transform: translateY(-1px);
+    outline: none;
+  }
+}
+
+// Compact borderless Sign In — text + icon, no button chrome.
+.header-signin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.65rem;
+  color: $hdr-text;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+
+  i { font-size: 1rem; }
+
+  &:hover,
+  &:focus-visible {
+    color: $hdr-brand;
+    background: $hdr-hover-bg;
+    outline: none;
+  }
+}
+
+.ec-cart-widget {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.6rem 0.9rem;
-  color: $text-dark !important;
-  background: $surface-solid;
-  border: 1px solid $border-color;
-  border-radius: 11px;
-  box-shadow: $shadow-xs;
-  font-size: 0.85rem;
-  font-weight: 750;
-  text-decoration: none !important;
+  // Reserve a stable 44×44 slot before Ecwid injects its button.
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  color: $hdr-text;
+  border-radius: 10px;
+  transition: color 160ms ease, background-color 160ms ease;
 
   &:hover {
-    color: $color-primary !important;
-    border-color: rgba($color-primary, 0.3);
-    box-shadow: $shadow-sm;
+    color: $hdr-brand;
+    background: $hdr-hover-bg;
   }
 
-  &.primary {
-    color: $white !important;
-    background: linear-gradient(135deg, $color-primary, $color-secondary);
-    border-color: transparent;
-
-    &:hover {
-      color: $white !important;
-      background: linear-gradient(135deg, $darkest-blue, #0e7490);
-    }
-  }
-
-  &.ghost {
-    background: rgba($white, 0.76);
-  }
-
-  &.small {
-    min-height: 36px;
-    padding: 0.45rem 0.7rem;
-    font-size: 0.78rem;
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: $focus-ring;
-  }
+  > div { margin: 0; padding: 0; }
 }
 
 .menuBtn {
+  // Hidden on desktop; the mobile-mode media query enables it.
   display: none;
+  align-items: center;
+  justify-content: center;
   width: 42px;
   height: 42px;
   padding: 0;
-  color: $text-dark;
-  background: $surface-solid;
-  border: 1px solid $border-color;
+  color: $hdr-text;
+  background: $white;
+  border: 1px solid #dce5f0;
   border-radius: 10px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+
+  &:hover {
+    color: $hdr-brand;
+    background: $hdr-hover-bg;
+    border-color: #c8d8ee;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($hdr-brand, 0.16);
+    outline-offset: 2px;
+  }
 }
 
+
+// ── Compact brand subtitle at tight desktop widths ──────────
+// Between the hamburger breakpoint and 1360px, hide the tagline
+// so the three children have more breathing room.
+@media (min-width: $hdr-breakpoint) and (max-width: 1360px) {
+  .brand .brand-text span { display: none; }
+}
+
+
+// ── Mobile / tablet (< 1240px) ──────────────────────────────
+// Show only: [Logo] on the left, [Cart] + [Hamburger] on the right.
+// The Trial CTA and Sign In move into the drawer.
+@media (max-width: $hdr-breakpoint - 0.02px) {
+  .header-inner {
+    padding: 10px 16px;
+    gap: 12px;
+  }
+
+  .header-inner > nav { display: none !important; }
+
+  .cta-trial,
+  .header-signin { display: none !important; }
+
+  .menuBtn { display: inline-flex !important; }
+
+  .brand .brand-text span { display: none; }
+  .brand .logo { width: 40px; height: 40px; flex-basis: 40px; }
+}
+
+
+// ── Mobile drawer ───────────────────────────────────────────
 .drawer {
   display: none;
-  padding: 0.75rem 0 1rem;
-  border-top: 1px solid $border-color;
+  padding: 12px 16px 18px;
+  background: $hdr-bg;
+  border-top: 1px solid $hdr-border;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
 
-  &.open {
-    display: grid;
+  &.open { display: block; }
+}
+
+// Full-width Trial CTA pinned at top of the drawer.
+.drawer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  padding: 0.85rem 1rem;
+  color: $white !important;
+  background: linear-gradient(135deg, $hdr-brand, #0866e8);
+  border-radius: 11px;
+  box-shadow: 0 2px 6px rgba(20, 99, 223, 0.25);
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: $white !important;
+    filter: brightness(1.05);
   }
+}
 
-  a,
-  .drawer-heading {
-    display: block;
-    padding: 0.65rem 0.75rem;
-    color: $text-dark;
+// Sign In inside the drawer.
+.drawer-signin {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0.65rem 0.9rem;
+  color: $hdr-text;
+  background: transparent;
+  border: 1px solid $hdr-border;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  i { font-size: 1rem; }
+
+  &:hover,
+  &:focus-visible {
+    color: $hdr-brand;
+    background: $hdr-hover-bg;
+    outline: none;
+  }
+}
+
+// Native <details> accordions for the dropdown groups.
+.drawer-group {
+  margin: 0;
+  padding: 0;
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.7rem 0.75rem;
+    color: $hdr-text;
     border-radius: 9px;
-    font-size: 1.2rem;
-    text-decoration: none;
-  }
-
-  a:hover {
-    color: $color-primary;
-    background: $lightest-blue;
-  }
-
-  .drawer-heading {
+    font-size: 1.05rem;
     font-weight: 800;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker { display: none; }
+
+    &:hover,
+    &:focus-visible {
+      color: $hdr-brand;
+      background: $hdr-brand-soft;
+      outline: none;
+    }
   }
 
-  .drawer-sub {
-    padding-left: 1.75rem;
-    font-weight: 600;
+  .drawer-chev {
+    flex: 0 0 auto;
+    width: 0.85rem;
+    height: 0.85rem;
+    transition: transform 160ms ease;
+  }
+
+  &[open] .drawer-chev { transform: rotate(180deg); }
+
+  .drawer-sublist {
+    padding: 0.1rem 0 0.4rem 0.6rem;
+
+    a {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      color: $hdr-text-muted;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        color: $hdr-brand;
+        background: $hdr-brand-soft;
+        outline: none;
+      }
+    }
   }
 }
 
-@media (max-width: 1100px) {
-  .site-header {
-    .nav {
-      flex-wrap: wrap;
-      padding-block: 0.6rem;
-    }
+// Top-level direct links inside the drawer (Pricing & Loyalty, About).
+.drawer > a:not(.drawer-cta):not(.drawer-signin) {
+  display: block;
+  padding: 0.7rem 0.75rem;
+  color: $hdr-text;
+  border-radius: 9px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
 
-    nav {
-      width: 100%;
-      order: 3;
-      overflow-x: auto;
-      scrollbar-width: thin;
-    }
-
-    .nav-list {
-      width: max-content;
-      justify-content: flex-start;
-    }
+  &:hover,
+  &:focus-visible {
+    color: $hdr-brand;
+    background: $hdr-brand-soft;
+    outline: none;
   }
 }
 
-@media (max-width: 767px) {
-  .site-header {
-    .nav {
-      min-height: 64px;
-    }
 
-    nav,
-    .actions .primary {
-      display: none;
-    }
-  }
-
-  .menuBtn {
-    display: inline-grid;
-    place-items: center;
-  }
-
-  .drawer.open {
-    display: grid;
-  }
-
-  .brand span {
-    display: none;
+// ── Reduced motion ──────────────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .site-header *,
+  .site-header *::before,
+  .site-header *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
-

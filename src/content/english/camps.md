@@ -24,37 +24,32 @@ robots: "index, follow"
 <h1>STEM Camps in Charlottesville</h1>
 <p class="camps-hub__intro-tagline">Build Robots &middot; Create Games &middot; Explore Engineering</p>
 <p class="camps-hub__intro-desc">Camps for ages 6–12 on school days off, breaks, and summer.</p>
-<p class="camps-hub__intro-meta"><span><strong>Half day:</strong> 8:30 AM – 1 PM</span><span class="camps-hub__intro-sep" aria-hidden="true">|</span><span><strong>Full day:</strong> 8:30 AM – 5 PM</span></p>
-<p class="camps-hub__intro-reassure">Equipment included · No experience needed</p>
+<p class="camps-hub__intro-meta"><span><strong>Summer:</strong> 8:30 AM – 3:30 PM (full day)</span><span class="camps-hub__intro-sep" aria-hidden="true">|</span><span><strong>Break camps:</strong> see each camp for schedule</span></p>
+<p class="camps-hub__intro-reassure">Equipment included · No experience needed · Extended care available for summer</p>
 </header>
 
 <section class="camps-hub__price-panel" aria-label="Camp pricing">
 <table class="camps-hub__price-table">
 <thead>
-<tr><th scope="col">Duration</th><th scope="col">Half day</th><th scope="col">Full day</th></tr>
+<tr><th scope="col">Camp</th><th scope="col">Half day</th><th scope="col">Full day</th></tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row">Per day</th>
-<td><span class="was">$115</span><span class="now">$92</span></td>
-<td><span class="was">$165</span><span class="now">$132</span></td>
+<th scope="row">Break camps (per day)</th>
+<td>$115</td>
+<td>$165</td>
 </tr>
 <tr>
-<th scope="row">Per week</th>
-<td><span class="was">$399</span><span class="now">$319.20</span></td>
-<td><span class="was">$599</span><span class="now">$479.20</span></td>
+<th scope="row">Summer camps (per week)</th>
+<td>{{< price "summer_camps.half_day.weekly_base" >}}</td>
+<td>{{< price "summer_camps.full_day.weekly_base" >}}</td>
 </tr>
 </tbody>
 </table>
+<p class="camps-hub__price-note">Summer camps include multi-week packages and loyalty-member discounts — see <a href="/summer-camps/">Summer Camps</a> for full pricing.</p>
 </section>
 
-<aside class="promo-callout">
-<p class="promo-callout__title">Black Friday Sale — 20% off through 30 November 2026</p>
-<p class="promo-callout__body">
-Applies to every purchase while the promotion is active — <strong>book now to lock in the discount.</strong>
-Discount applied automatically at checkout.
-</p>
-</aside>
+{{ partial "member-signin-badge.html" (dict "href" "/account/#!/~/signin") }}
 
 <div class="camps-hub__grid">
 

@@ -91,7 +91,7 @@ robots: "index, follow"
     <div class="ap-pricing-header">
       <span class="ap-pricing-badge">Experienced Teachers</span>
       <div class="ap-pricing-amount">
-        <span class="ap-price">$125</span>
+        <span class="ap-price">{{< price "test_prep.hourly_rate" >}}</span>
         <span class="ap-per">/ hour</span>
       </div>
     </div>
@@ -131,11 +131,20 @@ robots: "index, follow"
   <p class="address">📍 2171 Ivy Road, Charlottesville, VA</p>
 </div>
 
+<p class="ap-compliance-note">
+  <strong>Please note:</strong>
+  Blue Ridge Boost is an independent learning center and is <strong>not affiliated with, endorsed by, or an authorized provider for</strong> the College Board. AP exam registration and voucher eligibility are handled by your school or the College Board directly.
+</p>
+
 </div>
 
 <style>
   /* AP Page Layout */
   .ap-page { max-width: 900px; margin: 0 auto; padding: 0 1rem; }
+
+  /* Compliance disclaimer at bottom of page */
+  .ap-compliance-note { max-width: 820px; margin: 1.25rem auto 0; padding: 0.65rem 0.9rem; background: #f5f8fc; border: 1px solid #d9e1ec; border-radius: 8px; color: #52657a; font-size: 0.78rem; font-style: italic; line-height: 1.5; }
+  .ap-compliance-note strong { color: #324258; font-style: normal; font-weight: 700; }
   
   /* Hero Section */
   .ap-hero { text-align: center; padding: 2.5rem 2rem; margin-top: 2rem; margin-bottom: 2.5rem; background: linear-gradient(135deg, #7c2d12 0%, #c2410c 50%, #ea580c 100%); border-radius: 24px; color: white; position: relative; overflow: hidden; }

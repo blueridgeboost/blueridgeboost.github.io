@@ -1,0 +1,667 @@
+// ============================================================
+// /about/ — Our labs & location
+// Soft modern aesthetic: white cards, rounded corners, subtle
+// shadows, consistent with homepage + utility bar + header.
+// Colors map onto global tokens in style.scss.
+// ============================================================
+
+$about-navy:        #0b2545;
+$about-navy-ink:    #0b2f6b;
+$about-brand:       #1554d1;
+$about-text:        #10213f;
+$about-muted:       #52657a;
+$about-border:      #dde7f5;
+$about-soft-bg:     #f7fbff;
+$about-cream:       #fff9f2;
+
+$about-radius-lg:   22px;
+$about-radius-md:   16px;
+$about-radius-sm:   12px;
+
+
+// ── Shared primitives ───────────────────────────────────────
+.about-page {
+  background: linear-gradient(180deg, #ffffff 0%, $about-soft-bg 100%);
+  color: $about-text;
+}
+
+.about-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.about-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background: rgba($about-brand, 0.1);
+  border-radius: 999px;
+  color: $about-navy-ink;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.about-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  color: $about-brand;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-section-head {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 0.6rem;
+    color: $about-navy;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    color: $about-muted;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+}
+
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease, background 160ms ease, color 160ms ease;
+
+  i { font-size: 0.9em; }
+
+  &--primary {
+    color: #ffffff;
+    background: linear-gradient(135deg, $about-brand, #0866e8);
+    box-shadow: 0 4px 12px rgba(20, 99, 223, 0.25);
+
+    &:hover,
+    &:focus-visible {
+      color: #ffffff;
+      filter: brightness(1.05);
+      box-shadow: 0 6px 16px rgba(20, 99, 223, 0.35);
+      transform: translateY(-1px);
+      outline: none;
+    }
+  }
+
+  &--outline {
+    color: $about-navy-ink;
+    background: #ffffff;
+    border: 1.5px solid $about-border;
+
+    &:hover,
+    &:focus-visible {
+      color: $about-brand;
+      border-color: $about-brand;
+      background: rgba($about-brand, 0.04);
+      outline: none;
+    }
+  }
+
+  &--on-dark {
+    color: $about-navy;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+
+    &:hover,
+    &:focus-visible {
+      color: $about-navy;
+      background: #fff9f2;
+      transform: translateY(-1px);
+      outline: none;
+    }
+  }
+}
+
+
+// ── 1. Hero ────────────────────────────────────────────────
+.about-hero {
+  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(16, 183, 213, 0.12), transparent 40%),
+    radial-gradient(circle at 92% 8%, rgba(115, 87, 232, 0.10), transparent 42%),
+    linear-gradient(180deg, #ffffff 0%, $about-soft-bg 100%);
+}
+
+.about-hero__inner {
+  text-align: center;
+  max-width: 820px;
+}
+
+.about-hero__title {
+  margin: 1rem 0 0.75rem;
+  color: $about-navy;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.about-hero__sub {
+  max-width: 680px;
+  margin: 0 auto 1.5rem;
+  color: $about-muted;
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.55;
+}
+
+.about-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+
+// ── 2. The 3 Labs Showcase ─────────────────────────────────
+.about-spaces {
+  padding: clamp(2rem, 3.5vw, 3rem) 0;
+}
+
+.about-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+  padding: clamp(1.25rem, 2.5vw, 2rem) 0;
+
+  @media (max-width: 820px) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  &--right {
+    .about-feature__media { order: 2; }
+    .about-feature__body  { order: 1; }
+
+    @media (max-width: 820px) {
+      .about-feature__media { order: 1; }
+      .about-feature__body  { order: 2; }
+    }
+  }
+
+  h3 {
+    margin: 0.75rem 0 0.6rem;
+    color: $about-navy;
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: $about-muted;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+}
+
+// Photo-ready placeholder frame. Replace the inner label with a real
+// <img> when photography is available; keep the aspect-ratio box.
+.about-media-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(11, 31, 63, 0.12);
+
+  display: grid;
+  place-items: center;
+
+  &--robotics {
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.18), transparent 60%),
+      linear-gradient(135deg, #f97316 0%, #f59e0b 55%, #ef4444 100%);
+  }
+  &--math {
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.2), transparent 55%),
+      linear-gradient(135deg, #0891b2 0%, #0ea5e9 55%, #1554d1 100%);
+  }
+  &--teen {
+    background:
+      radial-gradient(circle at 25% 85%, rgba(255, 255, 255, 0.14), transparent 55%),
+      linear-gradient(135deg, #0b2545 0%, #1e3a8a 55%, #7c3aed 100%);
+  }
+
+  &__label {
+    padding: 0.5rem 1rem;
+    color: #ffffff;
+    background: rgba(11, 31, 63, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    backdrop-filter: blur(4px);
+  }
+}
+
+.about-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  &--amber  { color: #b84a0d; background: #ffe7d4; }
+  &--teal   { color: #0d5461; background: #d4f0f5; }
+  &--violet { color: #4c1d95; background: #ede9fe; }
+}
+
+.about-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.35rem 0;
+    color: $about-text;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+}
+
+.about-check {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin-top: 1px;
+  color: #ffffff;
+  background: #10b981;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+
+// ── 3. Mobile STEM Van callout ─────────────────────────────
+.about-mobile {
+  padding: clamp(1.25rem, 2vw, 2rem) 0;
+}
+
+.about-mobile__card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, #ffffff, $about-cream);
+  border: 1px solid #f4dcc0;
+  border-radius: $about-radius-md;
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.10);
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 0.75rem;
+  }
+}
+
+.about-mobile__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #f97316, #f59e0b);
+  border-radius: 14px;
+  font-size: 1.4rem;
+
+  @media (max-width: 720px) {
+    margin: 0 auto;
+  }
+}
+
+.about-mobile__body {
+  h2 {
+    margin: 0 0 0.3rem;
+    color: $about-navy;
+    font-size: 1.15rem;
+    font-weight: 900;
+  }
+  p {
+    margin: 0;
+    color: $about-muted;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+
+.about-mobile__cta {
+  color: $about-brand;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    color: $about-navy-ink;
+    text-decoration: underline;
+    outline: none;
+  }
+}
+
+
+// ── 4. Location & Drop-Off ─────────────────────────────────
+.about-visit {
+  padding: clamp(2rem, 3.5vw, 3rem) 0;
+}
+
+.about-visit__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  @media (max-width: 820px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-visit__card {
+  padding: 1.75rem;
+  background: #ffffff;
+  border: 1px solid $about-border;
+  border-radius: $about-radius-md;
+  box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06);
+
+  h3 {
+    margin: 0 0 0.25rem;
+    color: $about-navy;
+    font-size: 1.3rem;
+    font-weight: 900;
+  }
+}
+
+.about-visit__address {
+  margin: 0 0 1.25rem;
+  color: $about-muted;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.about-visit__list {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 0.9rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid rgba($about-border, 0.6);
+
+    &:first-child { border-top: 0; padding-top: 0; }
+
+    i {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      color: $about-brand;
+      background: rgba($about-brand, 0.09);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    strong {
+      display: block;
+      color: $about-text;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    span {
+      display: block;
+      margin-top: 2px;
+      color: $about-muted;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+  }
+}
+
+.about-visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+// Styled map placeholder — swap the inner frame for an iframe when
+// a real Google Maps embed is wired up.
+.about-visit__card--map {
+  padding: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(21, 84, 209, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(249, 115, 22, 0.10), transparent 40%),
+    linear-gradient(135deg, #eef3fb 0%, #e3edf9 100%);
+}
+
+.about-map-frame {
+  position: relative;
+  min-height: 320px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+
+  // Subtle street-grid texture
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(0deg,  rgba(11, 31, 63, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 31, 63, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px, 36px 36px;
+    opacity: 0.6;
+  }
+}
+
+.about-map-pin {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, $about-brand, #0866e8);
+  border-radius: 50% 50% 50% 4px;
+  box-shadow: 0 10px 22px rgba(20, 99, 223, 0.35);
+  font-size: 1.3rem;
+  transform: rotate(-45deg);
+
+  i { transform: rotate(45deg); }
+}
+
+.about-map-caption {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+  border-radius: $about-radius-sm;
+  box-shadow: 0 6px 18px rgba(11, 31, 63, 0.10);
+  text-align: center;
+
+  strong {
+    display: block;
+    color: $about-navy;
+    font-size: 0.98rem;
+    font-weight: 800;
+  }
+  span {
+    display: block;
+    margin: 2px 0 0.5rem;
+    color: $about-muted;
+    font-size: 0.88rem;
+  }
+  a {
+    color: $about-brand;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $about-navy-ink;
+      text-decoration: underline;
+      outline: none;
+    }
+  }
+}
+
+
+// ── 5. FAQs ────────────────────────────────────────────────
+.about-faqs {
+  padding: clamp(2rem, 3.5vw, 3rem) 0;
+}
+
+.about-faq-list {
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-faq {
+  background: #ffffff;
+  border: 1px solid $about-border;
+  border-radius: $about-radius-md;
+  box-shadow: 0 2px 6px rgba(11, 31, 63, 0.04);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+
+  &[open] {
+    border-color: rgba($about-brand, 0.3);
+    box-shadow: 0 6px 16px rgba(11, 31, 63, 0.08);
+  }
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    color: $about-navy;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.35;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker { display: none; }
+
+    &:hover,
+    &:focus-visible {
+      color: $about-brand;
+      outline: none;
+    }
+  }
+
+  &__chev {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    color: $about-brand;
+    background: rgba($about-brand, 0.09);
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1;
+    transition: transform 160ms ease, background 160ms ease;
+  }
+
+  &[open] &__chev {
+    transform: rotate(45deg);
+    background: rgba($about-brand, 0.18);
+  }
+
+  &__body {
+    padding: 0 1.25rem 1.1rem;
+
+    p {
+      margin: 0;
+      color: $about-muted;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    a {
+      color: $about-brand;
+      font-weight: 700;
+      text-decoration: underline;
+
+      &:hover,
+      &:focus-visible {
+        color: $about-navy-ink;
+        outline: none;
+      }
+    }
+  }
+}
+
+
+// ── 6. Bottom Conversion Banner ────────────────────────────
+.about-cta {
+  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.about-cta__card {
+  padding: clamp(2rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.12), transparent 60%),
+    radial-gradient(circle at 85% 75%, rgba(8, 102, 232, 0.35), transparent 55%),
+    linear-gradient(135deg, $about-navy 0%, #143a6b 100%);
+  border-radius: $about-radius-lg;
+  box-shadow: 0 20px 50px rgba(11, 31, 63, 0.25);
+  color: #ffffff;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 0.5rem;
+    color: #ffffff;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}

@@ -1,0 +1,11 @@
+{{- /*
+  loyalty-terms — thin shortcode wrapper so the shared partial can be
+  dropped into markdown pages (/loyalty/, /terms/, …).
+
+  Usage (in markdown):
+    {{< loyalty-terms >}}
+
+  The actual markup + SSOT-driven content lives in
+  layouts/partials/loyalty-terms.html — edit there, not here.
+*/ -}}
+{{ partial "loyalty-terms.html" . }}
