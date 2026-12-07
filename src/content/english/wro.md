@@ -39,7 +39,7 @@ robots: "index, follow"
 <p class="wro-program-note">Dates, locations, and registration details are being finalized. Contact us to be notified.</p>
 
 <aside class="wro-room7-callout">
-  <p><strong>🏆 WRO teams train in Room 7 — our Varsity &amp; Teen Sanctum.</strong> Dedicated space for ages 11–18, locked Pit Crates for each team, and zero interruptions from younger programs. <a href="/robotics-lab/">See the Plus Robotics subscription →</a></p>
+  <p><strong>🏆 WRO teams train with us in Charlottesville.</strong> Our dedicated Varsity &amp; Teen Sanctum (Room 7) — ages 11–18, locked Pit Crates, zero interruptions from younger programs — is <strong>opening with our current build-out</strong>. In the meantime, WRO teams practice in flexible pods within our main lab. <a href="/maker-lab/#pricing">See the Plus Robotics subscription →</a></p>
 </aside>
 </header>
 

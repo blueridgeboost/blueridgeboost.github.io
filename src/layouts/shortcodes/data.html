@@ -1,0 +1,35 @@
+{{- /*
+  data — look up a non-money value in site.Data.pricing and render it.
+
+  Usage:
+    {{< data "schedule.open_lab.days" >}}
+    {{< data path="subscriptions.homeschool.cohorts.younger.days" join=" & " >}}
+
+  Flags:
+    path — dotted key into site.Data.pricing (positional arg 0 also accepted)
+    join — if the resolved value is a slice, join elements with this separator
+           (default " & "). Ignored for scalar values.
+
+  Fails the build (errorf) if the key is missing — surfaces drift fast.
+*/ -}}
+{{- $path := or (.Get "path") (.Get 0) -}}
+{{- $join := or (.Get "join") " & " -}}
+{{- if not $path -}}
+  {{- errorf "data shortcode: missing path (file %q)" .Page.File.Path -}}
+{{- end -}}
+{{- $value := hugo.Data.pricing -}}
+{{- range split $path "." -}}
+  {{- if reflect.IsMap $value -}}
+    {{- $value = index $value . -}}
+  {{- else -}}
+    {{- $value = nil -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq $value nil -}}
+  {{- errorf "data shortcode: key %q not found in site.Data.pricing (file %q)" $path .Page.File.Path -}}
+{{- end -}}
+{{- if reflect.IsSlice $value -}}
+  {{- delimit $value $join -}}
+{{- else -}}
+  {{- $value -}}
+{{- end -}}

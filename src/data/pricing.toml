@@ -35,8 +35,10 @@ summer_pause_amount    = 0
 loyalty_eligible       = false
 counts_toward_path_a   = true
 
-  [subscriptions.maker_lab]
-  name              = "Maker Lab"
+  # NOTE: The $129/mo "Open Workshop" tier was previously named "Maker Lab".
+  # Renamed to avoid collision with the overall Maker Lab page/hub umbrella.
+  [subscriptions.open_workshop]
+  name              = "Open Workshop"
   description       = "Lab use only — supervised open workshop time."
   monthly           = 129
   lab_hours         = 4
@@ -56,6 +58,53 @@ counts_toward_path_a   = true
   lab_hours         = 4
   instruction_hours = 8
 
+  [subscriptions.homeschool]
+  name              = "Homeschool Plan"
+  description       = "16 hrs instruction + 8 hrs lab per month (24 total hrs/mo). Two drop-off cohorts: ages 6-12 on Mon & Wed, ages 13+ on Tue & Thu — both 8:00 AM-2:00 PM."
+  monthly           = 345
+  lab_hours         = 8
+  instruction_hours = 16
+
+    [subscriptions.homeschool.cohorts.younger]
+    label     = "Homeschool Cohort · Ages 6-12"
+    age_range = "Ages 6-12"
+    age_min   = 6
+    age_max   = 12
+    days      = ["Monday", "Wednesday"]
+    time      = "8:00 AM - 2:00 PM"
+
+    [subscriptions.homeschool.cohorts.older]
+    label     = "Homeschool Cohort · Ages 13+"
+    age_range = "Ages 13+"
+    age_min   = 13
+    days      = ["Tuesday", "Thursday"]
+    time      = "8:00 AM - 2:00 PM"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Master Weekly Schedule — studio operating hours at 2171 Ivy Rd
+#   Used by the Maker Lab, Birthday Parties, and any "what's open when" block.
+# ─────────────────────────────────────────────────────────────────────────────
+[schedule]
+timezone = "America/New_York"
+
+  [schedule.instruction_hours]
+  label        = "Dedicated Instruction Hours"
+  weekday_days = "Monday - Friday"
+  weekday_time = "3:45 - 6:45 PM"
+  weekend_days = "Saturday & Sunday"
+  weekend_time = "1:00 - 4:00 PM"
+
+  [schedule.open_lab]
+  label = "Open Lab (Drop-In)"
+  days  = "Saturday & Sunday"
+  time  = "10:00 AM - 2:00 PM"
+
+  [schedule.birthday_parties]
+  label           = "Birthday Parties"
+  days            = "Saturday & Sunday"
+  time            = "4:00 - 6:00 PM"
+  off_hours_note  = "Off-hours slots by request — email to check availability."
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Front-End Hook — Trial Class
 #   100% credited toward Month 1 tuition if student enrolls within 48 hours.
@@ -63,7 +112,7 @@ counts_toward_path_a   = true
 # ─────────────────────────────────────────────────────────────────────────────
 [trial_class]
 price                = 25
-subjects             = ["Junior", "Core", "Math", "Teen Coding"]
+subjects             = ["Coding & Robotics", "Math"]
 credit_window_hours  = 48
 credit_percent       = 100
 limit_per_student    = 1       # one trial total per student, not per subject
@@ -406,12 +455,10 @@ loyalty_eligible = false
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Lab Drop-off Program — per-session pricing
-#   NOTE: labels reference the current Basic / Unlimited membership tiers.
-#   When lab pages move to Maker / Core / Plus (3-tier), revisit this mapping.
+#   Member rates (extra lab hour, added coach hour) live in [lab_extras] above.
+#   This block covers walk-in drop-off for non-members only.
 # ─────────────────────────────────────────────────────────────────────────────
 [lab_drop_off]
-unlimited_member = 0               # included
-basic_member     = 15
 non_member       = 60
 loyalty_eligible = false
 
@@ -451,18 +498,18 @@ address = "2171 Ivy Rd, Charlottesville, VA 22903"
   [campus.core_maker]
   room        = "Rooms 5 & 6"
   name        = "Core Maker & Social Arena"
-  tagline     = "The main hands-on build floor."
-  uses        = ["Coding & robotics for ages 6-11", "Main check-in", "Holiday Day Camps", "Gaming Fridays", "Weekend Birthday Parties"]
-  age_range   = "Ages 6-11"
+  tagline     = "The main hands-on build floor — where our Maker Lab sessions run today."
+  uses        = ["Flexible Maker Lab sessions", "Main check-in", "Holiday Day Camps", "Gaming Fridays", "Weekend Birthday Parties"]
+  age_range   = "Ages 6+"
   icon        = "🛠️"
 
   [campus.varsity_teen]
   room        = "Room 7"
   name        = "Varsity & Teen Sanctum"
-  tagline     = "Strictly ages 11-18 and official competition teams."
+  tagline     = "Dedicated teen-only lab for ages 11-18 — build-out in progress."
   uses        = ["Teen AI / Game Dev / CAD", "FIRST (FLL / FTC)", "WRO (RoboMission / Future Engineers)", "Locked Pit Crates"]
-  age_range   = "Ages 11-18 only"
-  exclusions  = "Zero young kids. Zero birthday parties."
+  age_range   = "Ages 11-18 (coming soon)"
+  coming_soon = true
   icon        = "🏆"
 
   [campus.mobile_van]

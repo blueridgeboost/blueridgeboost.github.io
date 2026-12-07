@@ -22,6 +22,7 @@ aliases: ["/celebrations"]
 </div>
 <div class="birthday-hero-support">
 <p class="birthday-hero-facts--secondary">2–3 hours, depending on package</p>
+<p class="birthday-hero-facts--secondary"><strong>Weekend slots:</strong> {{< data "schedule.birthday_parties.days" >}} · {{< data "schedule.birthday_parties.time" >}} <small>({{< data "schedule.birthday_parties.off_hours_note" >}})</small></p>
 <p class="birthday-hero-note">Guest counts include the birthday child.</p>
 </div>
 </div>
@@ -242,6 +243,7 @@ aliases: ["/celebrations"]
 </div>
 <div class="birthday-faq">
 <details class="birthday-faq__item"><summary>Can we bring our own food or cake?</summary><p>Yes — you're welcome to bring your own cake, food, and drinks with any package. Please let us know about any allergies in your guest list so we can accommodate.</p></details>
+<details class="birthday-faq__item"><summary>What times are parties held?</summary><p>In-Center weekend parties run <strong>{{< data "schedule.birthday_parties.days" >}} · {{< data "schedule.birthday_parties.time" >}}</strong>. Off-hours slots (earlier or later on weekends, or weekday evenings) can often be arranged by request — email <a href="mailto:birthdays@blueridgeboost.com">birthdays@blueridgeboost.com</a> to check availability.</p></details>
 <details class="birthday-faq__item"><summary>How early can we arrive to set up?</summary><p>Setup access is included in your booked time slot. If you need extra setup time, mention it when you request the party and we'll see what we can do.</p></details>
 <details class="birthday-faq__item"><summary>How many adults can accompany the kids?</summary><p>Parents are welcome to stay. Capacity limits apply to children; accompanying adults don't count toward the 16-child max.</p></details>
 <details class="birthday-faq__item"><summary>What's included for supervision?</summary><p>Each party has a dedicated Blue Ridge Boost instructor who leads the activity and supervises children throughout the session.</p></details>

@@ -113,8 +113,8 @@ robots: "index, follow"
     </article>
     <article class="camp-track camp-track--teen">
       <h3 class="camp-track__name">Teen Lab &amp; Competition Camps</h3>
-      <p class="camp-track__meta"><strong>Ages 11–18</strong> · Room 7</p>
-      <p class="camp-track__desc">Dedicated space for older students working on competition robotics, advanced coding, and project-based engineering.</p>
+      <p class="camp-track__meta"><strong>Ages 11–18</strong> · Room 7 <small>(opening with current build-out)</small></p>
+      <p class="camp-track__desc">Dedicated space for older students working on competition robotics, advanced coding, and project-based engineering. Until Room 7 opens, teen summer campers run as flexible pods in the main lab — see also <a href="/advanced-stem-camps/">Advanced STEM Camps (Ages 13+)</a>.</p>
     </article>
   </div>
 </section>

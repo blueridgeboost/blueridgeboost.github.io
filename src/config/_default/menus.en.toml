@@ -10,13 +10,13 @@
 [[main]]
     identifier = "classes"
     name       = "Classes"
-    # url intentionally empty — dropdown-only
+    url        = "/classes/"
     weight     = 1
 
 [[main]]
     parent     = "classes"
-    name       = "Coding & Robotics"
-    url        = "/robotics-lab/"
+    name       = "Maker Lab"
+    url        = "/maker-lab/"
     weight     = 1
 
 [[main]]
@@ -24,12 +24,6 @@
     name       = "Math & Tutoring"
     url        = "/math/"
     weight     = 2
-
-[[main]]
-    parent     = "classes"
-    name       = "Teen Lab & Teams"
-    url        = "/classes/high-school-scholars/"
-    weight     = 3
 
 ############ 2. Camps ############
 [[main]]

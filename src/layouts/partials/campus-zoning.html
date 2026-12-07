@@ -33,7 +33,10 @@
       <p class="campus-zone__age">{{ $c.core_maker.age_range }}</p>
     </article>
 
-    <article class="campus-zone campus-zone--varsity">
+    <article class="campus-zone campus-zone--varsity{{ if $c.varsity_teen.coming_soon }} campus-zone--coming-soon{{ end }}">
+      {{- if $c.varsity_teen.coming_soon }}
+      <span class="campus-zone__badge">Coming Soon</span>
+      {{- end }}
       <div class="campus-zone__icon" aria-hidden="true">{{ $c.varsity_teen.icon }}</div>
       <p class="campus-zone__room">{{ $c.varsity_teen.room }}</p>
       <h3 class="campus-zone__name">{{ $c.varsity_teen.name }}</h3>
@@ -42,7 +45,9 @@
         {{- range $c.varsity_teen.uses }}<li>{{ . }}</li>{{ end -}}
       </ul>
       <p class="campus-zone__age">{{ $c.varsity_teen.age_range }}</p>
-      <p class="campus-zone__exclusions">{{ $c.varsity_teen.exclusions }}</p>
+      {{- with $c.varsity_teen.exclusions }}
+      <p class="campus-zone__exclusions">{{ . }}</p>
+      {{- end }}
     </article>
 
     <article class="campus-zone campus-zone--mobile">
@@ -116,6 +121,26 @@
 .campus-zone--core    { border-top-color: var(--cz-blue); }
 .campus-zone--varsity { border-top-color: var(--cz-navy); background: #fafbfe; }
 .campus-zone--mobile  { border-top-color: #10b981; }
+
+/* Coming-soon dim + badge */
+.campus-zone--coming-soon { position: relative; opacity: 0.72; }
+.campus-zone--coming-soon:hover { opacity: 0.85; }
+.campus-zone__badge {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  padding: 0.22rem 0.55rem;
+  background: #fde68a;
+  border: 1px solid #f59e0b;
+  border-radius: 999px;
+  color: #78350f;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
 
 .campus-zone__icon {
   font-size: 1.75rem;

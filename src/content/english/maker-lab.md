@@ -1,12 +1,23 @@
 ---
-title: "Robotics & Maker Lab | Blue Ridge Boost"
-description: "A flexible robotics and maker workspace in Charlottesville with 3D printers, competition fields, drop-off coaching, and a Tuesday High School Homeschool STEM & Math cohort."
+title: "Maker Lab | Blue Ridge Boost"
+description: "Structured coding, robotics, gaming & engineering on your family's schedule — dedicated instructor hours paired with flexible drop-in open lab hours in Charlottesville. Pro-grade PCs, $500+ kits, competition fields."
 draft: false
 layout: single
 
+aliases:
+  - /robotics-lab/
+  - /coding-and-robotics/
+  - /computer-lab/
+  - /classes/high-school-scholars/
+
 keywords:
-  - Robotics Lab Charlottesville
   - Maker Lab Charlottesville
+  - Coding and Robotics Lab Charlottesville
+  - Robotics Lab Charlottesville
+  - Computer Lab Charlottesville
+  - gaming PCs Charlottesville
+  - drop-in robotics lab Charlottesville
+  - flexible after-school coding Charlottesville
   - Homeschool STEM Charlottesville
   - High school homeschool math and engineering Charlottesville
   - WRO team practice
@@ -24,21 +35,55 @@ robots: "index, follow"
 
 <!-- Hero -->
 <header class="lab-intro">
-<h1 class="lab-title">Robotics &amp; Maker Lab</h1>
-<p class="lab-subtitle">Build Robots &middot; Design Parts &middot; Develop Skills</p>
+<h1 class="lab-title">Maker Lab</h1>
+<p class="lab-subtitle">Coding &middot; Robotics &middot; Gaming &middot; 3D Printing &middot; Engineering</p>
 <div class="lab-top-photos">
 <img src="/images/robotics-lab-team.jpg" alt="Students and coaches working around robotics competition tables in the lab" fetchpriority="high" decoding="async">
 <img src="/images/robotics-lab-3d-printing.jpg" alt="A 3D printer creating a custom robotics part" decoding="async">
 </div>
-<p class="lab-lede">A flexible workspace in Charlottesville equipped with competition fields, 3D printers, GPU workstations, and guidance from experienced coaches.</p>
+<p class="lab-lede">One hands-on studio for <strong>coding, robotics, gaming, 3D printing &amp; engineering</strong> — on <em>your</em> family's schedule. Pair <strong>dedicated coach-led instruction</strong> with <strong>flexible drop-in open lab hours</strong>. Pro-grade PCs, $500+ robotics kits, and official competition fields in Charlottesville.</p>
 </header>
 
+<!-- What Changed & Why Families Love It -->
+<section class="lab-whats-changed" aria-label="What's new about the Maker Lab">
+<p class="lab-whats-changed__eyebrow">What changed &middot; Why families love it</p>
+<h2 class="lab-whats-changed__title">We dropped the rigid weekly class in favor of flexible mastery.</h2>
+<div class="lab-whats-changed__grid">
+<article class="lab-whats-changed__col lab-whats-changed__col--old">
+<p class="lab-whats-changed__label">Old model</p>
+<h3>Rigid 1×/week class</h3>
+<ul>
+<li>Locked into a single day &amp; time every week</li>
+<li>Miss a class for a game or sick day = lost progress</li>
+<li>Scramble for an open makeup slot (or skip it)</li>
+<li>Pace set by the slowest student in the room</li>
+</ul>
+</article>
+<article class="lab-whats-changed__col lab-whats-changed__col--new">
+<p class="lab-whats-changed__label">Our new model</p>
+<h3>Instruction + Drop-In Lab Hours</h3>
+<ul>
+<li>Dedicated hours of direct instructor teaching each month</li>
+<li>Flexible open lab hours to build, code, test on real robotics fields, and iterate</li>
+<li>Pick up right where your student left off each visit</li>
+<li>Reschedule without losing progress — individual pace, individual progression</li>
+</ul>
+</article>
+</div>
+</section>
+
+<!-- Primary CTAs (above pricing) -->
+<div class="lab-cta-row lab-cta-row--primary">
+<a class="lab-cta" href="/trial/">Book a {{< price "trial_class.price" >}} Trial Session</a>
+<a class="lab-cta lab-cta--secondary" href="#pricing">See Lab Hours &amp; Pricing ↓</a>
+</div>
+
 <!-- Pricing cards — School-Year Subscription Engine (Sep–May) -->
-<section class="lab-pricing-cards lab-pricing-cards--three" aria-label="Monthly lab membership plans">
+<section id="pricing" class="lab-pricing-cards lab-pricing-cards--three" aria-label="Monthly Maker Lab membership plans">
 <article class="lab-pricing-card">
-<p class="lab-pricing-card__eyebrow">Maker Lab</p>
-<p class="lab-pricing-card__price"><strong>{{< price "subscriptions.maker_lab.monthly" >}}</strong> <span>per student / month</span></p>
-<p class="lab-pricing-card__detail">Open lab access &middot; {{< price path="subscriptions.maker_lab.lab_hours" plain="true" suffix=" hrs/mo" >}}</p>
+<p class="lab-pricing-card__eyebrow">Open Workshop</p>
+<p class="lab-pricing-card__price"><strong>{{< price "subscriptions.open_workshop.monthly" >}}</strong> <span>per student / month</span></p>
+<p class="lab-pricing-card__detail">Open lab access &middot; {{< price path="subscriptions.open_workshop.lab_hours" plain="true" suffix=" hrs/mo" >}}</p>
 <p class="lab-pricing-card__meta">Self-directed &middot; Adult supervision required</p>
 </article>
 
@@ -64,26 +109,70 @@ robots: "index, follow"
 
 <!-- Homeschool & Custom Plans Quick-Jump Banner -->
 <aside class="lab-custom-plans" aria-label="Homeschool cohorts and custom team plans">
-<p><strong>Homeschoolers &amp; Competition Teams:</strong> Teens (14+) can join our <a href="#homeschool">Tuesday Engineering, Math &amp; Robotics Cohort &darr;</a> &mdash; or <a href="mailto:info@blueridgeboost.com?subject=Custom%20Plan%20Inquiry%20%E2%80%94%20Homeschool%20or%20Competition%20Team">ask us about custom daytime pods &amp; 12+ hr team plans</a>.</p>
+<p><strong>Homeschoolers &amp; Competition Teams:</strong> Join one of our twice-weekly <a href="#homeschool">Homeschool Drop-Off Cohorts (ages 6–12 and 13+) &darr;</a> &mdash; or <a href="mailto:info@blueridgeboost.com?subject=Custom%20Plan%20Inquiry%20%E2%80%94%20Homeschool%20or%20Competition%20Team">ask us about custom daytime pods &amp; 12+ hr team plans</a>.</p>
 </aside>
 
-<!-- Primary CTAs -->
+<!-- Secondary CTAs (under pricing) -->
 <div class="lab-cta-row lab-cta-row--primary">
-<a class="lab-cta" href="/trial/">Try a $25 Trial Class</a>
-<a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Email for Info</a>
+<a class="lab-cta" href="/trial/">Book a {{< price "trial_class.price" >}} Trial Session</a>
+<a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Maker%20Lab%20Membership">Email for Info</a>
 </div>
 
 <!-- Trial Class + Zero-Surprise Guarantee -->
 {{< trial-zero-surprise >}}
 
-<!-- How It Works -->
-<section class="lab-section">
-<h2 class="lab-section-title">How Your Lab Membership Works</h2>
-<ol class="lab-steps">
-<li><strong>Pick your plan.</strong> Choose <em>Maker Lab</em> for parent-supervised open building, <em>Core Robotics</em> for weekly guided instruction, or <em>Plus Robotics</em> for deeper skill-building and competition prep.</li>
-<li><strong>Book your sessions.</strong> Reserve 60- or 90-minute blocks within published lab hours. Need extra time or 1-on-1 team support? Add lab hours at {{< price path="lab_extras.extra_hour" suffix="/student/hour" >}} or book a BRB coach at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}.</li>
-<li><strong>Build with pro-grade gear.</strong> Work hands-on with LEGO Education (SPIKE Prime &amp; Essential), VEX Robotics, Arduino, Shield Bot, Jetson Bot, CAD workstations, and 3D printers—all included during sessions.</li>
+<!-- How the Lab Format Works -->
+<section class="lab-section" aria-label="How the Lab Format Works">
+<h2 class="lab-section-title">How the Lab Format Works</h2>
+<p class="lab-section-lede">Flexible scheduling, still rigorous and structured. Three simple parts:</p>
+<ol class="lab-format-steps">
+
+<li class="lab-format-step">
+<span class="lab-format-step__num" aria-hidden="true">1</span>
+<div class="lab-format-step__body">
+<h3>Individualized Skill Roadmap</h3>
+<p>Every student — beginner through advanced — tracks an age-appropriate progression across <strong>Coding</strong> (Scratch, Python, Web / C++, Game Dev) and <strong>Robotics &amp; Engineering</strong> (LEGO SPIKE, VEX, sensors, CAD). Students pick up right where they left off each visit.</p>
+</div>
+</li>
+
+<li class="lab-format-step">
+<span class="lab-format-step__num" aria-hidden="true">2</span>
+<div class="lab-format-step__body">
+<h3>Dedicated Instruction Hours</h3>
+<p>Targeted small-group and 1-on-1 teaching sessions with our STEM coaches — <strong>{{< price path="subscriptions.core_robotics.instruction_hours" plain="true" >}} hrs/mo on Core, {{< price path="subscriptions.plus_robotics.instruction_hours" plain="true" >}} hrs/mo on Plus, and {{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs/mo on the <a href="#homeschool">Homeschool Plan</a></strong>. We introduce new concepts, review code and builds, and unlock the next milestone on each student's roadmap. These hours are <strong>also redeemable directly toward our <a href="/classes/">STEM Classes</a></strong> — no extra per-class charge. Open Workshop members and non-members can enroll in classes directly or add coach time at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}.</p>
+</div>
+</li>
+
+<li class="lab-format-step">
+<span class="lab-format-step__num" aria-hidden="true">3</span>
+<div class="lab-format-step__body">
+<h3>Flexible Drop-In Studio Hours</h3>
+<p>Open after-school and weekend lab windows (<strong>{{< price path="subscriptions.open_workshop.lab_hours" plain="true" >}} hrs/mo included on every plan</strong>) to build prototypes, test robots on official fields, debug projects, and collaborate — using our studio PCs and $500+ robotics kits. No hardware fees. Need more hours or a dedicated BRB coach? Add lab hours at {{< price path="lab_extras.extra_hour" suffix="/student/hour" >}} or coaching at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}.</p>
+</div>
+</li>
+
 </ol>
+</section>
+
+<!-- Weekly Schedule — pulled from SSOT -->
+<section class="lab-section" id="weekly-schedule" aria-labelledby="weekly-schedule-title">
+<h2 class="lab-section-title" id="weekly-schedule-title">Weekly Studio Hours</h2>
+<p class="lab-section-lede">Our full operating schedule at 2171 Ivy Rd. All sessions by reservation.</p>
+<div class="lab-table-wrap">
+<table class="lab-table lab-table--schedule">
+<thead><tr><th scope="col">Program</th><th scope="col">Days</th><th scope="col">Time</th></tr></thead>
+<tbody>
+<tr><th scope="row">Homeschool Cohort · Ages 6–12</th><td>{{< data "subscriptions.homeschool.cohorts.younger.days" >}}</td><td>{{< data "subscriptions.homeschool.cohorts.younger.time" >}}</td></tr>
+<tr><th scope="row">Homeschool Cohort · Ages 13+</th><td>{{< data "subscriptions.homeschool.cohorts.older.days" >}}</td><td>{{< data "subscriptions.homeschool.cohorts.older.time" >}}</td></tr>
+<tr><th scope="row">After-School Instruction Hours</th><td>{{< data "schedule.instruction_hours.weekday_days" >}}</td><td>{{< data "schedule.instruction_hours.weekday_time" >}}</td></tr>
+<tr><th scope="row">Weekend Instruction Hours</th><td>{{< data "schedule.instruction_hours.weekend_days" >}}</td><td>{{< data "schedule.instruction_hours.weekend_time" >}}</td></tr>
+<tr><th scope="row">Open Lab (Drop-In)</th><td>{{< data "schedule.open_lab.days" >}}</td><td>{{< data "schedule.open_lab.time" >}}</td></tr>
+<tr><th scope="row">🎮 Gaming Fridays</th><td>{{< data "gaming_fridays.day" >}}s</td><td>5:30&nbsp;–&nbsp;8:30&nbsp;PM</td></tr>
+<tr><th scope="row">🎂 Birthday Parties</th><td>{{< data "schedule.birthday_parties.days" >}}</td><td>{{< data "schedule.birthday_parties.time" >}}</td></tr>
+</tbody>
+</table>
+</div>
+<p class="lab-note" style="margin-top: 0.6rem;">Need an off-hours slot for a team or birthday? <a href="mailto:info@blueridgeboost.com?subject=Off-hours%20booking%20inquiry">Email us</a> — we'll check availability.</p>
 </section>
 
 <!-- Included With Membership -->
@@ -102,26 +191,26 @@ robots: "index, follow"
 </p>
 </section>
 
-<!-- High School Homeschool Cohort Spotlight -->
+<!-- Homeschool Cohort Spotlight -->
 <section class="lab-section lab-homeschool" id="homeschool" aria-labelledby="homeschool-title">
 <article class="lab-homeschool__card">
-<p class="lab-homeschool__eyebrow">High School Homeschool Cohort (Ages 14+) &middot; Capped at 6 Students</p>
-<h2 class="lab-homeschool__title" id="homeschool-title">Tuesday Engineering, Math &amp; Robotics Lab</h2>
+<p class="lab-homeschool__eyebrow">Homeschool Drop-Off Cohorts &middot; Twice Weekly &middot; Capped at 6 Students per Cohort</p>
+<h2 class="lab-homeschool__title" id="homeschool-title">Homeschool Engineering, Math &amp; Robotics Academy</h2>
 <div class="lab-homeschool__meta">
-<div class="lab-homeschool__meta-item"><span>Schedule</span><strong>Tuesdays &middot; 8:00 AM – 2:00 PM</strong></div>
-<div class="lab-homeschool__meta-item"><span>Tuition</span><strong>$345<small> / student / month</small></strong></div>
-<div class="lab-homeschool__meta-item"><span>School Year</span><strong>Sept–May &middot; $0 summer pause</strong></div>
+<div class="lab-homeschool__meta-item"><span>Ages 6–12</span><strong>{{< data "subscriptions.homeschool.cohorts.younger.days" >}}<br>{{< data "subscriptions.homeschool.cohorts.younger.time" >}}</strong></div>
+<div class="lab-homeschool__meta-item"><span>Ages 13+</span><strong>{{< data "subscriptions.homeschool.cohorts.older.days" >}}<br>{{< data "subscriptions.homeschool.cohorts.older.time" >}}</strong></div>
+<div class="lab-homeschool__meta-item"><span>Tuition</span><strong>{{< price "subscriptions.homeschool.monthly" >}}<small> / student / month</small></strong></div>
 </div>
-<p class="lab-homeschool__lede">A full 6-hour weekly drop-off academy (~24 hrs/month) for teen homeschoolers (14+) combining individualized high school math mentorship with college- and career-ready engineering. Ideal for logging high school STEM &amp; Math transcript hours and building a standout technical portfolio. <em>(Students bring a packed lunch and water bottle.)</em></p>
-<h3 class="lab-homeschool__breakdown-title">Weekly 6-Hour Breakdown</h3>
+<p class="lab-homeschool__lede">A full two-day-per-week drop-off academy (<strong>{{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs instruction + {{< price path="subscriptions.homeschool.lab_hours" plain="true" >}} hrs lab per month</strong>) for homeschool families. Two separate cohorts by age let us tune curriculum pace: <strong>Ages 6–12 Mondays &amp; Wednesdays</strong>, <strong>Ages 13+ Tuesdays &amp; Thursdays</strong> — both running 8:00 AM – 2:00 PM. Ideal for logging STEM &amp; Math transcript hours and building a technical portfolio. <em>(Students bring a packed lunch and water bottle.)</em></p>
+<h3 class="lab-homeschool__breakdown-title">Daily 6-Hour Breakdown</h3>
 <ul class="lab-homeschool__breakdown">
-<li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Engineering &amp; Robotics Instruction</strong><span>VEX Robotics &middot; Arduino &amp; Electronics &middot; Python/C++ &middot; 3D CAD &amp; 3D Printing</span></div></li>
-<li><span class="lab-homeschool__hours">2 hrs</span><div><strong>High School &amp; Applied Math</strong><span>Individualized mentorship across Algebra, Geometry, Pre-Calculus, and Physics/Engineering math</span></div></li>
-<li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Guided Maker Lab &amp; Midday Lunch Break</strong><span>Independent prototyping, 3D printing, competition field testing &amp; portfolio builds</span></div></li>
+<li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Engineering &amp; Robotics Instruction</strong><span>VEX Robotics &middot; LEGO SPIKE Prime &middot; Arduino &amp; Electronics &middot; Python/C++ &middot; 3D CAD &amp; 3D Printing</span></div></li>
+<li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Math &amp; Applied STEM</strong><span>Age-appropriate mentorship: problem-solving foundations for 6–12, Algebra through Precalculus plus physics/engineering math for 13+</span></div></li>
+<li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Guided Open Lab &amp; Midday Lunch Break</strong><span>Independent prototyping, 3D printing, competition field testing &amp; portfolio builds</span></div></li>
 </ul>
 <div class="lab-cta-row lab-cta-row--left">
-<a class="lab-cta" href="/trial/">Book a $25 Trial Visit</a>
-<a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Tuesday%20Homeschool%20Cohort%20(14%2B)%20%E2%80%94%20Interest">Reserve / Ask About Tuesday</a>
+<a class="lab-cta" href="/trial/">Book a {{< price "trial_class.price" >}} Trial Visit</a>
+<a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Homeschool%20Cohort%20%E2%80%94%20Interest">Reserve / Ask About a Cohort</a>
 </div>
 </article>
 </section>
@@ -213,8 +302,8 @@ robots: "index, follow"
 <div class="lab-policies lab-policies--wide">
   <article class="lab-card lab-card--warning">
     <h3 class="lab-card-title">Supervision &amp; Drop-off Rules</h3>
-    <p><strong>Drop-off included:</strong> Scheduled instructor-led hours (<em>Core Robotics</em>, <em>Plus Robotics</em>, and the <em>Tuesday Homeschool Cohort</em>) include full staff supervision.</p>
-    <p><strong>Adult required:</strong> Open-lab hours (<em>Maker Lab</em> in full, plus the open-lab portion of <em>Core</em> and <em>Plus</em>) require a designated adult on-site—unless upgraded with paid BRB coaching.</p>
+    <p><strong>Drop-off included:</strong> Scheduled instructor-led hours (<em>Core Robotics</em>, <em>Plus Robotics</em>, and the <em>Homeschool Cohorts</em>) include full staff supervision.</p>
+    <p><strong>Adult required:</strong> Open-lab hours (<em>Open Workshop</em> in full, plus the open-lab portion of <em>Core</em> and <em>Plus</em>) require a designated adult on-site—unless upgraded with paid BRB coaching.</p>
   </article>
 
   <article class="lab-card">
@@ -241,14 +330,14 @@ robots: "index, follow"
 <p class="lab-closing-text">Start with a hands-on <strong>$25 Trial Visit</strong>—meet our coaches, tour the lab, and find the right plan for your builder.</p>
 <div class="lab-cta-row">
 <a class="lab-cta" href="/trial/">Try a $25 Trial Class</a>
-<a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Robotics%20%26%20Maker%20Lab%20Membership">Ask About Membership</a>
+<a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Maker%20Lab%20Membership">Ask About Membership</a>
 </div>
 </section>
 
 </div>
 
 <style>
-/* ---- Robotics & Maker Lab ---- */
+/* ---- Maker Lab ---- */
 .lab-page {
   max-width: 1080px;
   margin: 0 auto;
@@ -432,7 +521,7 @@ section.section:has(.lab-page) {
 }
 .lab-custom-plans a:hover { color: #3730a3; }
 
-/* High School Homeschool Cohort spotlight — standout card with teal accent */
+/* Homeschool Cohort spotlight — standout card with teal accent */
 .lab-homeschool__card {
   padding: 1.5rem 1.6rem;
   background: #fff;
@@ -623,7 +712,7 @@ section.section:has(.lab-page) {
   letter-spacing: -0.01em;
 }
 
-/* How-it-works steps */
+/* How-it-works steps (legacy — kept for any residual references) */
 .lab-steps {
   margin: 0;
   padding: 0 0 0 1.25rem;
@@ -635,6 +724,155 @@ section.section:has(.lab-page) {
   line-height: 1.55;
 }
 .lab-steps li strong { color: #0b2545; font-weight: 700; margin-right: 0.15rem; }
+
+/* "How the Lab Format Works" — numbered 3-step cards */
+.lab-page ol.lab-format-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.lab-page ol.lab-format-steps li.lab-format-step {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  max-width: none;
+  margin: 0;
+  padding: 1rem 1.15rem;
+  background: #fff;
+  border: 1px solid #d9e1ec;
+  border-left: 4px solid #0866E8;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(11, 31, 63, 0.05);
+}
+.lab-page ol.lab-format-steps li.lab-format-step::before,
+.lab-page ol.lab-format-steps li.lab-format-step::after { content: none !important; display: none !important; }
+.lab-format-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(145deg, #0b2545, #143a6b);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(11, 31, 63, 0.18);
+}
+.lab-format-step__body { min-width: 0; }
+.lab-page .lab-format-step__body h3 {
+  margin: 0 0 0.35rem !important;
+  padding: 0 !important;
+  color: #0b2545;
+  font-size: 1.05rem !important;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.lab-page .lab-format-step__body h3::after { content: none !important; display: none !important; }
+.lab-format-step__body p {
+  margin: 0;
+  color: #324258;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.lab-format-step__body p strong { color: #0b2545; font-weight: 700; }
+
+/* "What Changed & Why Families Love It" callout */
+.lab-whats-changed {
+  max-width: 1040px;
+  margin: 0.25rem auto 1.5rem;
+  padding: 1.25rem 1.4rem;
+  background: linear-gradient(145deg, #f5f8fc 0%, #e8f2ff 100%);
+  border: 1px solid #c7d6ec;
+  border-radius: 14px;
+}
+.lab-page .lab-whats-changed__eyebrow {
+  margin: 0 0 0.3rem !important;
+  color: #0b2f6b;
+  font-size: 0.75rem !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  text-align: center;
+}
+.lab-page .lab-whats-changed__title {
+  margin: 0 0 1rem !important;
+  color: #0b2545;
+  font-size: 1.3rem !important;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+.lab-page .lab-whats-changed__title::after { content: none !important; display: none !important; }
+.lab-whats-changed__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.lab-whats-changed__col {
+  padding: 1rem 1.1rem;
+  background: #fff;
+  border: 1px solid #d9e1ec;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(11, 31, 63, 0.04);
+}
+.lab-whats-changed__col--old { border-top: 3px solid #b23b48; }
+.lab-whats-changed__col--new { border-top: 3px solid #0866E8; }
+.lab-page .lab-whats-changed__col .lab-whats-changed__label {
+  margin: 0 0 0.3rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.lab-whats-changed__col--old .lab-whats-changed__label { color: #b23b48; }
+.lab-whats-changed__col--new .lab-whats-changed__label { color: #0866E8; }
+.lab-page .lab-whats-changed__col h3 {
+  margin: 0 0 0.6rem !important;
+  padding: 0 !important;
+  color: #0b2545;
+  font-size: 1rem !important;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.lab-page .lab-whats-changed__col h3::after { content: none !important; display: none !important; }
+.lab-page .lab-whats-changed__col ul {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+.lab-page .lab-whats-changed__col ul li {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding: 0.22rem 0 0.22rem 1.25rem;
+  color: #324258;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.lab-page .lab-whats-changed__col ul li::before {
+  position: absolute;
+  left: 0;
+  top: 0.22rem;
+  width: 1rem;
+  height: 1rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+  background: none;
+  border-radius: 0;
+}
+.lab-page .lab-whats-changed__col--old ul li::before { content: "✗"; color: #b23b48; }
+.lab-page .lab-whats-changed__col--new ul li::before { content: "✓"; color: #0866E8; }
+.lab-page .lab-whats-changed__col ul li::marker { content: ""; color: transparent; }
 
 /* Included list — two columns on desktop, single column on mobile.
    NOTE on selector specificity: the theme's `.content ul:not(.unstyled) li`
@@ -766,6 +1004,7 @@ section.section:has(.lab-page) {
   overflow-wrap: anywhere;
   white-space: normal;
 }
+.lab-table--schedule tbody th { width: 38%; }
 
 /* Policy Cards */
 .lab-policies {
@@ -874,6 +1113,7 @@ section.section:has(.lab-page) {
   .lab-pricing-cards,
   .lab-policies,
   .lab-competitions-grid,
+  .lab-whats-changed__grid,
   .lab-page .lab-list--two-col {
     grid-template-columns: 1fr;
   }
@@ -888,6 +1128,13 @@ section.section:has(.lab-page) {
     width: 100%;
     justify-content: center;
   }
+
+  .lab-page ol.lab-format-steps li.lab-format-step {
+    grid-template-columns: 40px 1fr;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+  }
+  .lab-format-step__num { width: 36px; height: 36px; font-size: 1rem; }
 }
 
 /* Mobile tightening */

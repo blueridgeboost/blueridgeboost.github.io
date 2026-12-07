@@ -89,6 +89,47 @@ category: 209686699
 </table>
 </section>
 
+<!-- High School Scholars lane callout -->
+<section class="lab-section" id="high-school-scholars" aria-labelledby="hs-scholars-title">
+<h2 class="lab-section-title" id="hs-scholars-title">High School Scholars · Grades 9–12</h2>
+<p class="lab-section-lede">Three parallel lanes for Grades 9–12. Placement is based on each student's <strong>readiness and problem-solving fluency</strong>, not strictly school grade.</p>
+<div class="lab-split-grid lab-split-grid--three">
+<article class="lab-split-card">
+<p class="lab-split-card__eyebrow">Small groups · Max 4 students</p>
+<h3>Competition &amp; Advanced Math</h3>
+<p>Weekly small-group sessions covering <strong>Competition Geometry</strong>, <strong>Precalculus Mastery</strong>, and <strong>AMC 10 / AMC 12</strong> preparation.</p>
+<ul>
+<li>Placement by readiness, not grade level</li>
+<li>Deep problem solving over worksheet drills</li>
+<li>Month-to-month, September–May</li>
+</ul>
+<a class="lab-cta lab-cta--secondary" href="#classes-list">View current classes →</a>
+</article>
+<article class="lab-split-card lab-split-card--alt">
+<p class="lab-split-card__eyebrow">1-on-1 &amp; micro-pods</p>
+<h3>High School Coursework Tutoring</h3>
+<p>Targeted support across <strong>Algebra 1 &amp; 2, Geometry, Precalculus, and Calculus (AB &amp; BC)</strong> to lift comprehension and GPA or accelerate ahead.</p>
+<ul>
+<li>Choose 1-on-1 or a micro-pod of 2–4</li>
+<li>Virtual or in person</li>
+<li>Catch-up, acceleration, or steady support</li>
+</ul>
+<a class="lab-cta lab-cta--secondary" href="/tutoring/">Request a Tutor →</a>
+</article>
+<article class="lab-split-card lab-split-card--prep">
+<p class="lab-split-card__eyebrow">Standardized exam prep</p>
+<h3>SAT, ACT &amp; AP Prep</h3>
+<p>Dedicated exam preparation — diagnostic, strategy, content review, and timed practice.</p>
+<ul>
+<li><a href="/sat-act-prep/">SAT &amp; ACT Math Prep</a></li>
+<li><a href="/test-prep/">AP Test Prep</a> — AP Calc AB/BC, AP CS, AP Physics</li>
+<li>1-on-1 or small-group formats</li>
+</ul>
+<a class="lab-cta lab-cta--secondary" href="/tutoring/">Build a prep plan →</a>
+</article>
+</div>
+</section>
+
 <!-- Current Classes (Ecwid product browser) -->
 <section class="lab-section" id="classes-list">
 <h2 class="lab-section-title">Current Math Classes</h2>
@@ -290,6 +331,9 @@ section.section:has(.lab-page) {
   box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06);
 }
 .lab-split-card--alt { border-top-color: #4f46e5; }
+.lab-split-card--prep { border-top-color: #0d9488; }
+.lab-split-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) { .lab-split-grid--three { grid-template-columns: 1fr; } }
 .lab-split-card__eyebrow {
   margin: 0 0 0.4rem !important;
   color: #52657a;
