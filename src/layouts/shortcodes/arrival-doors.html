@@ -1,0 +1,8 @@
+{{- /*
+  arrival-doors — thin shortcode wrapper so markdown content files can embed
+  the layouts/partials/arrival-doors.html partial. Pass the page context so
+  the partial can still reach site data.
+
+  Usage in .md:  {{< arrival-doors >}}
+*/ -}}
+{{ partial "arrival-doors.html" .Page }}

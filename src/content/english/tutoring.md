@@ -110,7 +110,7 @@ robots: "index, follow"
 </section>
 
 <section class="tutoring-section tutoring-quiet-zone">
-  <h2 class="tutoring-section-title">Room 4: The Quiet Academic Zone</h2>
+  <h2 class="tutoring-section-title">Our Math Studio</h2>
   <p class="section-subtitle">A distraction-free space built for focused academic work — zero loud robots, zero gaming noise.</p>
   <div class="quiet-zone-grid">
     <article class="quiet-zone-card">
@@ -123,7 +123,7 @@ robots: "index, follow"
       <div class="quiet-zone-card__icon">🎯</div>
       <h3>1-on-1 Private Tutoring</h3>
       <p class="quiet-zone-card__ratio">Dedicated attention</p>
-      <p>Private sessions in Room 4 — the same calm environment we use for Small-Pod Math, now entirely focused on one student. Ideal for test prep, catching up, or pushing ahead.</p>
+      <p>Private sessions in our Math Studio — the same calm, distraction-free environment we use for Small-Pod Math, now entirely focused on one student. Ideal for test prep, catching up, or pushing ahead.</p>
     </article>
   </div>
 </section>

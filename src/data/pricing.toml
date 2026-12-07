@@ -64,6 +64,10 @@ counts_toward_path_a   = true
   monthly           = 345
   lab_hours         = 8
   instruction_hours = 16
+  # Why are cohorts split by age? Peer socializing, not learning ceiling.
+  # Instruction is individualized — a student ready for older/more advanced
+  # curriculum, tools, or challenges always gets them, in either cohort.
+  cohort_split_rationale = "Our cohorts are grouped by age for peer socializing — not to cap what a student can learn or build. Instruction is fully individualized across both cohorts, so any student can access curriculum, tools, and challenges designed for older or more advanced ages the moment they're ready."
 
     [subscriptions.homeschool.cohorts.younger]
     label     = "Homeschool Cohort · Ages 6-12"
@@ -481,40 +485,69 @@ loyalty_eligible = false
   monthly = 5
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Campus Zoning — 4 operational zones at 2171 Ivy Rd + the Mobile Van
-#   Used by the campus-zoning partial on the home page and classes pages.
+# Campus Spaces — 4 interior spaces at 2171 Ivy Rd + the Mobile Van
+#
+# Physical layout: every interior space has its own exterior entrance with a
+# numbered sign (4, 5, 6, 7). Two connected suites via interior doors:
+#   Suite A: 4 (Math) ↔ 5 (Robotics/Maker Lab & main check-in)
+#   Suite B: 6 (Computer Lab & Gaming) ↔ 7 (Teen & Competition Lab, build-out)
+#
+# `door_label` is what's on the exterior sign — used by the Arrival-Doors
+# guide so parents can match program → door in the parking lot.
+# `connects_to` points to the sibling space in the same suite (nice-to-know).
+#
+# Consumed by: layouts/partials/campus-zoning.html, arrival-doors.html.
 # ─────────────────────────────────────────────────────────────────────────────
 [campus]
 address = "2171 Ivy Rd, Charlottesville, VA 22903"
 
-  [campus.quiet_academic]
-  room        = "Room 4"
-  name        = "Quiet Academic Zone"
+  # ── Suite A ────────────────────────────────────────────────────────────────
+  [campus.math_studio]
+  name        = "Math Studio"
+  door_label  = "4 — MATH"
+  door_number = 4
   tagline     = "Distraction-free. Zero loud robots or gaming noise."
-  uses        = ["Small-Pod Math (4:1 ratio)", "1-on-1 Private Tutoring", "Structured quiet STEM camps in summer"]
+  uses        = ["Math classes & tutoring", "Small-Pod Math (4:1 ratio)", "1-on-1 Private Tutoring", "Quiet STEM camps in summer"]
   age_range   = "All ages"
   icon        = "🤫"
+  connects_to = "Robotics / Maker Lab"
 
-  [campus.core_maker]
-  room        = "Rooms 5 & 6"
-  name        = "Core Maker & Social Arena"
-  tagline     = "The main hands-on build floor — where our Maker Lab sessions run today."
-  uses        = ["Flexible Maker Lab sessions", "Main check-in", "Holiday Day Camps", "Gaming Fridays", "Weekend Birthday Parties"]
+  [campus.robotics_maker_lab]
+  name        = "Robotics / Maker Lab"
+  door_label  = "5 — Robotics & Office"
+  door_number = 5
+  tagline     = "Main check-in and primary hands-on build floor — robotics, flexible Maker Lab sessions, camps, and birthday parties."
+  uses        = ["Main check-in", "Flexible Maker Lab sessions", "Robotics instruction & practice", "Holiday Day Camps", "Weekend Birthday Parties"]
   age_range   = "Ages 6+"
   icon        = "🛠️"
+  connects_to = "Math Studio"
 
-  [campus.varsity_teen]
-  room        = "Room 7"
-  name        = "Varsity & Teen Sanctum"
-  tagline     = "Dedicated teen-only lab for ages 11-18 — build-out in progress."
+  # ── Suite B ────────────────────────────────────────────────────────────────
+  [campus.computer_lab]
+  name        = "Computer Lab"
+  door_label  = "6 — Computer"
+  door_number = 6
+  tagline     = "Coding, PCs, Computer Lab sessions, and Gaming Fridays."
+  uses        = ["Coding classes", "Computer Lab sessions", "Gaming Fridays"]
+  age_range   = "Ages 6+"
+  icon        = "💻"
+  connects_to = "Teen & Competition Lab"
+
+  [campus.teen_competition_lab]
+  name        = "Teen & Competition Lab"
+  door_label  = "7 — Team Up for STEM"
+  door_number = 7
+  tagline     = "Dedicated teen & competition lab — build-out in progress. Interim teen/WRO pods run in our main Maker & Computer Labs."
   uses        = ["Teen AI / Game Dev / CAD", "FIRST (FLL / FTC)", "WRO (RoboMission / Future Engineers)", "Locked Pit Crates"]
   age_range   = "Ages 11-18 (coming soon)"
   coming_soon = true
   icon        = "🏆"
+  connects_to = "Computer Lab"
 
+  # ── Mobile ────────────────────────────────────────────────────────────────
   [campus.mobile_van]
-  room        = "Mobile Van"
   name        = "Robots on the Road"
+  door_label  = "Mobile Van"
   tagline     = "We bring the STEM to you."
   uses        = ["Off-site school enrichment", "PTA STEM Nights", "Corporate team-building", "Mobile Birthday Parties"]
   age_range   = "Any audience"
