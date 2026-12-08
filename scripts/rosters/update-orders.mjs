@@ -46,7 +46,7 @@ export async function changeOrderStatus() {
         }
     }
 
-    // const classes = await getCatalog([175340602]);
+    // const classes = await getCatalog([210068751]);
     // const COMPLETED = "CUSTOM_FULFILLMENT_STATUS_2";
     // const startDate = await fs.readFile(DATE_FILE, "utf8").catch(err => { console.error(err); return "2025-05-15 19:27:50"; });
 

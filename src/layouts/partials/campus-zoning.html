@@ -4,7 +4,7 @@
   hugo.Data.pricing.campus; door numbers come from SSOT
   (door_label / door_number) rather than being hardcoded here.
 
-  Layout: two suite rows — Math ↔ Robotics/Maker · Computer ↔ Teen & Comp.
+  Layout: two suite rows — Math ↔ Robotics/STEM · Computer ↔ Teen & Comp.
   (The Mobile STEM program has its own card in the homepage program grid
   and its own page at /mobile-stem/, so it's not duplicated here.)
 */ -}}
@@ -16,12 +16,11 @@
   </header>
 
   {{/* ── Suite A ──────────────────────────────────────────────────── */}}
-  <div class="campus-suite" aria-label="Connected suite: Math Studio and Maker Lab">
+  <div class="campus-suite" aria-label="Connected suite: Math Studio and STEM Lab">
     <p class="campus-suite__label"><span aria-hidden="true">↔</span> Connected inside</p>
     <div class="campus-suite__grid">
 
       <article class="campus-zone campus-zone--quiet">
-        <p class="campus-zone__door">{{ $c.math_studio.door_label }}</p>
         <div class="campus-zone__icon" aria-hidden="true">{{ $c.math_studio.icon }}</div>
         <h3 class="campus-zone__name">{{ $c.math_studio.name }}</h3>
         <p class="campus-zone__tagline">{{ $c.math_studio.tagline }}</p>
@@ -32,7 +31,6 @@
       </article>
 
       <article class="campus-zone campus-zone--core">
-        <p class="campus-zone__door">{{ $c.robotics_maker_lab.door_label }}</p>
         <div class="campus-zone__icon" aria-hidden="true">{{ $c.robotics_maker_lab.icon }}</div>
         <h3 class="campus-zone__name">{{ $c.robotics_maker_lab.name }}</h3>
         <p class="campus-zone__tagline">{{ $c.robotics_maker_lab.tagline }}</p>
@@ -51,7 +49,6 @@
     <div class="campus-suite__grid">
 
       <article class="campus-zone campus-zone--computer">
-        <p class="campus-zone__door">{{ $c.computer_lab.door_label }}</p>
         <div class="campus-zone__icon" aria-hidden="true">{{ $c.computer_lab.icon }}</div>
         <h3 class="campus-zone__name">{{ $c.computer_lab.name }}</h3>
         <p class="campus-zone__tagline">{{ $c.computer_lab.tagline }}</p>
@@ -65,7 +62,6 @@
         {{- if $c.teen_competition_lab.coming_soon }}
         <span class="campus-zone__badge">Coming Soon</span>
         {{- end }}
-        <p class="campus-zone__door">{{ $c.teen_competition_lab.door_label }}</p>
         <div class="campus-zone__icon" aria-hidden="true">{{ $c.teen_competition_lab.icon }}</div>
         <h3 class="campus-zone__name">{{ $c.teen_competition_lab.name }}</h3>
         <p class="campus-zone__tagline">{{ $c.teen_competition_lab.tagline }}</p>
@@ -180,20 +176,6 @@
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
-}
-
-.campus-zone__door {
-  margin: 0 0 0.35rem;
-  padding: 0.25rem 0.55rem;
-  align-self: flex-start;
-  background: var(--cz-soft);
-  border: 1px solid var(--cz-border);
-  border-radius: 6px;
-  color: var(--cz-navy);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1;
 }
 
 .campus-zone__icon {

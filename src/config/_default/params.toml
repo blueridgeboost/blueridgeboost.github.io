@@ -44,7 +44,7 @@ campemail = "camps@blueridgeboost.com"
 
 # Promo strip (full-width band under topbar). Shown when promo_text is set.
 # Clear promo_text to hide. promo_expires and promo_url are optional.
-promo_text = "🛠️ Site update in progress — pricing and schedules may change. Please confirm details with us before enrolling."
+promo_text = "🛠️ Site update in progress — pricing and schedules may change. Pardon our look and any inconsistencies."
 promo_expires = ""
 
 ######################### site variables ##############################

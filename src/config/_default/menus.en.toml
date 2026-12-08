@@ -1,11 +1,11 @@
 # main menu
 #
 # Seven top-level pillars:
-#   1. Classes            2. Maker Lab        3. Tutoring
+#   1. Classes            2. STEM Lab         3. Tutoring
 #   4. Camps              5. Parties & Events 6. Pricing & Loyalty
 #   7. About
 #
-# Classes, Maker Lab, Tutoring are our three core offerings and each
+# Classes, STEM Lab, Tutoring are our three core offerings and each
 # sit as its own top-level link (no dropdowns) so parents can jump
 # straight to whichever one applies to them. Parent items without a
 # `url` render as dropdown triggers only.
@@ -17,11 +17,11 @@
     url        = "/classes/"
     weight     = 1
 
-############ 2. Maker Lab ############
+############ 2. STEM Lab ############
 [[main]]
-    identifier = "maker-lab"
-    name       = "Maker Lab"
-    url        = "/maker-lab/"
+    identifier = "stem-lab"
+    name       = "STEM Lab"
+    url        = "/stem-lab/"
     weight     = 2
 
 ############ 3. Tutoring ############

@@ -1,6 +1,6 @@
 {{- /*
   Free Intro Visit CTA + Zero-Surprise Guarantee banner.
-  Reusable across /classes/* and /maker-lab/.
+  Reusable across /classes/* and /stem-lab/.
   Pulls subjects from hugo.Data.pricing.trial_class, subscription season,
   and loyalty entry-month. Marketing copy for guarantees (kits included,
   no reg fees) is inline — not a number, so no SSOT entry.
@@ -33,7 +33,7 @@
       <ul class="zero-surprise__list">
         <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>$0 registration or assessment fees.</strong> You never pay to be considered, placed, or re-evaluated.</div></li>
         <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>All $500+ robotics kits &amp; high-powered PC hardware included</strong> during every session — no rental fees, no "bring your own" asterisk.</div></li>
-        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Month-to-month flexibility on monthly memberships.</strong> Memberships are billed on the <strong>1st of the month</strong>, September–May; cancel anytime. Individual classes purchased à la carte are one-time session packs.</div></li>
+        <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Month-to-month flexibility on monthly memberships.</strong> Memberships bill <strong>monthly on your signup date</strong>, September–May, with an automatic $0 summer pause (June–August); cancel anytime. Individual classes purchased à la carte are one-time session packs.</div></li>
         <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Automatic $0/month Summer Billing Pause on active memberships</strong> (June 1 – August 31) — you keep your Loyalty Tier all summer while our facility pivots to Summer Camps.</div></li>
         <li><span class="zero-surprise__check" aria-hidden="true">✓</span><div class="zero-surprise__text"><strong>Automatic Loyalty Rewards</strong> ({{ $loy1.percent }}%–{{ $loy3.percent }}% off camps, Gaming Fridays &amp; Birthday Parties) starting at <strong>Month {{ $loy1.path_a_min }}</strong> on active memberships, or via cumulative spend on à la carte classes — <a href="/loyalty/">see how tiers work →</a>.</div></li>
       </ul>

@@ -1,16 +1,18 @@
 ---
-title: "Maker Lab | Blue Ridge Boost"
+title: "STEM Lab | Blue Ridge Boost"
 description: "Structured coding, robotics, gaming & engineering on your family's schedule — dedicated instructor hours paired with flexible drop-in open lab hours in Charlottesville. Pro-grade PCs, $500+ kits, competition fields."
 draft: false
 layout: single
 
 aliases:
+  - /maker-lab/
   - /robotics-lab/
   - /coding-and-robotics/
   - /computer-lab/
   - /classes/high-school-scholars/
 
 keywords:
+  - STEM Lab Charlottesville
   - Maker Lab Charlottesville
   - Coding and Robotics Lab Charlottesville
   - Robotics Lab Charlottesville
@@ -35,17 +37,17 @@ robots: "index, follow"
 
 <!-- Hero -->
 <header class="lab-intro">
-<h1 class="lab-title">Maker Lab</h1>
-<p class="lab-subtitle">Coding &middot; Robotics &middot; Gaming &middot; 3D Printing &middot; Engineering</p>
+<h1 class="lab-title">STEM Lab</h1>
+<p class="lab-subtitle">Coding &middot; Robotics &middot; Math &middot; Gaming &middot; 3D Printing &middot; Engineering</p>
 <div class="lab-top-photos">
 <img src="/images/robotics-lab-team.jpg" alt="Students and coaches working around robotics competition tables in the lab" fetchpriority="high" decoding="async">
 <img src="/images/robotics-lab-3d-printing.jpg" alt="A 3D printer creating a custom robotics part" decoding="async">
 </div>
-<p class="lab-lede">One hands-on studio for <strong>coding, robotics, gaming, 3D printing &amp; engineering</strong> — on <em>your</em> family's schedule. Pair <strong>dedicated coach-led instruction</strong> with <strong>flexible drop-in open lab hours</strong>. Pro-grade PCs, $500+ robotics kits, and official competition fields in Charlottesville.</p>
+<p class="lab-lede">One hands-on studio for <strong>coding, robotics, math, gaming, 3D printing &amp; engineering</strong> — on <em>your</em> family's schedule. Pair <strong>dedicated coach-led instruction</strong> with <strong>flexible drop-in open lab hours</strong>. Pro-grade PCs, $500+ robotics kits, and official competition fields in Charlottesville.</p>
 </header>
 
 <!-- What Changed & Why Families Love It -->
-<section class="lab-whats-changed" aria-label="What's new about the Maker Lab">
+<section class="lab-whats-changed" aria-label="What's new about the STEM Lab">
 <p class="lab-whats-changed__eyebrow">What changed &middot; Why families love it</p>
 <h2 class="lab-whats-changed__title">We dropped the rigid weekly class in favor of flexible mastery.</h2>
 <div class="lab-whats-changed__grid">
@@ -79,37 +81,48 @@ robots: "index, follow"
 </div>
 
 <!-- Pricing cards — School-Year Subscription Engine (Sep–May) -->
-<section id="pricing" class="lab-pricing-cards lab-pricing-cards--three" aria-label="Monthly Maker Lab membership plans">
+<section id="pricing" class="lab-pricing-cards lab-pricing-cards--four" aria-label="Monthly membership plans">
 <article class="lab-pricing-card">
 <p class="lab-pricing-card__eyebrow">Open Workshop</p>
 <p class="lab-pricing-card__price"><strong>{{< price "subscriptions.open_workshop.monthly" >}}</strong> <span>per student / month</span></p>
 <p class="lab-pricing-card__detail">Open lab access &middot; {{< price path="subscriptions.open_workshop.lab_hours" plain="true" suffix=" hrs/mo" >}}</p>
-<p class="lab-pricing-card__meta">Self-directed &middot; Adult supervision required</p>
+<p class="lab-pricing-card__meta">Self-directed lab &middot; Adult supervision required</p>
+<a class="lab-pricing-card__cta" href='{{< data "subscriptions.open_workshop.ecwid_url" >}}'>Choose Open Workshop</a>
 </article>
 
 <article class="lab-pricing-card lab-pricing-card--highlight">
 <span class="lab-pricing-card__ribbon">Most Popular</span>
-<p class="lab-pricing-card__eyebrow">Core Robotics</p>
+<p class="lab-pricing-card__eyebrow">Core Membership</p>
 <p class="lab-pricing-card__price"><strong>{{< price "subscriptions.core_robotics.monthly" >}}</strong> <span>per student / month</span></p>
 <p class="lab-pricing-card__detail">{{< price path="subscriptions.core_robotics.instruction_hours" plain="true" suffix=" hrs instruction" >}} + {{< price path="subscriptions.core_robotics.lab_hours" plain="true" suffix=" hrs lab" >}}/mo</p>
-<p class="lab-pricing-card__badge">Drop-off instruction + open lab practice</p>
+<p class="lab-pricing-card__badge">All drop-off &middot; Classes + guided open lab</p>
+<a class="lab-pricing-card__cta lab-pricing-card__cta--primary" href='{{< data "subscriptions.core_robotics.ecwid_url" >}}'>Choose Core</a>
 </article>
 
 <article class="lab-pricing-card">
-<p class="lab-pricing-card__eyebrow">Plus Robotics</p>
+<p class="lab-pricing-card__eyebrow">Plus Membership</p>
 <p class="lab-pricing-card__price"><strong>{{< price "subscriptions.plus_robotics.monthly" >}}</strong> <span>per student / month</span></p>
 <p class="lab-pricing-card__detail">{{< price path="subscriptions.plus_robotics.instruction_hours" plain="true" suffix=" hrs instruction" >}} + {{< price path="subscriptions.plus_robotics.lab_hours" plain="true" suffix=" hrs lab" >}}/mo</p>
-<p class="lab-pricing-card__badge">Best for competition &amp; serious builders</p>
+<p class="lab-pricing-card__badge">Best for multi-subject &amp; competition builders</p>
+<a class="lab-pricing-card__cta" href='{{< data "subscriptions.plus_robotics.ecwid_url" >}}'>Choose Plus</a>
+</article>
+
+<article class="lab-pricing-card">
+<p class="lab-pricing-card__eyebrow">Homeschool</p>
+<p class="lab-pricing-card__price"><strong>{{< price "subscriptions.homeschool.monthly" >}}</strong> <span>per student / month</span></p>
+<p class="lab-pricing-card__detail">{{< price path="subscriptions.homeschool.instruction_hours" plain="true" suffix=" hrs instruction" >}} + {{< price path="subscriptions.homeschool.lab_hours" plain="true" suffix=" hrs lab" >}}/mo</p>
+<p class="lab-pricing-card__badge">Daytime drop-off cohorts (6 hrs/wk)</p>
+<a class="lab-pricing-card__cta" href='{{< data "subscriptions.homeschool.ecwid_url" >}}'>Choose Homeschool</a>
 </article>
 </section>
 
 <p class="lab-pricing-note">
-<span class="lab-pricing-note__line">Pricing is per student. Month-to-month, billed on the 1st (September–May) with an <strong>automatic $0/month summer pause</strong> (June–August).</span>
+<span class="lab-pricing-note__line">Mix &amp; match <strong>Robotics, Coding &amp; Math</strong> across any instruction plan. Month-to-month billing on your signup date, with an <strong>automatic $0 summer pause</strong> (June–August).</span>
 </p>
 
 <!-- Homeschool & Custom Plans Quick-Jump Banner -->
 <aside class="lab-custom-plans" aria-label="Homeschool cohorts and custom team plans">
-<p><strong>Homeschoolers &amp; Competition Teams:</strong> Join one of our full-day <a href="#homeschool">Homeschool Drop-Off Cohorts (ages 6–12 and 13+) &darr;</a> &mdash; or <a href="mailto:info@blueridgeboost.com?subject=Custom%20Plan%20Inquiry%20%E2%80%94%20Homeschool%20or%20Competition%20Team">ask us about custom daytime pods &amp; 12+ hr team plans</a>.</p>
+<p><strong>Schedules &amp; Custom Plans:</strong> View our <a href="#homeschool">Daytime Homeschool Cohort schedules (ages 6–12 and 13+) &darr;</a> &mdash; or <a href="mailto:info@blueridgeboost.com?subject=Custom%20Plan%20Inquiry%20%E2%80%94%20Homeschool%20or%20Competition%20Team">ask us about custom daytime pods &amp; 12+ hr competition team plans</a>.</p>
 </aside>
 
 <!-- Secondary CTAs (under pricing) -->
@@ -131,7 +144,7 @@ robots: "index, follow"
 <span class="lab-format-step__num" aria-hidden="true">1</span>
 <div class="lab-format-step__body">
 <h3>Individualized Skill Roadmap</h3>
-<p>Every student — beginner through advanced — tracks an age-appropriate progression across <strong>Coding</strong> (Scratch, Python, Web / C++, Game Dev) and <strong>Robotics &amp; Engineering</strong> (LEGO SPIKE, VEX, sensors, CAD). Students pick up right where they left off each visit.</p>
+<p>Every student — beginner through advanced — tracks an age-appropriate progression across <strong>Coding</strong> (Scratch, Python, Web / C++, Game Dev), <strong>Robotics &amp; Engineering</strong> (LEGO SPIKE, VEX, sensors, CAD), and <strong>Math</strong> (Competition Math grades 1–6, Geometry/AMC 8, Algebra through Precalculus). Students pick up right where they left off each visit.</p>
 </div>
 </li>
 
@@ -139,15 +152,15 @@ robots: "index, follow"
 <span class="lab-format-step__num" aria-hidden="true">2</span>
 <div class="lab-format-step__body">
 <h3>Dedicated Instruction Hours</h3>
-<p>Targeted small-group and 1-on-1 teaching sessions with our STEM coaches — <strong>{{< price path="subscriptions.core_robotics.instruction_hours" plain="true" >}} hrs/mo on Core, {{< price path="subscriptions.plus_robotics.instruction_hours" plain="true" >}} hrs/mo on Plus, and {{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs/mo on the <a href="#homeschool">Homeschool Plan</a></strong>. We introduce new concepts, review code and builds, and unlock the next milestone on each student's roadmap. These hours are <strong>also redeemable directly toward our <a href="/classes/">STEM Classes</a></strong> — no extra per-class charge. To claim a class, just <a href="/contact/">message us</a> with which class you'd like to join, ideally at least {{< data "subscriptions.member_class_claim_notice_days" >}} days before the first session (we'll always do our best to accommodate shorter notice). Open Workshop members and non-members can enroll in classes directly or add coach time at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}.</p>
+<p>Targeted small-group and 1-on-1 teaching sessions with our STEM coaches — <strong>{{< price path="subscriptions.core_robotics.instruction_hours" plain="true" >}} hrs/mo on Core Membership, {{< price path="subscriptions.plus_robotics.instruction_hours" plain="true" >}} hrs/mo on Plus Membership, and {{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs/mo on the <a href="#homeschool">Homeschool Plan</a></strong>. We introduce new concepts, review code and builds, and unlock the next milestone on each student's roadmap. These hours are <strong>also redeemable directly toward our <a href="/classes/">STEM Classes</a></strong> — no extra per-class charge. To claim a class, just <a href="/contact/">message us</a> with which class you'd like to join, ideally at least {{< data "subscriptions.member_class_claim_notice_days" >}} days before the first session (we'll always do our best to accommodate shorter notice). Open Workshop members and non-members can enroll in classes directly or add coach time at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}.</p>
 </div>
 </li>
 
 <li class="lab-format-step">
 <span class="lab-format-step__num" aria-hidden="true">3</span>
 <div class="lab-format-step__body">
-<h3>Flexible Drop-In Studio Hours</h3>
-<p>Open after-school and weekend lab windows (<strong>{{< price path="subscriptions.open_workshop.lab_hours" plain="true" >}} hrs/mo included on every plan</strong>) to build prototypes, test robots on official fields, debug projects, and collaborate — using our studio PCs and $500+ robotics kits. No hardware fees. Need more hours or a dedicated BRB coach? Add lab hours at {{< price path="lab_extras.extra_hour" suffix="/student/hour" >}} or coaching at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}.</p>
+<h3>Scheduled Open Lab Sessions</h3>
+<p>Every plan includes <strong>{{< price path="subscriptions.open_workshop.lab_hours" plain="true" >}} hrs/mo</strong> of open lab to build prototypes, test robots on official fields, debug projects, and collaborate — using our studio PCs and $500+ robotics kits. No hardware fees. For <em>Core</em>, <em>Plus</em>, and <em>Homeschool</em> members, open-lab time runs as <strong>scheduled, age-grouped small-group blocks</strong> with a BRB coach on hand for guidance — fully drop-off. <em>Open Workshop</em> members use the same hours as self-directed lab with a designated adult on-site. Need more hours or a dedicated BRB coach? Add lab hours at {{< price path="lab_extras.extra_hour" suffix="/student/hour" >}} or coaching at {{< price path="lab_extras.coaching_hour" suffix="/hour" >}}.</p>
 </div>
 </li>
 
@@ -219,7 +232,7 @@ robots: "index, follow"
 <a class="lab-cta" href="/trial/?track=homeschool">Book a Free Intro Visit</a>
 <a class="lab-cta lab-cta--secondary" href="mailto:info@blueridgeboost.com?subject=Homeschool%20Cohort%20%E2%80%94%20Interest">Reserve / Ask About a Cohort</a>
 </div>
-<p class="lab-homeschool__helper">Looking for fewer hours or a custom co-op group? Ask us about custom daytime pods, or see our flexible <a href="#pricing">{{< price path="subscriptions.open_workshop.monthly" plain="true" prefix="$" >}}&ndash;{{< price path="subscriptions.plus_robotics.monthly" plain="true" prefix="$" >}}/mo memberships &uarr;</a></p>
+<p class="lab-homeschool__helper">Looking for fewer hours or a custom co-op group? Ask us about custom daytime pods, or see our flexible <a href="#pricing">{{< price path="subscriptions.open_workshop.monthly" plain="true" prefix="$" >}}&ndash;{{< price path="subscriptions.homeschool.monthly" plain="true" prefix="$" >}}/mo memberships &uarr;</a></p>
 </article>
 </section>
 
@@ -310,8 +323,8 @@ robots: "index, follow"
 <div class="lab-policies lab-policies--wide">
   <article class="lab-card lab-card--warning">
     <h3 class="lab-card-title">Supervision &amp; Drop-off Rules</h3>
-    <p><strong>Drop-off included:</strong> Scheduled instructor-led hours (<em>Core Robotics</em>, <em>Plus Robotics</em>, and the <em>Homeschool Cohorts</em>) include full staff supervision.</p>
-    <p><strong>Adult required:</strong> Open-lab hours (<em>Open Workshop</em> in full, plus the open-lab portion of <em>Core</em> and <em>Plus</em>) require a designated adult on-site—unless upgraded with paid BRB coaching.</p>
+    <p><strong>Full drop-off:</strong> <em>Core Membership</em>, <em>Plus Membership</em>, and the <em>Homeschool Cohorts</em> are fully drop-off — both scheduled instruction and the included open-lab time. Open-lab sessions are <strong>scheduled, age-grouped small-group blocks</strong> with a BRB coach on hand for guidance.</p>
+    <p><strong>Adult required:</strong> <em>Open Workshop</em> ({{< price "subscriptions.open_workshop.monthly" >}}) is self-directed lab access only and requires a designated adult on-site — unless upgraded with paid BRB coaching.</p>
   </article>
 
   <article class="lab-card">
@@ -345,7 +358,7 @@ robots: "index, follow"
 </div>
 
 <style>
-/* ---- Maker Lab ---- */
+/* ---- STEM Lab ---- */
 .lab-page {
   max-width: 1080px;
   margin: 0 auto;
@@ -403,14 +416,17 @@ section.section:has(.lab-page) {
   line-height: 1.45;
 }
 
-/* Pricing cards */
+/* Pricing cards — responsive: 1 col mobile / 2x2 tablet / 4 side-by-side desktop */
 .lab-pricing-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 1040px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1200px;
   margin: 0 auto 12px;
   align-items: stretch;
+}
+@media (max-width: 1040px) {
+  .lab-pricing-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .lab-pricing-card {
   display: flex;
@@ -461,12 +477,18 @@ section.section:has(.lab-page) {
   line-height: 1.1;
 }
 .lab-pricing-card__price strong {
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 900;
   color: #0b2545;
   line-height: 1.1;
+  letter-spacing: -0.01em;
 }
-.lab-pricing-card__price span { color: #52657a; font-size: 1rem; line-height: 1.35; }
+.lab-pricing-card__price span {
+  color: #52657a;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
 .lab-pricing-card__detail {
   margin: 0 0 8px !important;
   color: #0f1b2d;
@@ -491,6 +513,44 @@ section.section:has(.lab-page) {
   font-size: 0.88rem !important;
   font-weight: 600;
   line-height: 1.35;
+}
+
+/* Subscribe CTA — pinned to card bottom via the preceding badge/meta's auto
+   margin (flex column). Default is outline-brand-blue; --primary is filled. */
+.lab-page .lab-pricing-card__cta {
+  display: block;
+  margin: 12px 0 0 !important;
+  padding: 10px 14px;
+  background: transparent;
+  border: 2px solid #0866E8;
+  border-radius: 8px;
+  color: #0866E8;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.lab-page .lab-pricing-card__cta:hover,
+.lab-page .lab-pricing-card__cta:focus-visible {
+  background: #0866E8;
+  color: #fff;
+  text-decoration: none;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(8, 102, 232, 0.25);
+}
+.lab-page .lab-pricing-card__cta--primary {
+  background: #0866E8;
+  color: #fff;
+  border-color: #0866E8;
+}
+.lab-page .lab-pricing-card__cta--primary:hover,
+.lab-page .lab-pricing-card__cta--primary:focus-visible {
+  background: #054fb0;
+  border-color: #054fb0;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(8, 102, 232, 0.35);
 }
 
 .lab-page .lab-pricing-note {

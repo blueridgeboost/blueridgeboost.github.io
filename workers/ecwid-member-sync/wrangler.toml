@@ -1,0 +1,42 @@
+name = "ecwid-member-sync"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+
+# ─── Cron: poll Ecwid subscriptions every 2 minutes ───────────────────────────
+# Reconciles the Classes-Included customer group (Ecwid group 28909002) against the
+# authoritative /subscriptions API. Pick a longer interval (e.g. */5) if the
+# subrequest quota becomes a concern — the worker uses `updatedFrom` so
+# steady-state polls cost only one request plus one PUT per changed customer.
+[triggers]
+crons = ["*/2 * * * *"]
+
+# ─── Vars (non-secret) ────────────────────────────────────────────────────────
+# Rotate these in wrangler.toml; secrets below live in `wrangler secret put`.
+[vars]
+ECWID_STORE_ID = "106136041"
+# Comma-separated Ecwid product IDs whose ACTIVE subscription makes a
+# customer eligible for $0 classes. Filled in from Phase 1 mutations:
+#   881680050 = Core Robotics Plan   (4 instr hrs)
+#   881680051 = Plus Robotics Plan   (8 instr hrs)
+#   881680807 = Homeschool Plan      (16 instr hrs)
+# Open Workshop (881680806 / $129, 0 instruction hrs) is intentionally
+# excluded — it grants open-lab access only, not $0 class enrollment.
+ELIGIBLE_PRODUCT_IDS = "881680050,881680051,881680807"
+MAKER_LAB_GROUP_ID   = "28909002"     # Ecwid customer group for $0 class eligibility (constant name kept for backward compat; group label in Ecwid may be renamed separately)
+RECONCILE_WINDOW_MIN = "60"           # Widened from 10 → 60 for resilience against cron/network hiccups
+
+# Verbose logs during initial rollout; set to "info" once stable.
+LOG_LEVEL = "debug"
+
+# Secrets — do NOT set these here. Run:
+#   npx wrangler secret put ECWID_REST_SECRET
+#   npx wrangler secret put ECWID_WEBHOOK_SECRET
+# ECWID_REST_SECRET    : the store's REST API token (same value as .env on dev box)
+# ECWID_WEBHOOK_SECRET : your custom app's client_secret (used to verify webhooks)
+
+# ─── Observability ────────────────────────────────────────────────────────────
+[observability]
+enabled = true
+
+[observability.logs]
+head_sampling_rate = 1.0

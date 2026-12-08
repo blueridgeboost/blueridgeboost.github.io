@@ -1,0 +1,35 @@
+{{ define "main" }}
+
+{{/*
+  Custom /loyalty/ single layout.
+
+  Skips the outer page-header banner and the .content wrapper from
+  _default/single.html so the dark navy hero card sits near the top
+  without a redundant light banner above it, and so the theme's
+  `.content h2 { color: $text-dark; ... ::after }` rule in _common.scss
+  does NOT repaint headings inside dark cards (hero headline was going
+  dark-on-dark). All styling lives inside the loyalty page's own
+  scoped CSS in content/english/loyalty.md.
+*/}}
+
+<section class="loyalty-main">
+  <div class="loyalty-shell">
+    {{ .Content }}
+  </div>
+</section>
+
+<style>
+.loyalty-main {
+  padding: 36px 0 48px;
+}
+.loyalty-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+@media (max-width: 640px) {
+  .loyalty-main { padding: 20px 0 32px; }
+}
+</style>
+
+{{ end }}

@@ -16,18 +16,22 @@
 # =============================================================================
 
 currency = "USD"
-updated  = "2026-12-03"
+updated  = "2026-12-08"
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Monthly Subscriptions (September–May)
-#   • Billed on the 1st of each month
+#   • Billed monthly on each member's signup-date anniversary
 #   • $0 Summer Pause (June–August)
 #   • Excluded from Loyalty % (loyalty_eligible = false)
 #   • DO count toward "consecutive active subscription months" for Path A
 # ─────────────────────────────────────────────────────────────────────────────
 [subscriptions]
 billing_cycle          = "monthly"
-billing_day            = 1
+# Subscriptions bill on the signup-date anniversary (same calendar day each
+# month), not a fixed day-of-month. `billing_day = 0` is the sentinel for
+# "anniversary billing" — templates check for 0 to render "your signup date"
+# instead of a fixed "1st of the month".
+billing_day            = 0
 season_start_month     = 9          # September
 season_end_month       = 5          # May
 summer_pause_months    = [6, 7, 8]  # Jun–Aug billed at $0
@@ -37,40 +41,55 @@ counts_toward_path_a   = true
 
 # How Lab Members (Core / Plus / Homeschool) redeem their included
 # instruction hours toward a specific STEM class. Rendered on /classes/,
-# in the Maker Lab "How the Lab Format Works" step, and in the enrollment
+# in the STEM Lab "How the Lab Format Works" step, and in the enrollment
 # FAQ — SSOT lives here so timing can be updated in one place.
 member_class_claim_notice_days = 7
-member_class_claim_note        = "Already a Lab Member with included instruction hours (Core Robotics, Plus Robotics, or Homeschool)? Just send us a message letting us know which class you'd like to join and we'll save your seat. Please message at least one week before the first session so we can plan — we'll always do our best to accommodate shorter notice when we can."
+member_class_claim_note        = "Already a Lab Member with included instruction hours (Core Membership, Plus Membership, or Homeschool)? Just send us a message letting us know which class you'd like to join and we'll save your seat. Please message at least one week before the first session so we can plan — we'll always do our best to accommodate shorter notice when we can."
 
-  # NOTE: The $129/mo "Open Workshop" tier was previously named "Maker Lab".
-  # Renamed to avoid collision with the overall Maker Lab page/hub umbrella.
+  # NOTE: The "Open Workshop" tier was previously named "Maker Lab".
+  # Renamed to avoid collision with the overall STEM Lab page/hub umbrella.
+  # Membership tiers are subject-agnostic — hours apply across Robotics,
+  # STEM Lab, and Math (TOML keys kept as `*_robotics` to avoid a repo-wide rename).
+  # `ecwid_product_id` + `ecwid_url` are the subscribe-link SSOT used by the
+  # STEM Lab pricing-card CTAs. The URL opens the Ecwid storefront widget on
+  # /account/ and deep-links to the product via its hash router — no new tab
+  # needed (same domain). If the storefront URL pattern changes in Ecwid,
+  # update the four `ecwid_url` fields here only.
   [subscriptions.open_workshop]
   name              = "Open Workshop"
   description       = "Lab use only — supervised open workshop time."
-  monthly           = 129
+  monthly           = 89
   lab_hours         = 4
   instruction_hours = 0
+  ecwid_product_id  = 881680806
+  ecwid_url         = "/account/#!/~/product/id=881680806"
 
   [subscriptions.core_robotics]
-  name              = "Core Robotics"
+  name              = "Core Membership"
   description       = "4 hrs instruction + 4 hrs lab per month."
-  monthly           = 145
+  monthly           = 129
   lab_hours         = 4
   instruction_hours = 4
+  ecwid_product_id  = 881680050
+  ecwid_url         = "/account/#!/~/product/id=881680050"
 
   [subscriptions.plus_robotics]
-  name              = "Plus Robotics"
+  name              = "Plus Membership"
   description       = "8 hrs instruction + 4 hrs lab per month."
-  monthly           = 195
+  monthly           = 179
   lab_hours         = 4
   instruction_hours = 8
+  ecwid_product_id  = 881680051
+  ecwid_url         = "/account/#!/~/product/id=881680051"
 
   [subscriptions.homeschool]
   name              = "Homeschool Plan"
   description       = "16 hrs instruction + 8 hrs guided lab per month (24 total hrs/mo), one full 8:00 AM-2:00 PM day per week. Ages 6-12 choose Monday OR Wednesday; ages 13+ choose Tuesday OR Thursday. Want both days? Ask about a custom 2-day plan."
-  monthly           = 345
+  monthly           = 299
   lab_hours         = 8
   instruction_hours = 16
+  ecwid_product_id  = 881680807
+  ecwid_url         = "/account/#!/~/product/id=881680807"
   # Why are cohorts split by age? Peer socializing, not learning ceiling.
   # Instruction is individualized — a student ready for older/more advanced
   # curriculum, tools, or challenges always gets them, in either cohort.
@@ -93,15 +112,15 @@ member_class_claim_note        = "Already a Lab Member with included instruction
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Master Weekly Schedule — studio operating hours at 2171 Ivy Rd
-#   Used by the Maker Lab, Birthday Parties, and any "what's open when" block.
+#   Used by the STEM Lab, Birthday Parties, and any "what's open when" block.
 # ─────────────────────────────────────────────────────────────────────────────
 [schedule]
 timezone      = "America/New_York"
 
-# One-line reminder rendered anywhere regular hours are shown (Maker Lab
+# One-line reminder rendered anywhere regular hours are shown (STEM Lab
 # weekly table, /contact/ hours card, About typical hours, etc.). The
 # "SSOT lives here" so changes propagate without hunting through pages.
-seasonal_note = "Regular lab hours may change during summer break (June-August) and school holidays — check the Maker Lab page or call ahead before stopping by."
+seasonal_note = "Regular lab hours may change during summer break (June-August) and school holidays — check the STEM Lab page or call ahead before stopping by."
 
   [schedule.instruction_hours]
   label        = "Dedicated Instruction Hours"
@@ -310,22 +329,22 @@ path_b_window_days = 365
   [loyalty.tier1]
   key              = "explorer"
   label            = "Explorer"
-  percent          = 5
+  percent          = 3
   path_a_months    = "3-5"      # consecutive active subscription months
   path_a_min       = 3
   path_a_max       = 5
-  path_b_spend_min = 1450       # rolling 12-mo camp/event spend (USD)
-  path_b_equiv     = "~3 Full-Day Camps"
+  path_b_spend_min = 750        # rolling 12-mo camp/event spend (USD)
+  path_b_equiv     = "~2 Camps or Parties"
 
   [loyalty.tier2]
   key              = "builder"
   label            = "Builder"
-  percent          = 10
+  percent          = 9
   path_a_months    = "6-11"
   path_a_min       = 6
   path_a_max       = 11
-  path_b_spend_min = 2450
-  path_b_equiv     = "~5 Full-Day Camps"
+  path_b_spend_min = 1500
+  path_b_equiv     = "~3 Full-Day Camps"
 
   [loyalty.tier3]
   key              = "innovator"
@@ -333,8 +352,8 @@ path_b_window_days = 365
   percent          = 15
   path_a_months    = "12+"
   path_a_min       = 12
-  path_b_spend_min = 3300
-  path_b_equiv     = "~7 Full-Day Camps"
+  path_b_spend_min = 2500
+  path_b_equiv     = "~5 Full-Day Camps"
 
   # ── Household pooling ──────────────────────────────────────────────────────
   [loyalty.household_pooling]
@@ -343,7 +362,7 @@ path_b_window_days = 365
 
   # ── May Lock-In + Free $0 Summer Pause ─────────────────────────────────────
   [loyalty.may_lock_in]
-  description      = "Stay active through May -> pay $0 June-August -> keep your discount all summer -> streak resumes Sept 1."
+  description      = "Stay active through May → pay $0 June-August → keep your discount all summer → streak resumes Sept 1."
   pause_start      = "06-01"
   pause_end        = "08-31"
   resume_date      = "09-01"
@@ -353,7 +372,7 @@ path_b_window_days = 365
   # ── Sep 15 Summer-to-Fall Bridge ───────────────────────────────────────────
   [loyalty.fall_bridge]
   deadline    = "09-15"
-  description = "Heavy summer campers who unlock a Path B tier can lock it in for the entire school year (and fast-track to 15% off) by enrolling in a Fall class by September 15."
+  description = "Heavy summer campers who unlock a Path B tier can lock it in for the entire school year (and fast-track to 15% off) by enrolling in an active monthly subscription by September 15."
   fast_track_percent = 15
 
   # ── Eligibility lists (discount applies vs excluded) ───────────────────────
@@ -362,7 +381,6 @@ path_b_window_days = 365
     "Individual Full-Day Summer Camps",
     "Individual Half-Day Summer Camps",
     "School-Break One-Day Camps",
-    "2-Week Lab Intensives",
     "Gaming Fridays",
     "In-Center Weekend Birthday Party base packages",
   ]
@@ -371,11 +389,14 @@ path_b_window_days = 365
     "Free Intro Visit",
     "3-Week and 6-Week Upfront Camp Packs",
     "Extended Care",
+    "Tutoring",
     "Mobile Parties",
+    "Birthday Party add-ons",
     "Competition fees",
     "Merchandise",
+    "Gift Cards",
   ]
-  excluded_note = "Camp Pack and Extended Care spend still counts toward Path B cumulative spend."
+  excluded_note = "Camp Pack and standalone Extended Care drop-in spend still counts toward Path B cumulative spend. Extended Care bundled as a radio option on a Camp SKU is discounted as part of the combined line item."
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Birthday Parties
@@ -501,7 +522,7 @@ loyalty_eligible = false
 #
 # Physical layout: every interior space has its own exterior entrance with a
 # numbered sign (4, 5, 6, 7). Two connected suites via interior doors:
-#   Suite A: 4 (Math) ↔ 5 (Maker Lab & main check-in)
+#   Suite A: 4 (Math) ↔ 5 (STEM Lab & main check-in)
 #   Suite B: 6 (Computer Lab & Gaming) ↔ 7 (Teen & Competition Lab, build-out)
 #
 # `door_label` is what's on the exterior sign — used by the Arrival-Doors
@@ -522,14 +543,14 @@ address = "2171 Ivy Rd, Charlottesville, VA 22903"
   uses        = ["Math classes & tutoring", "Small-Pod Math (4:1 ratio)", "1-on-1 Private Tutoring", "Quiet STEM camps in summer"]
   age_range   = "All ages"
   icon        = "🤫"
-  connects_to = "Maker Lab"
+  connects_to = "STEM Lab"
 
   [campus.robotics_maker_lab]
-  name        = "Maker Lab"
+  name        = "STEM Lab"
   door_label  = "5 — Robotics & Office"
   door_number = 5
-  tagline     = "Main check-in and primary hands-on build floor — robotics, flexible Maker Lab sessions, camps, and birthday parties."
-  uses        = ["Main check-in", "Flexible Maker Lab sessions", "Robotics instruction & practice", "Holiday Day Camps", "Weekend Birthday Parties"]
+  tagline     = "Primary hands-on build floor — robotics, flexible STEM Lab sessions, camps, and birthday parties."
+  uses        = ["Flexible STEM Lab sessions", "Robotics instruction & practice", "Holiday Day Camps", "Weekend Birthday Parties"]
   age_range   = "Ages 6+"
   icon        = "🛠️"
   connects_to = "Math Studio"
@@ -549,9 +570,9 @@ address = "2171 Ivy Rd, Charlottesville, VA 22903"
   name        = "Teen & Competition Lab"
   door_label  = "7 — Team Up for STEM"
   door_number = 7
-  tagline     = "Dedicated teen & competition lab — build-out in progress. Interim teen/WRO pods run in our main Maker & Computer Labs."
-  uses        = ["Teen AI / Game Dev / CAD", "FIRST (FLL / FTC)", "WRO (RoboMission / Future Engineers)", "Locked Pit Crates"]
-  age_range   = "Ages 11-18 (coming soon)"
+  tagline     = "Dedicated teen & competition space — build-out in progress. Teen and competition classes currently meet in our STEM Lab and Computer Lab."
+  uses        = ["Teen AI / Game Dev / CAD", "FIRST (FLL / FTC)", "WRO (RoboMission / Future Engineers)"]
+  age_range   = "Ages 12–18 (coming soon)"
   coming_soon = true
   icon        = "🏆"
   connects_to = "Computer Lab"
