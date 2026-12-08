@@ -124,8 +124,6 @@ robots: "index, follow"
         novalidate>
     <!-- Jotform hidden fields (keep values as published by the form) -->
     <input type="hidden" name="formID"        value="263368294186065">
-    <!-- Honeypot: real users leave this empty; bots fill it in. -->
-    <input type="hidden" name="website"       value="">
     <!-- Jotform's silent anti-spam check requires the FORMID-FORMID
          hyphenated shape on simple_spc. Shorter values are accepted by the
          endpoint but the submission is silently dropped. -->
@@ -133,6 +131,14 @@ robots: "index, follow"
     <input type="hidden" name="submitSource"  value="brb-mobile-stem-page">
     <input type="hidden" name="buildDate"     value="1796344298611">
     <input type="hidden" name="eventObserver" value="1">
+    <!-- Honeypots. Real users never see or fill these — any value means
+         a bot. `website` is Jotform's native "Should be Empty" trap;
+         `company_url` is a second BRB trap. Both are text inputs
+         positioned off-screen (NOT display:none, since smart bots skip
+         display:none fields). The submit handler aborts the Jotform POST
+         if either is non-empty. -->
+    <label class="ms-honeypot" aria-hidden="true">Website<input type="text" name="website" value="" tabindex="-1" autocomplete="off"></label>
+    <label class="ms-honeypot" aria-hidden="true">Company URL<input type="text" name="company_url" value="" tabindex="-1" autocomplete="off"></label>
     <!--
       Step 1 — Event type (pill cards).
       Jotform has no radio field here; "Organization or Event Type" is one
@@ -584,6 +590,19 @@ robots: "index, follow"
   text-align: center;
 }
 
+/* Honeypots — off-screen (NOT display:none, since smart bots skip
+   display:none fields). Real users never see or focus these. */
+.ms-honeypot {
+  position: absolute !important;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .mobile-stem-inquire__methods--secondary {
   justify-content: center;
   margin-top: 1.25rem;
@@ -612,8 +631,59 @@ robots: "index, follow"
   var submitBtn = document.getElementById('ms-submit');
   if (!form) return;
 
+  var PAGE_LOAD_TS = Date.now();
+  var MIN_FILL_MS  = 3500;
+
   var eventTypeHidden = document.getElementById('ms-event-type-hidden');
   var orgNameInput    = document.getElementById('ms-org-name');
+
+  // ── Invisible bot-detection helpers ──────────────────────────
+  //    Each returns true if the submission looks bot-generated. All
+  //    checks are silent — detected submissions show the normal
+  //    success banner so the bot "sees" success and moves on.
+  var SPAM_RE = /(https?:\/\/|www\.|<a\s|bitcoin|crypto|\bseo\b|casino)/i;
+
+  function hasSpamLink(s) {
+    return !!(s && SPAM_RE.test(s));
+  }
+
+  function isBadPhone(s) {
+    if (!s) return true;
+    var digits = String(s).replace(/\D/g, '');
+    if (digits.length < 10) return true;
+    if (/^(\d)\1+$/.test(digits)) return true;
+    if (digits === '1234567890' || digits === '0123456789') return true;
+    return false;
+  }
+
+  function looksLikeGibberishName(s) {
+    if (!s) return false;
+    var t = String(s).trim();
+    if (t.length < 4) return false;
+    if (/[bcdfghjklmnpqrstvwxyz]{6,}/i.test(t)) return true;
+    if (/(?:[a-z][A-Z]){3,}/.test(t)) return true;
+    return false;
+  }
+
+  function looksLikeBotSubmission() {
+    // (1) Honeypots — any value here means a bot.
+    var honeypots = form.querySelectorAll('.ms-honeypot input');
+    for (var h = 0; h < honeypots.length; h++) {
+      if ((honeypots[h].value || '').trim() !== '') return true;
+    }
+    // (2) Speed trap — real submissions take >3.5 s.
+    if (Date.now() - PAGE_LOAD_TS < MIN_FILL_MS) return true;
+    // (3) Content filters on free-text fields.
+    var nameEl  = form.querySelector('[name="q2_q2_textbox0"]');
+    var phoneEl = form.querySelector('[name="q4_q4_textbox2"]');
+    var notesEl = form.querySelector('[name="q10_q10_textarea8"]');
+    var name  = nameEl  && nameEl.value  || '';
+    var notes = notesEl && notesEl.value || '';
+    if (hasSpamLink(name) || hasSpamLink(notes)) return true;
+    if (isBadPhone(phoneEl && phoneEl.value)) return true;
+    if (looksLikeGibberishName(name)) return true;
+    return false;
+  }
 
   // Jotform's "Organization or Event Type" field is a single text input
   // (q5_q5_textbox3). We compose "<Event Type> — <Organization>" into it
@@ -667,7 +737,22 @@ robots: "index, follow"
       submitBtn.innerHTML = 'Sending… <span aria-hidden="true">⏳</span>';
     }
 
+    // Silent bot filter: fake-succeed on screen, skip the Jotform POST
+    // entirely so spam never reaches our inbox.
+    if (looksLikeBotSubmission()) {
+      showSuccess();
+      return;
+    }
+
     var payload = new FormData(form);
+    // Append a quiet [verified-web] tag to the notes field so Jotform
+    // can tell real website submissions from bots POSTing directly to
+    // submit.jotform.com. The tag only lives in the payload.
+    try {
+      var notesEl = form.querySelector('[name="q10_q10_textarea8"]');
+      var notes = (notesEl && notesEl.value || '').trim();
+      payload.set('q10_q10_textarea8', notes ? notes + ' [verified-web]' : '[verified-web]');
+    } catch (_) { /* FormData.set unsupported → leave payload as-is */ }
 
     // Fire-and-forget: no-cors returns an opaque response we can't read.
     // Jotform's server-side email notification fires regardless, and
