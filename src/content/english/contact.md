@@ -76,7 +76,9 @@ keywords:
   </div>
 </div>
 
-{{< arrival-doors >}}
+<aside class="contact-arrival-pointer">
+  <p><strong>First time visiting?</strong> Our 2171 Ivy Rd center has four numbered exterior entrances — see the <a href="/arrival-doors/">Arrival &amp; Drop-Off guide</a> to match your program to the right door before you arrive.</p>
+</aside>
 
 <div class="camp-help-banner">
   <div class="camp-help-content">

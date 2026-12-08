@@ -49,9 +49,8 @@ robots: "index, follow"
       <h2>Essentials</h2>
     </div>
     <ul class="camp-details-list">
-      <li><span class="detail-label">Drop-off</span><span class="detail-value">8:30 AM</span></li>
-      <li><span class="detail-label">Half-day pickup</span><span class="detail-value">1:00 PM</span></li>
-      <li><span class="detail-label">Full-day pickup</span><span class="detail-value">5:00 PM</span></li>
+      <li><span class="detail-label">Half-day</span><span class="detail-value">8:30 AM – 1:00 PM</span></li>
+      <li><span class="detail-label">Full-day</span><span class="detail-value">8:30 AM – 5:00 PM</span></li>
       <li><span class="detail-label">Bring (half-day)</span><span class="detail-value">1 snack</span></li>
       <li><span class="detail-label">Bring (full-day)</span><span class="detail-value">Lunch + 2 snacks</span></li>
     </ul>

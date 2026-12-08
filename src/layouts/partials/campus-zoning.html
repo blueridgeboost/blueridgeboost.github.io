@@ -1,10 +1,9 @@
 {{- /*
-  Campus Zoning — showcase of our 4 interior spaces, grouped as two
-  connected suites via interior doors. Pulls every zone from
-  hugo.Data.pricing.campus; door numbers come from SSOT
-  (door_label / door_number) rather than being hardcoded here.
-
-  Layout: two suite rows — Math ↔ Robotics/STEM · Computer ↔ Teen & Comp.
+  Campus Zoning — showcase of our 3 facility areas at 2171 Ivy Rd:
+  Math Studio, the unified Robotics & Coding Arena (merged from the former
+  STEM Lab + Computer Lab, with two exterior entrances — doors 5 and 6),
+  and the Teen & Competition Lab (door 7, build-out in progress).
+  Data from hugo.Data.pricing.campus.
   (The Mobile STEM program has its own card in the homepage program grid
   and its own page at /mobile-stem/, so it's not duplicated here.)
 */ -}}
@@ -12,70 +11,48 @@
 <section class="campus-zoning" aria-labelledby="campus-zoning-heading">
   <header class="campus-zoning__header">
     <h2 id="campus-zoning-heading">Purpose-Built Spaces for Focus, Building &amp; Teens</h2>
-    <p>Our 2171 Ivy Rd center separates quiet study from high-energy builds — so every age gets the room that fits their work. Each interior space has its own exterior entrance with a numbered door sign.</p>
+    <p>Our 2171 Ivy Rd center keeps quiet study separate from high-energy builds — so every age gets the room that fits their work. Each facility has its own exterior entrance with a numbered door sign.</p>
   </header>
 
-  {{/* ── Suite A ──────────────────────────────────────────────────── */}}
-  <div class="campus-suite" aria-label="Connected suite: Math Studio and STEM Lab">
-    <p class="campus-suite__label"><span aria-hidden="true">↔</span> Connected inside</p>
-    <div class="campus-suite__grid">
+  <div class="campus-zoning__grid">
 
-      <article class="campus-zone campus-zone--quiet">
-        <div class="campus-zone__icon" aria-hidden="true">{{ $c.math_studio.icon }}</div>
-        <h3 class="campus-zone__name">{{ $c.math_studio.name }}</h3>
-        <p class="campus-zone__tagline">{{ $c.math_studio.tagline }}</p>
-        <ul class="campus-zone__uses">
-          {{- range $c.math_studio.uses }}<li>{{ . }}</li>{{ end -}}
-        </ul>
-        <p class="campus-zone__age">{{ $c.math_studio.age_range }}</p>
-      </article>
+    <article class="campus-zone campus-zone--quiet">
+      <div class="campus-zone__icon" aria-hidden="true">{{ $c.math_studio.icon }}</div>
+      <h3 class="campus-zone__name">{{ $c.math_studio.name }}</h3>
+      <p class="campus-zone__tagline">{{ $c.math_studio.tagline }}</p>
+      <ul class="campus-zone__uses">
+        {{- range $c.math_studio.uses }}<li>{{ . }}</li>{{ end -}}
+      </ul>
+      <p class="campus-zone__age">{{ $c.math_studio.age_range }}</p>
+    </article>
 
-      <article class="campus-zone campus-zone--core">
-        <div class="campus-zone__icon" aria-hidden="true">{{ $c.robotics_maker_lab.icon }}</div>
-        <h3 class="campus-zone__name">{{ $c.robotics_maker_lab.name }}</h3>
-        <p class="campus-zone__tagline">{{ $c.robotics_maker_lab.tagline }}</p>
-        <ul class="campus-zone__uses">
-          {{- range $c.robotics_maker_lab.uses }}<li>{{ . }}</li>{{ end -}}
-        </ul>
-        <p class="campus-zone__age">{{ $c.robotics_maker_lab.age_range }}</p>
-      </article>
+    <article class="campus-zone campus-zone--core">
+      <div class="campus-zone__icon" aria-hidden="true">{{ $c.robotics_maker_lab.icon }}</div>
+      <h3 class="campus-zone__name">{{ $c.robotics_maker_lab.name }}</h3>
+      <p class="campus-zone__tagline">{{ $c.robotics_maker_lab.tagline }}</p>
+      <ul class="campus-zone__uses">
+        {{- range $c.robotics_maker_lab.uses }}<li>{{ . }}</li>{{ end -}}
+      </ul>
+      <p class="campus-zone__age">{{ $c.robotics_maker_lab.age_range }}</p>
+    </article>
 
-    </div>
-  </div>
+    <article class="campus-zone campus-zone--varsity{{ if $c.teen_competition_lab.coming_soon }} campus-zone--coming-soon{{ end }}">
+      {{- if $c.teen_competition_lab.coming_soon }}
+      <span class="campus-zone__badge">Coming Soon</span>
+      {{- end }}
+      <div class="campus-zone__icon" aria-hidden="true">{{ $c.teen_competition_lab.icon }}</div>
+      <h3 class="campus-zone__name">{{ $c.teen_competition_lab.name }}</h3>
+      <p class="campus-zone__tagline">{{ $c.teen_competition_lab.tagline }}</p>
+      <ul class="campus-zone__uses">
+        {{- range $c.teen_competition_lab.uses }}<li>{{ . }}</li>{{ end -}}
+      </ul>
+      <p class="campus-zone__age">{{ $c.teen_competition_lab.age_range }}</p>
+    </article>
 
-  {{/* ── Suite B ──────────────────────────────────────────────────── */}}
-  <div class="campus-suite" aria-label="Connected suite: Computer Lab and Teen & Competition Lab">
-    <p class="campus-suite__label"><span aria-hidden="true">↔</span> Connected inside</p>
-    <div class="campus-suite__grid">
-
-      <article class="campus-zone campus-zone--computer">
-        <div class="campus-zone__icon" aria-hidden="true">{{ $c.computer_lab.icon }}</div>
-        <h3 class="campus-zone__name">{{ $c.computer_lab.name }}</h3>
-        <p class="campus-zone__tagline">{{ $c.computer_lab.tagline }}</p>
-        <ul class="campus-zone__uses">
-          {{- range $c.computer_lab.uses }}<li>{{ . }}</li>{{ end -}}
-        </ul>
-        <p class="campus-zone__age">{{ $c.computer_lab.age_range }}</p>
-      </article>
-
-      <article class="campus-zone campus-zone--varsity{{ if $c.teen_competition_lab.coming_soon }} campus-zone--coming-soon{{ end }}">
-        {{- if $c.teen_competition_lab.coming_soon }}
-        <span class="campus-zone__badge">Coming Soon</span>
-        {{- end }}
-        <div class="campus-zone__icon" aria-hidden="true">{{ $c.teen_competition_lab.icon }}</div>
-        <h3 class="campus-zone__name">{{ $c.teen_competition_lab.name }}</h3>
-        <p class="campus-zone__tagline">{{ $c.teen_competition_lab.tagline }}</p>
-        <ul class="campus-zone__uses">
-          {{- range $c.teen_competition_lab.uses }}<li>{{ . }}</li>{{ end -}}
-        </ul>
-        <p class="campus-zone__age">{{ $c.teen_competition_lab.age_range }}</p>
-      </article>
-
-    </div>
   </div>
 
   <p class="campus-zoning__arrival-note">
-    Parents: see the <a href="/contact/#arrival-doors">Arrival &amp; Drop-Off door guide</a> to match your program to the exact exterior entrance.
+    Parents: see the <a href="/arrival-doors/">Arrival &amp; Drop-Off door guide</a> to match your program to the exact exterior entrance.
   </p>
 </section>
 
@@ -113,33 +90,12 @@
   line-height: 1.55;
 }
 
-/* Suite wrapper — pair of connected spaces */
-.campus-suite {
-  position: relative;
-  margin: 0 0 1.25rem;
-  padding: 0.85rem 0.9rem 0.9rem;
-  background: var(--cz-soft);
-  border: 1px dashed #c3d1e4;
-  border-radius: 14px;
-}
-.campus-suite__label {
-  display: inline-block;
-  margin: 0 0 0.6rem;
-  padding: 0.18rem 0.65rem;
-  background: var(--cz-bg);
-  border: 1px solid var(--cz-border);
-  border-radius: 999px;
-  color: var(--cz-muted);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.campus-suite__label span { color: var(--cz-blue); margin-right: 0.25rem; }
-.campus-suite__grid {
+/* Facility grid — 3 cards: Math Studio · Robotics & Coding Arena · Teen Lab */
+.campus-zoning__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+  margin: 0 0 1rem;
 }
 
 .campus-zone {
@@ -155,7 +111,6 @@
 
 .campus-zone--quiet    { border-top-color: #6b8ab8; }
 .campus-zone--core     { border-top-color: var(--cz-blue); }
-.campus-zone--computer { border-top-color: #4f46e5; }
 .campus-zone--varsity  { border-top-color: var(--cz-navy); background: #fafbfe; }
 
 /* Coming-soon dim + badge */
@@ -237,7 +192,10 @@
 }
 .campus-zoning__arrival-note a { color: var(--cz-blue); font-weight: 700; }
 
-@media (max-width: 760px) {
-  .campus-suite__grid { grid-template-columns: 1fr; }
+@media (max-width: 960px) {
+  .campus-zoning__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .campus-zoning__grid { grid-template-columns: 1fr; }
 }
 </style>

@@ -103,7 +103,7 @@ robots: "index, follow"
   <div class="camp-tracks__grid">
     <article class="camp-track camp-track--core">
       <h3 class="camp-track__name">Core Camps</h3>
-      <p class="camp-track__meta"><strong>Ages 6–12</strong> · STEM Lab + Computer Lab</p>
+      <p class="camp-track__meta"><strong>Ages 6–12</strong> · Robotics &amp; Coding Arena</p>
       <p class="camp-track__desc">Hands-on robotics, coding, game design, and engineering. Mixed-interest groups led by energetic instructors.</p>
     </article>
     <article class="camp-track camp-track--quiet">
@@ -114,7 +114,7 @@ robots: "index, follow"
     <article class="camp-track camp-track--teen">
       <h3 class="camp-track__name">Teen Lab &amp; Competition Camps</h3>
       <p class="camp-track__meta"><strong>Ages 11–18</strong> · Teen &amp; Competition Lab <small>(opening with current build-out)</small></p>
-      <p class="camp-track__desc">Dedicated space for older students working on competition robotics, advanced coding, and project-based engineering. Until the Teen &amp; Competition Lab opens, teen summer campers run as flexible pods in our main Maker &amp; Computer Labs — see also <a href="/advanced-stem-camps/">Advanced STEM Camps (Ages 13+)</a>.</p>
+      <p class="camp-track__desc">Dedicated space for older students working on competition robotics, advanced coding, and project-based engineering. Until the Teen &amp; Competition Lab opens, teen summer campers run as flexible pods in our Robotics &amp; Coding Arena — see also <a href="/advanced-stem-camps/">Advanced STEM Camps (Ages 13+)</a>.</p>
     </article>
   </div>
 </section>
