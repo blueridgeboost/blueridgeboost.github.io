@@ -48,16 +48,16 @@ robots: "index, follow"
 <div class="policy-section">
 <h2>Payment Due Date</h2>
 <p>All one-time payments for classes, camps, parties, and events are due <strong>at the time of registration</strong>. Your child's spot is not reserved until payment is received in full.</p>
-<p>Monthly subscriptions (Open Workshop, Core Robotics, Plus Robotics, and the Homeschool Plan) bill on the <strong>1st of each month, September through May</strong>. The first charge is prorated or billed in full at the time of enrollment, and the recurring cycle begins the following 1st of the month.</p>
+<p>Monthly subscriptions (Open Workshop, Core Membership, Plus Membership, and the Homeschool Plan) bill <strong>month-to-month on your signup date</strong>. Your first charge is taken at enrollment, and the recurring cycle repeats on the same calendar day every month through the September–May school season, with an automatic <strong>$0 summer pause</strong> (June–August).</p>
 </div>
 
 <div class="policy-section">
 <h2>Recurring Payments (Monthly Subscriptions)</h2>
-<p>By enrolling in a monthly subscription, you authorize Blue Ridge Boost LLC to automatically charge your payment method on file on the <strong>1st of every month</strong> during the September–May school season, at the subscription's posted monthly rate.</p>
+<p>By enrolling in a monthly subscription, you authorize Blue Ridge Boost LLC to automatically charge your payment method on file <strong>once per month on the calendar day you signed up</strong> (your signup-date anniversary) during the September–May school season, at the subscription's posted monthly rate.</p>
 <ul class="policy-list">
 <li><strong>Season window:</strong> September 1 – May 31.</li>
-<li><strong>Billing day:</strong> 1st of each month.</li>
-<li><strong>Price:</strong> The posted monthly rate for your tier (Open Workshop {{< price "subscriptions.open_workshop.monthly" >}} / Core Robotics {{< price "subscriptions.core_robotics.monthly" >}} / Plus Robotics {{< price "subscriptions.plus_robotics.monthly" >}} / Homeschool {{< price "subscriptions.homeschool.monthly" >}}).</li>
+<li><strong>Billing day:</strong> your signup-date anniversary (same calendar day each month).</li>
+<li><strong>Price:</strong> The posted monthly rate for your tier (Open Workshop {{< price "subscriptions.open_workshop.monthly" >}} / Core Membership {{< price "subscriptions.core_robotics.monthly" >}} / Plus Membership {{< price "subscriptions.plus_robotics.monthly" >}} / Homeschool {{< price "subscriptions.homeschool.monthly" >}}).</li>
 <li><strong>Member tier benefits:</strong> Each successfully billed month adds one month to your household's Path A streak toward <a href="/loyalty/">Loyalty tier</a> discounts on camps and events.</li>
 </ul>
 </div>

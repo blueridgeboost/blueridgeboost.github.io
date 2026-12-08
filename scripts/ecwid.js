@@ -1,7 +1,7 @@
 // OBSOLETE - needs updating to the new structure
 import path from 'path';
 
-export const CLASSES_CATEGORY_ID = 175340602;
+export const CLASSES_CATEGORY_ID = 210068751;
 export const SUBSCRIPTIONS_CATEGORY_ID = 187846124;
 export const SESSIONS_CATEGORY_ID = 187846125;
 export const SINGLE_CATEGORY_ID = 187847129;
@@ -14,8 +14,8 @@ export const SCIENCE_CATEGORY_ID = 177442108;
 export const AI_CATEGORY_ID = 187847627;
 
 export const SUMMER_CAMPS_CATEGORY_ID = 175336884;
-export const ADVANCED_STEM_CAMPS_CATEGORY_ID = 198043781;
-export const BOOTCAMPS_CATEGORY_ID = 197739636;
+export const ADVANCED_STEM_CAMPS_CATEGORY_ID = null;
+export const BOOTCAMPS_CATEGORY_ID = null;
 
 export const IN_PROGRESS_CATEGORY_ID = 187846081;
 export const STARTING_SOON_CATEGORY_ID = 187846083;

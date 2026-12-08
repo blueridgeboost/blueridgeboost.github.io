@@ -18,7 +18,7 @@ keywords:
   - Blue Ridge Boost math classes
   - competitive math classes for kids
 robots: "index, follow"
-category: 209686699
+category: 210068253
 ---
 
 <div class="lab-page">
@@ -147,7 +147,7 @@ category: 209686699
     "views=grid(20,5) list(60) table(60)",
     "categoryView=grid",
     "id=my-store-lab-extras-106136041",
-    "defaultCategoryId=209686699"
+    "defaultCategoryId=210068253"
   );
 </script>
 </div>

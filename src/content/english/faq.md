@@ -22,7 +22,7 @@ layout: "single"
 <details class="faq-item" open>
 <summary>How does a monthly subscription work?</summary>
 <div class="faq-answer">
-Monthly subscriptions (Maker Lab, Core Robotics, or Plus Robotics) bill on the <strong>1st of each month, September through May</strong>. Summer months (June, July, and August) bill automatically at <strong>$0</strong> — this is our free Summer Pause — and the subscription resumes at your standard rate on September 1. To stop that September auto-resume, cancel on or before <strong>{{< price path="loyalty.may_lock_in.cancel_by_date" plain="true" >}}</strong>. See the <a href="/payment-policy/">Payment Policy</a> for details, and <a href="/loyalty/">Loyalty &amp; Rewards</a> for how active months build toward tier discounts.
+Monthly subscriptions (Open Workshop, Core Membership, Plus Membership, or the Homeschool Plan) bill <strong>month-to-month on your signup-date anniversary</strong> during the September–May school season. Summer months (June, July, and August) bill automatically at <strong>$0</strong> — this is our free Summer Pause — and the subscription resumes at your standard rate on September 1. To stop that September auto-resume, cancel on or before <strong>{{< price path="loyalty.may_lock_in.cancel_by_date" plain="true" >}}</strong>. See the <a href="/payment-policy/">Payment Policy</a> for details, and <a href="/loyalty/">Loyalty &amp; Rewards</a> for how active months build toward tier discounts.
 </div>
 </details>
 

@@ -67,7 +67,7 @@ async function main() {
   const { sheets } = await getClients(['https://www.googleapis.com/auth/spreadsheets',]);
 
   // Pull class products from Ecwid, id taken from all-classes in roster
-  const CATEGORY_IDS = [175340602];
+  const CATEGORY_IDS = [210068751];
   const classes = await getCatalog(CATEGORY_IDS);
 
   // Build rows in Classes based on headers and rows

@@ -129,13 +129,10 @@ robots: "index, follow"
 
 <section class="testprep-section" id="sessions">
   <h2 class="testprep-section-title">Book Your Sessions</h2>
-  <p class="section-subtitle">Choose individual sessions or a package — flexible scheduling available</p>
-  <div class="store-container">
-    <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&data_platform=code" charset="utf-8"></script>
-    <script type="text/javascript">
-      xProductBrowser("views=grid(25,5) list(60) table(60)","categoryView=grid","id=my-store-106136041","defaultCategoryId=205432261");
-    </script>
-  </div>
+  <p class="section-subtitle">Reach out to schedule your SAT or ACT prep sessions — we'll build a package that fits your timeline.</p>
+  <p style="text-align:center;margin-top:1.25rem;">
+    <a class="lab-cta" href="/contact/">Contact Us to Enroll →</a>
+  </p>
 </section>
 
 <div class="testprep-footer">

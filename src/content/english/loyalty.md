@@ -59,30 +59,63 @@ robots: "index, follow"
 </div>
 </section>
 
-<section class="loyalty-calc" id="calculator" aria-labelledby="calc-heading">
-  <h2 id="calc-heading">Check Your Savings</h2>
-  <p class="loyalty-calc__sub">See which tier your household unlocks and what you'd pay today.</p>
+<section class="loyalty-savings" id="savings" aria-labelledby="savings-heading">
+  <h2 id="savings-heading">See Your Real-World Savings</h2>
+  <p class="loyalty-savings__sub">Side-by-side pricing for our most popular items — <strong>Innovator</strong> members save the most.</p>
 
-  <div class="loyalty-calc__toggle" role="tablist" aria-label="Qualification path">
-    <button type="button" class="loyalty-calc__tab is-active" data-mode="months" role="tab" aria-selected="true">Monthly Subscriber</button>
-    <button type="button" class="loyalty-calc__tab" data-mode="spend" role="tab" aria-selected="false">Camp / Event Spend</button>
+  <div class="loyalty-savings__card">
+    <div class="loyalty-savings__scroll">
+      <table class="loyalty-savings__table">
+        <thead>
+          <tr>
+            <th scope="col" class="col-item">Item</th>
+            <th scope="col">Standard</th>
+            <th scope="col">Explorer<small>3% Off</small></th>
+            <th scope="col">Builder<small>9% Off</small></th>
+            <th scope="col" class="col-hi">Innovator<small>15% Off</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="item-name">Full-Day Summer Camp</span><span class="item-meta">Weekly, Mon–Fri · Ages 6–14</span></th>
+            <td class="is-standard">$499.99</td>
+            <td><span class="savings-price">$484.99</span><span class="savings-badge">Save $15.00</span></td>
+            <td><span class="savings-price">$454.99</span><span class="savings-badge">Save $45.00</span></td>
+            <td class="col-hi"><span class="savings-price">$424.99</span><span class="savings-badge savings-badge--hi">Save $75.00</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="item-name">Half-Day Summer Camp</span><span class="item-meta">Weekly, Mon–Fri · Morning or afternoon</span></th>
+            <td class="is-standard">$374.99</td>
+            <td><span class="savings-price">$363.74</span><span class="savings-badge">Save $11.25</span></td>
+            <td><span class="savings-price">$341.24</span><span class="savings-badge">Save $33.75</span></td>
+            <td class="col-hi"><span class="savings-price">$318.74</span><span class="savings-badge savings-badge--hi">Save $56.25</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="item-name">1-Day Camp · Full-Day</span><span class="item-meta">Winter / Spring / Teacher-workday · 8:30 AM – late afternoon</span></th>
+            <td class="is-standard">$119.00</td>
+            <td><span class="savings-price">$115.43</span><span class="savings-badge">Save $3.57</span></td>
+            <td><span class="savings-price">$108.29</span><span class="savings-badge">Save $10.71</span></td>
+            <td class="col-hi"><span class="savings-price">$101.15</span><span class="savings-badge savings-badge--hi">Save $17.85</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="item-name">1-Day Camp · Half-Day</span><span class="item-meta">Winter / Spring / Teacher-workday · AM session</span></th>
+            <td class="is-standard">$79.00</td>
+            <td><span class="savings-price">$76.63</span><span class="savings-badge">Save $2.37</span></td>
+            <td><span class="savings-price">$71.89</span><span class="savings-badge">Save $7.11</span></td>
+            <td class="col-hi"><span class="savings-price">$67.15</span><span class="savings-badge savings-badge--hi">Save $11.85</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="item-name">Gaming Friday</span><span class="item-meta">Single Friday evening · Ages 7–14</span></th>
+            <td class="is-standard">$45.00</td>
+            <td><span class="savings-price">$43.65</span><span class="savings-badge">Save $1.35</span></td>
+            <td><span class="savings-price">$40.95</span><span class="savings-badge">Save $4.05</span></td>
+            <td class="col-hi"><span class="savings-price">$38.25</span><span class="savings-badge savings-badge--hi">Save $6.75</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="loyalty-savings__fine">Illustrative pricing. Discounts apply only to eligible SKUs — see the Terms for the full list.</p>
   </div>
-
-  <div class="loyalty-calc__input-row">
-    <label for="loyalty-calc-input" class="loyalty-calc__label" data-mode-label="months">Consecutive active subscription months</label>
-    <label for="loyalty-calc-input" class="loyalty-calc__label" data-mode-label="spend" hidden>Rolling 12-month camp/event spend ($)</label>
-    <input id="loyalty-calc-input" type="number" min="0" step="1" value="0" inputmode="numeric" />
-  </div>
-
-  <output class="loyalty-calc__out" for="loyalty-calc-input" aria-live="polite">
-    <div class="loyalty-calc__tier" data-field="tier">No tier yet</div>
-    <div class="loyalty-calc__hint" data-field="hint">Enter a value above.</div>
-    <dl class="loyalty-calc__prices">
-      <div><dt>Full-Day Summer Camp</dt><dd data-field="fullday"></dd></div>
-      <div><dt>Half-Day Summer Camp</dt><dd data-field="halfday"></dd></div>
-      <div><dt>Gaming Friday</dt><dd data-field="gaming"></dd></div>
-    </dl>
-  </output>
 </section>
 
 <section class="loyalty-perks">
@@ -97,7 +130,7 @@ robots: "index, follow"
 
 <article class="loyalty-perk loyalty-perk--bridge">
 <h3>September 15 Summer-to-Fall Bridge</h3>
-<p>Heavy summer campers who unlock a Path B tier can lock it in for the <strong>entire school year</strong> — and fast-track to <strong>{{< price path="loyalty.fall_bridge.fast_track_percent" plain="true" suffix="% off" >}}</strong> — by enrolling in a Fall class by <strong>September 15</strong>.</p>
+<p>Heavy summer campers who unlock a Path B tier can lock it in for the <strong>entire school year</strong> — and fast-track to <strong>{{< price path="loyalty.fall_bridge.fast_track_percent" plain="true" suffix="% off" >}}</strong> — by enrolling in an active monthly subscription by <strong>September 15</strong>.</p>
 <p class="loyalty-perk__micro">One commitment, nine months of savings.</p>
 </article>
 
@@ -114,7 +147,6 @@ robots: "index, follow"
 <li>Individual Full-Day Summer Camps</li>
 <li>Individual Half-Day Summer Camps</li>
 <li>School-Break One-Day Camps</li>
-<li>2-Week Lab Intensives</li>
 <li>Gaming Fridays <small>({{< price "gaming_fridays.base_admission" >}})</small></li>
 <li>In-Center Weekend Birthday Party base packages</li>
 </ul>
@@ -127,9 +159,12 @@ robots: "index, follow"
 <li>Free Intro Visit</li>
 <li>3-Week and 6-Week Upfront Camp Packs</li>
 <li>Extended Care</li>
+<li>Tutoring</li>
 <li>Mobile Parties</li>
+<li>Birthday Party add-ons</li>
 <li>Competition fees</li>
 <li>Merchandise</li>
+<li>Gift Cards</li>
 </ul>
 <p class="loyalty-elig__note">💡 Camp Pack and Extended Care spend still counts toward Path B cumulative spend.</p>
 </div>
@@ -146,119 +181,6 @@ robots: "index, follow"
 
 </div>
 
-<script id="brb-loyalty-data" type="application/json">
-{
-  "tiers": [
-    {"key":"{{< price path="loyalty.tier1.key" plain="true" >}}", "label":"{{< price path="loyalty.tier1.label" plain="true" >}}", "percent": {{< price path="loyalty.tier1.percent" plain="true" >}}, "path_a_min": {{< price path="loyalty.tier1.path_a_min" plain="true" >}}, "path_b_spend_min": {{< price path="loyalty.tier1.path_b_spend_min" plain="true" >}}},
-    {"key":"{{< price path="loyalty.tier2.key" plain="true" >}}", "label":"{{< price path="loyalty.tier2.label" plain="true" >}}", "percent": {{< price path="loyalty.tier2.percent" plain="true" >}}, "path_a_min": {{< price path="loyalty.tier2.path_a_min" plain="true" >}}, "path_b_spend_min": {{< price path="loyalty.tier2.path_b_spend_min" plain="true" >}}},
-    {"key":"{{< price path="loyalty.tier3.key" plain="true" >}}", "label":"{{< price path="loyalty.tier3.label" plain="true" >}}", "percent": {{< price path="loyalty.tier3.percent" plain="true" >}}, "path_a_min": {{< price path="loyalty.tier3.path_a_min" plain="true" >}}, "path_b_spend_min": {{< price path="loyalty.tier3.path_b_spend_min" plain="true" >}}}
-  ],
-  "fullDay": {{< price path="summer_camps.full_day.weekly_base" plain="true" >}},
-  "halfDay": {{< price path="summer_camps.half_day.weekly_base" plain="true" >}},
-  "gaming":  {{< price path="gaming_fridays.base_admission" plain="true" >}}
-}
-</script>
-<script>
-(function () {
-  "use strict";
-  var el = document.getElementById("brb-loyalty-data");
-  if (!el) return;
-  var DATA;
-  try { DATA = JSON.parse(el.textContent); } catch (e) { return; }
-
-  var calc = document.getElementById("calculator");
-  if (!calc) return;
-
-  var input = calc.querySelector("#loyalty-calc-input");
-  var tabs = calc.querySelectorAll(".loyalty-calc__tab");
-  var monthsLabel = calc.querySelector("[data-mode-label='months']");
-  var spendLabel = calc.querySelector("[data-mode-label='spend']");
-  var out = {
-    tier:    calc.querySelector("[data-field='tier']"),
-    hint:    calc.querySelector("[data-field='hint']"),
-    fullday: calc.querySelector("[data-field='fullday']"),
-    halfday: calc.querySelector("[data-field='halfday']"),
-    gaming:  calc.querySelector("[data-field='gaming']"),
-  };
-
-  var mode = "months";
-
-  function pickTier(value, mode) {
-    var matched = null;
-    for (var i = DATA.tiers.length - 1; i >= 0; i--) {
-      var t = DATA.tiers[i];
-      if (mode === "months") {
-        if (value >= t.path_a_min) { matched = t; break; }
-      } else {
-        if (value >= t.path_b_spend_min) { matched = t; break; }
-      }
-    }
-    return matched;
-  }
-
-  function formatUSD(n) {
-    return "$" + n.toFixed(2).replace(/\.00$/, "");
-  }
-
-  function discounted(base, pct) {
-    return base * (1 - pct / 100);
-  }
-
-  function render() {
-    var raw = parseFloat(input.value);
-    if (isNaN(raw) || raw < 0) raw = 0;
-    var tier = pickTier(raw, mode);
-
-    if (!tier) {
-      out.tier.textContent = "No tier yet";
-      out.tier.className = "loyalty-calc__tier";
-      if (mode === "months") {
-        var need = DATA.tiers[0].path_a_min - raw;
-        out.hint.textContent = "Add " + (need > 0 ? need : 1) + " more active month" + (need === 1 ? "" : "s") + " to unlock " + DATA.tiers[0].label + " (" + DATA.tiers[0].percent + "% off).";
-      } else {
-        var needS = DATA.tiers[0].path_b_spend_min - raw;
-        out.hint.textContent = "Add " + formatUSD(needS > 0 ? needS : 1) + " more in eligible spend to unlock " + DATA.tiers[0].label + " (" + DATA.tiers[0].percent + "% off).";
-      }
-      out.fullday.textContent = formatUSD(DATA.fullDay) + " (net rate)";
-      out.halfday.textContent = formatUSD(DATA.halfDay) + " (net rate)";
-      out.gaming.textContent  = formatUSD(DATA.gaming)  + " (net rate)";
-      return;
-    }
-
-    out.tier.textContent = tier.label + " · " + tier.percent + "% off";
-    out.tier.className = "loyalty-calc__tier is-tier-" + tier.key;
-    out.hint.textContent = (mode === "months"
-      ? "You're on Path A with " + raw + " active month" + (raw === 1 ? "" : "s") + "."
-      : "You're on Path B with " + formatUSD(raw) + " in rolling 12-mo spend.");
-    out.fullday.textContent = formatUSD(discounted(DATA.fullDay, tier.percent)) + " (was " + formatUSD(DATA.fullDay) + ")";
-    out.halfday.textContent = formatUSD(discounted(DATA.halfDay, tier.percent)) + " (was " + formatUSD(DATA.halfDay) + ")";
-    out.gaming.textContent  = formatUSD(discounted(DATA.gaming,  tier.percent)) + " (was " + formatUSD(DATA.gaming)  + ")";
-  }
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      tabs.forEach(function (t) { t.classList.remove("is-active"); t.setAttribute("aria-selected", "false"); });
-      tab.classList.add("is-active");
-      tab.setAttribute("aria-selected", "true");
-      mode = tab.getAttribute("data-mode");
-      if (mode === "months") {
-        monthsLabel.hidden = false; spendLabel.hidden = true;
-        input.setAttribute("step", "1");
-        input.value = "0";
-      } else {
-        monthsLabel.hidden = true; spendLabel.hidden = false;
-        input.setAttribute("step", "50");
-        input.value = "0";
-      }
-      render();
-    });
-  });
-
-  input.addEventListener("input", render);
-  render();
-})();
-</script>
-
 <style>
 .loyalty-page {
   --loy-navy: #0b2545;
@@ -269,10 +191,28 @@ robots: "index, follow"
   --loy-soft: #f5f8fc;
   --loy-bg: #ffffff;
   --loy-gold: #ffd60a;
-  max-width: 1040px;
-  margin: 1rem auto 3rem;
-  padding: 0 1rem;
+  --loy-on-dark: #e2e8f0;
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+  padding: 0;
   color: var(--loy-text);
+}
+
+/* Defensive overrides against any global `h2`/`h3` color rule leaking
+   through the layout (the custom loyalty layout drops .content, but
+   keep high-specificity white here so dark cards never lose contrast). */
+.loyalty-page .loyalty-hero h2.loyalty-hero__headline,
+.loyalty-page .loyalty-terms__header h2.loyalty-terms__title {
+  color: #ffffff !important;
+}
+.loyalty-page .loyalty-hero h2.loyalty-hero__headline::after,
+.loyalty-page .loyalty-terms__header h2.loyalty-terms__title::after {
+  content: none !important;
+  display: none !important;
+}
+.loyalty-page .loyalty-hero__sub,
+.loyalty-page .loyalty-hero__pooling p {
+  color: var(--loy-on-dark);
 }
 
 .loyalty-hero {
@@ -344,7 +284,7 @@ robots: "index, follow"
 .loyalty-tiers h2,
 .loyalty-perks h2,
 .loyalty-eligibility h2,
-.loyalty-calc h2 {
+.loyalty-savings h2 {
   margin: 0 0 1rem;
   color: var(--loy-navy);
   font-size: 1.4rem;
@@ -414,121 +354,117 @@ robots: "index, follow"
 .loyalty-tier__paths strong { color: var(--loy-navy); font-weight: 700; }
 .loyalty-tier__paths small { display: block; margin-top: 0.15rem; color: var(--loy-muted); font-size: 0.78rem; }
 
-/* Calculator */
-.loyalty-calc {
-  margin: 0 0 2.5rem;
-  padding: 1.75rem 1.5rem;
+/* Savings comparison card */
+.loyalty-savings { margin: 0 0 2.5rem; }
+.loyalty-savings__sub {
+  margin: 0 0 1rem;
+  color: var(--loy-muted);
+  font-size: 0.95rem;
+}
+.loyalty-savings__sub strong { color: var(--loy-navy); }
+
+.loyalty-savings__card {
+  padding: 1rem 1.25rem 1.1rem;
+  background: var(--loy-bg);
+  border: 1px solid var(--loy-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(11, 31, 63, 0.07);
+}
+.loyalty-savings__scroll { overflow-x: auto; }
+
+.loyalty-savings__table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.92rem;
+}
+.loyalty-savings__table thead th {
+  padding: 0.7rem 0.75rem;
   background: var(--loy-soft);
-  border: 1px solid var(--loy-border);
-  border-radius: 14px;
-}
-
-.loyalty-calc__sub {
-  margin: 0 0 1rem;
-  color: var(--loy-muted);
-  font-size: 0.95rem;
-}
-
-.loyalty-calc__toggle {
-  display: inline-flex;
-  padding: 3px;
-  background: #fff;
-  border: 1px solid var(--loy-border);
-  border-radius: 10px;
-}
-
-.loyalty-calc__tab {
-  padding: 0.5rem 0.95rem;
-  background: transparent;
-  border: none;
-  border-radius: 8px;
-  color: var(--loy-muted);
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.loyalty-calc__tab.is-active {
-  background: var(--loy-navy);
-  color: #fff;
-}
-
-.loyalty-calc__input-row {
-  display: grid;
-  gap: 0.4rem;
-  margin: 1rem 0;
-}
-
-.loyalty-calc__label {
   color: var(--loy-navy);
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-align: center;
+  border-bottom: 1px solid var(--loy-border);
 }
-
-#loyalty-calc-input {
-  max-width: 220px;
-  padding: 0.6rem 0.8rem;
-  background: #fff;
-  border: 1px solid var(--loy-border);
-  border-radius: 8px;
-  color: var(--loy-text);
-  font-size: 1rem;
-}
-
-.loyalty-calc__out {
+.loyalty-savings__table thead th.col-item { text-align: left; }
+.loyalty-savings__table thead th small {
   display: block;
-  margin: 0;
-}
-
-.loyalty-calc__tier {
-  display: inline-block;
-  margin: 0 0 0.3rem;
-  padding: 0.4rem 0.8rem;
-  background: #fff;
-  border: 1px solid var(--loy-border);
-  border-radius: 999px;
+  margin-top: 2px;
   color: var(--loy-muted);
-  font-size: 0.95rem;
+  font-size: 0.74rem;
   font-weight: 700;
 }
-
-.loyalty-calc__tier.is-tier-explorer   { background: #e3eaf3; color: var(--loy-navy); border-color: #6b8ab8; }
-.loyalty-calc__tier.is-tier-builder    { background: #d9e6ff; color: var(--loy-navy); border-color: var(--loy-blue); }
-.loyalty-calc__tier.is-tier-innovator  { background: var(--loy-navy); color: #fff; border-color: var(--loy-navy); }
-
-.loyalty-calc__hint {
-  margin: 0 0 1rem;
-  color: var(--loy-muted);
-  font-size: 0.9rem;
+.loyalty-savings__table thead th.col-hi {
+  background: #fff7d6;
+  color: var(--loy-navy);
+  border-top: 3px solid var(--loy-gold);
 }
+.loyalty-savings__table thead th.col-hi small { color: #8a6500; }
 
-.loyalty-calc__prices {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 0;
+.loyalty-savings__table tbody th,
+.loyalty-savings__table tbody td {
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid var(--loy-border);
+  vertical-align: top;
+  text-align: center;
 }
-
-.loyalty-calc__prices > div {
-  padding: 0.75rem 0.9rem;
-  background: #fff;
-  border: 1px solid var(--loy-border);
-  border-radius: 10px;
+.loyalty-savings__table tbody tr:last-child th,
+.loyalty-savings__table tbody tr:last-child td { border-bottom: none; }
+.loyalty-savings__table tbody th {
+  text-align: left;
+  color: var(--loy-navy);
+  font-weight: 700;
 }
-
-.loyalty-calc__prices dt {
-  margin: 0 0 0.25rem;
+.loyalty-savings__table .item-name {
+  display: block;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+.loyalty-savings__table .item-meta {
+  display: block;
+  margin-top: 3px;
   color: var(--loy-muted);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 500;
 }
-
-.loyalty-calc__prices dd {
-  margin: 0;
+.loyalty-savings__table td.is-standard {
+  color: var(--loy-text);
+  font-weight: 700;
+}
+.loyalty-savings__table td.col-hi {
+  background: #fffbea;
+}
+.savings-price {
+  display: block;
   color: var(--loy-navy);
   font-size: 1.05rem;
   font-weight: 800;
+  line-height: 1.1;
+}
+.savings-badge {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 2px 8px;
+  background: #e8f7ee;
+  border-radius: 999px;
+  color: #116934;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.savings-badge--hi {
+  background: #d8f3e4;
+  color: #0b5125;
+}
+.loyalty-savings__fine {
+  margin: 0.7rem 0 0;
+  color: var(--loy-muted);
+  font-size: 0.78rem;
+  font-style: italic;
+  text-align: center;
 }
 
 /* Perks */
@@ -639,11 +575,9 @@ robots: "index, follow"
 @media (max-width: 760px) {
   .loyalty-tier-grid,
   .loyalty-perks__grid,
-  .loyalty-elig-grid,
-  .loyalty-calc__prices {
+  .loyalty-elig-grid {
     grid-template-columns: 1fr;
   }
-  .loyalty-calc__toggle { display: flex; width: 100%; }
-  .loyalty-calc__tab { flex: 1; }
+  .loyalty-savings__card { padding: 0.75rem 0.5rem 0.9rem; }
 }
 </style>

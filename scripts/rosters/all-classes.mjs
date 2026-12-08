@@ -23,7 +23,7 @@ function getAttributeValue(product, attributeName) {
 }
 
 async function exportClassesToExcel() {
-	const classes = await getCatalog([175340602]);
+	const classes = await getCatalog([210068751]);
 	const IN_PROGRESS = "CUSTOM_FULFILLMENT_STATUS_1";
 	const NEW_ORDER = "AWAITING_PROCESSING";
 	const COMPLETED = "CUSTOM_FULFILLMENT_STATUS_2";

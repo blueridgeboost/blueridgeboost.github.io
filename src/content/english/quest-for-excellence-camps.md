@@ -135,7 +135,7 @@ robots: "index, follow"
   </div>
   <div style="padding: 1.25rem;">
     <p style="margin: 0 0 1rem; color: var(--camp-text); font-size: 0.95rem; line-height: 1.6;">
-      Quest for Excellence is Blue Ridge Boost's <strong>two-week intensive</strong> for students ready to go deeper than a typical one-week camp. Each track pairs a small cohort (max 4) with an experienced coach and the same pro-grade hardware we use in our Robotics &amp; Maker Lab.
+      Quest for Excellence is Blue Ridge Boost's <strong>two-week intensive</strong> for students ready to go deeper than a typical one-week camp. Each track pairs a small cohort (max 4) with an experienced coach and the same pro-grade hardware we use in our Robotics &amp; STEM Lab.
     </p>
     <p style="margin: 0 0 1rem; color: var(--camp-text); font-size: 0.95rem; line-height: 1.6;">
       The two weeks focus on <strong>shipping real work</strong>: software projects you can push to GitHub, AI experiments and game-dev builds for a technical portfolio, and robotics prototypes that double as early practice for <strong>WRO</strong> team entries in the fall.

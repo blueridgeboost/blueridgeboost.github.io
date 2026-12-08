@@ -283,7 +283,7 @@
  &lt;div class="camp-fact"&gt;
  &lt;strong&gt;Hours&lt;/strong&gt;
  &lt;span&gt;Mon-Sat: By Appointment&lt;br&gt;Sun: Closed&lt;/span&gt;
- &lt;small class="camp-fact__note" style="display:block;margin-top:0.35rem;color:#92400e;font-size:0.78rem;font-style:italic;line-height:1.4;"&gt;Regular lab hours may change during summer break (June-August) and school holidays — check the Maker Lab page or call ahead before stopping by.&lt;/small&gt;
+ &lt;small class="camp-fact__note" style="display:block;margin-top:0.35rem;color:#92400e;font-size:0.78rem;font-style:italic;line-height:1.4;"&gt;Regular lab hours may change during summer break (June-August) and school holidays — check the STEM Lab page or call ahead before stopping by.&lt;/small&gt;
  &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="contact-cards-grid"&gt;
@@ -320,7 +320,7 @@
 &lt;details class="faq-item" open&gt;
 &lt;summary&gt;How does a monthly subscription work?&lt;/summary&gt;
 &lt;div class="faq-answer"&gt;
-Monthly subscriptions (Maker Lab, Core Robotics, or Plus Robotics) bill on the &lt;strong&gt;1st of each month, September through May&lt;/strong&gt;. Summer months (June, July, and August) bill automatically at &lt;strong&gt;$0&lt;/strong&gt; — this is our free Summer Pause — and the subscription resumes at your standard rate on September 1. To stop that September auto-resume, cancel on or before &lt;strong&gt;08-25&lt;/strong&gt;. See the &lt;a href="https://blueridgeboost.com/payment-policy/"&gt;Payment Policy&lt;/a&gt; for details, and &lt;a href="https://blueridgeboost.com/loyalty/"&gt;Loyalty &amp;amp; Rewards&lt;/a&gt; for how active months build toward tier discounts.
+Monthly subscriptions (Open Workshop, Core Membership, Plus Membership, or the Homeschool Plan) bill &lt;strong&gt;month-to-month on your signup-date anniversary&lt;/strong&gt; during the September–May school season. Summer months (June, July, and August) bill automatically at &lt;strong&gt;$0&lt;/strong&gt; — this is our free Summer Pause — and the subscription resumes at your standard rate on September 1. To stop that September auto-resume, cancel on or before &lt;strong&gt;08-25&lt;/strong&gt;. See the &lt;a href="https://blueridgeboost.com/payment-policy/"&gt;Payment Policy&lt;/a&gt; for details, and &lt;a href="https://blueridgeboost.com/loyalty/"&gt;Loyalty &amp;amp; Rewards&lt;/a&gt; for how active months build toward tier discounts.
 &lt;/div&gt;
 &lt;/details&gt;
 &lt;details class="faq-item"&gt;
@@ -332,7 +332,7 @@ Each student is welcome to one &lt;strong&gt;Free 30-Minute Intro Visit &amp;amp
 &lt;details class="faq-item"&gt;
 &lt;summary&gt;How do loyalty discounts and member sign-in work?&lt;/summary&gt;
 &lt;div class="faq-answer"&gt;
-We run a &lt;strong&gt;3-tier household loyalty program&lt;/strong&gt; — Explorer (5%), Builder (10%), and Innovator (15%) — with a &lt;strong&gt;15% hard cap and no stacking&lt;/strong&gt;. Siblings at the same address pool their history under one parent login. Your current tier shows up at checkout once you're signed in — use &lt;strong&gt;Member Sign In&lt;/strong&gt; in the header, or go directly to &lt;a href="https://blueridgeboost.com/account/"&gt;/account/&lt;/a&gt;. Full rules are on the &lt;a href="https://blueridgeboost.com/loyalty/"&gt;Loyalty page&lt;/a&gt;.
+We run a &lt;strong&gt;3-tier household loyalty program&lt;/strong&gt; — Explorer (3%), Builder (9%), and Innovator (15%) — with a &lt;strong&gt;15% hard cap and no stacking&lt;/strong&gt;. Siblings at the same address pool their history under one parent login. Your current tier shows up at checkout once you're signed in — use &lt;strong&gt;Member Sign In&lt;/strong&gt; in the header, or go directly to &lt;a href="https://blueridgeboost.com/account/"&gt;/account/&lt;/a&gt;. Full rules are on the &lt;a href="https://blueridgeboost.com/loyalty/"&gt;Loyalty page&lt;/a&gt;.
 &lt;/div&gt;
 &lt;/details&gt;
 &lt;details class="faq-item"&gt;
@@ -422,28 +422,15 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 &lt;div class="loyalty-tier-grid"&gt;
 &lt;article class="loyalty-tier loyalty-tier--1"&gt;
 &lt;h3 class="loyalty-tier__name"&gt;Tier 1 · Explorer&lt;/h3&gt;
-&lt;p class="loyalty-tier__percent"&gt;5% Off&lt;/p&gt;
+&lt;p class="loyalty-tier__percent"&gt;3% Off&lt;/p&gt;
 &lt;ul class="loyalty-tier__paths"&gt;
 &lt;li&gt;&lt;strong&gt;Path A:&lt;/strong&gt; 3-5 consecutive active subscription months&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Path B:&lt;/strong&gt; $1450+ rolling 12-mo camp/event spend &lt;small&gt;(~3 Full-Day Camps)&lt;/small&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Path B:&lt;/strong&gt; $750+ rolling 12-mo camp/event spend &lt;small&gt;(~2 Camps or Parties)&lt;/small&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/article&gt;
 &lt;article class="loyalty-tier loyalty-tier--2"&gt;
 &lt;h3 class="loyalty-tier__name"&gt;Tier 2 · Builder&lt;/h3&gt;
-&lt;p class="loyalty-tier__percent"&gt;10% Off&lt;/p&gt;</description></item><item><title>Maker Lab | Blue Ridge Boost</title><link>https://blueridgeboost.com/maker-lab/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/maker-lab/</guid><description>&lt;div class="lab-page"&gt;
-&lt;!-- Hero --&gt;
-&lt;header class="lab-intro"&gt;
-&lt;h1 class="lab-title"&gt;Maker Lab&lt;/h1&gt;
-&lt;p class="lab-subtitle"&gt;Coding &amp;middot; Robotics &amp;middot; Gaming &amp;middot; 3D Printing &amp;middot; Engineering&lt;/p&gt;
-&lt;div class="lab-top-photos"&gt;
-&lt;img src="https://blueridgeboost.com/images/robotics-lab-team.jpg" alt="Students and coaches working around robotics competition tables in the lab" fetchpriority="high" decoding="async"&gt;
-&lt;img src="https://blueridgeboost.com/images/robotics-lab-3d-printing.jpg" alt="A 3D printer creating a custom robotics part" decoding="async"&gt;
-&lt;/div&gt;
-&lt;p class="lab-lede"&gt;One hands-on studio for &lt;strong&gt;coding, robotics, gaming, 3D printing &amp;amp; engineering&lt;/strong&gt; — on &lt;em&gt;your&lt;/em&gt; family's schedule. Pair &lt;strong&gt;dedicated coach-led instruction&lt;/strong&gt; with &lt;strong&gt;flexible drop-in open lab hours&lt;/strong&gt;. Pro-grade PCs, $500+ robotics kits, and official competition fields in Charlottesville.&lt;/p&gt;
-&lt;/header&gt;
-&lt;!-- What Changed &amp; Why Families Love It --&gt;
-&lt;section class="lab-whats-changed" aria-label="What's new about the Maker Lab"&gt;
-&lt;p class="lab-whats-changed__eyebrow"&gt;What changed &amp;middot; Why families love it&lt;/p&gt;</description></item><item><title>Member Account | Blue Ridge Boost</title><link>https://blueridgeboost.com/account/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/account/</guid><description>&lt;div class="account-page"&gt;
+&lt;p class="loyalty-tier__percent"&gt;9% Off&lt;/p&gt;</description></item><item><title>Member Account | Blue Ridge Boost</title><link>https://blueridgeboost.com/account/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/account/</guid><description>&lt;div class="account-page"&gt;
 &lt;section class="account-intro"&gt;
  &lt;p&gt;
  Signed in with the email tied to your household? Your Loyalty tier (up to
@@ -641,7 +628,7 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
  &lt;/div&gt;
  &lt;div style="padding: 1.25rem;"&gt;
  &lt;p style="margin: 0 0 1rem; color: var(--camp-text); font-size: 0.95rem; line-height: 1.6;"&gt;
- Quest for Excellence is Blue Ridge Boost's &lt;strong&gt;two-week intensive&lt;/strong&gt; for students ready to go deeper than a typical one-week camp. Each track pairs a small cohort (max 4) with an experienced coach and the same pro-grade hardware we use in our Robotics &amp;amp; Maker Lab.
+ Quest for Excellence is Blue Ridge Boost's &lt;strong&gt;two-week intensive&lt;/strong&gt; for students ready to go deeper than a typical one-week camp. Each track pairs a small cohort (max 4) with an experienced coach and the same pro-grade hardware we use in our Robotics &amp;amp; STEM Lab.
  &lt;/p&gt;</description></item><item><title>Refund Policy | Blue Ridge Boost</title><link>https://blueridgeboost.com/refund-policy/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/refund-policy/</guid><description>&lt;div class="policy-page"&gt;
 &lt;div class="policy-summary"&gt;
 &lt;div class="policy-summary-icon"&gt;&amp;#128221;&lt;/div&gt;
@@ -780,7 +767,16 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p class="camps-hub__price-note"&gt;Summer camps include multi-week packages and loyalty-member discounts — see &lt;a href="https://blueridgeboost.com/summer-camps/"&gt;Summer Camps&lt;/a&gt; for full pricing.&lt;/p&gt;</description></item><item><title>Terms and Conditions | Blue Ridge Boost</title><link>https://blueridgeboost.com/terms/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/terms/</guid><description>&lt;div class="policy-page"&gt;
+&lt;p class="camps-hub__price-note"&gt;Summer camps include multi-week packages and loyalty-member discounts — see &lt;a href="https://blueridgeboost.com/summer-camps/"&gt;Summer Camps&lt;/a&gt; for full pricing.&lt;/p&gt;</description></item><item><title>STEM Lab | Blue Ridge Boost</title><link>https://blueridgeboost.com/stem-lab/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/stem-lab/</guid><description>&lt;div class="lab-page"&gt;
+&lt;!-- Hero --&gt;
+&lt;header class="lab-intro"&gt;
+&lt;h1 class="lab-title"&gt;STEM Lab&lt;/h1&gt;
+&lt;p class="lab-subtitle"&gt;Coding &amp;middot; Robotics &amp;middot; Math &amp;middot; Gaming &amp;middot; 3D Printing &amp;middot; Engineering&lt;/p&gt;
+&lt;div class="lab-top-photos"&gt;
+&lt;img src="https://blueridgeboost.com/images/robotics-lab-team.jpg" alt="Students and coaches working around robotics competition tables in the lab" fetchpriority="high" decoding="async"&gt;
+&lt;img src="https://blueridgeboost.com/images/robotics-lab-3d-printing.jpg" alt="A 3D printer creating a custom robotics part" decoding="async"&gt;
+&lt;/div&gt;
+&lt;p class="lab-lede"&gt;One hands-on studio for &lt;strong&gt;coding, robotics, math, gaming, 3D printing &amp;amp; engineering&lt;/strong&gt; — on &lt;em&gt;your&lt;/em&gt; family's schedule. Pair &lt;strong&gt;dedicated coach-led instruction&lt;/strong&gt; with &lt;strong&gt;flexible drop-in open lab hours&lt;/strong&gt;. Pro-grade PCs, $500+ robotics kits, and official competition fields in Charlottesville.&lt;/p&gt;</description></item><item><title>Terms and Conditions | Blue Ridge Boost</title><link>https://blueridgeboost.com/terms/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/terms/</guid><description>&lt;div class="policy-page"&gt;
 &lt;div class="policy-summary"&gt;
 &lt;div class="policy-summary-icon"&gt;&amp;#128220;&lt;/div&gt;
 &lt;div class="policy-summary-content"&gt;
@@ -921,4 +917,4 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 &lt;/div&gt;
 &lt;p class="wro-program-note"&gt;Dates, locations, and registration details are being finalized. Contact us to be notified.&lt;/p&gt;
 &lt;aside class="wro-room7-callout"&gt;
- &lt;p&gt;&lt;strong&gt;🏆 WRO teams train with us in Charlottesville.&lt;/strong&gt; Our dedicated Teen &amp;amp; Competition Lab — ages 11–18, locked Pit Crates, zero interruptions from younger programs — is &lt;strong&gt;opening with our current build-out&lt;/strong&gt;. In the meantime, WRO teams practice in flexible pods within our main Maker &amp;amp; Computer Labs. &lt;a href="https://blueridgeboost.com/maker-lab/#pricing"&gt;See the Plus Robotics subscription →&lt;/a&gt;&lt;/p&gt;</description></item></channel></rss>
+ &lt;p&gt;&lt;strong&gt;🏆 WRO teams train with us in Charlottesville.&lt;/strong&gt; Our dedicated Teen &amp;amp; Competition Lab — ages 11–18, locked Pit Crates, zero interruptions from younger programs — is &lt;strong&gt;opening with our current build-out&lt;/strong&gt;. In the meantime, WRO teams practice in flexible pods within our main STEM Lab and Computer Lab. &lt;a href="https://blueridgeboost.com/stem-lab/#pricing"&gt;See the Plus Membership subscription →&lt;/a&gt;&lt;/p&gt;</description></item></channel></rss>

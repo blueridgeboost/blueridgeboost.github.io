@@ -29,7 +29,7 @@ hero_points:
 ######################## Programs ########################
 
 # Program card order mirrors the top nav and fills a clean 3×3 desktop grid:
-# Row 1 (desktop 3-col): Classes · Maker Lab · Tutoring            — core offerings
+# Row 1 (desktop 3-col): Classes · STEM Lab · Tutoring             — core offerings
 # Row 2: Winter Break · Day Camps · Gaming Fridays                 — seasonal + events
 # Row 3: WRO Competition · Birthday Parties · Mobile STEM          — specialty / events
 programs:
@@ -44,7 +44,7 @@ programs:
     url: "/classes/"
     cta_text: "View Classes"
 
-  - title: "Maker Lab"
+  - title: "STEM Lab"
     description: >-
       Coding, robotics, gaming & 3D printing — flexible drop-in hours plus
       dedicated instruction hours (valid toward STEM classes).
@@ -52,7 +52,7 @@ programs:
     icon: "🤖"
     accent: "cyan"
     image: "images/brbrobotics.jpg"
-    url: "/maker-lab/"
+    url: "/stem-lab/"
     cta_text: "Explore the Lab"
 
   - title: "Private Tutoring"

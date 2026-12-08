@@ -1,35 +1,263 @@
 {{ define "main" }}
+{{/* SSOT lookups used across the page. All derived from
+     data/pricing.toml so a single edit there propagates everywhere. */}}
+{{- $loy1   := hugo.Data.pricing.loyalty.tier1 -}}
+{{- $loy3   := hugo.Data.pricing.loyalty.tier3 -}}
+{{- $core   := hugo.Data.pricing.subscriptions.core_robotics -}}
+{{- $plus   := hugo.Data.pricing.subscriptions.plus_robotics -}}
+{{- $hs     := hugo.Data.pricing.subscriptions.homeschool -}}
+{{- $hsY    := $hs.cohorts.younger -}}
+{{- $hsO    := $hs.cohorts.older -}}
+{{- $hsYDays := delimit $hsY.days " & " -}}
+{{- $hsODays := delimit $hsO.days " & " -}}
 
-{{ partial "page-header.html" . }}
+<div class="classes-page">
 
-<div class="container">
-  <div class="row mt-4">
-    <div class="col-12">
-      {{ .Content }}
-    </div>
-  </div>
-
-  <div class="row mt-4">
-    <div class="col-12">
-      {{ partial "trial-zero-surprise.html" . }}
-    </div>
-  </div>
-
-  <div class="row mt-4">
-    <div class="col-12">
-      <aside class="classes-arrival-strip">
-        <p>
-          Classes meet in our dedicated <strong>Math Studio (Door 4)</strong>,
-          <strong>Maker Lab (Door 5)</strong>, and <strong>Computer Lab (Door 6)</strong>
-          at 2171 Ivy Rd — <a href="/contact/#arrival-doors">see the Arrival &amp; Drop-Off Door Guide →</a>
+  {{/* ───── 1. Hero (aligned with Homepage voice + Trial CTA) ─────── */}}
+  <section class="classes-hero" aria-labelledby="classes-hero-heading">
+    <div class="classes-shell classes-hero__grid">
+      <div class="classes-hero__copy">
+        <span class="classes-eyebrow">AGES 6–18 · SMALL COHORTS · IVY RD STUDIO</span>
+        <h1 id="classes-hero-heading" class="classes-hero__title">Hands-On STEM Classes</h1>
+        <p class="classes-hero__lede">
+          Weekly coding, robotics, math, and engineering cohorts in Charlottesville —
+          small groups, in-studio gear included, true month-to-month billing.
         </p>
+        <div class="classes-hero__cta-row">
+          <a class="classes-btn classes-btn--primary" href="#classes-catalog">Browse Classes ↓</a>
+          <a class="classes-btn classes-btn--ghost" href="/trial/">Book a Free Visit →</a>
+        </div>
+      </div>
+
+      <aside class="classes-hero__facts" aria-label="Key facts">
+        <ul class="classes-hero__facts-list">
+          <li>
+            <span class="classes-hero__facts-icon" aria-hidden="true">👥</span>
+            <div>
+              <strong>Ages 6–18</strong>
+              <span>Small-group instruction</span>
+            </div>
+          </li>
+          <li>
+            <span class="classes-hero__facts-icon" aria-hidden="true">🤖</span>
+            <div>
+              <strong>In-Studio Gear Included</strong>
+              <span>Robotics kits &amp; PCs on us</span>
+            </div>
+          </li>
+          <li>
+            <span class="classes-hero__facts-icon" aria-hidden="true">📅</span>
+            <div>
+              <strong>Month-to-Month</strong>
+              <span>$0 summer pause · cancel anytime</span>
+            </div>
+          </li>
+        </ul>
       </aside>
     </div>
-  </div>
+  </section>
 
-  <div class="row mt-4">
-    <div class="col-12">
-      <div id="classes-list">
+  {{/* ───── 2. Class Catalog + Math helper ─────────────────────────── */}}
+  <section id="classes-catalog" class="classes-catalog" aria-labelledby="classes-catalog-heading">
+    <div class="classes-shell">
+      <h2 id="classes-catalog-heading" class="classes-section__title">Class Catalog</h2>
+      <p class="classes-section__lede">
+        Four tracks, one weekly schedule — pick the lane that fits your student, then
+        scan every open class below.
+      </p>
+
+      {{/* Static, SEO-safe track overview. Cards are <div>s (not <a>s) so
+           inner links like /tutoring/ or /trial/ can live inside without
+           tripping the HTML5 rule that auto-closes a nested anchor and
+           breaks the 4-column grid. Each card's primary action is the
+           visible "Browse ↓" link; a click anywhere on the card body
+           activates the matching filter pill (see list.html script). */}}
+      <nav class="classes-tracks" aria-label="Class tracks">
+
+        <div class="classes-tracks__card classes-tracks__card--robotics" data-filter="robotics">
+          <span class="classes-tracks__icon" aria-hidden="true">🤖</span>
+          <h3 class="classes-tracks__title">Robotics</h3>
+          <p class="classes-tracks__age">Ages 6–18</p>
+          <p class="classes-tracks__desc">VEX IQ, Micro:bit, Arduino, 3D Printing with TinkerCAD — weekly after-school &amp; weekend cohorts.</p>
+          <a class="classes-tracks__cta" href="#classes-list">Browse Robotics ↓</a>
+        </div>
+
+        <div class="classes-tracks__card classes-tracks__card--coding" data-filter="coding">
+          <span class="classes-tracks__icon" aria-hidden="true">💻</span>
+          <h3 class="classes-tracks__title">Coding</h3>
+          <p class="classes-tracks__age">Ages 6–18</p>
+          <p class="classes-tracks__desc">Code Craft: Minecraft Coding — project-based coding cohorts in our Computer Lab.</p>
+          <a class="classes-tracks__cta" href="#classes-list">Browse Coding ↓</a>
+        </div>
+
+        <div class="classes-tracks__card classes-tracks__card--math" data-filter="math">
+          <span class="classes-tracks__icon" aria-hidden="true">🧮</span>
+          <h3 class="classes-tracks__title">Math</h3>
+          <p class="classes-tracks__age">Ages 6–18</p>
+          <p class="classes-tracks__desc">Competition Math weekly cohorts (Grades 1–6, AMC 8, Precalculus).</p>
+          <a class="classes-tracks__cta" href="#classes-list">Browse Math ↓</a>
+        </div>
+
+        <div class="classes-tracks__card classes-tracks__card--homeschool" data-filter="homeschool">
+          <span class="classes-tracks__icon" aria-hidden="true">🏠</span>
+          <h3 class="classes-tracks__title">Homeschool STEM</h3>
+          <p class="classes-tracks__age">Daytime · Ages 6–18</p>
+          <p class="classes-tracks__desc">Homeschool Math &amp; Homeschool Engineering — one full day per week ({{ $hsY.time }}).</p>
+          <a class="classes-tracks__cta" href="#classes-list">Browse Homeschool ↓</a>
+        </div>
+
+      </nav>
+
+      {{/* Compact teen/competition strip — WRO teams are currently a
+           season-only offering with no Ecwid products live, so they get a
+           one-line pointer rather than a full track card that would read
+           as empty on the filter grid. */}}
+      <p class="classes-teen-strip">
+        <span aria-hidden="true">🏆</span>
+        <strong>Teen Competition Teams (Ages 12–18):</strong>
+        WRO teams &amp; teen cohorts meet in our Maker &amp; Computer Labs —
+        <a href="/wro/">Explore WRO &amp; Teen Teams →</a>
+      </p>
+
+      {{/* "Join STEM Lab for Perks" banner, promoted above the filter
+           bar/catalog. Replaces the old bottom-of-page member bar so there
+           is a single, high-visibility membership pitch. Perk copy pulled
+           from pricing.toml SSOT + /stem-lab/. */}}
+      <aside class="classes-member-banner" aria-labelledby="classes-member-banner-heading">
+        <div class="classes-member-banner__head">
+          <span class="classes-member-banner__badge" aria-hidden="true">🛠️</span>
+          <div>
+            <h2 id="classes-member-banner-heading" class="classes-member-banner__title">
+              Join STEM Lab for Perks
+            </h2>
+            <p class="classes-member-banner__lede">
+              Taking weekly classes? Bundle included instruction hours,
+              open-lab build time, and family loyalty savings into one monthly plan.
+            </p>
+          </div>
+        </div>
+
+        <ul class="classes-member-banner__perks">
+          <li><strong>Included class hours</strong> — Core Membership {{ $core.instruction_hours }} hrs, Plus Membership {{ $plus.instruction_hours }} hrs, Homeschool {{ $hs.instruction_hours }} hrs / month</li>
+          <li><strong>Open-lab build time</strong> — {{ $core.lab_hours }}&ndash;{{ $hs.lab_hours }} lab hrs/month to tinker, test, and print</li>
+          <li><strong>Family Loyalty</strong> — {{ $loy1.percent }}%&ndash;{{ $loy3.percent }}% off camps, Gaming Fridays &amp; parties starting at Month {{ $loy1.path_a_min }}</li>
+        </ul>
+
+        <div class="classes-member-banner__ctas">
+          <a class="classes-btn classes-btn--primary" href="/stem-lab/">Explore STEM Lab Plans →</a>
+          <span class="classes-member-banner__divider" aria-hidden="true"></span>
+          <div class="classes-member-banner__member">
+            <p class="classes-member-banner__member-note">
+              <strong>Already a Core, Plus, or Homeschool Lab member?</strong>
+              Sign in with your STEM Lab account to enroll at $0 up to your plan's monthly hours.
+            </p>
+            <a class="classes-btn classes-btn--ghost" id="classes-member-signin"
+               href="#classes-list" data-ecwid-page="account">
+              Member Sign In →
+            </a>
+            <p class="classes-member-banner__member-fine">
+              Just subscribed? Your $0 pricing activates within ~2 minutes.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      {{/* Interactive filter pills — JS swaps the Ecwid category once the
+           storefront API loads. Real Ecwid category IDs confirmed via
+           REST audit (store 106136041):
+             - 210068751  Classes (parent)
+             - 210069002  Robotics
+             - 210069001  Coding
+             - 210068253  Math
+           The Homeschool pill is Ecwid-backed via the Homeschool
+           subcategory 210068752. */}}
+      <div class="classes-filter" role="toolbar" aria-label="Filter classes by track">
+        <span class="classes-filter__label">Filter by:</span>
+        <button type="button" class="classes-filter__pill is-active"
+                data-ecwid-category="210068751" data-pill="all">All Classes</button>
+        <button type="button" class="classes-filter__pill"
+                data-ecwid-category="210069002" data-pill="robotics">Robotics</button>
+        <button type="button" class="classes-filter__pill"
+                data-ecwid-category="210069001" data-pill="coding">Coding</button>
+        <button type="button" class="classes-filter__pill"
+                data-ecwid-category="210068253" data-pill="math">Math</button>
+        {{/* Homeschool pill is Ecwid-backed: filters to the Homeschool
+             subcategory (210068752) which holds the one-time class products:
+               - Homeschool Math         (881680052)
+               - Homeschool Engineering  (881680808)
+             The in-page SSOT cards below remain visible on this filter
+             as a richer, SSOT-driven secondary surface. */}}
+        <button type="button" class="classes-filter__pill"
+                data-pill="homeschool"
+                data-ecwid-category="210068752">Homeschool</button>
+      </div>
+
+      {{/* First-class Homeschool class cards — not in Ecwid yet, so we
+           render them here from pricing.toml SSOT. Visible under the
+           matching filters:
+             - Homeschool Math → All, Math, Homeschool
+             - Homeschool Engineering → All, Robotics, Homeschool */}}
+      <div id="classes-homeschool-grid" class="classes-hs-grid">
+        <article class="classes-hs-card classes-hs-card--math" data-hs-show="math">
+          <header class="classes-hs-card__head">
+            <span class="classes-hs-card__eyebrow">Homeschool · Math</span>
+            <h3 class="classes-hs-card__title">Homeschool Math</h3>
+          </header>
+          <p class="classes-hs-card__meta">
+            <strong>Ages 6–12:</strong> {{ $hsYDays }} · {{ $hsY.time }}<br>
+            <strong>Ages 13+:</strong> {{ $hsODays }} · {{ $hsO.time }}
+          </p>
+          <p class="classes-hs-card__desc">
+            2 hrs/day of Math &amp; Applied STEM, individualized: problem-solving foundations
+            for ages 6–12, Algebra through Precalculus plus physics/engineering math for 13+.
+            Part of the full-day Homeschool cohort.
+          </p>
+          <p class="classes-hs-card__price">
+            ${{ $hs.monthly }}<small> / student / month</small>
+            <span class="classes-hs-card__price-note">Full day · 24 hrs/mo</span>
+          </p>
+          <div class="classes-hs-card__ctas">
+            <a class="classes-btn classes-btn--primary" href="/stem-lab/#homeschool">Enroll →</a>
+            <a class="classes-btn classes-btn--ghost" href="/trial/?track=homeschool">Book a Free Visit</a>
+          </div>
+        </article>
+
+        <article class="classes-hs-card classes-hs-card--engineering" data-hs-show="engineering">
+          <header class="classes-hs-card__head">
+            <span class="classes-hs-card__eyebrow">Homeschool · Engineering</span>
+            <h3 class="classes-hs-card__title">Homeschool Engineering</h3>
+          </header>
+          <p class="classes-hs-card__meta">
+            <strong>Ages 6–12:</strong> {{ $hsYDays }} · {{ $hsY.time }}<br>
+            <strong>Ages 13+:</strong> {{ $hsODays }} · {{ $hsO.time }}
+          </p>
+          <p class="classes-hs-card__desc">
+            2 hrs/day of Engineering &amp; Robotics: VEX Robotics, LEGO SPIKE Prime,
+            Arduino &amp; Electronics, Python / C++, 3D CAD &amp; printing. Part of
+            the full-day Homeschool cohort.
+          </p>
+          <p class="classes-hs-card__price">
+            ${{ $hs.monthly }}<small> / student / month</small>
+            <span class="classes-hs-card__price-note">Full day · 24 hrs/mo</span>
+          </p>
+          <div class="classes-hs-card__ctas">
+            <a class="classes-btn classes-btn--primary" href="/stem-lab/#homeschool">Enroll →</a>
+            <a class="classes-btn classes-btn--ghost" href="/trial/?track=homeschool">Book a Free Visit</a>
+          </div>
+        </article>
+      </div>
+
+      {{/* Ecwid storefront widget. The window.ecwidMessages override MUST
+           be set BEFORE the Ecwid script loads so "Buy Now" is rendered
+           as "Enroll" from first paint — avoiding the flash that the JS
+           relabel below can't prevent for cached cards. Our JS MO stays
+           as a safety net for cards that virtualise after paint. */}}
+      <div id="classes-list" class="classes-catalog__grid">
+        <script type="text/javascript">
+          window.ecwidMessages = window.ecwidMessages || {};
+          window.ecwidMessages["BuyNow.buy_now"] = "Enroll";
+          window.ecwidMessages["ProductBrowser.ModernButton.buy_now"] = "Enroll";
+        </script>
         <script
           data-cfasync="false"
           type="text/javascript"
@@ -46,26 +274,874 @@
         </script>
       </div>
     </div>
-  </div>
+  </section>
+
+  {{/* ───── 3. Zero-Surprise Guarantee (consolidated 4-point) ──────── */}}
+  <section class="classes-zero" aria-labelledby="classes-zero-heading">
+    <div class="classes-shell">
+      <h2 id="classes-zero-heading" class="classes-section__title">Our Zero-Surprise Guarantee</h2>
+      <p class="classes-section__lede">
+        One promise, four clear rules — the same for every class on this page.
+      </p>
+      <ul class="classes-zero__grid">
+        <li class="classes-zero__item">
+          <span class="classes-zero__check" aria-hidden="true">✓</span>
+          <h3>$0 registration · all in-studio gear included</h3>
+          <p>Robotics kits, PCs, and software are provided every session. Take-home builds, when offered, are called out on the class card.</p>
+        </li>
+        <li class="classes-zero__item">
+          <span class="classes-zero__check" aria-hidden="true">✓</span>
+          <h3>True month-to-month billing</h3>
+          <p>Billed on the 1st (September – May). Cancel anytime from the parent dashboard — no term contracts.</p>
+        </li>
+        <li class="classes-zero__item">
+          <span class="classes-zero__check" aria-hidden="true">✓</span>
+          <h3>Automatic $0 Summer Pause</h3>
+          <p>Billing pauses Jun 1 – Aug 31 while Summer Camps run. Your seat and Loyalty tier are held for fall.</p>
+        </li>
+        <li class="classes-zero__item">
+          <span class="classes-zero__check" aria-hidden="true">✓</span>
+          <h3>Family Loyalty Rewards</h3>
+          <p>
+            Unlock {{ $loy1.percent }}%&ndash;{{ $loy3.percent }}% off camps, Gaming Fridays, and
+            Birthday Parties starting at Month {{ $loy1.path_a_min }} —
+            <a href="/loyalty/">see Loyalty tiers →</a>
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  {{/* ───── 5. Studio one-liner (campus zoning lives on the homepage) */}}
+  <section class="classes-studio" aria-label="Studio location">
+    <div class="classes-shell">
+      <p class="classes-studio__line">
+        <span aria-hidden="true">📍</span>
+        Classes meet at <strong>2171 Ivy Rd, Charlottesville</strong> —
+        <a href="/about/">tour our purpose-built studios</a> or
+        <a href="/trial/">book a free visit</a>.
+      </p>
+    </div>
+  </section>
+
+  {{/* ───── 6. Closing Free-Visit CTA Banner ───────────────────────── */}}
+  <section class="classes-closing" aria-labelledby="classes-closing-heading">
+    <div class="classes-shell">
+      <div class="classes-closing__card">
+        <h2 id="classes-closing-heading">Not sure which class fits best?</h2>
+        <p>Come tour the labs &amp; try a free 30-minute intro visit — zero pressure, zero commitment.</p>
+        <a class="classes-btn classes-btn--primary classes-btn--lg" href="/trial/">Book a Free Visit →</a>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <style>
-.classes-arrival-strip {
-  margin: 0 0 1rem;
-  padding: 0.75rem 1.1rem;
-  background: #f5f8fc;
-  border-left: 3px solid #0866E8;
-  border-radius: 8px;
+.classes-page {
+  --cp-navy: #0b2545;
+  --cp-blue: #0866e8;
+  --cp-blue-deep: #1554d1;
+  --cp-text: #0f1b2d;
+  --cp-muted: #52657a;
+  --cp-border: #d9e1ec;
+  --cp-soft: #f5f8fc;
+  --cp-bg: #ffffff;
+  --cp-orange: #ea580c;
+  --cp-orange-soft: #fff4ec;
+
+  color: var(--cp-text);
 }
-.classes-arrival-strip p {
+.classes-shell { max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
+
+/* UA default `[hidden] { display: none }` is overridden by author
+   rules like `.classes-hs-card { display: flex }`, which left our
+   hidden HS grid/cards visible. Force the rule back on explicitly
+   so the JS filter can hide Homeschool cards and the Ecwid grid. */
+.classes-page [hidden] { display: none !important; }
+
+/* ── Hero ───────────────────────────────────────────────────────── */
+/* Padding matches the homepage hero scale (see _homepage.scss .home-hero)
+   so /classes/ sits flush under the sticky navbar with no empty band. */
+.classes-hero {
+  padding: clamp(0.5rem, 1vw, 1rem) 0 clamp(0.75rem, 1.5vw, 1.25rem);
+  background: linear-gradient(180deg, #eef3fb 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--cp-border);
+}
+.classes-hero__grid { display: block; }
+.classes-hero__copy { min-width: 0; }
+.classes-eyebrow {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-border);
+  border-radius: 999px;
+  color: var(--cp-blue-deep);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.classes-hero__title {
+  margin: 0.5rem 0 0.4rem;
+  color: var(--cp-navy);
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.classes-hero__lede {
+  max-width: 640px;
+  margin: 0 0 0.9rem;
+  color: var(--cp-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.classes-hero__cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* Right-side quick-facts card */
+.classes-hero__facts {
+  padding: 1rem 1.1rem;
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-border);
+  border-left: 4px solid var(--cp-blue);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(11, 31, 63, 0.05);
+}
+.classes-hero__facts-list {
   margin: 0;
-  color: #0f1b2d;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+.classes-hero__facts-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+.classes-hero__facts-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #e8f1ff;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.classes-hero__facts-list strong {
+  display: block;
+  color: var(--cp-navy);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.classes-hero__facts-list span:not(.classes-hero__facts-icon) {
+  display: block;
+  margin-top: 1px;
+  color: var(--cp-muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+@media (min-width: 1024px) {
+  .classes-hero { padding: clamp(1rem, 1.5vw, 1.5rem) 0 clamp(1.25rem, 2vw, 1.75rem); }
+  .classes-hero__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+    align-items: center;
+  }
+}
+
+/* ── Buttons ────────────────────────────────────────────────────── */
+.classes-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition: background .15s, border-color .15s, color .15s, transform .05s;
+}
+.classes-btn--primary {
+  background: var(--cp-blue);
+  color: #fff;
+  border: 1px solid var(--cp-blue);
+}
+.classes-btn--primary:hover { background: var(--cp-blue-deep); border-color: var(--cp-blue-deep); color: #fff; }
+.classes-btn--ghost {
+  background: #fff;
+  color: var(--cp-navy);
+  border: 1px solid var(--cp-border);
+}
+.classes-btn--ghost:hover { border-color: var(--cp-blue); color: var(--cp-blue-deep); }
+.classes-btn--lg { padding: 0.95rem 1.5rem; font-size: 1rem; }
+
+/* ── Section titles ─────────────────────────────────────────────── */
+.classes-section__title {
+  margin: 0 0 0.35rem;
+  color: var(--cp-navy);
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.classes-section__lede {
+  margin: 0 0 1.25rem;
+  color: var(--cp-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* ── Catalog (Ecwid widget) ─────────────────────────────────────── */
+.classes-catalog { padding: 2rem 0 1.75rem; }
+.classes-catalog__grid { margin: 0 0 1.25rem; }
+
+/* ── Track Overview (static, SEO-safe above Ecwid grid) ─────────── */
+.classes-tracks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+.classes-tracks__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1rem 1.1rem;
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-border);
+  border-top: 4px solid var(--cp-blue);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(11, 31, 63, 0.04);
+  transition: transform .08s, box-shadow .15s, border-color .15s;
+}
+.classes-tracks__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11, 31, 63, 0.10);
+  color: inherit;
+  text-decoration: none;
+}
+.classes-tracks__card--robotics   { border-top-color: var(--cp-blue); }
+.classes-tracks__card--coding     { border-top-color: #10b981; }
+.classes-tracks__card--homeschool { border-top-color: #4f46e5; }
+.classes-tracks__card--math       { border-top-color: var(--cp-orange); background: var(--cp-orange-soft); }
+.classes-tracks__card { cursor: pointer; }
+.classes-tracks__icon { font-size: 1.5rem; line-height: 1; margin-bottom: 0.4rem; }
+.classes-tracks__title {
+  margin: 0 0 0.2rem;
+  color: var(--cp-navy);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.classes-tracks__age {
+  margin: 0 0 0.45rem;
+  color: var(--cp-blue-deep);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.classes-tracks__card--math .classes-tracks__age { color: var(--cp-orange); }
+.classes-tracks__desc {
+  margin: 0 0 0.75rem;
+  color: var(--cp-text);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.classes-tracks__cta {
+  margin-top: auto;
+  color: var(--cp-blue-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.classes-tracks__cta:hover { text-decoration: underline; }
+.classes-tracks__card--math .classes-tracks__cta     { color: var(--cp-orange); }
+.classes-tracks__card--coding .classes-tracks__cta   { color: #059669; }
+.classes-tracks__card--homeschool .classes-tracks__cta { color: #4338ca; }
+
+/* ── Teen / WRO compact strip ───────────────────────────────────── */
+.classes-teen-strip {
+  margin: 0 0 1.25rem;
+  padding: 0.7rem 1rem;
+  background: #fff8e8;
+  border: 1px solid #f7d58a;
+  border-left: 4px solid #d97706;
+  border-radius: 10px;
+  color: var(--cp-text);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.classes-teen-strip strong { color: var(--cp-navy); font-weight: 700; }
+.classes-teen-strip a { color: #b45309; font-weight: 700; text-decoration: none; }
+.classes-teen-strip a:hover { text-decoration: underline; }
+
+/* ── Join STEM Lab for Perks banner (above the filter/catalog) ─── */
+.classes-member-banner {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0 0 1.25rem;
+  padding: 1.25rem 1.3rem;
+  background: linear-gradient(135deg, #e8f1ff 0%, #ffffff 100%);
+  border: 1px solid #c8d8f5;
+  border-left: 4px solid var(--cp-blue);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(11, 31, 63, 0.05);
+}
+.classes-member-banner__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: center;
+}
+.classes-member-banner__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: #fff;
+  border: 1px solid #c8d8f5;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.classes-member-banner__title {
+  margin: 0;
+  color: var(--cp-navy);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.classes-member-banner__lede {
+  margin: 0.2rem 0 0;
+  color: var(--cp-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.classes-member-banner__perks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.classes-member-banner__perks li {
+  padding: 0.65rem 0.8rem;
+  background: #fff;
+  border: 1px solid var(--cp-border);
+  border-radius: 10px;
+  color: var(--cp-text);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.classes-member-banner__perks strong { color: var(--cp-navy); font-weight: 800; }
+.classes-member-banner__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+.classes-member-banner__divider {
+  flex: 0 0 1px;
+  align-self: stretch;
+  min-height: 2.2rem;
+  margin: 0 0.3rem;
+  background: var(--cp-border);
+}
+.classes-member-banner__member {
+  display: grid;
+  gap: 0.4rem;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.classes-member-banner__member-note {
+  margin: 0;
+  color: var(--cp-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+.classes-member-banner__member-note strong {
+  display: block;
+  color: var(--cp-navy);
+  font-weight: 800;
+}
+.classes-member-banner__member-fine {
+  margin: 0;
+  color: var(--cp-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  font-style: italic;
+}
+#classes-member-signin { align-self: flex-start; }
+
+/* ── Homeschool first-class cards (not in Ecwid) ─────────────────── */
+.classes-hs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+.classes-hs-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem 1.3rem 1.4rem;
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-border);
+  border-top: 4px solid #4f46e5;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06);
+}
+.classes-hs-card--math { border-top-color: var(--cp-orange); }
+.classes-hs-card__head { margin-bottom: 0.65rem; }
+.classes-hs-card__eyebrow {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  background: #eef4ff;
+  border-radius: 999px;
+  color: #4338ca;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.classes-hs-card--math .classes-hs-card__eyebrow {
+  background: var(--cp-orange-soft);
+  color: var(--cp-orange);
+}
+.classes-hs-card__title {
+  margin: 0.4rem 0 0;
+  color: var(--cp-navy);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.classes-hs-card__meta {
+  margin: 0 0 0.6rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--cp-soft);
+  border-radius: 8px;
+  color: var(--cp-text);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.classes-hs-card__meta strong { color: var(--cp-navy); font-weight: 700; }
+.classes-hs-card__desc {
+  margin: 0 0 0.9rem;
+  color: var(--cp-text);
   font-size: 0.9rem;
   line-height: 1.55;
 }
-.classes-arrival-strip strong { color: #0b2545; font-weight: 700; }
-.classes-arrival-strip a { color: #0866E8; font-weight: 700; text-decoration: none; }
-.classes-arrival-strip a:hover { text-decoration: underline; }
+.classes-hs-card__price {
+  margin: 0 0 1rem;
+  color: var(--cp-navy);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.classes-hs-card__price small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cp-muted);
+}
+.classes-hs-card__price-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--cp-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.classes-hs-card__ctas {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.classes-hs-card__ctas .classes-btn { padding: 0.65rem 1rem; font-size: 0.9rem; }
+
+/* ── Zero-Surprise 4-point ──────────────────────────────────────── */
+.classes-zero { padding: 2rem 0 1.75rem; }
+.classes-zero__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.classes-zero__item {
+  position: relative;
+  padding: 1.1rem 1.2rem 1.1rem 3rem;
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(11, 31, 63, 0.04);
+}
+.classes-zero__check {
+  position: absolute;
+  top: 1.1rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: #e8f1ff;
+  border-radius: 50%;
+  color: var(--cp-blue-deep);
+  font-weight: 800;
+  line-height: 1;
+}
+.classes-zero__item h3 {
+  margin: 0 0 0.3rem;
+  color: var(--cp-navy);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.classes-zero__item p {
+  margin: 0;
+  color: var(--cp-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.classes-zero__item a { color: var(--cp-blue-deep); font-weight: 700; text-decoration: none; }
+.classes-zero__item a:hover { text-decoration: underline; }
+
+/* ── Studio one-liner (campus-zoning block is on the homepage) ──── */
+.classes-studio { padding: 1.25rem 0; background: var(--cp-soft); border-top: 1px solid var(--cp-border); border-bottom: 1px solid var(--cp-border); }
+.classes-studio__line {
+  margin: 0;
+  color: var(--cp-text);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-align: center;
+}
+.classes-studio__line strong { color: var(--cp-navy); font-weight: 700; }
+.classes-studio__line a { color: var(--cp-blue-deep); font-weight: 700; text-decoration: none; }
+.classes-studio__line a:hover { text-decoration: underline; }
+
+/* ── Ecwid widget hygiene ───────────────────────────────────────── */
+/* The storefront's built-in "FILTER BY:" sort/filter row has been
+   showing empty on this category; hide it in favor of our own filter
+   pills above. If the Ecwid category gains real facets worth exposing,
+   drop this rule. */
+.classes-catalog__grid .grid-filters,
+.classes-catalog__grid .grid-filters__title,
+.classes-catalog__grid .ec-filters,
+.classes-catalog__grid .ec-store__grid-filters,
+.classes-catalog__grid .ec-store__sort { display: none !important; }
+/* NOTE: The speculative .grid-product__title duplicate-hide rule was
+   removed — a DOM audit found the apparent "duplicate" was the card's
+   image `alt` text sitting above the heading, not a second heading.
+   If a real duplicate ever surfaces, fix it in the product's Ecwid
+   description (one `<h2>`, not two). */
+
+/* ── Filter pills ───────────────────────────────────────────────── */
+.classes-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--cp-soft);
+  border: 1px solid var(--cp-border);
+  border-radius: 10px;
+}
+.classes-filter__label {
+  margin-right: 0.25rem;
+  color: var(--cp-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.classes-filter__pill {
+  padding: 0.45rem 0.85rem;
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-border);
+  border-radius: 999px;
+  color: var(--cp-navy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.classes-filter__pill:hover { border-color: var(--cp-blue); color: var(--cp-blue-deep); }
+.classes-filter__pill.is-active {
+  background: var(--cp-blue);
+  border-color: var(--cp-blue);
+  color: #fff;
+}
+
+/* ── Closing CTA banner ─────────────────────────────────────────── */
+.classes-closing { padding: 2rem 0 2.5rem; }
+.classes-closing__card {
+  padding: 2rem 1.5rem;
+  background: linear-gradient(135deg, #0866e8 0%, #1554d1 100%);
+  border-radius: 16px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(8, 102, 232, 0.25);
+}
+.classes-closing__card h2 {
+  margin: 0 0 0.4rem;
+  color: #fff;
+  font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.classes-closing__card p {
+  margin: 0 0 1rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.classes-closing__card .classes-btn--primary {
+  background: #fff;
+  color: var(--cp-blue-deep);
+  border-color: #fff;
+}
+.classes-closing__card .classes-btn--primary:hover {
+  background: #fff;
+  color: var(--cp-navy);
+  border-color: #fff;
+}
+
+/* ── Mobile ─────────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .classes-tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .classes-zero__grid,
+  .classes-hs-grid,
+  .classes-member-banner__perks { grid-template-columns: 1fr; }
+}
 </style>
+
+{{/* ────────────────────────────────────────────────────────────────
+     /classes/ filter + storefront label enhancement.
+
+     • Pill-filter: once Ecwid.OnAPILoaded fires, each pill swaps the
+       catalog grid to its Ecwid category via Ecwid.openPage(). The
+       Homeschool pill has no Ecwid category (products don't exist in
+       the store yet — see /stem-lab/ Homeschool Plan) so it reveals
+       an inline info callout and scrolls to it instead.
+     • Button-label swap: Ecwid's storefront renders "Buy Now" on each
+       product card. We relabel it to "Enroll" after each grid paint
+       via Ecwid.OnPageLoaded + a MutationObserver safety net for
+       cards that lazy-render inside the scroll viewport.
+     • Both are progressive enhancements — no JS = default category
+       grid still loads and buttons keep their built-in label.
+   ──────────────────────────────────────────────────────────────── */}}
+<script>
+(function () {
+  var pills   = document.querySelectorAll('.classes-filter__pill');
+  var cards   = document.querySelectorAll('.classes-tracks__card');
+  var hsGrid  = document.getElementById('classes-homeschool-grid');
+  var hsCards = hsGrid ? hsGrid.querySelectorAll('.classes-hs-card') : [];
+  var grid    = document.getElementById('classes-list');
+  if (!pills.length || !grid) return;
+
+  // Which Homeschool cards each filter should reveal.
+  //   all / homeschool → both   math → math-only   robotics → engineering-only
+  //   coding → none
+  var HS_VISIBLE = {
+    all:        ['math', 'engineering'],
+    math:       ['math'],
+    robotics:   ['engineering'],
+    coding:     [],
+    homeschool: ['math', 'engineering']
+  };
+
+  function setActive(pillKey) {
+    pills.forEach(function (p) {
+      p.classList.toggle('is-active', p.getAttribute('data-pill') === pillKey);
+    });
+  }
+
+  function openEcwidCategory(id) {
+    try {
+      if (window.Ecwid && Ecwid.openPage) {
+        Ecwid.openPage('category', { id: Number(id) });
+        return true;
+      }
+    } catch (_) { /* no-op */ }
+    return false;
+  }
+
+  function applyHomeschoolVisibility(pillKey) {
+    var allow = HS_VISIBLE[pillKey] || [];
+    hsCards.forEach(function (card) {
+      var key = card.getAttribute('data-hs-show');
+      card.hidden = allow.indexOf(key) === -1;
+    });
+    // Hide the whole grid wrapper only if no card is visible — keeps
+    // the DOM tidy under Coding (no HS products match).
+    if (hsGrid) hsGrid.hidden = allow.length === 0;
+  }
+
+  function activate(pillKey, categoryId) {
+    setActive(pillKey);
+    applyHomeschoolVisibility(pillKey);
+
+    // Homeschool pill has two modes:
+    //   1. Ecwid-backed: once the Homeschool subcategory + products
+    //      exist in Ecwid (Phase 1 mutation), the pill carries a
+    //      `data-ecwid-category` — open that category like any other
+    //      pill, and keep the in-page cards visible alongside.
+    //   2. Fallback (current): no categoryId — hide the Ecwid grid so
+    //      unrelated evening classes don't stay visible under the two
+    //      in-page Homeschool class cards rendered from SSOT.
+    if (pillKey === 'homeschool' && !categoryId) {
+      grid.hidden = true;
+      if (hsGrid) hsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    grid.hidden = false;
+    if (categoryId) {
+      if (!openEcwidCategory(categoryId) && window.Ecwid && Ecwid.OnAPILoaded) {
+        Ecwid.OnAPILoaded.add(function () { openEcwidCategory(categoryId); });
+      }
+      grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      activate(
+        pill.getAttribute('data-pill'),
+        pill.getAttribute('data-ecwid-category')
+      );
+    });
+  });
+
+  // Track overview cards activate the matching pill so clicks on a
+  // card feel consistent with the filter row. Clicks on inner links
+  // (e.g. the "Browse ↓" CTA or the inline /tutoring/ link) bubble up
+  // but we deliberately let them navigate naturally — the href="#classes-list"
+  // on the CTA happens AFTER we fire the filter.
+  cards.forEach(function (card) {
+    var key = card.getAttribute('data-filter');
+    if (!key) return;
+    card.addEventListener('click', function (e) {
+      // Skip if the user clicked an inline link that goes elsewhere
+      // (e.g. /tutoring/ inside the Math card description).
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (a && a.getAttribute('href') && a.getAttribute('href').charAt(0) !== '#') {
+        return;
+      }
+      var match = document.querySelector('.classes-filter__pill[data-pill="' + key + '"]');
+      if (match) match.click();
+    });
+  });
+
+  // Initialize HS visibility to match the default 'all' pill.
+  applyHomeschoolVisibility('all');
+
+  // ── Member Sign In button → Ecwid storefront account page ──────
+  //    The href is a safe fallback (scrolls to the catalog) for the
+  //    brief window before Ecwid.OnAPILoaded fires or if the API
+  //    never loads. Once Ecwid is ready, the click opens the native
+  //    account page so active Core/Plus/Homeschool Lab members land
+  //    straight in their logged-in dashboard — where the 100%-off
+  //    category promotion applies their $0 enrollment price.
+  var signinBtn = document.getElementById('classes-member-signin');
+  if (signinBtn) {
+    signinBtn.addEventListener('click', function (e) {
+      var page = signinBtn.getAttribute('data-ecwid-page') || 'account';
+      try {
+        if (window.Ecwid && Ecwid.openPage) {
+          e.preventDefault();
+          Ecwid.openPage(page);
+          grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+      } catch (_) { /* fall through to the href */ }
+      // Ecwid not ready yet — queue the open for when the API loads,
+      // and let the href fallback scroll to the catalog in the meantime.
+      try {
+        if (window.Ecwid && Ecwid.OnAPILoaded && Ecwid.OnAPILoaded.add) {
+          Ecwid.OnAPILoaded.add(function () {
+            try { Ecwid.openPage(page); } catch (_) { /* no-op */ }
+          });
+        }
+      } catch (_) { /* no-op */ }
+    });
+  }
+
+  // ── "Buy Now" → "Enroll" relabel ────────────────────────────────
+  //    Ecwid product cards render their CTA inside a button whose
+  //    classes/structure vary across themes; match by button text so
+  //    we don't bind to a brittle selector. We pass over the grid
+  //    on every Ecwid OnPageLoaded tick plus a MutationObserver
+  //    fallback for virtualised cards that mount after paint.
+  function relabelButtons(root) {
+    (root || grid).querySelectorAll('button, a').forEach(function (el) {
+      // Find the direct text node that holds the label so we don't
+      // clobber nested badges / icons.
+      for (var i = 0; i < el.childNodes.length; i++) {
+        var node = el.childNodes[i];
+        if (node.nodeType === 3 && /^\s*Buy Now\s*$/i.test(node.nodeValue)) {
+          node.nodeValue = node.nodeValue.replace(/Buy Now/i, 'Enroll');
+        }
+      }
+      var span = el.querySelector('.details-product-purchase__button-text, .form-control__button-text');
+      if (span && /^\s*Buy Now\s*$/i.test(span.textContent)) {
+        span.textContent = 'Enroll';
+      }
+    });
+  }
+
+  function bindEcwidEnhancements() {
+    if (!window.Ecwid) return;
+    try {
+      if (Ecwid.OnPageLoaded && Ecwid.OnPageLoaded.add) {
+        Ecwid.OnPageLoaded.add(function () { relabelButtons(); });
+      }
+    } catch (_) { /* no-op */ }
+    // Safety net: observe the grid in case buttons re-render on hover
+    // or lazy-load without triggering OnPageLoaded.
+    try {
+      var mo = new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          if (m.addedNodes && m.addedNodes.length) relabelButtons();
+        });
+      });
+      mo.observe(grid, { childList: true, subtree: true });
+    } catch (_) { /* no-op */ }
+  }
+
+  if (window.Ecwid && Ecwid.OnAPILoaded) {
+    try { Ecwid.OnAPILoaded.add(bindEcwidEnhancements); } catch (_) { bindEcwidEnhancements(); }
+  } else {
+    document.addEventListener('ecwid-ready', bindEcwidEnhancements);
+    // Fallback: poll briefly for Ecwid in case the API hooks aren't
+    // wired at script-parse time.
+    var tries = 0;
+    var tick = setInterval(function () {
+      if (window.Ecwid && Ecwid.OnPageLoaded) {
+        clearInterval(tick);
+        bindEcwidEnhancements();
+      } else if (++tries > 40) {
+        clearInterval(tick);
+      }
+    }, 300);
+  }
+})();
+</script>
 
 {{ end }}
