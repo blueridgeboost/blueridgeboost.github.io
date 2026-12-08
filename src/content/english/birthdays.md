@@ -31,12 +31,12 @@ aliases: ["/celebrations"]
 <div class="container section">
 <div class="birthday-section-header">
 <h3>Two Ways to Celebrate</h3>
-<p>Host at our center in our STEM Lab, or let us bring the party to your location.</p>
+<p>Host at our center in our Robotics &amp; Coding Arena, or let us bring the party to your location.</p>
 </div>
 <div class="party-location-grid">
 <article class="party-location party-location--incenter">
 <p class="party-location__eyebrow">🏢 In-Center Weekend Parties</p>
-<h4 class="party-location__title">Hosted in our STEM Lab at 2171 Ivy Rd</h4>
+<h4 class="party-location__title">Hosted in our Robotics &amp; Coding Arena at 2171 Ivy Rd</h4>
 <p class="party-location__blurb">Our main build floor becomes your private party space. All gear, tables, and setup are ours — you bring the guests.</p>
 <ul class="party-location__perks">
 <li>✅ Base package <strong>eligible for 3%–15% Loyalty discount</strong> when booked for a child in your qualifying household</li>

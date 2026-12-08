@@ -17,9 +17,8 @@
  &lt;h2&gt;Essentials&lt;/h2&gt;
  &lt;/div&gt;
  &lt;ul class="camp-details-list"&gt;
- &lt;li&gt;&lt;span class="detail-label"&gt;Drop-off&lt;/span&gt;&lt;span class="detail-value"&gt;8:30–9:00 AM&lt;/span&gt;&lt;/li&gt;
- &lt;li&gt;&lt;span class="detail-label"&gt;Half-day pickup&lt;/span&gt;&lt;span class="detail-value"&gt;1:00 PM&lt;/span&gt;&lt;/li&gt;
- &lt;li&gt;&lt;span class="detail-label"&gt;Full-day pickup&lt;/span&gt;&lt;span class="detail-value"&gt;5:00 PM&lt;/span&gt;&lt;/li&gt;
+ &lt;li&gt;&lt;span class="detail-label"&gt;Half-day&lt;/span&gt;&lt;span class="detail-value"&gt;8:30 AM – 1:00 PM&lt;/span&gt;&lt;/li&gt;
+ &lt;li&gt;&lt;span class="detail-label"&gt;Full-day&lt;/span&gt;&lt;span class="detail-value"&gt;8:30 AM – 5:00 PM&lt;/span&gt;&lt;/li&gt;
  &lt;li&gt;&lt;span class="detail-label"&gt;Bring (half-day)&lt;/span&gt;&lt;span class="detail-value"&gt;1 snack&lt;/span&gt;&lt;/li&gt;
  &lt;li&gt;&lt;span class="detail-label"&gt;Bring (full-day)&lt;/span&gt;&lt;span class="detail-value"&gt;Lunch + 2 snacks&lt;/span&gt;&lt;/li&gt;
  &lt;/ul&gt;
@@ -252,7 +251,20 @@
  &lt;span class="camp-extended-care__icon"&gt;🌅&lt;/span&gt;
  &lt;h2&gt;Extended Care&lt;/h2&gt;
  &lt;/div&gt;
- &lt;p class="camp-extended-care__lede"&gt;Need earlier drop-off or later pickup? Add extended care by the week or drop in by the day.&lt;/p&gt;</description></item><item><title>Birthday Parties | Blue Ridge Boost</title><link>https://blueridgeboost.com/birthdays/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/birthdays/</guid><description>&lt;!-- NOTE: Goldmark ends a raw HTML block at the first blank line, and any line
+ &lt;p class="camp-extended-care__lede"&gt;Need earlier drop-off or later pickup? Add extended care by the week or drop in by the day.&lt;/p&gt;</description></item><item><title>Arrival &amp; Drop-Off | Blue Ridge Boost</title><link>https://blueridgeboost.com/arrival-doors/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/arrival-doors/</guid><description>&lt;section id="arrival-doors" class="arrival-doors" aria-labelledby="arrival-doors-heading"&gt;
+ &lt;header class="arrival-doors__header"&gt;
+ &lt;h2 id="arrival-doors-heading"&gt;Arrival &amp;amp; Drop-Off: Which Door to Use&lt;/h2&gt;
+ &lt;p&gt;Our 2171 Ivy Rd center has four numbered exterior entrances. The &lt;strong&gt;Robotics &amp;amp; Coding Arena&lt;/strong&gt; has two — door 5 (main check-in, robotics side) and door 6 (coding &amp;amp; gaming side). Match your program to the door below before you arrive and you'll walk straight in from the parking lot.&lt;/p&gt;
+ &lt;/header&gt;
+
+ &lt;ol class="arrival-doors__list"&gt;
+
+ &lt;li class="arrival-door"&gt;
+ &lt;span class="arrival-door__num" aria-hidden="true"&gt;4&lt;/span&gt;
+ &lt;div class="arrival-door__body"&gt;
+ &lt;p class="arrival-door__sign"&gt;Exterior sign: &lt;strong&gt;4 — MATH&lt;/strong&gt;&lt;/p&gt;
+ &lt;h3 class="arrival-door__name"&gt;Math Studio&lt;/h3&gt;
+ &lt;p class="arrival-door__programs"&gt;Math classes &amp;amp; tutoring, Small-Pod Math, 1-on-1 private tutoring, quiet STEM camps.&lt;/p&gt;</description></item><item><title>Birthday Parties | Blue Ridge Boost</title><link>https://blueridgeboost.com/birthdays/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/birthdays/</guid><description>&lt;!-- NOTE: Goldmark ends a raw HTML block at the first blank line, and any line
  indented 4+ spaces after that becomes a code block. Keep each block below
  contiguous (no blank lines inside) so the HTML renders as HTML. --&gt;
 &lt;div class="container section"&gt;
@@ -886,9 +898,8 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
  &lt;h2&gt;Essentials&lt;/h2&gt;
  &lt;/div&gt;
  &lt;ul class="camp-details-list"&gt;
- &lt;li&gt;&lt;span class="detail-label"&gt;Drop-off&lt;/span&gt;&lt;span class="detail-value"&gt;8:30 AM&lt;/span&gt;&lt;/li&gt;
- &lt;li&gt;&lt;span class="detail-label"&gt;Half-day pickup&lt;/span&gt;&lt;span class="detail-value"&gt;1:00 PM&lt;/span&gt;&lt;/li&gt;
- &lt;li&gt;&lt;span class="detail-label"&gt;Full-day pickup&lt;/span&gt;&lt;span class="detail-value"&gt;5:00 PM&lt;/span&gt;&lt;/li&gt;
+ &lt;li&gt;&lt;span class="detail-label"&gt;Half-day&lt;/span&gt;&lt;span class="detail-value"&gt;8:30 AM – 1:00 PM&lt;/span&gt;&lt;/li&gt;
+ &lt;li&gt;&lt;span class="detail-label"&gt;Full-day&lt;/span&gt;&lt;span class="detail-value"&gt;8:30 AM – 5:00 PM&lt;/span&gt;&lt;/li&gt;
  &lt;li&gt;&lt;span class="detail-label"&gt;Bring (half-day)&lt;/span&gt;&lt;span class="detail-value"&gt;1 snack&lt;/span&gt;&lt;/li&gt;
  &lt;li&gt;&lt;span class="detail-label"&gt;Bring (full-day)&lt;/span&gt;&lt;span class="detail-value"&gt;Lunch + 2 snacks&lt;/span&gt;&lt;/li&gt;
  &lt;/ul&gt;
@@ -917,4 +928,4 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 &lt;/div&gt;
 &lt;p class="wro-program-note"&gt;Dates, locations, and registration details are being finalized. Contact us to be notified.&lt;/p&gt;
 &lt;aside class="wro-room7-callout"&gt;
- &lt;p&gt;&lt;strong&gt;🏆 WRO teams train with us in Charlottesville.&lt;/strong&gt; Our dedicated Teen &amp;amp; Competition Lab — ages 11–18, locked Pit Crates, zero interruptions from younger programs — is &lt;strong&gt;opening with our current build-out&lt;/strong&gt;. In the meantime, WRO teams practice in flexible pods within our main STEM Lab and Computer Lab. &lt;a href="https://blueridgeboost.com/stem-lab/#pricing"&gt;See the Plus Membership subscription →&lt;/a&gt;&lt;/p&gt;</description></item></channel></rss>
+ &lt;p&gt;&lt;strong&gt;🏆 WRO teams train with us in Charlottesville.&lt;/strong&gt; Our dedicated Teen &amp;amp; Competition Lab — ages 11–18, locked Pit Crates, zero interruptions from younger programs — is &lt;strong&gt;opening with our current build-out&lt;/strong&gt;. In the meantime, WRO teams practice in flexible pods within our Robotics &amp;amp; Coding Arena. &lt;a href="https://blueridgeboost.com/stem-lab/#pricing"&gt;See the Plus Membership subscription →&lt;/a&gt;&lt;/p&gt;</description></item></channel></rss>

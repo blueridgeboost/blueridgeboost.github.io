@@ -518,23 +518,26 @@ loyalty_eligible = false
   monthly = 5
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Campus Spaces — 4 interior spaces at 2171 Ivy Rd + the Mobile Van
+# Campus Spaces — 3 facility areas at 2171 Ivy Rd + the Mobile Van
 #
-# Physical layout: every interior space has its own exterior entrance with a
-# numbered sign (4, 5, 6, 7). Two connected suites via interior doors:
-#   Suite A: 4 (Math) ↔ 5 (STEM Lab & main check-in)
-#   Suite B: 6 (Computer Lab & Gaming) ↔ 7 (Teen & Competition Lab, build-out)
+# Physical layout: 4 numbered exterior entrances (doors 4, 5, 6, 7) still
+# exist — but doors 5 and 6 now both lead into the single unified
+# "Robotics & Coding Arena" (the former STEM Lab + Computer Lab merged).
+# `campus.robotics_maker_lab` holds the Arena data for campus-zoning's
+# facility grid and arrival-doors' door-5 (main check-in) entry.
+# `campus.computer_lab` is retained ONLY as the arrival-doors data source
+# for door 6 — same facility name, different entrance; it is NOT rendered
+# as a separate card in campus-zoning.
 #
 # `door_label` is what's on the exterior sign — used by the Arrival-Doors
 # guide so parents can match program → door in the parking lot.
-# `connects_to` points to the sibling space in the same suite (nice-to-know).
+# `connects_to` points to a neighboring space via an interior door.
 #
 # Consumed by: layouts/partials/campus-zoning.html, arrival-doors.html.
 # ─────────────────────────────────────────────────────────────────────────────
 [campus]
 address = "2171 Ivy Rd, Charlottesville, VA 22903"
 
-  # ── Suite A ────────────────────────────────────────────────────────────────
   [campus.math_studio]
   name        = "Math Studio"
   door_label  = "4 — MATH"
@@ -543,25 +546,25 @@ address = "2171 Ivy Rd, Charlottesville, VA 22903"
   uses        = ["Math classes & tutoring", "Small-Pod Math (4:1 ratio)", "1-on-1 Private Tutoring", "Quiet STEM camps in summer"]
   age_range   = "All ages"
   icon        = "🤫"
-  connects_to = "STEM Lab"
+  connects_to = "Robotics & Coding Arena"
 
   [campus.robotics_maker_lab]
-  name        = "STEM Lab"
+  name        = "Robotics & Coding Arena"
   door_label  = "5 — Robotics & Office"
   door_number = 5
-  tagline     = "Primary hands-on build floor — robotics, flexible STEM Lab sessions, camps, and birthday parties."
-  uses        = ["Flexible STEM Lab sessions", "Robotics instruction & practice", "Holiday Day Camps", "Weekend Birthday Parties"]
+  tagline     = "Hands-on build floor and PC stations — robotics, coding, Open Lab sessions, Gaming Fridays, camps, and birthday parties."
+  uses        = ["Robotics & Coding classes", "Open Lab & PC sessions", "Gaming Fridays", "Holiday Day Camps", "Weekend Birthday Parties"]
   age_range   = "Ages 6+"
-  icon        = "🛠️"
+  icon        = "🤖"
   connects_to = "Math Studio"
 
-  # ── Suite B ────────────────────────────────────────────────────────────────
+  # Door 6 entrance to the same Arena (coding & gaming side); not its own card.
   [campus.computer_lab]
-  name        = "Computer Lab"
+  name        = "Robotics & Coding Arena"
   door_label  = "6 — Computer"
   door_number = 6
-  tagline     = "Coding, PCs, Computer Lab sessions, and Gaming Fridays."
-  uses        = ["Coding classes", "Computer Lab sessions", "Gaming Fridays"]
+  tagline     = "Coding & gaming entrance to the Arena."
+  uses        = ["Coding classes", "Gaming Fridays"]
   age_range   = "Ages 6+"
   icon        = "💻"
   connects_to = "Teen & Competition Lab"
@@ -570,12 +573,12 @@ address = "2171 Ivy Rd, Charlottesville, VA 22903"
   name        = "Teen & Competition Lab"
   door_label  = "7 — Team Up for STEM"
   door_number = 7
-  tagline     = "Dedicated teen & competition space — build-out in progress. Teen and competition classes currently meet in our STEM Lab and Computer Lab."
+  tagline     = "Dedicated teen & competition space — build-out in progress. Teen and competition classes currently meet in our Robotics & Coding Arena."
   uses        = ["Teen AI / Game Dev / CAD", "FIRST (FLL / FTC)", "WRO (RoboMission / Future Engineers)"]
   age_range   = "Ages 12–18 (coming soon)"
   coming_soon = true
   icon        = "🏆"
-  connects_to = "Computer Lab"
+  connects_to = "Robotics & Coding Arena"
 
   # ── Mobile ────────────────────────────────────────────────────────────────
   [campus.mobile_van]

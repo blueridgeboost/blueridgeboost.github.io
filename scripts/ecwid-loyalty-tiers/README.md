@@ -1,6 +1,6 @@
 # ecwid-loyalty-tiers
 
-One-shot Python script that assigns Ecwid loyalty customer groups on store `106136041` based on each email's rolling 12-month PAID spend. Also serves as the SSOT reference for the loyalty tier thresholds, group names, and 1-Day Camp SKU structure.
+One-shot Python script that assigns Ecwid loyalty customer groups on store `106136041` based on each **household's** rolling 12-month PAID spend. A household is a set of emails pooled by shared billing address *and* shared billing name (minor spelling variations merged automatically; policy intentionally favors over-pooling so a legitimate family gets the right discount instead of being split). Also serves as the SSOT reference for the loyalty tier thresholds, group names, and 1-Day Camp SKU structure.
 
 ## Tier table (current, live)
 
@@ -10,7 +10,15 @@ One-shot Python script that assigns Ecwid loyalty customer groups on store `1061
 | `Builder - 9% Off`     | Builder   | **$1,500+** |
 | `Innovator - 15% Off`  | Innovator | **$2,500+** |
 
-Tier is determined purely by total PAID spend over the last 365 days (net of refunds). Each email = one household. A later mapping CSV can merge households with multiple parent emails.
+Tier is determined purely by combined PAID spend over the last 365 days (net of refunds) for the whole **household**. Households are built with a union-find over three overlapping signals extracted from each order's `billingPerson`:
+
+- **Address** — normalized `street + city + state + ZIP5`, with street-type and directional abbreviations collapsed (`Street`↔`St`, `Avenue`↔`Ave`, `North`↔`N`, …).
+- **Last name + ZIP5** — catches a family who moved street but kept the ZIP, and generally pools "Smith in 22903" together even when one parent types a different unit number than the other.
+- **First + last name** — pools a single person's work and personal email, or a maiden/married-name pair, when the typed name matches.
+
+Any two emails that ever share **any** of those signals (on any order) are pooled into one household and their orders combined. Minor typos are merged via `difflib.SequenceMatcher` with intentionally generous thresholds: `≥ 0.88` for addresses, `≥ 0.90` for names. Orders missing all three signals fall back to the email being its own one-member household. The bias throughout is toward **over-pooling rather than under-pooling** — business preference is to grant a tier discount to a legitimate household rather than split it across accounts.
+
+Every member email of a qualifying household is assigned the **same** tier. `NEVER_DOWNGRADE` is applied at the household level — if any member already holds a higher tier than the household's combined spend qualifies for, the whole household is lifted to that higher tier so paired parent accounts stay in sync.
 
 The three groups already exist in Ecwid (ids `28911501`, `28911502`, `28911751`) and are gated by three matching promotions (`4016043`, `4016044`, `4016045`) targeting the eligible camp/event categories.
 
@@ -85,34 +93,15 @@ The `Length` and `Extended Care` option text on all 31 Camp products was rewritt
 
 The `defaultChoice` field on the two rewritten options did not persist via REST — the storefront visually defaults to the first choice in each list (AM Half-Day for Length, No Extended Care for Extended Care). Set a different default in the admin UI if needed.
 
-## Prerequisites
-
-```bash
-cd scripts/ecwid-loyalty-tiers
-pip install -r requirements.txt
-```
-
-Environment:
-
-```bash
-export ECWID_STORE_ID=106136041
-export ECWID_REST_SECRET=<token from .env>
-```
-
 ## Usage
 
 ```bash
-# Dry run — prints every decision, mutates nothing.
-python3 assign_loyalty_tiers.py
-
-# Apply for real:
-DRY_RUN=false python3 assign_loyalty_tiers.py
-
-# Clean-sync migration (also prunes customers who no longer qualify
-# AND allows downgrades, overriding NEVER_DOWNGRADE). Use this when
-# thresholds change; omit for recurring runs.
-SYNC_LOYALTY=true DRY_RUN=false python3 assign_loyalty_tiers.py
+npm run loyalty-dry      # DRY_RUN=true   SYNC_LOYALTY=false  — reads only, prints decisions
+npm run loyalty-apply    # DRY_RUN=false  SYNC_LOYALTY=false  — recurring run; NEVER_DOWNGRADE honored
+npm run loyalty-sync     # DRY_RUN=false  SYNC_LOYALTY=true   — one-time clean migration; allows downgrades + pruning
 ```
+
+Run from the repo root, the same way `npm run github` runs. The script (`scripts/ecwid-loyalty-tiers/assign-loyalty-tiers.mjs`) loads `ECWID_REST_SECRET` and `ECWID_STORE_ID` from `C:/Code/.env` via `dotenv`, same as the other `scripts/**/*.mjs` entries.
 
 ## Safety switches (top of `assign_loyalty_tiers.py`)
 
@@ -126,9 +115,9 @@ SYNC_LOYALTY=true DRY_RUN=false python3 assign_loyalty_tiers.py
 
 ## Optional external spend (QuickBooks birthday-party invoices)
 
-If `external_spend.csv` exists next to the script (columns: `email,amount,date`), those rows are summed by normalized email and added to the Ecwid order totals. Any date format Python can parse works; dates older than 365 days are ignored. Override the path with `EXTERNAL_SPEND_CSV=/path/to/file.csv`.
+If `external_spend.csv` exists next to the script (columns: `email,amount,date`), those rows are folded into **the household that owns the email**: the email is looked up in the union-find map from step 2, and the amount is added to that household's total. Emails that have no Ecwid order history become their own one-member household so the external spend still counts. Any date format Python can parse works; dates older than 365 days are ignored. Override the path with `EXTERNAL_SPEND_CSV=/path/to/file.csv`.
 
-This lets Birthday Party QuickBooks invoices (which don't flow through Ecwid checkout) still count toward Path B.
+This lets Birthday Party QuickBooks invoices (which don't flow through Ecwid checkout) still count toward the household's 12-month total.
 
 ## Loyalty promotion targeting
 
@@ -154,19 +143,23 @@ At the end the script prints counts by action:
 
 ```
 REPORT
-  already_correct: N
-  below_threshold: N
-  created: N              (guest-checkout emails → new customer + group)
-  preserved_higher: N     (NEVER_DOWNGRADE kept a higher tier; 0 when SYNC_LOYALTY=true)
-  protected: N            (in Owner/Free; left alone)
-  pruned: N               (SYNC_LOYALTY only: removed from loyalty group → General)
-  updated: N              (existing customer moved to a new group)
+  already_correct: N          (per-member: already in the correct group)
+  created: N                  (guest-checkout emails → new customer + group)
+  household_below_threshold: N
+  households_assigned: N      (households that earned a tier)
+  households_multi_email: N   (households with more than one member email)
+  preserved_higher: N         (NEVER_DOWNGRADE kept a higher tier; 0 when SYNC_LOYALTY=true)
+  protected: N                (in Owner/Free; left alone)
+  pruned: N                   (SYNC_LOYALTY only: removed from loyalty group → General)
+  updated: N                  (existing customer moved to a new group)
 
   Final per-tier count:
     Explorer - 3% Off:    N
     Builder - 9% Off:     N
     Innovator - 15% Off:  N
 ```
+
+Step [2/4] additionally prints fuzzy-merge counts per signal type (`addr:` / `lastzip:` / `fullname:`) so you can spot runs where one signal is doing all the pooling work.
 
 ## Last apply (2026-12-08)
 
