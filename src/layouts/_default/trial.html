@@ -14,45 +14,35 @@
 
       {{/* ---- Left: Value & reassurance ---- */}}
       <div class="trial-hero__value">
-        <span class="trial-pill">AGES 6–18 · FREE 30-MINUTE INTRO VISIT · ZERO PRESSURE</span>
+        <span class="trial-pill">AGES 6–18 · FREE 30-MIN INTRO</span>
 
         <h1 id="trial-hero-title" class="trial-hero__title">
-          Come tour the lab &amp; try a free hands-on intro.
+          Tour the lab &amp; try a hands-on intro — free.
         </h1>
 
         <p class="trial-hero__sub">
-          Bring your child by our Ivy Rd studio for a relaxed 30-minute visit.
-          While you tour the labs and meet our instructors, your child will jump
-          into a fun hands-on mini-activity or friendly math check — so you can
-          see what clicks with zero pressure.
+          Bring your child by our Ivy Rd studio to meet our instructors,
+          explore our labs, and try a fun mini-session with zero pressure.
         </p>
 
         <ul class="trial-checks">
-          <li><span class="trial-check" aria-hidden="true">✓</span> 30-minute studio tour &amp; hands-on mini-session (all gear provided)</li>
-          <li><span class="trial-check" aria-hidden="true">✓</span> Friendly, low-pressure skill check to find the right group for your child</li>
-          <li><span class="trial-check" aria-hidden="true">✓</span> Parents stay on-site to see the labs, ask questions &amp; chat with our team</li>
-          <li><span class="trial-check" aria-hidden="true">✓</span> 100% free — no credit card, no obligation, and never any pressure</li>
+          <li><span class="trial-check" aria-hidden="true">✓</span><span><strong>Kids build or solve:</strong> 30-minute hands-on activity or friendly math check (all gear provided)</span></li>
+          <li><span class="trial-check" aria-hidden="true">✓</span><span><strong>Parents tour &amp; chat:</strong> See our separate labs for kids, teens, and quiet math</span></li>
+          <li><span class="trial-check" aria-hidden="true">✓</span><span><strong>Personalized match:</strong> Leave with a zero-pressure group recommendation</span></li>
         </ul>
 
         <p class="trial-hero__note">
           <span aria-hidden="true">📍</span>
-          In-person at 2171 Ivy Rd, Charlottesville <span class="trial-dim">· Free easy parking</span>
+          2171 Ivy Rd, Charlottesville <span class="trial-dim">· Free easy parking</span>
         </p>
       </div>
 
       {{/* ---- Right: Booking card ---- */}}
       <aside class="trial-card" aria-labelledby="trial-form-title">
         <header class="trial-card__head">
-          <div>
-            <h2 id="trial-form-title" class="trial-card__title">Plan your free visit</h2>
-            <p class="trial-card__credit">
-              <span aria-hidden="true">✨</span>
-              100% Free · No credit card required
-            </p>
-          </div>
+          <h2 id="trial-form-title" class="trial-card__title">Request your free visit</h2>
           <div class="trial-card__price" aria-label="Trial price">
             <strong>FREE</strong>
-            <span>/ 30-min visit</span>
           </div>
         </header>
 
@@ -91,7 +81,6 @@
         >
           {{/* Jotform hidden fields (keep values as published by the form) */}}
           <input type="hidden" name="formID"         value="263366951856067">
-          <input type="hidden" name="website"        value="">
           {{/* Jotform's silent anti-spam check requires the FORMID-FORMID
                shape on simple_spc. Shorter values are accepted by the
                endpoint but the submission is silently dropped. */}}
@@ -100,9 +89,18 @@
           <input type="hidden" name="buildDate"      value="1796344298611">
           <input type="hidden" name="eventObserver"  value="1">
 
-          {{/* Hidden mirror of the sibling counter → q16_addingA on Jotform. */}}
-          <input type="hidden" name="q16_addingA" id="trial-sibling-hidden"
-                 value="No additional siblings">
+          {{/* Honeypots. Real parents never see or fill these — any value
+               means a bot. `website` is Jotform's native "Should be Empty"
+               trap; `company_url` is a second BRB trap. Both are text
+               inputs positioned off-screen (NOT display:none, since smart
+               bots skip display:none fields). The submit handler aborts
+               the Jotform POST if either is non-empty. */}}
+          <label class="trial-honeypot" aria-hidden="true">Website
+            <input type="text" name="website" value="" tabindex="-1" autocomplete="off">
+          </label>
+          <label class="trial-honeypot" aria-hidden="true">Company URL
+            <input type="text" name="company_url" value="" tabindex="-1" autocomplete="off">
+          </label>
 
           {{/* Step 1 — Interest track (Jotform q7_chooseAn) */}}
           <fieldset class="trial-step">
@@ -112,52 +110,61 @@
             </legend>
             {{/* `value` attributes match the Jotform 263366951856067 q7 options
                  character-for-character so submissions never land as "Other".
-                 Visible labels keep the full descriptive name + ages / focus. */}}
+                 Visible labels are kept tight on 2 lines: title + age band. */}}
             <div class="trial-pill-group" role="radiogroup" aria-label="Interest track">
               <label class="trial-pill-card" data-track-key="coding-robotics">
                 <input type="radio" name="q7_chooseAn" value="Coding & Robotics" required>
                 <span class="trial-pill-card__inner">
                   <strong>Coding &amp; Robotics</strong>
-                  <small>Ages 6–11 · LEGO, Coding &amp; Hands-On Builds</small>
+                  <small>Ages 6–11</small>
                 </span>
               </label>
               <label class="trial-pill-card" data-track-key="teen-tech">
                 <input type="radio" name="q7_chooseAn" value="Competition Lab">
                 <span class="trial-pill-card__inner">
-                  <strong>Teen Tech &amp; Competition Lab</strong>
-                  <small>Ages 12–18 · Python, AI, 3D Printing &amp; Robotics</small>
+                  <strong>Competition &amp; Teen Lab</strong>
+                  <small>Ages 12–18</small>
                 </span>
               </label>
               <label class="trial-pill-card" data-track-key="math">
                 <input type="radio" name="q7_chooseAn" value="Math Enrichment & Tutoring">
                 <span class="trial-pill-card__inner">
                   <strong>Math &amp; Tutoring</strong>
-                  <small>Ages 6–18 · Quiet Lab &amp; Enrichment</small>
+                  <small>Ages 6–18</small>
                 </span>
               </label>
               <label class="trial-pill-card" data-track-key="homeschool">
                 <input type="radio" name="q7_chooseAn" value="Homeschool STEM Academy">
                 <span class="trial-pill-card__inner">
-                  <strong>Homeschool STEM Academy</strong>
-                  <small>Ages 6–18 · Weekday Daytime Cohorts</small>
+                  <strong>Homeschool STEM</strong>
+                  <small>Ages 6–18 · Daytime</small>
                 </span>
               </label>
             </div>
+            <p class="trial-step__helper">
+              Not sure yet? Pick your best guess — we'll help you find the best fit when you visit.
+            </p>
           </fieldset>
 
-          {{/* Step 2 — Age / Grade & experience level */}}
+          {{/* Step 2 — Student &amp; contact details (combines old Steps 2 + 3) */}}
           <fieldset class="trial-step">
             <legend>
               <span class="trial-step__num" aria-hidden="true">2</span>
-              Student's age &amp; experience
+              Student &amp; contact details
             </legend>
 
             <div class="trial-grid-2">
               <label class="trial-field">
+                <span class="trial-field__label">Student's name</span>
+                <input type="text" name="q13_studentsName" required placeholder="First name">
+              </label>
+              <label class="trial-field">
                 <span class="trial-field__label">Age or grade</span>
                 <input type="text" name="q9_ageOr" required placeholder="e.g. Age 9 / 4th grade">
               </label>
+            </div>
 
+            <div class="trial-grid-2">
               <label class="trial-field">
                 <span class="trial-field__label">Experience level</span>
                 <select name="q10_experienceLevel" required>
@@ -167,39 +174,27 @@
                   <option value="Advanced">Advanced</option>
                 </select>
               </label>
+              <label class="trial-field">
+                <span class="trial-field__label">Preferred time</span>
+                {{/* `value` attributes match the Jotform q12 options character-
+                     for-character; visible labels keep the full studio hours. */}}
+                <select name="q12_preferredDay" id="trial-time-window" required>
+                  <option value="" disabled selected>Select one…</option>
+                  <option value="Weekday daytime">Weekday daytime — Homeschool (Mon–Thu, 8:00 AM – 2:00 PM)</option>
+                  <option value="Weekday after school">Weekday after school (Mon–Fri, 3:45 PM – 6:45 PM)</option>
+                  <option value="Saturday afternoon">Saturday afternoon (1:00 PM – 4:00 PM)</option>
+                  <option value="Sunday afternoon">Sunday afternoon (1:00 PM – 4:00 PM)</option>
+                  <option value="Flexible / first available">Flexible / first available</option>
+                </select>
+              </label>
             </div>
-          </fieldset>
-
-          {{/* Step 3 — Preferred day/time + contact */}}
-          <fieldset class="trial-step">
-            <legend>
-              <span class="trial-step__num" aria-hidden="true">3</span>
-              Preferred day &amp; who to contact
-            </legend>
 
             <label class="trial-field">
-              <span class="trial-field__label">Preferred day / time window</span>
-              {{/* `value` attributes match the Jotform q12 options character-for-
-                   character; visible labels keep the full studio-hours block. */}}
-              <select name="q12_preferredDay" id="trial-time-window" required>
-                <option value="" disabled selected>Select one…</option>
-                <option value="Weekday daytime">Weekday daytime — Homeschool Cohort (Mon–Thu, 8:00 AM – 2:00 PM)</option>
-                <option value="Weekday after school">Weekday after school (Mon–Fri, 3:45 PM – 6:45 PM)</option>
-                <option value="Saturday afternoon">Saturday afternoon (1:00 PM – 4:00 PM)</option>
-                <option value="Sunday afternoon">Sunday afternoon (1:00 PM – 4:00 PM)</option>
-                <option value="Flexible / first available">Flexible / first available</option>
-              </select>
+              <span class="trial-field__label">Parent's name</span>
+              <input type="text" name="q14_parentsName" required placeholder="Your name">
             </label>
 
             <div class="trial-grid-2">
-              <label class="trial-field">
-                <span class="trial-field__label">Student's name</span>
-                <input type="text" name="q13_studentsName" required placeholder="First name">
-              </label>
-              <label class="trial-field">
-                <span class="trial-field__label">Parent's name</span>
-                <input type="text" name="q14_parentsName" required placeholder="Your name">
-              </label>
               <label class="trial-field">
                 <span class="trial-field__label">Email</span>
                 <input type="email" name="q3_q3_email1" required placeholder="you@example.com">
@@ -209,37 +204,28 @@
                 <input type="tel" name="q15_phone[full]" required placeholder="(434) 555-0123">
               </label>
             </div>
+
+            {{/* Optional add-a-sibling / notes. Posts straight into Jotform's
+                 q16_addingA field; empty is fine. The submit handler quietly
+                 appends a [verified-web] tag to the payload value so Jotform
+                 can tell real website submissions from direct-to-endpoint
+                 bots — the tag only lives in the FormData, never on screen. */}}
+            <details class="trial-notes">
+              <summary>+ Add a sibling or note <span class="trial-notes__hint">(optional)</span></summary>
+              <label class="trial-field">
+                <span class="trial-field__label trial-sr-only">Sibling or note</span>
+                <textarea name="q16_addingA" id="trial-notes" rows="3"
+                          placeholder="e.g. Bringing my daughter Jane (age 8) — she'd love Coding & Robotics too."></textarea>
+              </label>
+            </details>
           </fieldset>
-
-          {{/* Sibling add-on. The visible counter drives the hidden
-               q16_addingA input above — Jotform receives one tidy string
-               containing every added sibling's name, age, and track. */}}
-          <div class="trial-sibling" aria-live="polite">
-            <div class="trial-sibling__label">
-              <strong>Add a sibling?</strong>
-              <span>Bring siblings along at the same time — we'll plan for everyone!</span>
-            </div>
-            <div class="trial-counter" role="group" aria-label="Number of additional siblings">
-              <button type="button" class="trial-counter__btn" data-step="-1" aria-label="Remove sibling">−</button>
-              <output class="trial-counter__value" id="trial-sibling-count">0</output>
-              <button type="button" class="trial-counter__btn" data-step="+1" aria-label="Add sibling">+</button>
-            </div>
-          </div>
-
-          {{/* Dynamic per-sibling info rows. JS adds a row per added
-               sibling (name + age + track) and writes a concatenated
-               summary into the hidden q16_addingA field above so Jotform
-               receives every child's details in one payload. These inputs
-               intentionally omit `name=` so they don't POST to Jotform
-               directly — only the rolled-up q16_addingA string does. */}}
-          <div class="trial-sibling-inputs" id="trial-sibling-inputs" hidden aria-live="polite"></div>
 
           <button type="submit" class="trial-btn trial-btn--primary trial-submit" id="trial-submit">
             Request Free Visit <span aria-hidden="true">→</span>
           </button>
 
           <p class="trial-reassure">
-            No credit card needed. We'll text &amp; email you to confirm your exact 30-minute time!
+            No credit card · Zero obligation · We'll text/email to confirm your time.
           </p>
         </form>
 
@@ -250,78 +236,7 @@
 
 
   {{/* ================================================================
-       2. How your free visit works — 3 steps
-     ================================================================ */}}
-  <section class="trial-how" aria-labelledby="trial-how-title">
-    <div class="trial-shell">
-      <header class="trial-section-head">
-        <span class="trial-eyebrow">HOW IT WORKS</span>
-        <h2 id="trial-how-title">Your free visit in three simple steps.</h2>
-      </header>
-
-      <ol class="trial-steps">
-        <li class="trial-step-card">
-          <div class="trial-step-card__num">1</div>
-          <h3>Pick Your Track</h3>
-          <p>Tell us your child's age and interests so we can have the right robots, coding setup, or math activities ready.</p>
-        </li>
-        <li class="trial-step-card">
-          <div class="trial-step-card__num">2</div>
-          <h3>Tour, Build &amp; Explore (30 Min)</h3>
-          <p>Come in together! You'll take a quick peek around our labs while your child tries a fun mini-project or relaxed skill check with an instructor.</p>
-        </li>
-        <li class="trial-step-card">
-          <div class="trial-step-card__num">3</div>
-          <h3>Friendly Chat &amp; Next Steps</h3>
-          <p>Before you head out, we'll share what your child enjoyed and suggest great options for their pace — with zero pressure to decide on the spot.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-
-  {{/* ================================================================
-       3. Not sure which track? — 3 lab helper
-     ================================================================ */}}
-  <section class="trial-helper" aria-labelledby="trial-helper-title">
-    <div class="trial-shell">
-      <header class="trial-section-head">
-        <span class="trial-eyebrow">PICKING A TRACK</span>
-        <h2 id="trial-helper-title">Not sure which track to pick?</h2>
-        <p>Here's the quickest way to decide — based on what your child loves right now.</p>
-      </header>
-
-      <div class="trial-helper__grid">
-        <article class="trial-helper-card trial-helper-card--robotics">
-          <span class="trial-helper-card__icon" aria-hidden="true">🤖</span>
-          <h3>Coding &amp; Robotics</h3>
-          <p><strong>Best for ages 6–11</strong> who love LEGOs, movement, hands-on building, and creative coding. <em>(Note: 11-year-olds with prior experience can also choose Teen Tech!)</em></p>
-        </article>
-
-        <article class="trial-helper-card trial-helper-card--teen">
-          <span class="trial-helper-card__icon" aria-hidden="true">💻</span>
-          <h3>Teen Tech &amp; Competition Lab</h3>
-          <p><strong>Best for ages 12–18</strong> ready for Python, AI, 3D printing, game design, or robotics teams alongside peers their own age.</p>
-        </article>
-
-        <article class="trial-helper-card trial-helper-card--math">
-          <span class="trial-helper-card__icon" aria-hidden="true">🧮</span>
-          <h3>Math &amp; Tutoring</h3>
-          <p><strong>Best for ages 6–18</strong> looking for calm, confidence-building math enrichment or homework mastery.</p>
-        </article>
-
-        <article class="trial-helper-card trial-helper-card--homeschool">
-          <span class="trial-helper-card__icon" aria-hidden="true">🏡</span>
-          <h3>Homeschool STEM Academy</h3>
-          <p><strong>Best for homeschoolers ages 6–18</strong> exploring our Mon–Thu daytime Engineering, Math &amp; Robotics drop-off cohorts (ages 6–12 &amp; 13+).</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-  {{/* ================================================================
-       4. Quick Visit FAQs
+       2. Compact Visit FAQs (3 questions, above footer)
      ================================================================ */}}
   <section class="trial-faqs" aria-labelledby="trial-faqs-title">
     <div class="trial-shell">
@@ -334,18 +249,14 @@
 
         <details class="trial-faq">
           <summary>
-            What happens during the free 30-minute intro visit?
+            Do parents stay during the 30-minute visit?
             <span class="trial-faq__chev" aria-hidden="true">+</span>
           </summary>
           <div class="trial-faq__body">
             <p>
-              It's a relaxed, welcoming way to experience Blue Ridge Boost
-              before enrolling! You and your child arrive together, take a
-              quick tour of our studios, and your child spends ~20 minutes
-              trying a hands-on robotics/coding build or friendly math skill
-              check with an instructor. We wrap up with a quick chat to
-              answer your questions and share our recommendation — completely
-              free and with zero obligation.
+              Yes! Because it's a quick 30-minute intro, parents tour the
+              labs and chat with an instructor while their child tries a
+              hands-on activity or math check.
             </p>
           </div>
         </details>
@@ -357,24 +268,8 @@
           </summary>
           <div class="trial-faq__body">
             <p>
-              No experience needed, and we provide all computers, robots, and
-              materials! Just show up ready to build and learn.
-            </p>
-          </div>
-        </details>
-
-        <details class="trial-faq">
-          <summary>
-            Do parents stay during the intro visit?
-            <span class="trial-faq__chev" aria-hidden="true">+</span>
-          </summary>
-          <div class="trial-faq__body">
-            <p>
-              Yes! For this 30-minute intro visit, parents stay on-site so
-              you can see our learning spaces firsthand, watch what your
-              child is building, and chat with our team. (Once enrolled, all
-              of our regular classes, lab hours, and homeschool cohorts are
-              convenient drop-off!)
+              Not at all. Beginners are welcome, and we provide all computers,
+              robotics kits, and materials.
             </p>
           </div>
         </details>
@@ -386,10 +281,8 @@
           </summary>
           <div class="trial-faq__body">
             <p>
-              Absolutely! Because we have separate spaces for robotics, quiet
-              math, and teens, we love hosting siblings together. Just add
-              any siblings on the form above so we can coordinate everyone
-              into one easy 30-minute visit.
+              Yes! Just mention your sibling's name and age in the notes box
+              and we'll coordinate their intro at the same time.
             </p>
           </div>
         </details>
@@ -405,40 +298,32 @@
      Form behavior (Free Intro Visit — no payment step):
        • pill-card radio visuals + homeschool-track auto-picks daytime
        • URL auto-select: ?track=<key> or #homeschool
-       • sibling counter (0–5) → updates hidden q16_addingA with name/age/track
+       • Optional notes textarea (q16_addingA) — parent types siblings
+         or extra info; empty is fine
        • submit flow:
            1. Validate (HTML5)
-           2. Button → "Submitting…" + disabled
-           3. POST FormData to Jotform via `fetch(..., {mode: 'no-cors'})`
-           4. Hide the form, reveal the on-page confirmation banner,
-              scroll to it smoothly (no Stripe, no redirect)
+           2. Invisible bot checks (honeypots, fill-time, pattern filter).
+              Any trigger = fake-success on screen, NO POST to Jotform.
+           3. Button → "Submitting…" + disabled
+           4. Append [verified-web] to q16_addingA in the FormData payload
+              so Jotform can filter out direct-to-endpoint bots
+           5. POST FormData to Jotform via `fetch(..., {mode: 'no-cors'})`
+           6. Hide the form, reveal the on-page confirmation banner,
+              scroll to it smoothly
        • legacy: ?success=true still reveals the banner for anyone who
          bookmarked a payment-return URL from the previous flow.
    ──────────────────────────────────────────────────────────────── */}}
 <script>
 (function () {
-  var MAX_SIBLINGS = 5;
+  var PAGE_LOAD_TS = Date.now();
+  var MIN_FILL_MS  = 3500;
 
-  var form       = document.getElementById('trial-form');
-  var countEl    = document.getElementById('trial-sibling-count');
-  var hiddenSib  = document.getElementById('trial-sibling-hidden');
-  var successEl  = document.getElementById('trial-success-banner');
-  var submitBtn  = document.getElementById('trial-submit');
-  var sibWrap    = document.getElementById('trial-sibling-inputs');
-  var timeSel    = document.getElementById('trial-time-window');
+  var form      = document.getElementById('trial-form');
+  var successEl = document.getElementById('trial-success-banner');
+  var submitBtn = document.getElementById('trial-submit');
+  var notesEl   = document.getElementById('trial-notes');
+  var timeSel   = document.getElementById('trial-time-window');
   if (!form) return;
-
-  // Keep the track options in one place so URL auto-select + the
-  // sibling-row <select> share the same list. Labels match the Jotform
-  // q7 options character-for-character so the rolled-up q16 payload
-  // (one tidy string in the notification email) uses the same tokens
-  // the main submission does.
-  var TRACK_OPTIONS = [
-    { key: 'coding-robotics', label: 'Coding & Robotics' },
-    { key: 'teen-tech',       label: 'Competition Lab' },
-    { key: 'math',            label: 'Math Enrichment & Tutoring' },
-    { key: 'homeschool',      label: 'Homeschool STEM Academy' }
-  ];
 
   function showConfirmation() {
     if (!successEl) return;
@@ -448,8 +333,9 @@
   }
 
   // ── Legacy ?success=true (old Stripe return) still reveals banner ──
+  var qs;
   try {
-    var qs = new URLSearchParams(window.location.search);
+    qs = new URLSearchParams(window.location.search);
     if (qs.get('success') === 'true' && successEl) {
       showConfirmation();
       // Keep the URL clean so a refresh doesn't keep showing the banner.
@@ -484,7 +370,7 @@
   // ── URL auto-select: ?track=<key> or #homeschool pre-selects the
   //    matching pill-card radio and fires its change handler.
   try {
-    var trackParam = (qs.get('track') || '').toLowerCase();
+    var trackParam = (qs && qs.get('track') || '').toLowerCase();
     if (!trackParam && (window.location.hash || '').replace('#', '').toLowerCase() === 'homeschool') {
       trackParam = 'homeschool';
     }
@@ -502,91 +388,61 @@
     }
   } catch (_) { /* no-op */ }
 
-  // ── Sibling counter → per-sibling input rows → hidden Jotform field.
-  //    Sibling inputs omit `name=` on purpose: only the rolled-up
-  //    q16_addingA string goes to Jotform (one tidy payload).
-  var siblingCount = 0;
+  // ── Invisible bot-detection helpers ──────────────────────────
+  //    Each returns true if the submission looks bot-generated. All
+  //    checks are silent — detected submissions show the normal
+  //    confirmation banner so the bot "sees" success and moves on.
+  var SPAM_RE = /(https?:\/\/|www\.|<a\s|bitcoin|crypto|\bseo\b|casino)/i;
 
-  function sibTrackOptionsHTML(selectedLabel) {
-    var html = '<option value="" disabled' + (selectedLabel ? '' : ' selected') + '>Select one…</option>';
-    for (var i = 0; i < TRACK_OPTIONS.length; i++) {
-      var opt = TRACK_OPTIONS[i];
-      var sel = (opt.label === selectedLabel) ? ' selected' : '';
-      html += '<option value="' + opt.label + '"' + sel + '>' + opt.label + '</option>';
-    }
-    return html;
+  function hasSpamLink(s) {
+    return !!(s && SPAM_RE.test(s));
   }
 
-  function renderSiblingRows() {
-    if (!sibWrap) return;
-    // Preserve existing values keyed by data-sib-idx + data-sib-field.
-    var existing = {};
-    sibWrap.querySelectorAll('[data-sib-idx]').forEach(function (el) {
-      var idx = el.getAttribute('data-sib-idx');
-      var field = el.getAttribute('data-sib-field');
-      if (!existing[idx]) existing[idx] = {};
-      existing[idx][field] = el.value;
-    });
-    sibWrap.innerHTML = '';
-    sibWrap.hidden = siblingCount === 0;
-    for (var i = 1; i <= siblingCount; i++) {
-      var prev = existing[String(i)] || {};
-      var row = document.createElement('div');
-      row.className = 'trial-sibling-row';
-      row.innerHTML =
-        '<p class="trial-sibling-row__label">Sibling ' + i + '</p>' +
-        '<div class="trial-grid-sib">' +
-          '<label class="trial-field"><span class="trial-field__label">Name</span>' +
-            '<input type="text" data-sib-idx="' + i + '" data-sib-field="name" placeholder="First name" value="' + (prev.name || '').replace(/"/g, '&quot;') + '"></label>' +
-          '<label class="trial-field"><span class="trial-field__label">Age</span>' +
-            '<input type="text" data-sib-idx="' + i + '" data-sib-field="age" placeholder="e.g. 10" value="' + (prev.age || '').replace(/"/g, '&quot;') + '"></label>' +
-          '<label class="trial-field"><span class="trial-field__label">Track</span>' +
-            '<select data-sib-idx="' + i + '" data-sib-field="track">' + sibTrackOptionsHTML(prev.track) + '</select></label>' +
-        '</div>';
-      sibWrap.appendChild(row);
-    }
-    // Any edit inside a sibling row refreshes the hidden payload.
-    sibWrap.querySelectorAll('[data-sib-idx]').forEach(function (el) {
-      el.addEventListener('input', buildSiblingPayload);
-      el.addEventListener('change', buildSiblingPayload);
-    });
+  // Phone must contain 10+ digits AND not be an obvious bot number
+  // (all-same digit, or straight 0123456789 / 1234567890 sequence).
+  function isBadPhone(s) {
+    if (!s) return true;
+    var digits = String(s).replace(/\D/g, '');
+    if (digits.length < 10) return true;
+    if (/^(\d)\1+$/.test(digits)) return true;
+    if (digits === '1234567890' || digits === '0123456789') return true;
+    return false;
   }
 
-  function buildSiblingPayload() {
-    if (siblingCount === 0) {
-      hiddenSib.value = 'No additional siblings';
-      return;
-    }
-    var header = 'Adding ' + siblingCount + ' sibling' + (siblingCount === 1 ? '' : 's');
-    var details = [];
-    for (var i = 1; i <= siblingCount; i++) {
-      var nameEl  = sibWrap.querySelector('[data-sib-idx="' + i + '"][data-sib-field="name"]');
-      var ageEl   = sibWrap.querySelector('[data-sib-idx="' + i + '"][data-sib-field="age"]');
-      var trackEl = sibWrap.querySelector('[data-sib-idx="' + i + '"][data-sib-field="track"]');
-      var nm = nameEl && nameEl.value.trim() ? nameEl.value.trim() : '(name pending)';
-      var ag = ageEl  && ageEl.value.trim()  ? ageEl.value.trim()  : '(age pending)';
-      var tk = trackEl && trackEl.value      ? trackEl.value       : '(track pending)';
-      details.push('Sibling ' + i + ': ' + nm + ', age ' + ag + ', ' + tk);
-    }
-    hiddenSib.value = header + '. ' + details.join('. ') + '.';
+  // Name gibberish: 6+ consecutive consonants (e.g. xKqzPwLm) or a
+  // run of 3+ lower→upper case flips, which bots love to generate.
+  function looksLikeGibberishName(s) {
+    if (!s) return false;
+    var t = String(s).trim();
+    if (t.length < 4) return false;
+    if (/[bcdfghjklmnpqrstvwxyz]{6,}/i.test(t)) return true;
+    if (/(?:[a-z][A-Z]){3,}/.test(t)) return true;
+    return false;
   }
 
-  function renderSiblings() {
-    countEl.textContent = siblingCount;
-    renderSiblingRows();
-    buildSiblingPayload();
+  function looksLikeBotSubmission() {
+    // (1) Honeypots — any value here means a bot.
+    var honeypots = form.querySelectorAll('.trial-honeypot input');
+    for (var h = 0; h < honeypots.length; h++) {
+      if ((honeypots[h].value || '').trim() !== '') return true;
+    }
+    // (2) Speed trap — real parents take >3.5 s to fill track, name,
+    //     age, experience, time, parent name, email, phone.
+    if (Date.now() - PAGE_LOAD_TS < MIN_FILL_MS) return true;
+    // (3) Content filters on free-text fields.
+    var studentEl = form.querySelector('[name="q13_studentsName"]');
+    var parentEl  = form.querySelector('[name="q14_parentsName"]');
+    var phoneEl   = form.querySelector('[name="q15_phone[full]"]');
+    var student = studentEl && studentEl.value || '';
+    var parent  = parentEl  && parentEl.value  || '';
+    var notes   = notesEl   && notesEl.value   || '';
+    if (hasSpamLink(student) || hasSpamLink(parent) || hasSpamLink(notes)) return true;
+    if (isBadPhone(phoneEl && phoneEl.value)) return true;
+    if (looksLikeGibberishName(student) || looksLikeGibberishName(parent)) return true;
+    return false;
   }
 
-  form.querySelectorAll('.trial-counter__btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var step = parseInt(btn.dataset.step, 10) || 0;
-      siblingCount = Math.max(0, Math.min(MAX_SIBLINGS, siblingCount + step));
-      renderSiblings();
-    });
-  });
-  renderSiblings();
-
-  // ── Submit: validate → Jotform POST → on-page confirmation ───
+  // ── Submit: validate → bot check → Jotform POST → confirmation ──
   form.addEventListener('submit', function (event) {
     event.preventDefault();
 
@@ -601,7 +457,23 @@
       submitBtn.innerHTML = 'Submitting… <span aria-hidden="true">⏳</span>';
     }
 
+    // Silent bot filter: fake-succeed on screen, skip the Jotform POST
+    // entirely so spam never reaches our inbox.
+    if (looksLikeBotSubmission()) {
+      showConfirmation();
+      return;
+    }
+
     var payload = new FormData(form);
+    // Append a quiet [verified-web] tag to q16_addingA so Jotform can
+    // tell real website submissions from bots POSTing directly to
+    // submit.jotform.com. The tag only lives in the payload — never
+    // shown on screen, never written back into the textarea.
+    try {
+      var note = (notesEl && notesEl.value || '').trim();
+      payload.set('q16_addingA', note ? note + ' [verified-web]' : '[verified-web]');
+    } catch (_) { /* FormData.set unsupported → leave payload as-is */ }
+
     var shown = false;
     function reveal() {
       if (shown) return;
