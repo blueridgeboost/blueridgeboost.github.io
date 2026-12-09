@@ -147,19 +147,18 @@
 
   {{ with .Params.programs }}
     <section
-      id="programs"
-      class="home-section home-programs"
-      aria-labelledby="programs-heading"
+      id="find-a-program"
+      class="home-section home-programs home-programs--primary"
+      aria-labelledby="find-a-program-heading"
     >
       <div class="home-shell">
         <header class="home-section__header home-section__header--center">
-          <h2 id="programs-heading" class="home-section__title">
+          <h2 id="find-a-program-heading" class="home-section__title">
             Find the right program for your child
           </h2>
-
         </header>
 
-        <div class="home-program-grid">
+        <div class="home-program-grid home-program-grid--four">
           {{ range . }}
             <article class="home-program-card home-program-card--{{ .accent }}">
               <a
@@ -198,32 +197,27 @@
                   </a>
                 </h3>
 
-                <p class="home-program-card__description">
-                  {{ .description }}
-                </p>
-
-                {{ with .schedule }}
-                  <p class="home-program-card__schedule">{{ . }}</p>
+                {{ with .blurb_bold }}
+                  <p class="home-program-card__blurb home-program-card__blurb--bold">
+                    <strong>{{ . }}</strong>
+                  </p>
                 {{ end }}
 
-                {{ if .age_links }}
-                  <div class="home-program-card__age-links">
-                    {{ range .age_links }}
-                      <a class="home-text-link" href="{{ .url | relURL }}">
-                        {{ .label }}
-                        <span aria-hidden="true">→</span>
-                      </a>
-                    {{ end }}
-                  </div>
-                {{ else }}
-                  <a
-                    class="home-text-link"
-                    href="{{ .url | relURL }}"
-                  >
-                    {{ .cta_text }}
-                    <span aria-hidden="true">→</span>
-                  </a>
+                {{ with .blurb_regular }}
+                  <p class="home-program-card__blurb">{{ . }}</p>
                 {{ end }}
+
+                {{ with .supporting_note }}
+                  <p class="home-program-card__note">{{ . }}</p>
+                {{ end }}
+
+                <a
+                  class="home-program-card__cta home-text-link"
+                  href="{{ .url | relURL }}"
+                >
+                  {{ .cta_text }}
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
             </article>
           {{ end }}
@@ -233,28 +227,55 @@
   {{ end }}
 
 
-
-
   {{/* =========================================================
-     Campus Zoning — 4 operational zones
+     More ways to participate — specialty + events
   ========================================================== */}}
-  <div class="home-shell">
-    {{ partial "campus-zoning.html" . }}
-  </div>
+
+  {{ with .Params.more_programs }}
+    <section class="home-section home-more-programs" aria-labelledby="more-programs-heading">
+      <div class="home-shell">
+
+        <ul class="home-more-programs__grid">
+          {{ range . }}
+            <li class="home-more-programs__item home-more-programs__item--{{ .accent }}">
+              <a class="home-more-programs__link" href="{{ .url | relURL }}">
+                <div class="home-more-programs__head">
+                  <span class="home-more-programs__icon" aria-hidden="true">{{ .icon }}</span>
+                  <span class="home-more-programs__title">{{ .title }}</span>
+                  {{ with .age_range }}
+                    <span class="home-more-programs__badge">{{ . }}</span>
+                  {{ end }}
+                </div>
+                <p class="home-more-programs__description">{{ .description }}</p>
+                {{ with .schedule }}
+                  <p class="home-more-programs__schedule">{{ . }}</p>
+                {{ end }}
+                <span class="home-more-programs__cta">
+                  {{ .cta_text }}
+                  <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+
+      </div>
+    </section>
+  {{ end }}
+
 
   {{/* =========================================================
-     Final CTA
+     Closing invitation — single consolidated section. Replaces the
+     separate campus-zoning facilities overview and the standalone
+     "Find your STEM experience" panel. The campus-zoning partial is
+     still used on /classes/.
   ========================================================== */}}
 
   {{ with .Params.final_cta }}
     <section class="home-final-cta" aria-labelledby="final-cta-heading">
       <div class="home-shell home-final-cta__panel">
         <div>
-          <p class="home-final-cta__eyebrow">
-            {{ .eyebrow }}
-          </p>
-
-          <h2 id="final-cta-heading">
+          <h2 id="final-cta-heading" class="home-final-cta__title">
             {{ .title }}
           </h2>
 
@@ -265,16 +286,19 @@
           <a
             class="home-button home-button--light"
             href="{{ .primary_url | relURL }}"
+            data-cta-location="closing-visit"
           >
             {{ .primary_text }}
             <span aria-hidden="true">→</span>
           </a>
 
           <a
-            class="home-button home-button--outline-light"
+            class="home-final-cta__link"
             href="{{ .secondary_url | relURL }}"
+            data-cta-location="closing-ask"
           >
             {{ .secondary_text }}
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

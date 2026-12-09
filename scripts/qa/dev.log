@@ -1,0 +1,25 @@
+
+> blue-ridge-boost@0.0.1 dev
+> hugo server --disableFastRender --buildDrafts --watch --destination docs --source ./src/
+
+Watching for changes in C:/Code/blueridgeboost.github.io/src/archetypes, C:/Code/blueridgeboost.github.io/src/assets/{gaming-friday-images,images,js,scss}, C:/Code/blueridgeboost.github.io/src/content/english/{author,blog,classes,instructors,math,...}, C:/Code/blueridgeboost.github.io/src/data, C:/Code/blueridgeboost.github.io/src/hugo_stats.json, C:/Code/blueridgeboost.github.io/src/i18n, C:/Code/blueridgeboost.github.io/src/layouts/{_default,classes,instructors,loyalty,partials,...}, C:/Code/blueridgeboost.github.io/src/package.json, C:/Code/blueridgeboost.github.io/src/static/{data,gaming-friday-images,images}, C:/Code/blueridgeboost.github.io/src/themes/bigspring-hugo/assets/{js,plugins,scss}, ... and 1 more
+Watching for config changes in C:\Code\blueridgeboost.github.io\src\config\_default, C:\Code\blueridgeboost.github.io\src\config\development, C:\Code\blueridgeboost.github.io\src\go.mod
+Start building sites … 
+hugo v0.161.1-ea8f66a7ce988664dcc84c052fc96757042e2e4a+extended windows/amd64 BuildDate=2026-04-29T13:56:01Z VendorInfo=gohugoio
+
+
+                  │ EN 
+──────────────────┼────
+ Pages            │ 47 
+ Paginator pages  │  0 
+ Non-page files   │  0 
+ Static files     │ 12 
+ Processed images │ 39 
+ Aliases          │ 15 
+ Cleaned          │  0 
+
+Built in 1312 ms
+Environment: "development"
+Serving pages from disk
+Web Server is available at http://localhost:1313/ (bind address 127.0.0.1) 
+Press Ctrl+C to stop

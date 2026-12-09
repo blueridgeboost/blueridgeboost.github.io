@@ -90,21 +90,21 @@ robots: "index, follow"
 <a class="lab-pricing-card__cta" href='{{< data "subscriptions.open_workshop.ecwid_url" >}}'>Choose Open Workshop</a>
 </article>
 
-<article class="lab-pricing-card lab-pricing-card--highlight">
-<span class="lab-pricing-card__ribbon">Most Popular</span>
+<article class="lab-pricing-card">
 <p class="lab-pricing-card__eyebrow">Core Membership</p>
 <p class="lab-pricing-card__price"><strong>{{< price "subscriptions.core_robotics.monthly" >}}</strong> <span>per student / month</span></p>
 <p class="lab-pricing-card__detail">{{< price path="subscriptions.core_robotics.instruction_hours" plain="true" suffix=" hrs instruction" >}} + {{< price path="subscriptions.core_robotics.lab_hours" plain="true" suffix=" hrs lab" >}}/mo</p>
 <p class="lab-pricing-card__badge">All drop-off &middot; Classes + guided open lab</p>
-<a class="lab-pricing-card__cta lab-pricing-card__cta--primary" href='{{< data "subscriptions.core_robotics.ecwid_url" >}}'>Choose Core</a>
+<a class="lab-pricing-card__cta" href='{{< data "subscriptions.core_robotics.ecwid_url" >}}'>Choose Core</a>
 </article>
 
-<article class="lab-pricing-card">
+<article class="lab-pricing-card lab-pricing-card--highlight">
+<span class="lab-pricing-card__ribbon">Most Popular</span>
 <p class="lab-pricing-card__eyebrow">Plus Membership</p>
 <p class="lab-pricing-card__price"><strong>{{< price "subscriptions.plus_robotics.monthly" >}}</strong> <span>per student / month</span></p>
 <p class="lab-pricing-card__detail">{{< price path="subscriptions.plus_robotics.instruction_hours" plain="true" suffix=" hrs instruction" >}} + {{< price path="subscriptions.plus_robotics.lab_hours" plain="true" suffix=" hrs lab" >}}/mo</p>
 <p class="lab-pricing-card__badge">Best for multi-subject &amp; competition builders</p>
-<a class="lab-pricing-card__cta" href='{{< data "subscriptions.plus_robotics.ecwid_url" >}}'>Choose Plus</a>
+<a class="lab-pricing-card__cta lab-pricing-card__cta--primary" href='{{< data "subscriptions.plus_robotics.ecwid_url" >}}'>Choose Plus</a>
 </article>
 
 <article class="lab-pricing-card">
