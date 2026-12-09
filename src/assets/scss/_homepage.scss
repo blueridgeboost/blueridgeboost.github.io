@@ -57,7 +57,6 @@
 
 .home-eyebrow,
 .home-section__eyebrow,
-.home-final-cta__eyebrow,
 .home-event__eyebrow {
   margin: 0;
   font-size: 0.78rem;
@@ -685,7 +684,17 @@
 }
 
 .home-program-card__content {
+  display: flex;
+  flex: 1 1 auto;        // fill the card height so margin-top:auto on CTA works
+  flex-direction: column;
   padding: 1.45rem 1.5rem 1.6rem;
+}
+
+// The whole card is the flex item inside the grid row; make it a column
+// flexbox so the image + content stack and content can stretch.
+.home-program-card {
+  display: flex;
+  flex-direction: column;
 }
 
 .home-program-card__meta {
@@ -739,32 +748,49 @@
   color: var(--program-accent);
 }
 
-.home-program-card__description {
-  min-height: 72px;
-  margin: 0.8rem 0 0.7rem;
-
+// Two short text blocks replace the old single paragraph + calendar row.
+// Natural wrapping (no white-space: nowrap), no bullets, tight stacking.
+.home-program-card__blurb {
+  margin: 0.55rem 0 0;
   color: var(--home-muted);
-  font-size: 0.93rem;
-  line-height: 1.6;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
-.home-program-card__age-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem 1rem;
+.home-program-card__blurb--bold {
+  margin-top: 0.8rem;
+  color: var(--home-navy);
 }
 
-.home-program-card__schedule {
-  margin: 0 0 1rem;
+.home-program-card__blurb--bold strong {
+  font-weight: 800;
+}
 
-  color: var(--home-navy-light);
-  font-size: 0.85rem;
+// Supporting note sits between the blurb paragraph and the CTA (used by
+// STEM Classes for the "No membership required" line). Deliberately styled
+// as small supporting text — NOT a badge — so it reads as an aside, not
+// another label competing with the age badge above.
+.home-program-card__note {
+  margin: 0.9rem 0 0;
+  color: var(--home-muted);
+  font-size: 0.82rem;
   font-weight: 650;
+  letter-spacing: 0.01em;
 
   &::before {
-    content: "📅 ";
-    margin-right: 0.15rem;
+    content: "✓ ";
+    color: var(--program-accent);
+    font-weight: 900;
   }
+}
+
+// Bottom-align the CTA across equal-height grid rows without touching the
+// card height. margin-top:auto needs a flex-column parent → see
+// .home-program-card__content above. The small top padding keeps a tiny
+// visual breather when the note is absent and the blurb runs long.
+.home-program-card__cta {
+  margin-top: auto;
+  padding-top: 1.1rem;
 }
 
 
@@ -1211,6 +1237,10 @@
    Final CTA
    ========================================================================== */
 
+// Closing invitation panel. Reads as the end of the page — not a second
+// hero — so the headline and vertical padding are smaller than a hero
+// treatment. Primary button + secondary text link (the old second button
+// for "Browse every class" was removed).
 .home-final-cta {
   padding: 0 0 1rem;
   background: #ffffff;
@@ -1218,8 +1248,8 @@
 
 .home-final-cta__panel {
   display: flex;
-  padding: clamp(2rem, 4vw, 3.5rem);
-  gap: 3rem;
+  padding: clamp(1.4rem, 2.6vw, 2.25rem) clamp(1.5rem, 3vw, 2.5rem);
+  gap: 2rem;
   align-items: center;
   justify-content: space-between;
 
@@ -1231,41 +1261,66 @@
       transparent 34%
     ),
     linear-gradient(135deg, #0b1f3f, #123f7a);
-  border-radius: 30px;
-  box-shadow: 0 28px 70px rgba(11, 31, 63, 0.22);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(11, 31, 63, 0.18);
 }
 
 .home-final-cta__panel > div:first-child {
   max-width: 720px;
 }
 
-.home-final-cta__eyebrow {
-  color: #71e5ef;
-}
-
-.home-final-cta h2 {
-  margin: 0.65rem 0 0;
+.home-final-cta__title {
+  margin: 0;
 
   color: #ffffff;
-  font-size: clamp(2.25rem, 4.5vw, 4rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.05em;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 .home-final-cta p {
   max-width: 650px;
-  margin: 1rem 0 0;
+  margin: 0.5rem 0 0;
   color: #d7e4f4;
-  font-size: 1rem;
-  line-height: 1.72;
+  font-size: 0.98rem;
+  line-height: 1.55;
 }
 
 .home-final-cta__actions {
   display: flex;
-  min-width: max-content;
-  gap: 0.75rem;
-  flex-direction: column;
+  gap: 0.6rem 1.25rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.home-final-cta__link {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+
+  color: #d7e4f4;
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.home-final-cta__link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.home-final-cta__link:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.home-final-cta__link span {
+  transition: transform 160ms ease;
+}
+
+.home-final-cta__link:hover span {
+  transform: translateX(3px);
 }
 
 
@@ -1292,10 +1347,10 @@
   .home-final-cta__panel {
     align-items: flex-start;
     flex-direction: column;
+    gap: 1.1rem;
   }
 
   .home-final-cta__actions {
-    min-width: 0;
     flex-direction: row;
     flex-wrap: wrap;
   }
@@ -1375,6 +1430,15 @@
     white-space: normal;
   }
 
+  // The base rule sets .home-programs { padding-bottom: 0 } so the specialty
+  // grid's margin-top is the sole gap between the two groups. The mobile
+  // .home-section override above resets that to 2.5rem, which would stack
+  // on top of that margin. Restore the flush bottom so the intended 24px
+  // gap is the only separation.
+  .home-programs {
+    padding-bottom: 0;
+  }
+
   .home-hero {
     padding-top: 0.5rem;
   }
@@ -1428,12 +1492,8 @@
     grid-template-columns: 1fr;
   }
 
-  .home-program-card__description {
-    min-height: 0;
-  }
-
-  .home-program-card__schedule {
-    margin-bottom: 0.9rem;
+  .home-program-card__cta {
+    padding-top: 0.9rem;
   }
 
   .home-spotlight__image {
@@ -1477,18 +1537,22 @@
   }
 
   .home-final-cta__panel {
-    padding: 2rem;
-    border-radius: 23px;
+    padding: 1.5rem;
+    border-radius: 20px;
   }
 
+  // Mobile stacks copy above actions (panel is already column at this
+  // width). "Book a free visit" is first in markup, so it stays first.
   .home-final-cta__actions {
     width: 100%;
-    align-items: stretch;
+    align-items: flex-start;
     flex-direction: column;
+    gap: 0.9rem;
   }
 
   .home-final-cta__actions .home-button {
     width: 100%;
+    justify-content: center;
   }
 }
 
@@ -1541,4 +1605,155 @@
   }
 }
 
+
+/* ==========================================================================
+   Primary program chooser — 2×2 grid at all desktop widths
+   ==========================================================================
+   Two columns on desktop (including wide viewports) so Classes and Lab sit
+   side by side for direct comparison; one column below 620px. Equal-height
+   rows + flex-column card content + margin-top:auto CTA keep the CTAs
+   bottom-aligned per row without a fixed card height. */
+
+.home-program-grid--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 620px) {
+  .home-program-grid--four {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   More ways to participate — compact secondary grid
+   ==========================================================================
+   Specialty / event programs (WRO, Gaming Fridays, Birthday Parties,
+   Mobile STEM) kept discoverable from the homepage without competing
+   with the primary chooser. Smaller, text-first cards, single link
+   per card so there are no nested interactive elements. */
+
+.home-more-programs {
+  padding-top: 0;
+}
+
+.home-section__title--small {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+}
+
+.home-more-programs__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  // Separate the specialty cards from the primary chooser above. The primary
+  // section ends flush (padding-bottom: 0) and this section starts flush
+  // (padding-top: 0); without this the two grids visually touch now that the
+  // "More ways to participate" heading is gone. Applied once, on the grid
+  // wrapper — not on individual cards.
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1100px) {
+  .home-more-programs__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .home-more-programs__grid {
+    grid-template-columns: 1fr;
+    margin-top: 1.5rem;
+  }
+}
+
+.home-more-programs__item {
+  --mp-accent: var(--home-blue);
+  display: flex;
+  background: var(--home-white);
+  border: 1px solid var(--home-border);
+  border-top: 3px solid var(--mp-accent);
+  border-radius: 14px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.home-more-programs__item--orange { --mp-accent: var(--home-orange); }
+.home-more-programs__item--pink   { --mp-accent: var(--home-pink); }
+.home-more-programs__item--blue   { --mp-accent: var(--home-blue); }
+.home-more-programs__item--green  { --mp-accent: var(--home-green); }
+
+.home-more-programs__item:hover,
+.home-more-programs__item:focus-within {
+  border-color: var(--mp-accent);
+  box-shadow: 0 10px 24px rgba(11, 31, 63, 0.08);
+  transform: translateY(-3px);
+}
+
+.home-more-programs__link {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem 1.1rem;
+  color: var(--home-text);
+}
+
+.home-more-programs__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  align-items: center;
+}
+
+.home-more-programs__icon {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  background: var(--home-soft);
+  border-radius: 8px;
+  color: var(--mp-accent);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.home-more-programs__title {
+  color: var(--home-navy);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.home-more-programs__badge {
+  padding: 2px 8px;
+  background: var(--home-soft);
+  border-radius: 999px;
+  color: var(--home-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.home-more-programs__description {
+  margin: 0;
+  color: var(--home-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.home-more-programs__schedule {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.home-more-programs__cta {
+  margin-top: auto;
+  padding-top: 0.3rem;
+  color: var(--home-blue);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
 

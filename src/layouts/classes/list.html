@@ -57,6 +57,19 @@
     </div>
   </section>
 
+  {{/* Membership note: reachable regardless of Ecwid storefront load.
+       Intentionally OUTSIDE the catalog section + Ecwid widget so it is
+       visible even if app.ecwid.com never responds. Mirrors the "No
+       membership required" supporting note on the homepage Classes card. */}}
+  <aside class="classes-membership-note" aria-label="Membership and class enrollment">
+    <div class="classes-shell">
+      <p>
+        <strong>No membership is required to enroll in a STEM class.</strong>
+        Lab members can use their instruction hours to attend classes.
+      </p>
+    </div>
+  </aside>
+
   {{/* ───── 2. Class Catalog + Math helper ─────────────────────────── */}}
   <section id="classes-catalog" class="classes-catalog" aria-labelledby="classes-catalog-heading">
     <div class="classes-shell">
@@ -353,6 +366,25 @@
   color: var(--cp-text);
 }
 .classes-shell { max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
+
+/* Membership clarification between the hero and the catalog. Rendered
+   outside the Ecwid widget so it is reachable even if the storefront
+   never loads. Low-key styling — a thin left accent, no heavy panel. */
+.classes-membership-note {
+  margin: 0.5rem 0 1rem;
+}
+.classes-membership-note p {
+  max-width: 68ch;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  color: var(--cp-text, #0f1b2d);
+  background: #f5f8fc;
+  border-left: 3px solid #0866e8;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.classes-membership-note strong { color: #0b2545; }
 
 /* UA default `[hidden] { display: none }` is overridden by author
    rules like `.classes-hs-card { display: flex }`, which left our

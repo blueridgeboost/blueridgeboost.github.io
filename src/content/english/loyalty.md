@@ -147,7 +147,8 @@ robots: "index, follow"
 <li>Individual Full-Day Summer Camps</li>
 <li>Individual Half-Day Summer Camps</li>
 <li>School-Break One-Day Camps</li>
-<li>Gaming Fridays <small>({{< price "gaming_fridays.base_admission" >}})</small></li>
+<li>Camp Extended Care</li>
+<li>Gaming Fridays</li>
 <li>In-Center Weekend Birthday Party base packages</li>
 </ul>
 </div>
@@ -156,9 +157,7 @@ robots: "index, follow"
 <h3>⛔ Net-Rate Programs</h3>
 <ul>
 <li>Monthly subscriptions</li>
-<li>Free Intro Visit</li>
 <li>3-Week and 6-Week Upfront Camp Packs</li>
-<li>Extended Care</li>
 <li>Tutoring</li>
 <li>Mobile Parties</li>
 <li>Birthday Party add-ons</li>
@@ -166,7 +165,6 @@ robots: "index, follow"
 <li>Merchandise</li>
 <li>Gift Cards</li>
 </ul>
-<p class="loyalty-elig__note">💡 Camp Pack and Extended Care spend still counts toward Path B cumulative spend.</p>
 </div>
 
 </div>
