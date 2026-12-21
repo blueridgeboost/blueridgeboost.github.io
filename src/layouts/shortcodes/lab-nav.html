@@ -1,0 +1,44 @@
+{{ $style := resources.Get "css/stem-lab.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">
+<nav class="studio-nav" aria-label="STEM Lab information">
+  {{ range where site.Menus.main "Identifier" "stem-lab" }}
+    {{ range .Children }}
+      <a href="{{ partial "menu-link-url.html" .URL }}"{{ if eq .URL $.Page.RelPermalink }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  {{ end }}
+</nav>
+{{ if not .Page.Params.lab_topic }}
+<script>
+  (() => {
+    const links = Array.from(document.querySelectorAll('.studio-nav a'));
+    function markSection() {
+      const current = links.find(link => link.hash && link.hash === location.hash) || links[0];
+      for (const link of links) {
+        if (link === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    markSection();
+    window.addEventListener('hashchange', markSection);
+
+    // Late storefront styles can resize the content above a deep link.
+    // Keep the heading in place until the visitor starts interacting.
+    const initial = location.hash;
+    if (initial && links.some(link => link.hash === initial)) {
+      const controller = new AbortController();
+      const observer = new ResizeObserver(() => {
+        const target = document.getElementById(initial.slice(1));
+        if (target && location.hash === initial) target.scrollIntoView({behavior: 'instant'});
+      });
+      observer.observe(document.querySelector('.lab-page'));
+      const stop = () => {
+        observer.disconnect();
+        controller.abort();
+      };
+      for (const event of ['wheel', 'pointerdown', 'touchstart', 'keydown', 'hashchange', 'pagehide']) {
+        window.addEventListener(event, stop, {passive: true, signal: controller.signal});
+      }
+    }
+  })();
+</script>
+{{ end }}

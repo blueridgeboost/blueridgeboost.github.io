@@ -1,0 +1,27 @@
+{{ if hasPrefix (site.Params.lab_checkout_url | default "") "https://" }}
+<p><strong>Billing starts when you enroll.</strong> Our first Open Lab session is January 5, 2027. <a href="#weekly-schedule-title">Check January hours</a> before you join. You can reserve up to 30 days ahead within your current billing period.</p>
+<p>Use your <a href="/account/#!/~/signin">Ecwid account</a> email here and at Stripe checkout. Enroll one student at a time. Already a member? <a href="/stem-lab/book/">Book Open Lab</a> or contact us before switching plans.</p>
+<p hidden id="membership-email-help" role="alert">We couldn&rsquo;t match that email to a single account. <a href="/account/#!/~/signin">Sign in or create an Ecwid account</a>, then try again. No payment was taken.</p>
+<script>if(new URLSearchParams(location.search).get('account')==='required')document.getElementById('membership-email-help').hidden=false;</script>
+{{ else }}
+<p id="checkout-status">Online checkout is temporarily unavailable. <a href="mailto:info@blueridgeboost.com">Contact us for help</a>.</p>
+{{ if and hugo.IsServer hugo.IsDevelopment }}
+<script>
+if (location.origin === 'http://localhost:1313') {
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('checkout-status').textContent = 'Stripe sandbox · Test purchases only. Use test payment details. No real charges or class credits.';
+    for (const button of document.querySelectorAll('button[data-test-plan]')) {
+      const form = document.createElement('form');
+      form.method = 'post';
+      form.action = 'https://brb-stripe-lab-staging.stripe-lab.workers.dev/checkout/' + button.dataset.testPlan;
+      button.replaceWith(form);
+      form.append(button);
+      button.type = 'submit';
+      button.disabled = false;
+      button.textContent = 'Test ' + button.textContent.replace(/^Buy /, '');
+    }
+  });
+}
+</script>
+{{ end }}
+{{ end }}

@@ -84,7 +84,7 @@
           {{ with .Params.hero_secondary_text }}
             <a
               class="home-button home-button--secondary"
-              href="{{ $.Params.hero_secondary_url | relURL }}"
+              href="{{ $.Params.hero_secondary_url }}"
             >
               {{ . }}
             </a>
@@ -141,93 +141,56 @@
   </section>
 
 
-  {{/* =========================================================
-     Program finder
-  ========================================================== */}}
-
-  {{ with .Params.programs }}
-    <section
-      id="find-a-program"
-      class="home-section home-programs home-programs--primary"
-      aria-labelledby="find-a-program-heading"
-    >
-      <div class="home-shell">
-        <header class="home-section__header home-section__header--center">
-          <h2 id="find-a-program-heading" class="home-section__title">
-            Find the right program for your child
-          </h2>
-        </header>
-
-        <div class="home-program-grid home-program-grid--four">
-          {{ range . }}
-            <article class="home-program-card home-program-card--{{ .accent }}">
-              <a
-                class="home-program-card__image-link"
-                href="{{ .url | relURL }}"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                {{ with resources.Get .image }}
-                  {{ $image := .Fill "720x470 webp q80 Center" }}
-
-                  <img
-                    src="{{ $image.RelPermalink }}"
-                    width="{{ $image.Width }}"
-                    height="{{ $image.Height }}"
-                    alt=""
-                    loading="lazy"
-                  >
-                {{ end }}
-              </a>
-
-              <div class="home-program-card__content">
-                <div class="home-program-card__meta">
-                  <span class="home-program-card__icon" aria-hidden="true">
-                    {{ .icon }}
-                  </span>
-
-                  {{ with .age_range }}
-                    <span class="home-program-card__badge">{{ . }}</span>
-                  {{ end }}
-                </div>
-
-                <h3 class="home-program-card__title">
-                  <a href="{{ .url | relURL }}">
-                    {{ .title }}
-                  </a>
-                </h3>
-
-                {{ with .blurb_bold }}
-                  <p class="home-program-card__blurb home-program-card__blurb--bold">
-                    <strong>{{ . }}</strong>
-                  </p>
-                {{ end }}
-
-                {{ with .blurb_regular }}
-                  <p class="home-program-card__blurb">{{ . }}</p>
-                {{ end }}
-
-                {{ with .supporting_note }}
-                  <p class="home-program-card__note">{{ . }}</p>
-                {{ end }}
-
-                <a
-                  class="home-program-card__cta home-text-link"
-                  href="{{ .url | relURL }}"
-                >
-                  {{ .cta_text }}
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </article>
-          {{ end }}
+    <div id="find-a-program"></div>
+  {{ with .Params.lab }}
+  <section id="stem-lab" class="brb-lab" aria-labelledby="lab-heading">
+    <div class="home-shell brb-split">
+      <figure>
+        <img src="{{ "images/robotics-lab-team.jpg" | relURL }}" loading="lazy" alt="Students and coaches gathered around the robotics tables in the Lab">
+        <figcaption>
+          <span>2171 Ivy Road · Charlottesville</span>
+          <a href="/stem-lab/#weekly-schedule">See Lab hours</a>
+        </figcaption>
+      </figure>
+      <div>
+        <p class="brb-label">New STEM Lab memberships · Ages 6–18</p>
+        <h2 id="lab-heading">{{ .title }}</h2>
+        <p>{{ .intro }}</p>
+        {{ range .options }}
+          <div class="brb-option">
+            <h3>{{ .title }}</h3>
+            <p>{{ .text }}</p>
+          </div>
+        {{ end }}
+        <div class="brb-links">
+          <a class="home-button home-button--primary" href="/stem-lab/#pricing">Compare memberships →</a>
+          <a href="/trial/">Book a free visit</a>
         </div>
+        <small>{{ .note }}</small>
       </div>
-    </section>
+    </div>
+  </section>
   {{ end }}
-
-
-  {{/* =========================================================
+  <section id="camps" class="brb-camps" aria-labelledby="camp-heading">
+    <div class="home-shell">
+      <p class="brb-label">STEM camps · Ages 6–12</p>
+      <h2 id="camp-heading">When school is out, what will you build?</h2>
+      <div class="brb-trio">
+        {{ range .Params.camp_cards }}
+          <a class="brb-season" href="{{ .url | relURL }}">
+            {{ with resources.Get .image }}
+              {{ $photo := .Fill "720x432 webp q83" }}
+              <img src="{{ $photo.RelPermalink }}" width="720" height="432" alt="" loading="lazy">
+            {{ end }}
+            <h3>{{ .title }}{{ if .seasonal }} {{ $.Params.summer_year }}{{ end }}</h3>
+            <p>{{ .text }}{{ if and .seasonal (lt now (time.AsTime $.Params.summer_release "America/New_York")) }} Full schedule coming {{ time.Format "January 2, 2006" $.Params.summer_release }}.{{ end }}</p>
+            <span>{{ .action }} →</span>
+          </a>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{/* =========================================================
      More ways to participate — specialty + events
   ========================================================== */}}
 
@@ -235,6 +198,7 @@
     <section class="home-section home-more-programs" aria-labelledby="more-programs-heading">
       <div class="home-shell">
 
+        <h2 id="more-programs-heading" class="home-section__title">More ways to learn and play</h2>
         <ul class="home-more-programs__grid">
           {{ range . }}
             <li class="home-more-programs__item home-more-programs__item--{{ .accent }}">

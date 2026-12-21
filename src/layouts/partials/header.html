@@ -42,7 +42,7 @@
               {{ range .Children }}
               {{ $childActive := and .URL (eq (.URL | absLangURL) $pageURL) }}
               <li>
-                <a href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else if findRE `^#` .URL }}{{ if not $currentPage.IsHome }}{{ site.BaseURL | relLangURL }}{{ end }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}"
+                <a href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else if findRE `^#` .URL }}{{ if not $currentPage.IsHome }}{{ site.BaseURL | relLangURL }}{{ end }}{{ .URL }}{{ else }}{{ partial "menu-link-url.html" .URL }}{{ end }}"
                    {{ if findRE `^http` .URL }}target="_blank" rel="noopener"{{ end }}
                    class="{{ if $childActive }}active{{ end }}">
                   {{ .Pre }}{{ .Name }}{{ .Post }}
@@ -115,7 +115,7 @@
             <a href="{{ .URL | relLangURL }}">{{ .Name }} overview</a>
             {{ end }}
             {{ range .Children }}
-            <a href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}"
+            <a href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else }}{{ partial "menu-link-url.html" .URL }}{{ end }}"
                {{ if findRE `^http` .URL }}target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
             {{ end }}
           </div>
@@ -134,13 +134,17 @@
     const btn = document.getElementById('menuBtn');
     const menu = document.getElementById('mobileMenu');
     if (btn && menu) {
-      btn.addEventListener('click', () => {
-        const isOpen = menu.classList.toggle('open');
+      function setOpen(isOpen) {
+        menu.classList.toggle('open', isOpen);
         btn.setAttribute('aria-expanded', String(isOpen));
         const barsIcon = btn.querySelector('.fa-bars');
         const xIcon = btn.querySelector('.fa-xmark');
         if (barsIcon) barsIcon.style.display = isOpen ? 'none' : '';
         if (xIcon) xIcon.style.display = isOpen ? '' : 'none';
+      }
+      btn.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+      menu.addEventListener('click', event => {
+        if (event.target.closest('a')) setOpen(false);
       });
     }
   });

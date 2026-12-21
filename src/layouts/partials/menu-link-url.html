@@ -1,0 +1,6 @@
+{{- /* Keep production on the request section until online booking launches. */ -}}
+{{- $url := . -}}
+{{- if and (or (and hugo.IsServer hugo.IsDevelopment) (eq (site.Params.lab_booking_url | default "") "https://brb-stripe-lab.stripe-lab.workers.dev")) (eq . "/stem-lab/#reserve") -}}
+  {{- $url = "/stem-lab/book/" -}}
+{{- end -}}
+{{- return ($url | relLangURL) -}}

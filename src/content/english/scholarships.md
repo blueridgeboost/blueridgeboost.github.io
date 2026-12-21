@@ -46,7 +46,7 @@ robots: "index, follow"
 <div class="scholarship-cards-grid">
 
 <div class="scholarship-card">
-<img src="/images/scholarships/aicha.jpg" alt="Aicha Amira Wade" class="scholarship-photo">
+{{< scholarship-photo "aicha" "Aicha Amira Wade" >}}
 <div class="scholarship-content">
 <h3>Aicha Amira Wade Scholarship</h3>
 <div class="scholarship-badge">Elementary School Girls</div>
@@ -59,7 +59,7 @@ robots: "index, follow"
 </div>
 
 <div class="scholarship-card">
-<img src="/images/scholarships/imane.jpg" alt="Marieme Imane Wade" class="scholarship-photo">
+{{< scholarship-photo "imane" "Marieme Imane Wade" >}}
 <div class="scholarship-content">
 <h3>Marieme Imane Wade Scholarship</h3>
 <div class="scholarship-badge">Middle School Girls</div>
@@ -72,7 +72,7 @@ robots: "index, follow"
 </div>
 
 <div class="scholarship-card">
-<img src="/images/scholarships/omar.jpg" alt="Omar Wade" class="scholarship-photo">
+{{< scholarship-photo "omar" "Omar Wade" >}}
 <div class="scholarship-content">
 <h3>Omar Wade Scholarship</h3>
 <div class="scholarship-badge">Underrepresented Students (All Ages)</div>

@@ -1,1 +1,3 @@
 ecwid_store_id = 106136041
+lab_booking_url = "https://brb-stripe-lab.stripe-lab.workers.dev"
+lab_checkout_url = "https://brb-stripe-lab.stripe-lab.workers.dev"

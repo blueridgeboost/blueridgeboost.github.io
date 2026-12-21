@@ -1,7 +1,7 @@
 ---
 title: "1-Day Camps | Blue Ridge Boost"
 page_title: "One-Day STEM Camps"
-page_subtitle: "Hands-on coding, robotics, and engineering for ages 6–12 in Charlottesville."
+page_subtitle: "Ages 6–12 · 2171 Ivy Road, Charlottesville"
 description: "Join Blue Ridge Boost's 1-Day Camps in Charlottesville, VA! Engaging robotics, coding, and math programs for kids aged 6-12 during school breaks, snow days, and teacher workdays." 
 draft: false
 section: "1-day-camps"
@@ -17,75 +17,71 @@ robots: "index, follow"
 
 ---
 
-<!-- Compact facts strip -->
-<div class="camp-quick-facts camp-quick-facts--slim">
-  <div class="camp-fact"><strong>Ages 6–12</strong></div>
-  <div class="camp-fact"><strong>Half &amp; Full Day</strong></div>
-  <div class="camp-fact"><strong>2171 Ivy Road</strong></div>
-  <div class="camp-fact"><strong>Materials Included</strong></div>
-</div>
+<style>
+.day-plan {max-width:1120px;margin:0 auto 24px;color:#102849}
+.day-plan .camp-cta-row {margin:0 0 26px}
+.day-plan .camp-cta {font-size:clamp(16px,.95rem,20px);padding:12px 24px}
+.day-plan .day-sheet {background:white;border:1px solid #d9e2ee;border-radius:16px;box-shadow:0 5px 18px #0b254509;overflow:hidden}
+.day-plan .day-columns {display:grid;grid-template-columns:1fr 1fr;padding:26px 0}
+.day-plan .day-columns article {padding:0 clamp(18px,2.3vw,36px)}
+.day-plan article+article {border-left:1px solid #d9e2ee}
+.day-plan .day-columns h2 {margin:0 0 12px!important;font-size:clamp(21px,1.2rem,26px)!important;color:#102849;font-weight:750;line-height:1.25}
+.day-plan .day-row {display:flex;align-items:baseline;justify-content:space-between;gap:12px;line-height:1.4;padding:11px 0;font-size:clamp(16px,.9rem,19px);font-variant-numeric:tabular-nums}
+.day-plan .day-row+.day-row {border-top:1px solid #e5ebf2}
+.day-row span {color:#475d76}
+.day-row strong {text-align:right;font-weight:650}
+.day-plan .day-row:last-child {padding-bottom:0}
+.day-plan .day-row em {color:#17634b;font-style:normal;font-weight:600}
+.day-plan details {padding:15px clamp(18px,2.3vw,36px);background:#f7faff;border-top:1px solid #d9e2ee}
+.day-plan summary {cursor:pointer;font-size:clamp(16px,.9rem,19px);font-weight:650;color:#214fa1}
+.day-plan details p {font-size:clamp(16px,.9rem,19px)!important;margin:12px 0 0!important;color:#405571}
+.day-plan+#camp-store {margin-top:24px;padding-top:0;scroll-margin-top:100px}
+@media(max-width:940px){
+  .day-plan .day-columns {grid-template-columns:1fr;padding:0}
+  .day-plan .day-columns article {padding:20px}
+  .day-plan article+article {border-left:0;border-top:1px solid #d9e2ee}
+}
+@media(max-width:440px){
+  .day-plan .day-columns article {padding:16px}
+  .day-plan .day-row {gap:6px;font-size:15px}
+}
+#camp-store .grid-product__wrap-inner > :is(.grid-product__title, .grid-product__subtitle, .grid-product__button) {
+  box-sizing: border-box !important;
+  padding-inline: clamp(12px, 1.25vw, 20px) !important;
+}
+</style>
 
-<!-- Primary CTA scrolls to store -->
-<div class="camp-cta-row">
-  <a class="camp-cta" href="#camp-store">View Upcoming Dates →</a>
-</div>
-
-<!-- Two sections: Essentials (40%) + A Typical Camp Day (60%) -->
-<div class="camp-info-grid camp-info-grid--split">
-
-  <div class="camp-info-card">
-    <div class="camp-info-header">
-      <span class="camp-info-icon">📋</span>
-      <h2>Essentials</h2>
+<div class="day-plan">
+  <div class="camp-cta-row"><a class="camp-cta" href="#camp-store">View dates &amp; register →</a></div>
+  <div class="day-sheet">
+    <div class="day-columns">
+      <article>
+        <h2>Camp hours</h2>
+        <div class="day-row"><span>Morning · 9 AM – noon</span><strong>$79</strong></div>
+        <div class="day-row"><span>Afternoon · 1 – 4 PM</span><strong>$79</strong></div>
+        <div class="day-row"><span>Full day · 9 AM – 4 PM</span><strong>$119</strong></div>
+      </article>
+      <article>
+        <h2>Optional extended care</h2>
+        <div class="day-row"><span>Before camp · 8 – 9 AM</span><strong>$15</strong></div>
+        <div class="day-row"><span>After camp · 4 – 5:30 PM</span><strong>$25</strong></div>
+        <div class="day-row"><span>Both · <em>Save $5</em></span><strong>$35</strong></div>
+      </article>
     </div>
-    <ul class="camp-details-list">
-      <li><span class="detail-label">Half-day</span><span class="detail-value">8:30 AM – 1:00 PM</span></li>
-      <li><span class="detail-label">Full-day</span><span class="detail-value">8:30 AM – 5:00 PM</span></li>
-      <li><span class="detail-label">Bring (half-day)</span><span class="detail-value">1 snack</span></li>
-      <li><span class="detail-label">Bring (full-day)</span><span class="detail-value">Lunch + 2 snacks</span></li>
-    </ul>
-  </div>
-
-  <div class="camp-info-card">
-    <div class="camp-info-header">
-      <span class="camp-info-icon">🕐</span>
-      <h2>A Typical Camp Day</h2>
-    </div>
-    <p class="camp-day-summary">
-      Instructor-led learning sessions in robotics, coding, and engineering,
-      balanced with snack breaks, movement breaks, and exploration time.
-    </p>
-    <details class="camp-timeline">
-      <summary>View full schedule</summary>
-      <div class="camp-schedule">
-        <div class="schedule-row"><span class="time">8:30 AM</span><span class="activity">Arrival</span></div>
-        <div class="schedule-row"><span class="time">9:00 AM</span><span class="activity">Learning Session</span></div>
-        <div class="schedule-row"><span class="time">10:00 AM</span><span class="activity">Snack Break</span></div>
-        <div class="schedule-row"><span class="time">10:30 AM</span><span class="activity">Learning Session</span></div>
-        <div class="schedule-row"><span class="time">11:20 AM</span><span class="activity">Water &amp; Movement Break</span></div>
-        <div class="schedule-row"><span class="time">11:45 AM</span><span class="activity">Exploration</span></div>
-        <div class="schedule-row"><span class="time">12:30 PM</span><span class="activity">Lunch</span></div>
-        <div class="schedule-row"><span class="time">1:00 PM</span><span class="activity">Learning Session</span></div>
-        <div class="schedule-row"><span class="time">2:00 PM</span><span class="activity">Water &amp; Movement Break</span></div>
-        <div class="schedule-row"><span class="time">2:30 PM</span><span class="activity">Learning Session</span></div>
-        <div class="schedule-row"><span class="time">3:30 PM</span><span class="activity">Snack Break</span></div>
-        <div class="schedule-row"><span class="time">4:00 PM</span><span class="activity">Exploration</span></div>
-        <div class="schedule-row"><span class="time">5:00 PM</span><span class="activity">Pick up</span></div>
-      </div>
+    <details>
+      <summary>What to pack and what to expect</summary>
+      <p>Bring one snack for a half day, or lunch and two snacks for a full day. We provide all project materials.</p>
+      <p>Campers work on coding, robotics or engineering projects with an instructor. During exploration time, they can also play Minecraft, Roblox or both if you select those options at registration.</p><p><strong>Gaming accounts</strong> — Campers need their own account for each game they play.</p>
     </details>
   </div>
-
 </div>
 
-<!-- shared compact styles now live in layouts/_default/camp-page.html -->
-
-<!-- Store Section -->
 <section class="camp-store-section" id="camp-store">
   <div class="camp-store-header">
-    <h2>Upcoming Camps</h2>
-    <p>Select a camp below to register. Questions? <a href="mailto:camps@blueridgeboost.com">Contact us</a></p>
+    <h2>Upcoming camps</h2>
+    <p>Choose a date to register for grades 1–3 or 4–6.</p>
   </div>
-  {{ partial "member-signin-badge.html" . }}
+  {{< member-signin-badge >}}
   <div class="camp-store-container">
     <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&data_platform=code" charset="utf-8"></script>
     <script type="text/javascript">

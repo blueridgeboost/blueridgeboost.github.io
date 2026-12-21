@@ -64,12 +64,12 @@ robots: "index, follow"
 
 <div class="policy-section policy-highlight">
 <h2>Automatic $0 Summer Pause (June – August)</h2>
-<p>From <strong>June 1 through August 31</strong>, all active monthly subscriptions are automatically paused at <strong>$0</strong>. You are not billed during these months. The subscription <strong>resumes automatically at your standard monthly rate on September 1</strong> — no action is required on your part.</p>
-<p>During the Summer Pause, our facility pivots to Summer Camps. Your household keeps its Loyalty tier through the pause so long as the subscription remains active on June 1.</p>
-<h3>Stopping the September 1 auto-resume</h3>
-<p>If you do <strong>not</strong> want your subscription to resume on September 1, you must cancel on or before <strong>{{< price path="loyalty.may_lock_in.cancel_by_date" plain="true" >}}</strong> (August 25). Cancellations received after that date will be billed for the September cycle; refunds are governed by our <a href="/refund-policy/">Refund Policy</a>.</p>
+<p>Stripe billing ends after the May payment. We do not charge for June, July or August. Fall classes require a new signup.</p>
+<p>During the Summer Pause, our facility pivots to Summer Camps. Your household keeps its Loyalty tier through the pause if you complete the May billing cycle in good standing.</p>
+<h3>Returning in the fall</h3>
+<p><a href="/stem-lab/#fall-return">Tell us whether you plan to return</a>. A reply does not authorize payment. To continue your Path A streak, enroll again in September or by your approved extended return date.</p>
 <h3>Optional extended pause (fall)</h3>
-<p>Households that want to extend the pause 1–3 months into the fall (through September and/or October) must confirm the request in writing by <strong>{{< price path="loyalty.may_lock_in.pause_confirm_by" plain="true" >}}</strong> (May 15). Extended pause maintains Path A tier credit so long as the subscription resumes on the agreed restart date.</p>
+<p>Households that want to extend the pause up to two months into the fall (through September and/or October) must confirm the request in writing by <strong>{{< price path="loyalty.may_lock_in.pause_confirm_by" plain="true" >}}</strong> (May 15). Extended pause maintains Path A tier credit so long as the household re-enrolls by the agreed return date.</p>
 </div>
 
 <div class="policy-section policy-highlight">
@@ -102,8 +102,8 @@ robots: "index, follow"
 
 <div class="policy-section">
 <h2>Subscription Cancellation</h2>
-<p>You may cancel your monthly subscription at any time. However, no refund will be issued for the remaining portion of the current billing month. Cancellations must be submitted in writing at least <strong>{{< price path="fees.grace_days" plain="true" >}} business days</strong> prior to the next 1st-of-month billing date to avoid being charged for the upcoming cycle.</p>
-<p>Exception during the summer: to stop the automatic September 1 resume, you must cancel on or before <strong>{{< price path="loyalty.may_lock_in.cancel_by_date" plain="true" >}}</strong> (August 25). See <em>Automatic $0 Summer Pause</em> above, and note the <em>May Lock-In &amp; Early Summer Booking Clawback</em> rule if you have already booked discounted summer camps.</p>
+<p>You may cancel your monthly subscription at any time. However, no refund will be issued for the remaining portion of the current billing month. Cancellations must be submitted in writing at least <strong>{{< price path="fees.grace_days" plain="true" >}} business days</strong> prior to the next monthly billing date to avoid being charged for the upcoming cycle.</p>
+<p>No action is needed to stop fall billing. Review the May Lock-In rules above if you booked discounted summer camps.</p>
 </div>
 
 <div class="policy-section">

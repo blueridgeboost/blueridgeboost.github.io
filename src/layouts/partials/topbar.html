@@ -9,6 +9,13 @@
 */}}
 <div class="utility-bar" role="region" aria-label="Announcements">
   <div class="utility-bar__inner">
+    {{ if and .IsHome .Params.summer_release }}
+      {{ $soon := lt now (time.AsTime .Params.summer_release "America/New_York") }}
+      <a class="utility-bar__announce" href="/summer-camps/">
+        <span class="utility-bar__announce-full">Summer camps {{ .Params.summer_year }} · {{ if $soon }}Full schedule coming {{ time.Format "January 2, 2006" .Params.summer_release }}{{ else }}Explore camps throughout summer break{{ end }} →</span>
+        <span class="utility-bar__announce-short">Summer {{ .Params.summer_year }} · {{ if $soon }}Schedule {{ time.Format "Jan 2" .Params.summer_release }}{{ else }}Explore camps{{ end }} →</span>
+      </a>
+    {{ else }}
     <a class="utility-bar__announce" href="{{ "/loyalty/" | relLangURL }}">
       <span class="utility-bar__announce-full">
         ✨ NEW: Flexible Monthly Memberships &amp; Family Loyalty Tiers — Save up to 15% →
@@ -17,6 +24,7 @@
         ✨ Memberships &amp; Loyalty — Save 15% →
       </span>
     </a>
+    {{ end }}
     <div class="utility-bar__links">
       <a class="utility-bar__link" href="{{ "/account/#!/~/signin" | relLangURL }}">
         <i class="fas fa-user-circle" aria-hidden="true"></i>

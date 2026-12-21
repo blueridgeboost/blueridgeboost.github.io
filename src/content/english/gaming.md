@@ -236,7 +236,7 @@ keywords:
   </details>
   <details>
     <summary>Do kids need their own accounts?</summary>
-    <p>No. We can use guest or program accounts when needed.</p>
+    <p>Yes. Students need their own account for each game they play.</p>
   </details>
   <details>
     <summary>Is voice chat allowed?</summary>

@@ -124,7 +124,7 @@ robots: "index, follow"
 
 <article class="loyalty-perk loyalty-perk--pause">
 <h3>May Lock-In &amp; Free $0 Summer Pause</h3>
-<p>Stay active through <strong>May</strong> → pay <strong>$0 June–August</strong> → <strong>keep your discount all summer</strong> → streak resumes <strong>September 1</strong>.</p>
+<p>Stay active through <strong>May</strong> → pay <strong>$0 June–August</strong> → <strong>keep your discount all summer</strong> → return in September to continue your streak.</p>
 <p class="loyalty-perk__micro">Your tier doesn't reset, your billing does.</p>
 </article>
 

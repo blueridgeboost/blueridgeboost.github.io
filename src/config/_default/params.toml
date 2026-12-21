@@ -1,3 +1,6 @@
+# Set to the validated Stripe Lab Worker HTTPS origin after staging.
+lab_checkout_url = ""
+lab_booking_url = ""
 #################### default parameters ################################
 # Strip unused CSS in production builds. Wired to hugo_stats.json via
 # postcss.config.js, applied only when hugo.IsProduction is true.

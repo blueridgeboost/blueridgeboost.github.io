@@ -1,0 +1,15 @@
+{{- $hero := eq (.Get 0) "hero" -}}
+{{- $preview := and hugo.IsServer hugo.IsDevelopment -}}
+{{- if or $hero $preview (eq (site.Params.lab_booking_url | default "") "https://brb-stripe-lab.stripe-lab.workers.dev") }}
+<div class="studio-actions">
+  <a href="{{ "/trial/" | relLangURL }}">Book a trial<small>Free 30-minute visit</small></a>
+  <a href="{{ partial "menu-link-url.html" "/stem-lab/#reserve" }}">Book a session<small>For subscribers</small></a>
+</div>
+{{- if not $hero }}
+<p>Subscribers can use their membership email to book 60 minutes, 90 minutes or 2 hours.</p>
+{{ if $preview }}<small>Staging preview for test reservations only.</small>{{ end }}
+{{- end }}
+{{- else }}
+<p>Email us your preferred date, start time, equipment and visit length (60 minutes, 90 minutes or 2 hours). We&rsquo;ll confirm your spot by email.</p>
+<p><a class="studio-select" href="mailto:info@blueridgeboost.com?subject=Open%20Lab%20request&amp;body=Date%3A%20%0AStart%20time%3A%20%0ADuration%3A%20%0AEquipment%3A%20">Request Open Lab by email &rarr;</a></p>
+{{ end }}

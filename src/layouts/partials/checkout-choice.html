@@ -1,0 +1,78 @@
+<template id="brb-choice-template">
+  <section class="brb-choice" aria-label="Checkout options">
+    <strong>How would you like to check out?</strong>
+    <a href="#!/~/signin">Sign in for member benefits</a>
+    <p>Use your household email for loyalty rewards and eligible discounts.</p>
+    <button type="button">Continue as guest</button>
+    <p>Pay the regular price without loyalty benefits or discounts.</p>
+  </section>
+</template>
+<style>
+@media(max-width:600px){.classes-hero .classes-eyebrow,.classes-eyebrow{white-space:normal!important;max-width:100%;flex-wrap:wrap;box-sizing:border-box}}
+.ec-cart .brb-choice{display:grid;gap:10px;padding:20px;background:#f3f7ff;border:1px solid #cedcf4;border-radius:14px;margin:0 0 20px;color:#132849;text-align:left}
+.ec-cart .brb-choice strong{font:bold 19px/1.3 Arial,sans-serif}
+.ec-cart .brb-choice p{font:15px/1.45 Arial,sans-serif;color:#405475;margin:0}
+.ec-cart .brb-choice :is(button,a){font:bold 16px/1.35 Arial,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box;text-align:center;border-radius:9px;padding:13px 10px;border:1px solid #2254b5;background:white;color:#16469f}
+.ec-cart .brb-choice a{background:#2158c8;color:white}
+.ec-cart .brb-choice :is(button,a):focus-visible{outline:3px solid #ed9128;outline-offset:3px}
+.ec-cart[data-brb-mode="choose"] .ec-cart__steps,
+.ec-cart[data-brb-mode] .ec-cart-discount-group__coupon,
+.ec-cart[data-brb-mode="guest"] .brb-choice button,
+.ec-cart[data-brb-mode="guest"] .brb-choice a+p{display:none!important}
+</style>
+<script>
+(() => {
+  const template=document.getElementById('brb-choice-template');
+  let active, generation=0;
+  function refresh(force=false) {
+    const cart=document.querySelector('.ec-cart');
+    const steps=cart?.querySelector('.ec-cart__steps');
+    if(!steps || !window.Ecwid?.Customer?.get){active=null;return;}
+    if(!force && active===steps) return;
+    active=steps;
+    const ticket=++generation;
+    Ecwid.Customer.get(customer=>{
+      if(ticket!==generation || !steps.isConnected)return;
+      const old=cart.querySelector('.brb-choice');
+      if(customer?.id || !steps.querySelector('#ec-cart-email-input')){
+        old?.remove();
+        delete cart.dataset.brbMode;
+        return;
+      }
+      if(old)return;
+      const box=template.content.firstElementChild.cloneNode(true);
+      cart.dataset.brbMode='choose';
+      box.querySelector('a').addEventListener('click',()=>{
+        sessionStorage.setItem('brb-return-cart',String(Date.now()));
+      });
+      box.querySelector('button').addEventListener('click',()=>{
+        cart.dataset.brbMode='guest';
+        box.querySelector('strong').textContent='Guest checkout';
+        box.querySelector('a').textContent='Sign in instead';
+        steps.querySelector('#ec-cart-email-input')?.focus();
+      });
+      steps.before(box);
+    });
+  }
+  let bound=false;
+  function bind(){
+    if(bound || !window.Ecwid?.OnPageLoaded?.add)return;
+    bound=true;
+    Ecwid.OnPageLoaded.add(()=>refresh(true));
+    Ecwid.OnSetProfile?.add?.(profile=>{
+      if(profile?.id && Date.now()-Number(sessionStorage.getItem('brb-return-cart'))<900000){
+        sessionStorage.removeItem('brb-return-cart');
+        location.hash='!/~/cart';
+      }
+      refresh(true);
+    });
+  }
+  let pending=false;
+  new MutationObserver(()=>{
+    if(pending)return;
+    pending=true;
+    requestAnimationFrame(()=>{pending=false;bind();refresh();});
+  }).observe(document.body,{subtree:true,childList:true});
+  bind();refresh();
+})();
+</script>

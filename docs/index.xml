@@ -1,37 +1,56 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Blue Ridge Boost | STEM Classes, Camps, and Tutoring on Blue Ridge Boost — STEM Camps, Robotics &amp; Coding in Charlottesville, VA</title><link>https://blueridgeboost.com/</link><description>Recent content in Blue Ridge Boost | STEM Classes, Camps, and Tutoring on Blue Ridge Boost — STEM Camps, Robotics &amp; Coding in Charlottesville, VA</description><generator>Hugo</generator><language>en-US</language><atom:link href="https://blueridgeboost.com/index.xml" rel="self" type="application/rss+xml"/><item><title>1-Day Camps | Blue Ridge Boost</title><link>https://blueridgeboost.com/1-day-camps/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/1-day-camps/</guid><description>&lt;!-- Compact facts strip --&gt;
-&lt;div class="camp-quick-facts camp-quick-facts--slim"&gt;
- &lt;div class="camp-fact"&gt;&lt;strong&gt;Ages 6–12&lt;/strong&gt;&lt;/div&gt;
- &lt;div class="camp-fact"&gt;&lt;strong&gt;Half &amp;amp; Full Day&lt;/strong&gt;&lt;/div&gt;
- &lt;div class="camp-fact"&gt;&lt;strong&gt;2171 Ivy Road&lt;/strong&gt;&lt;/div&gt;
- &lt;div class="camp-fact"&gt;&lt;strong&gt;Materials Included&lt;/strong&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;!-- Primary CTA scrolls to store --&gt;
-&lt;div class="camp-cta-row"&gt;
- &lt;a class="camp-cta" href="#camp-store"&gt;View Upcoming Dates →&lt;/a&gt;
-&lt;/div&gt;
-&lt;!-- Two sections: Essentials (40%) + A Typical Camp Day (60%) --&gt;
-&lt;div class="camp-info-grid camp-info-grid--split"&gt;
- &lt;div class="camp-info-card"&gt;
- &lt;div class="camp-info-header"&gt;
- &lt;span class="camp-info-icon"&gt;📋&lt;/span&gt;
- &lt;h2&gt;Essentials&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Blue Ridge Boost | STEM Classes, Camps, and Tutoring on Blue Ridge Boost — STEM Camps, Robotics &amp; Coding in Charlottesville, VA</title><link>https://blueridgeboost.com/</link><description>Recent content in Blue Ridge Boost | STEM Classes, Camps, and Tutoring on Blue Ridge Boost — STEM Camps, Robotics &amp; Coding in Charlottesville, VA</description><generator>Hugo</generator><language>en-US</language><atom:link href="https://blueridgeboost.com/index.xml" rel="self" type="application/rss+xml"/><item><title>1-Day Camps | Blue Ridge Boost</title><link>https://blueridgeboost.com/1-day-camps/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/1-day-camps/</guid><description>&lt;style&gt;
+.day-plan {max-width:1120px;margin:0 auto 24px;color:#102849}
+.day-plan .camp-cta-row {margin:0 0 26px}
+.day-plan .camp-cta {font-size:clamp(16px,.95rem,20px);padding:12px 24px}
+.day-plan .day-sheet {background:white;border:1px solid #d9e2ee;border-radius:16px;box-shadow:0 5px 18px #0b254509;overflow:hidden}
+.day-plan .day-columns {display:grid;grid-template-columns:1fr 1fr;padding:26px 0}
+.day-plan .day-columns article {padding:0 clamp(18px,2.3vw,36px)}
+.day-plan article+article {border-left:1px solid #d9e2ee}
+.day-plan .day-columns h2 {margin:0 0 12px!important;font-size:clamp(21px,1.2rem,26px)!important;color:#102849;font-weight:750;line-height:1.25}
+.day-plan .day-row {display:flex;align-items:baseline;justify-content:space-between;gap:12px;line-height:1.4;padding:11px 0;font-size:clamp(16px,.9rem,19px);font-variant-numeric:tabular-nums}
+.day-plan .day-row+.day-row {border-top:1px solid #e5ebf2}
+.day-row span {color:#475d76}
+.day-row strong {text-align:right;font-weight:650}
+.day-plan .day-row:last-child {padding-bottom:0}
+.day-plan .day-row em {color:#17634b;font-style:normal;font-weight:600}
+.day-plan details {padding:15px clamp(18px,2.3vw,36px);background:#f7faff;border-top:1px solid #d9e2ee}
+.day-plan summary {cursor:pointer;font-size:clamp(16px,.9rem,19px);font-weight:650;color:#214fa1}
+.day-plan details p {font-size:clamp(16px,.9rem,19px)!important;margin:12px 0 0!important;color:#405571}
+.day-plan+#camp-store {margin-top:24px;padding-top:0;scroll-margin-top:100px}
+@media(max-width:940px){
+ .day-plan .day-columns {grid-template-columns:1fr;padding:0}
+ .day-plan .day-columns article {padding:20px}
+ .day-plan article+article {border-left:0;border-top:1px solid #d9e2ee}
+}
+@media(max-width:440px){
+ .day-plan .day-columns article {padding:16px}
+ .day-plan .day-row {gap:6px;font-size:15px}
+}
+#camp-store .grid-product__wrap-inner &gt; :is(.grid-product__title, .grid-product__subtitle, .grid-product__button) {
+ box-sizing: border-box !important;
+ padding-inline: clamp(12px, 1.25vw, 20px) !important;
+}
+&lt;/style&gt;
+&lt;div class="day-plan"&gt;
+ &lt;div class="camp-cta-row"&gt;&lt;a class="camp-cta" href="#camp-store"&gt;View dates &amp;amp; register →&lt;/a&gt;&lt;/div&gt;
+ &lt;div class="day-sheet"&gt;
+ &lt;div class="day-columns"&gt;
+ &lt;article&gt;
+ &lt;h2&gt;Camp hours&lt;/h2&gt;
+ &lt;div class="day-row"&gt;&lt;span&gt;Morning · 9 AM – noon&lt;/span&gt;&lt;strong&gt;$79&lt;/strong&gt;&lt;/div&gt;
+ &lt;div class="day-row"&gt;&lt;span&gt;Afternoon · 1 – 4 PM&lt;/span&gt;&lt;strong&gt;$79&lt;/strong&gt;&lt;/div&gt;
+ &lt;div class="day-row"&gt;&lt;span&gt;Full day · 9 AM – 4 PM&lt;/span&gt;&lt;strong&gt;$119&lt;/strong&gt;&lt;/div&gt;
+ &lt;/article&gt;
+ &lt;article&gt;
+ &lt;h2&gt;Optional extended care&lt;/h2&gt;
+ &lt;div class="day-row"&gt;&lt;span&gt;Before camp · 8 – 9 AM&lt;/span&gt;&lt;strong&gt;$15&lt;/strong&gt;&lt;/div&gt;
+ &lt;div class="day-row"&gt;&lt;span&gt;After camp · 4 – 5:30 PM&lt;/span&gt;&lt;strong&gt;$25&lt;/strong&gt;&lt;/div&gt;
+ &lt;div class="day-row"&gt;&lt;span&gt;Both · &lt;em&gt;Save $5&lt;/em&gt;&lt;/span&gt;&lt;strong&gt;$35&lt;/strong&gt;&lt;/div&gt;
+ &lt;/article&gt;
  &lt;/div&gt;
- &lt;ul class="camp-details-list"&gt;
- &lt;li&gt;&lt;span class="detail-label"&gt;Half-day&lt;/span&gt;&lt;span class="detail-value"&gt;8:30 AM – 1:00 PM&lt;/span&gt;&lt;/li&gt;
- &lt;li&gt;&lt;span class="detail-label"&gt;Full-day&lt;/span&gt;&lt;span class="detail-value"&gt;8:30 AM – 5:00 PM&lt;/span&gt;&lt;/li&gt;
- &lt;li&gt;&lt;span class="detail-label"&gt;Bring (half-day)&lt;/span&gt;&lt;span class="detail-value"&gt;1 snack&lt;/span&gt;&lt;/li&gt;
- &lt;li&gt;&lt;span class="detail-label"&gt;Bring (full-day)&lt;/span&gt;&lt;span class="detail-value"&gt;Lunch + 2 snacks&lt;/span&gt;&lt;/li&gt;
- &lt;/ul&gt;
- &lt;/div&gt;
- &lt;div class="camp-info-card"&gt;
- &lt;div class="camp-info-header"&gt;
- &lt;span class="camp-info-icon"&gt;🕐&lt;/span&gt;
- &lt;h2&gt;A Typical Camp Day&lt;/h2&gt;
- &lt;/div&gt;
- &lt;p class="camp-day-summary"&gt;
- Instructor-led learning sessions in robotics, coding, and engineering,
- balanced with snack breaks, movement breaks, and exploration time.
- &lt;/p&gt;</description></item><item><title>1-Day Camps | Blue Ridge Boost</title><link>https://blueridgeboost.com/test-page/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/test-page/</guid><description>&lt;!-- Quick Facts Bar --&gt;
+ &lt;details&gt;
+ &lt;summary&gt;What to pack and what to expect&lt;/summary&gt;
+ &lt;p&gt;Bring one snack for a half day, or lunch and two snacks for a full day. We provide all project materials.&lt;/p&gt;</description></item><item><title>1-Day Camps | Blue Ridge Boost</title><link>https://blueridgeboost.com/test-page/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/test-page/</guid><description>&lt;!-- Quick Facts Bar --&gt;
 &lt;div class="camp-quick-facts"&gt;
  &lt;div class="camp-fact"&gt;
  &lt;strong&gt;Ages 6–13&lt;/strong&gt;
@@ -332,7 +351,7 @@
 &lt;details class="faq-item" open&gt;
 &lt;summary&gt;How does a monthly subscription work?&lt;/summary&gt;
 &lt;div class="faq-answer"&gt;
-Monthly subscriptions (Open Workshop, Core Membership, Plus Membership, or the Homeschool Plan) bill &lt;strong&gt;month-to-month on your signup-date anniversary&lt;/strong&gt; during the September–May school season. Summer months (June, July, and August) bill automatically at &lt;strong&gt;$0&lt;/strong&gt; — this is our free Summer Pause — and the subscription resumes at your standard rate on September 1. To stop that September auto-resume, cancel on or before &lt;strong&gt;08-25&lt;/strong&gt;. See the &lt;a href="https://blueridgeboost.com/payment-policy/"&gt;Payment Policy&lt;/a&gt; for details, and &lt;a href="https://blueridgeboost.com/loyalty/"&gt;Loyalty &amp;amp; Rewards&lt;/a&gt; for how active months build toward tier discounts.
+Monthly memberships bill on your signup date through May. There are no summer payments. Sign up again in September to return. See our &lt;a href="https://blueridgeboost.com/payment-policy/"&gt;payment policy&lt;/a&gt; and &lt;a href="https://blueridgeboost.com/loyalty/"&gt;loyalty terms&lt;/a&gt;.
 &lt;/div&gt;
 &lt;/details&gt;
 &lt;details class="faq-item"&gt;
@@ -419,7 +438,111 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
  &lt;/tr&gt;
  &lt;/tbody&gt;
  &lt;/table&gt;
- &lt;p class="gaming-price-panel__footnote"&gt;&lt;a href="https://blueridgeboost.com/loyalty/"&gt;How tiers work →&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Loyalty &amp; Rewards | Blue Ridge Boost</title><link>https://blueridgeboost.com/loyalty/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/loyalty/</guid><description>&lt;div class="loyalty-page"&gt;
+ &lt;p class="gaming-price-panel__footnote"&gt;&lt;a href="https://blueridgeboost.com/loyalty/"&gt;How tiers work →&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Homeschool STEM Academy | Blue Ridge Boost</title><link>https://blueridgeboost.com/stem-lab/homeschool/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/stem-lab/homeschool/</guid><description>&lt;div class="lab-page"&gt;
+&lt;a class="lab-return" href="https://blueridgeboost.com/stem-lab/"&gt;← STEM Lab&lt;/a&gt;
+
+&lt;link rel="stylesheet" href="https://blueridgeboost.com/css/stem-lab.min.53aa7df2f237d43310f57bf854fb579fa05e23b46a420e8fc982a98e38caa0d8.css"&gt;
+&lt;nav class="studio-nav" aria-label="STEM Lab information"&gt;
+ 
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/#pricing"&gt;Memberships&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/how-it-works/"&gt;How it works&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/homeschool/" aria-current="page"&gt;Homeschool&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/competitions/"&gt;Robotics teams&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/policies/"&gt;Lab policies&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/#weekly-schedule"&gt;Lab hours&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/book/"&gt;Book Open Lab&lt;/a&gt;
+ 
+ 
+&lt;/nav&gt;
+
+
+&lt;div class="lab-detail"&gt;
+&lt;!-- Homeschool Cohort Spotlight --&gt;
+&lt;section class="lab-section lab-homeschool" id="homeschool" aria-labelledby="homeschool-title"&gt;
+&lt;article class="lab-homeschool__card"&gt;
+&lt;p class="lab-homeschool__eyebrow"&gt;Homeschool Drop-Off Cohorts &amp;middot; 1 Full Day/Week &amp;middot; Capped at 6 Students per Cohort&lt;/p&gt;
+&lt;h1 class="lab-homeschool__title" id="homeschool-title"&gt;Homeschool Engineering, Math &amp;amp; Robotics Academy&lt;/h1&gt;
+&lt;div class="lab-homeschool__meta"&gt;
+&lt;div class="lab-homeschool__meta-item"&gt;&lt;span&gt;Ages 6–12&lt;/span&gt;&lt;strong&gt;Choose Monday OR Wednesday&lt;br&gt;8:00 AM - 2:00 PM&lt;/strong&gt;&lt;/div&gt;
+&lt;div class="lab-homeschool__meta-item"&gt;&lt;span&gt;Ages 13+&lt;/span&gt;&lt;strong&gt;Choose Tuesday OR Thursday&lt;br&gt;8:00 AM - 2:00 PM&lt;/strong&gt;&lt;/div&gt;
+&lt;div class="lab-homeschool__meta-item"&gt;&lt;span&gt;Tuition&lt;/span&gt;&lt;strong&gt;$299&lt;small&gt; / student / month&lt;/small&gt;&lt;br&gt;&lt;small&gt;1 day/week &amp;middot; 24 hrs/mo&lt;/small&gt;&lt;/strong&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class="lab-homeschool__lede"&gt;A full-day, once-weekly drop-off academy (&lt;strong&gt;16 hrs instruction + 8 hrs staffed Open Lab per month&lt;/strong&gt;) for homeschool families. Pick the day that fits your schedule: &lt;strong&gt;Ages 6–12 choose Mondays or Wednesdays&lt;/strong&gt;, and &lt;strong&gt;Ages 13+ choose Tuesdays or Thursdays&lt;/strong&gt; — all running 8:00 AM – 2:00 PM. Ideal for logging STEM &amp;amp; Math transcript hours and building a technical portfolio. &lt;em&gt;(Students bring a packed lunch and water bottle. Want both days? Ask us about a 2-day/week plan!)&lt;/em&gt;&lt;/p&gt;</description></item><item><title>How the Lab works | Blue Ridge Boost</title><link>https://blueridgeboost.com/stem-lab/how-it-works/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/stem-lab/how-it-works/</guid><description>&lt;div class="lab-page"&gt;
+&lt;a class="lab-return" href="https://blueridgeboost.com/stem-lab/"&gt;← STEM Lab&lt;/a&gt;
+
+&lt;link rel="stylesheet" href="https://blueridgeboost.com/css/stem-lab.min.53aa7df2f237d43310f57bf854fb579fa05e23b46a420e8fc982a98e38caa0d8.css"&gt;
+&lt;nav class="studio-nav" aria-label="STEM Lab information"&gt;
+ 
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/#pricing"&gt;Memberships&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/how-it-works/" aria-current="page"&gt;How it works&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/homeschool/"&gt;Homeschool&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/competitions/"&gt;Robotics teams&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/policies/"&gt;Lab policies&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/#weekly-schedule"&gt;Lab hours&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/book/"&gt;Book Open Lab&lt;/a&gt;
+ 
+ 
+&lt;/nav&gt;
+
+
+&lt;div class="lab-detail"&gt;
+&lt;!-- How the Lab works --&gt;
+&lt;section class="lab-section" id="how-it-works" aria-label="How the Lab works"&gt;
+&lt;h1 class="lab-section-title"&gt;How the Lab works&lt;/h1&gt;
+&lt;p class="lab-section-lede"&gt;Choose a subject, reserve a session and pick up where you left off at your next visit.&lt;/p&gt;
+&lt;ol class="lab-format-steps"&gt;
+&lt;li class="lab-format-step"&gt;
+&lt;span class="lab-format-step__num" aria-hidden="true"&gt;1&lt;/span&gt;
+&lt;div class="lab-format-step__body"&gt;
+&lt;h3&gt;Pick a starting point&lt;/h3&gt;
+&lt;p&gt;Start with Scratch or Python, try LEGO robotics or VEX, or focus on math enrichment and competition math. Coaches help students choose a challenge that fits their experience.&lt;/p&gt;</description></item><item><title>Lab policies | Blue Ridge Boost</title><link>https://blueridgeboost.com/stem-lab/policies/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/stem-lab/policies/</guid><description>&lt;div class="lab-page"&gt;
+&lt;a class="lab-return" href="https://blueridgeboost.com/stem-lab/"&gt;← STEM Lab&lt;/a&gt;
+
+&lt;link rel="stylesheet" href="https://blueridgeboost.com/css/stem-lab.min.53aa7df2f237d43310f57bf854fb579fa05e23b46a420e8fc982a98e38caa0d8.css"&gt;
+&lt;nav class="studio-nav" aria-label="STEM Lab information"&gt;
+ 
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/#pricing"&gt;Memberships&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/how-it-works/"&gt;How it works&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/homeschool/"&gt;Homeschool&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/competitions/"&gt;Robotics teams&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/policies/" aria-current="page"&gt;Lab policies&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/#weekly-schedule"&gt;Lab hours&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/book/"&gt;Book Open Lab&lt;/a&gt;
+ 
+ 
+&lt;/nav&gt;
+
+
+&lt;div class="lab-detail"&gt;
+&lt;!-- Policies --&gt;
+&lt;section class="lab-section" id="policies"&gt;
+&lt;h1 id="lab-policies" class="lab-section-title"&gt;Lab Policies&lt;/h1&gt;
+&lt;div class="lab-policies lab-policies--wide"&gt;
+ &lt;article class="lab-card lab-card--warning"&gt;
+ &lt;h3 class="lab-card-title"&gt;Supervision &amp;amp; Drop-off Rules&lt;/h3&gt;
+ &lt;p&gt;&lt;strong&gt;Full drop-off:&lt;/strong&gt; &lt;em&gt;Core Membership&lt;/em&gt;, &lt;em&gt;Plus Membership&lt;/em&gt;, and the &lt;em&gt;Homeschool Cohorts&lt;/em&gt; are fully drop-off — both scheduled instruction and the included open-lab time. Open-lab sessions are &lt;strong&gt;scheduled, age-grouped small-group blocks&lt;/strong&gt; with a BRB coach on hand for guidance.&lt;/p&gt;
+ &lt;p&gt;&lt;strong&gt;Open Workshop&lt;/strong&gt; ($89 per month) includes self-directed Open Lab hours for independent projects and gaming. Coaching costs extra.&lt;/p&gt;</description></item><item><title>Loyalty &amp; Rewards | Blue Ridge Boost</title><link>https://blueridgeboost.com/loyalty/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/loyalty/</guid><description>&lt;div class="loyalty-page"&gt;
 &lt;section class="loyalty-hero"&gt;
  &lt;p class="loyalty-hero__eyebrow"&gt;Loyalty &amp;amp; Rewards&lt;/p&gt;
  &lt;h2 class="loyalty-hero__headline"&gt;Two Ways to Unlock Up to 15% Off Camps, Parties &amp;amp; Gaming Fridays&lt;/h2&gt;
@@ -451,6 +574,7 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
  &lt;a href="https://blueridgeboost.com/loyalty/"&gt;See how tiers work →&lt;/a&gt;
  &lt;/p&gt;
 &lt;/section&gt;
+&lt;p&gt;STEM Lab families can &lt;a href="https://blueridgeboost.com/stem-lab/#pricing"&gt;compare plans&lt;/a&gt;, &lt;a href="https://blueridgeboost.com/classes/#classes-list"&gt;choose classes&lt;/a&gt; or &lt;a href="https://blueridgeboost.com/stem-lab/#reserve"&gt;request Open Lab time&lt;/a&gt;. Use the same email for your store account and Stripe membership.&lt;/p&gt;
 &lt;div id="brb-account-storefront"&gt;
  &lt;script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&amp;data_platform=code" charset="utf-8"&gt;&lt;/script&gt;
  &lt;script type="text/javascript"&gt;
@@ -658,7 +782,41 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 &lt;li&gt;Program or instructor dissatisfaction&lt;/li&gt;
 &lt;li&gt;Dismissal resulting from conduct violations&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;While we do not offer refunds, we value your feedback. We are committed to continuously improving our programs to meet your expectations. If you have concerns or suggestions, please don't hesitate to share them with us.&lt;/p&gt;</description></item><item><title>Robots on the Road — Mobile STEM | Blue Ridge Boost</title><link>https://blueridgeboost.com/mobile-stem/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/mobile-stem/</guid><description>&lt;div class="mobile-stem-page"&gt;
+&lt;p&gt;While we do not offer refunds, we value your feedback. We are committed to continuously improving our programs to meet your expectations. If you have concerns or suggestions, please don't hesitate to share them with us.&lt;/p&gt;</description></item><item><title>Robotics competitions | Blue Ridge Boost</title><link>https://blueridgeboost.com/stem-lab/competitions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/stem-lab/competitions/</guid><description>&lt;div class="lab-page"&gt;
+&lt;a class="lab-return" href="https://blueridgeboost.com/stem-lab/"&gt;← STEM Lab&lt;/a&gt;
+
+&lt;link rel="stylesheet" href="https://blueridgeboost.com/css/stem-lab.min.53aa7df2f237d43310f57bf854fb579fa05e23b46a420e8fc982a98e38caa0d8.css"&gt;
+&lt;nav class="studio-nav" aria-label="STEM Lab information"&gt;
+ 
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/#pricing"&gt;Memberships&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/how-it-works/"&gt;How it works&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/homeschool/"&gt;Homeschool&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/competitions/" aria-current="page"&gt;Robotics teams&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/policies/"&gt;Lab policies&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/#weekly-schedule"&gt;Lab hours&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/book/"&gt;Book Open Lab&lt;/a&gt;
+ 
+ 
+&lt;/nav&gt;
+
+
+&lt;div class="lab-detail"&gt;
+&lt;!-- Competition Options --&gt;
+&lt;section class="lab-section" id="competitions"&gt;
+&lt;h1 class="lab-section-title"&gt;Robotics Competitions&lt;/h1&gt;
+&lt;p class="lab-section-lede"&gt;Teams can use lab memberships to design, program, test on regulation tables, and prepare for regional and international robotics competitions.&lt;/p&gt;
+&lt;p class="lab-note" style="margin-bottom: 0.9rem;"&gt;Seasons kick off when official game rules are released, though teams can form and train year-round. Lab membership does not include event registration fees, travel, or competition-specific team kits.&lt;/p&gt;
+&lt;div class="lab-competitions-grid"&gt;
+ &lt;div class="lab-comp-block"&gt;
+ &lt;h3 class="lab-subhead"&gt;&lt;a href="https://wro-association.org/" target="_blank" rel="noopener noreferrer"&gt;World Robot Olympiad (WRO)&lt;/a&gt;&lt;/h3&gt;
+ &lt;p class="lab-note"&gt;Season starts in January.&lt;/p&gt;</description></item><item><title>Robots on the Road — Mobile STEM | Blue Ridge Boost</title><link>https://blueridgeboost.com/mobile-stem/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/mobile-stem/</guid><description>&lt;div class="mobile-stem-page"&gt;
 &lt;section class="mobile-stem-hero"&gt;
  &lt;p class="mobile-stem-hero__eyebrow"&gt;📍 Blue Ridge Boost · Off-Site&lt;/p&gt;
  &lt;h1 class="mobile-stem-hero__title"&gt;We bring the STEM to you.&lt;/h1&gt;
@@ -780,15 +938,80 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p class="camps-hub__price-note"&gt;Summer camps include multi-week packages and loyalty-member discounts — see &lt;a href="https://blueridgeboost.com/summer-camps/"&gt;Summer Camps&lt;/a&gt; for full pricing.&lt;/p&gt;</description></item><item><title>STEM Lab | Blue Ridge Boost</title><link>https://blueridgeboost.com/stem-lab/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/stem-lab/</guid><description>&lt;div class="lab-page"&gt;
-&lt;!-- Hero --&gt;
-&lt;header class="lab-intro"&gt;
-&lt;h1 class="lab-title"&gt;STEM Lab&lt;/h1&gt;
-&lt;p class="lab-subtitle"&gt;Coding &amp;middot; Robotics &amp;middot; Math &amp;middot; Gaming &amp;middot; 3D Printing &amp;middot; Engineering&lt;/p&gt;
-&lt;div class="lab-top-photos"&gt;
-&lt;img src="https://blueridgeboost.com/images/robotics-lab-team.jpg" alt="Students and coaches working around robotics competition tables in the lab" fetchpriority="high" decoding="async"&gt;
-&lt;img src="https://blueridgeboost.com/images/robotics-lab-3d-printing.jpg" alt="A 3D printer creating a custom robotics part" decoding="async"&gt;
+&lt;header class="studio-lead"&gt;
+&lt;div&gt;
+&lt;p class="studio-kicker"&gt;Ages 6–18 · Charlottesville, VA&lt;/p&gt;
+&lt;h1&gt;STEM Lab&lt;/h1&gt;
+&lt;p&gt;Program a robot to follow a line, design a game or tackle a competition math problem. Students can work with a coach or use our equipment to explore a project of their own.&lt;/p&gt;
+
+&lt;div class="studio-actions"&gt;
+ &lt;a href="https://blueridgeboost.com/trial/"&gt;Book a trial&lt;small&gt;Free 30-minute visit&lt;/small&gt;&lt;/a&gt;
+ &lt;a href="https://blueridgeboost.com/stem-lab/book/"&gt;Book a session&lt;small&gt;For subscribers&lt;/small&gt;&lt;/a&gt;
 &lt;/div&gt;
-&lt;p class="lab-lede"&gt;One hands-on studio for &lt;strong&gt;coding, robotics, math, gaming, 3D printing &amp;amp; engineering&lt;/strong&gt; — on &lt;em&gt;your&lt;/em&gt; family's schedule. Pair &lt;strong&gt;dedicated coach-led instruction&lt;/strong&gt; with &lt;strong&gt;flexible drop-in open lab hours&lt;/strong&gt;. Pro-grade PCs, $500+ robotics kits, and official competition fields in Charlottesville.&lt;/p&gt;</description></item><item><title>Terms and Conditions | Blue Ridge Boost</title><link>https://blueridgeboost.com/terms/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/terms/</guid><description>&lt;div class="policy-page"&gt;
+
+&lt;/div&gt;
+&lt;img src="https://blueridgeboost.com/images/robotics-lab-team.jpg" alt="Students and coaches working together at the robotics tables" fetchpriority="high"&gt;
+&lt;/header&gt;
+
+&lt;link rel="stylesheet" href="https://blueridgeboost.com/css/stem-lab.min.53aa7df2f237d43310f57bf854fb579fa05e23b46a420e8fc982a98e38caa0d8.css"&gt;
+&lt;nav class="studio-nav" aria-label="STEM Lab information"&gt;
+ 
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/#pricing"&gt;Memberships&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/how-it-works/"&gt;How it works&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/homeschool/"&gt;Homeschool&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/competitions/"&gt;Robotics teams&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/policies/"&gt;Lab policies&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/#weekly-schedule"&gt;Lab hours&lt;/a&gt;
+ 
+ &lt;a href="https://blueridgeboost.com/stem-lab/book/"&gt;Book Open Lab&lt;/a&gt;
+ 
+ 
+&lt;/nav&gt;
+
+&lt;script&gt;
+ (() =&gt; {
+ const links = Array.from(document.querySelectorAll('.studio-nav a'));
+ function markSection() {
+ const current = links.find(link =&gt; link.hash &amp;&amp; link.hash === location.hash) || links[0];
+ for (const link of links) {
+ if (link === current) link.setAttribute('aria-current', 'location');
+ else link.removeAttribute('aria-current');
+ }
+ }
+ markSection();
+ window.addEventListener('hashchange', markSection);
+
+ 
+ 
+ const initial = location.hash;
+ if (initial &amp;&amp; links.some(link =&gt; link.hash === initial)) {
+ const controller = new AbortController();
+ const observer = new ResizeObserver(() =&gt; {
+ const target = document.getElementById(initial.slice(1));
+ if (target &amp;&amp; location.hash === initial) target.scrollIntoView({behavior: 'instant'});
+ });
+ observer.observe(document.querySelector('.lab-page'));
+ const stop = () =&gt; {
+ observer.disconnect();
+ controller.abort();
+ };
+ for (const event of ['wheel', 'pointerdown', 'touchstart', 'keydown', 'hashchange', 'pagehide']) {
+ window.addEventListener(event, stop, {passive: true, signal: controller.signal});
+ }
+ }
+ })();
+&lt;/script&gt;
+
+
+&lt;section id="pricing" class="studio-plans" aria-labelledby="plans-title"&gt;
+&lt;h2 id="plans-title"&gt;Choose a membership&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Open Workshop is self-directed.&lt;/strong&gt; Students work independently on projects or play games. &lt;strong&gt;Core, Plus and Homeschool include staffed Open Lab hours.&lt;/strong&gt; A coach is available to answer questions and help students get unstuck. &lt;a href="https://blueridgeboost.com/stem-lab/how-it-works/"&gt;See how to reserve a session&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Terms and Conditions | Blue Ridge Boost</title><link>https://blueridgeboost.com/terms/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blueridgeboost.com/terms/</guid><description>&lt;div class="policy-page"&gt;
 &lt;div class="policy-summary"&gt;
 &lt;div class="policy-summary-icon"&gt;&amp;#128220;&lt;/div&gt;
 &lt;div class="policy-summary-content"&gt;

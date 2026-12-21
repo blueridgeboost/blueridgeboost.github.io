@@ -21,6 +21,8 @@ sitemap_exclude: true
   </p>
 </section>
 
+<p>STEM Lab families can <a href="/stem-lab/#pricing">compare plans</a>, <a href="/classes/#classes-list">choose classes</a> or <a href="/stem-lab/#reserve">request Open Lab time</a>. Use the same email for your store account and Stripe membership.</p>
+
 <div id="brb-account-storefront">
   <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&data_platform=code" charset="utf-8"></script>
   <script type="text/javascript">

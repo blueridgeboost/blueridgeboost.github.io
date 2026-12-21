@@ -1,0 +1,2 @@
+{{- $photo := resources.Get (printf "images/scholarships/%s.jpg" (.Get 0)) -}}
+<img src="{{ $photo.RelPermalink }}" alt="{{ .Get 1 }}" class="scholarship-photo" loading="lazy">

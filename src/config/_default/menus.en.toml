@@ -5,38 +5,78 @@
 #   4. Camps              5. Parties & Events 6. Pricing & Loyalty
 #   7. About
 #
-# Classes, STEM Lab, Tutoring are our three core offerings and each
-# sit as its own top-level link (no dropdowns) so parents can jump
-# straight to whichever one applies to them. Parent items without a
-# `url` render as dropdown triggers only.
+# Entries with children appear as dropdowns and mobile accordions.
+# The STEM Lab page links also come from this menu.
 
 ############ 1. Classes ############
 [[main]]
     identifier = "classes"
     name       = "Classes"
     url        = "/classes/"
-    weight     = 1
+    weight     = 3
 
 ############ 2. STEM Lab ############
 [[main]]
     identifier = "stem-lab"
     name       = "STEM Lab"
     url        = "/stem-lab/"
+    weight     = 1
+
+[[main]]
+    parent     = "stem-lab"
+    name       = "Memberships"
+    url        = "/stem-lab/#pricing"
+    weight     = 1
+
+[[main]]
+    parent     = "stem-lab"
+    name       = "How it works"
+    url        = "/stem-lab/how-it-works/"
     weight     = 2
+
+[[main]]
+    parent     = "stem-lab"
+    name       = "Homeschool"
+    url        = "/stem-lab/homeschool/"
+    weight     = 3
+
+[[main]]
+    parent     = "stem-lab"
+    name       = "Robotics teams"
+    url        = "/stem-lab/competitions/"
+    weight     = 4
+
+[[main]]
+    parent     = "stem-lab"
+    name       = "Lab policies"
+    url        = "/stem-lab/policies/"
+    weight     = 5
+
+[[main]]
+    parent     = "stem-lab"
+    name       = "Lab hours"
+    url        = "/stem-lab/#weekly-schedule"
+    weight     = 6
+
+[[main]]
+    parent     = "stem-lab"
+    name       = "Book Open Lab"
+    url        = "/stem-lab/#reserve"
+    weight     = 7
 
 ############ 3. Tutoring ############
 [[main]]
     identifier = "tutoring"
     name       = "Tutoring"
     url        = "/tutoring/"
-    weight     = 3
+    weight     = 4
 
 ############ 4. Camps ############
 [[main]]
     identifier = "camps"
     name       = "Camps"
     url        = "/camps/"
-    weight     = 4
+    weight     = 2
 
 [[main]]
     parent     = "camps"
@@ -48,19 +88,19 @@
     parent     = "camps"
     name       = "Winter Break Camps"
     url        = "/winter-break-camps/"
-    weight     = 2
+    weight     = 4
 
 [[main]]
     parent     = "camps"
     name       = "Spring Break Camps"
     url        = "/spring-break-camps/"
-    weight     = 3
+    weight     = 2
 
 [[main]]
     parent     = "camps"
     name       = "Summer Camps"
     url        = "/summer-camps/"
-    weight     = 4
+    weight     = 3
 
 ############ 5. Parties & Events ############
 [[main]]

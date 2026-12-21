@@ -22,7 +22,7 @@ layout: "single"
 <details class="faq-item" open>
 <summary>How does a monthly subscription work?</summary>
 <div class="faq-answer">
-Monthly subscriptions (Open Workshop, Core Membership, Plus Membership, or the Homeschool Plan) bill <strong>month-to-month on your signup-date anniversary</strong> during the September–May school season. Summer months (June, July, and August) bill automatically at <strong>$0</strong> — this is our free Summer Pause — and the subscription resumes at your standard rate on September 1. To stop that September auto-resume, cancel on or before <strong>{{< price path="loyalty.may_lock_in.cancel_by_date" plain="true" >}}</strong>. See the <a href="/payment-policy/">Payment Policy</a> for details, and <a href="/loyalty/">Loyalty &amp; Rewards</a> for how active months build toward tier discounts.
+Monthly memberships bill on your signup date through May. There are no summer payments. Sign up again in September to return. See our <a href="/payment-policy/">payment policy</a> and <a href="/loyalty/">loyalty terms</a>.
 </div>
 </details>
 
@@ -67,7 +67,7 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 <summary>How do I enroll my child?</summary>
 <div class="faq-answer">
 <p>You can enroll directly through our website by selecting the class or camp you're interested in and completing the registration process. Payment is due at the time of registration.</p>
-<p><strong>Already a Lab Member with included instruction hours?</strong> See the next question — you don't need to pay again; just message us to claim a class.</p>
+<p><strong>Already a Lab Member with included instruction hours?</strong> See the next question for how to use your monthly hours.</p>
 </div>
 </details>
 
@@ -95,7 +95,7 @@ Yes! We offer scholarships through the Aicha Amira Wade, Marieme Imane Wade, and
 <details class="faq-item">
 <summary>How do I stop my subscription before summer?</summary>
 <div class="faq-answer">
-Monthly subscriptions pause automatically at <strong>$0</strong> in June, July, and August. If you do <em>not</em> want to resume on September 1, cancel on or before <strong>{{< price path="loyalty.may_lock_in.cancel_by_date" plain="true" >}}</strong>. Staying active through the May billing cycle protects your Path A loyalty streak all summer (the <strong>May Lock-In</strong>). If you want a 1–3 month extended pause into the fall, let us know by <strong>{{< price path="loyalty.may_lock_in.pause_confirm_by" plain="true" >}}</strong>.
+No charges apply June through August. Complete May in good standing to keep your tier through summer. Re-enroll in September to continue your streak. For an extension through September or October, write to us by May 15.
 </div>
 </details>
 

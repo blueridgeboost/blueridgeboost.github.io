@@ -4,82 +4,63 @@ description: "Hands-on coding, robotics, engineering, mathematics, camps, tutori
 
 ######################## Hero ########################
 
-hero_title: "Big ideas start with"
-hero_highlight: "curious"
-hero_rest_of_title: " kids."
+hero_eyebrow: "Charlottesville, VA · Ages 6–18"
+hero_title: "Build a robot."
+hero_highlight: "Bring it to life."
+hero_rest_of_title: ""
 hero_description: >-
-  Hands-on coding, robotics, math, and engineering for ages 6–18 in Charlottesville.
-  Choose a class, explore the STEM Lab, or find a camp for the next school break.
-
-hero_primary_text: "Find a program"
-hero_primary_url: "#find-a-program"
-
-hero_secondary_text: "Book a free visit"
-hero_secondary_url: "/trial/"
-
+  Explore coding and robotics in our STEM Lab, join a math enrichment or competition math class, or spend a school break at STEM camp.
+hero_primary_text: "Explore STEM Lab"
+hero_primary_url: "/stem-lab/"
+hero_secondary_text: "Find a camp"
+hero_secondary_url: "#camps"
 hero_image: "images/classes/coach.jpg"
 hero_image_alt: "An instructor helping a student with a hands-on STEM project"
 
-hero_points:
-  - "Small-group instruction"
-  - "Projects students can be proud of"
-  - "Beginner through advanced"
+summer_release: "2027-01-01"
+summer_year: 2027
+lab:
+  title: "Two ways to use the Lab"
+  intro: "Every membership gives your child time to build, code and test ideas with our robotics kits, computers and 3D printers."
+  options:
+    - title: "Classes + staffed Open Lab"
+      text: "Core, Plus and Homeschool include classes and staffed Open Lab hours. A coach is available while students practice in small groups. Drop-off is welcome."
+    - title: "Open Workshop"
+      text: "Open Lab is self-directed with this plan. Students can work on independent projects or join gaming sessions. Students need their own account for each game they play. Students 13 and older can attend on their own. Ages 6–12 need an adult on site or booked coaching."
+  note: "Billing pauses automatically from June through August."
+camp_cards:
+  - title: "One-Day Camps"
+    image: "images/classes/indi.jpg"
+    text: "Turn a teacher workday or school closure into a day of hands-on STEM projects."
+    url: "/1-day-camps/"
+    action: "See one-day dates"
+  - title: "Spring Break Camps"
+    image: "images/classes/legobots.jpg"
+    text: "Spend spring break coding, building robots and solving engineering challenges. Choose half or full days."
+    url: "/spring-break-camps/"
+    action: "Explore spring break"
+  - title: "Summer Camps"
+    image: "images/drone.jpg"
+    text: "Weeklong camps run throughout summer break."
+    url: "/summer-camps/"
+    seasonal: true
+    action: "Explore summer camps"
 
-######################## Program chooser (primary) ########################
-
-# Four cards that answer "what do I actually sign up for?" — one clear link
-# each. Order matches the hero copy (class → lab → camp) with tutoring last.
-# Age/schedule are kept only where verified for that specific program; we do
-# not stamp the site-wide 6–18 range onto every card.
-programs:
+more_programs:
   - title: "STEM Classes"
+    description: "Choose a scheduled class in coding, math, robotics or engineering. No membership required."
     age_range: "Ages 6+"
-    blurb_bold: "Enroll in a scheduled class"
-    blurb_regular: "Choose a subject like coding, robotics, math, or engineering and attend at a set time."
-    supporting_note: "No membership required"
     icon: "⌘"
     accent: "green"
-    image: "images/classes/computerroom.jpg"
     url: "/classes/"
     cta_text: "See classes & times"
-
-  - title: "STEM Lab"
-    age_range: "Ages 6–18"
-    blurb_bold: "4–16 hours of instruction + 4–8 hours of Lab time"
-    blurb_regular: "Your Lab membership includes both. Use instruction hours for scheduled STEM Classes and Lab hours for drop-off time when your child can code, build, and explore."
-    icon: "🤖"
-    accent: "cyan"
-    image: "images/brbrobotics.jpg"
-    url: "/stem-lab/"
-    cta_text: "See Lab hours & options"
-
-  - title: "Camps"
-    age_range: "Ages 6–12"
-    blurb_bold: "No-school days & school breaks"
-    blurb_regular: "Hands-on STEM projects"
-    icon: "⛺"
-    accent: "orange"
-    image: "images/drone.jpg"
-    url: "/camps/"
-    cta_text: "Find camp dates"
-
   - title: "Tutoring"
+    description: "Get individual or small-group support in math and test preparation."
     age_range: "Ages 8–18"
-    blurb_bold: "By appointment"
-    blurb_regular: "Individual or small-group tutoring & test prep"
     icon: "∑"
     accent: "purple"
-    image: "images/classes/coach.jpg"
     url: "/tutoring/"
-    cta_text: "See tutoring options"
-
-######################## More ways to participate ############################
-
-# Compact row of specialty / event programs that are not the primary
-# enrollment path but still need to be discoverable from the homepage.
-# Individual seasonal camps (Winter Break, 1-Day, Spring Break, Summer)
-# stay reachable through the Camps card above and the top nav.
-more_programs:
+    cta_text: "Explore tutoring"
   - title: "WRO Robotics"
     description: >-
       Blue Ridge Boost plans to host an official World Robot Olympiad event

@@ -44,29 +44,26 @@ counts_toward_path_a   = true
 # in the STEM Lab "How the Lab Format Works" step, and in the enrollment
 # FAQ — SSOT lives here so timing can be updated in one place.
 member_class_claim_notice_days = 7
-member_class_claim_note        = "Already a Lab Member with included instruction hours (Core Membership, Plus Membership, or Homeschool)? Just send us a message letting us know which class you'd like to join and we'll save your seat. Please message at least one week before the first session so we can plan — we'll always do our best to accommodate shorter notice when we can."
+member_class_claim_note = "Sign in to Ecwid with the same email you used for Stripe. Eligible classes are discounted automatically when the full class fits your remaining monthly instruction hours. Check the total before paying. Contact us if your discount is missing."
 
   # NOTE: The "Open Workshop" tier was previously named "Maker Lab".
   # Renamed to avoid collision with the overall STEM Lab page/hub umbrella.
   # Membership tiers are subject-agnostic — hours apply across Robotics,
   # STEM Lab, and Math (TOML keys kept as `*_robotics` to avoid a repo-wide rename).
-  # `ecwid_product_id` + `ecwid_url` are the subscribe-link SSOT used by the
-  # STEM Lab pricing-card CTAs. The URL opens the Ecwid storefront widget on
-  # /account/ and deep-links to the product via its hash router — no new tab
-  # needed (same domain). If the storefront URL pattern changes in Ecwid,
+  # Legacy Ecwid product IDs and links are retained for existing orders only.
   # update the four `ecwid_url` fields here only.
   [subscriptions.open_workshop]
   name              = "Open Workshop"
-  description       = "Lab use only — supervised open workshop time."
+  description       = "Use self-directed Open Lab hours for independent projects or gaming. Bring your own gaming account. Ages 13+ may attend independently. Ages 6–12 need an adult on site unless you book coaching. Classes are separate."
   monthly           = 89
-  lab_hours         = 4
+  lab_hours         = 8
   instruction_hours = 0
   ecwid_product_id  = 881680806
   ecwid_url         = "/account/#!/~/product/id=881680806"
 
   [subscriptions.core_robotics]
   name              = "Core Membership"
-  description       = "4 hrs instruction + 4 hrs lab per month."
+  description       = "Take a coached class and practice during staffed Open Lab hours. Drop-off is included. Sign in to use your hours on eligible classes."
   monthly           = 129
   lab_hours         = 4
   instruction_hours = 4
@@ -75,7 +72,7 @@ member_class_claim_note        = "Already a Lab Member with included instruction
 
   [subscriptions.plus_robotics]
   name              = "Plus Membership"
-  description       = "8 hrs instruction + 4 hrs lab per month."
+  description       = "Explore two subjects or use extra coaching time for competition prep. Staffed Open Lab and drop-off are included. Sign in to use your hours on eligible classes."
   monthly           = 179
   lab_hours         = 4
   instruction_hours = 8
@@ -84,7 +81,7 @@ member_class_claim_note        = "Already a Lab Member with included instruction
 
   [subscriptions.homeschool]
   name              = "Homeschool Plan"
-  description       = "16 hrs instruction + 8 hrs guided lab per month (24 total hrs/mo), one full 8:00 AM-2:00 PM day per week. Ages 6-12 choose Monday OR Wednesday; ages 13+ choose Tuesday OR Thursday. Want both days? Ask about a custom 2-day plan."
+  description       = "Choose one weekly drop-off day with classes and staffed Open Lab, 8 AM–2 PM. Ages 6–12 meet Monday or Wednesday. Ages 13+ meet Tuesday or Thursday. Confirm your preferred group with us."
   monthly           = 299
   lab_hours         = 8
   instruction_hours = 16
@@ -131,8 +128,10 @@ seasonal_note = "Regular lab hours may change during summer break (June-August) 
 
   [schedule.open_lab]
   label = "Open Lab (Drop-In)"
-  days  = "Saturday & Sunday"
-  time  = "10:00 AM - 2:00 PM"
+  days  = "Tuesday & Wednesday"
+  time  = "8:00 AM - 2:00 PM"
+  weekend_days = "Sunday"
+  weekend_time = "10:00 AM - 2:00 PM"
 
   [schedule.birthday_parties]
   label           = "Birthday Parties"
@@ -362,12 +361,12 @@ path_b_window_days = 365
 
   # ── May Lock-In + Free $0 Summer Pause ─────────────────────────────────────
   [loyalty.may_lock_in]
-  description      = "Stay active through May → pay $0 June-August → keep your discount all summer → streak resumes Sept 1."
+  description      = "Stay active through May → pay $0 June-August → keep your discount all summer → continue your streak by returning in September."
   pause_start      = "06-01"
   pause_end        = "08-31"
-  resume_date      = "09-01"
-  cancel_by_date   = "08-25"     # cancel by this date to stop the Sept 1 resume
-  pause_confirm_by = "05-15"     # optional 1-3 month summer pause confirmation deadline
+  fall_enrollment_opens = "09-01"
+  # Fall enrollment requires fresh consent.
+  pause_confirm_by = "05-15"     # optional 1-2 month summer pause confirmation deadline
 
   # ── Sep 15 Summer-to-Fall Bridge ───────────────────────────────────────────
   [loyalty.fall_bridge]

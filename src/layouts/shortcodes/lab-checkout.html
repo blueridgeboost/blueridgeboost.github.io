@@ -1,0 +1,12 @@
+{{ $base := site.Params.lab_checkout_url | default "" }}
+{{ $plan := index hugo.Data.pricing.subscriptions (.Get "plan") }}
+{{ $label := printf "Buy %s · $%v/month" (.Get "label") $plan.monthly }}
+{{ if and $base (hasPrefix $base "https://") }}
+<form method="post" action="{{ $base }}/checkout/{{ .Get "plan" }}">
+<label class="studio-email" for="email-{{ .Get "plan" }}">Ecwid account email</label>
+<input class="studio-account" type="email" autocomplete="email" id="email-{{ .Get "plan" }}" name="email" maxlength="254" placeholder="you@example.com" required>
+<button class="studio-select" type="submit">{{ $label }} →</button>
+</form>
+{{ else }}
+<button class="studio-select" type="button" data-test-plan="{{ .Get "plan" }}" disabled aria-describedby="checkout-status">{{ $label }}</button>
+{{ end }}

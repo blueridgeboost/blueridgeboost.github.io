@@ -290,9 +290,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  // Trimmed bottom padding so the hero doesn't leave dead space between
-  // the text/image and the next section.
-  padding: clamp(0.5rem, 1vw, 1rem) 0 clamp(0.5rem, 1vw, 1rem);
+  padding: clamp(28px, 3vw, 54px) 0;
 
   background:
     radial-gradient(
@@ -314,7 +312,7 @@
 
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(430px, 1.08fr);
-  gap: clamp(3rem, 6vw, 6rem);
+  gap: clamp(32px, 4vw, 64px);
   align-items: start;
 }
 
@@ -1757,3 +1755,78 @@
   font-weight: 700;
 }
 
+
+/* Membership and seasonal routes */
+.homepage {
+  .home-hero__eyebrow {margin:0 0 16px; padding:7px 14px; font-size:clamp(12px, .8rem, 16px);}
+  .home-hero__title {font-size:clamp(30px,4vw,60px);line-height:1.1;letter-spacing:-.025em;word-spacing:.045em;}
+  .home-hero__description {margin-top:18px; text-wrap:pretty;}
+  .home-hero__actions {margin-top:24px;}
+  .home-hero__grid {align-items:center;}
+  @media(min-width:851px){
+    .home-hero__visual {min-height:0;height:clamp(340px,28vw,460px);padding:0;}
+    .home-hero__picture {height:94%;}
+    .brb-lab figure {align-self:start;}
+  }
+  @media(max-width:850px){
+    .home-hero {padding:26px 0 32px;}
+    .home-hero__grid {gap:28px;}
+    .home-hero__visual {min-height:0;height:clamp(260px,73vw,470px);}
+  }
+  .brb-label {font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;}
+  #stem-lab,#camps,#find-a-program {scroll-margin-top:110px;}
+  .brb-lab,.brb-camps {
+    padding:clamp(36px,3.5vw,60px) 0;
+    h2 {font-size:clamp(1.9rem,3.3vw,3rem);line-height:1.1;letter-spacing:-.035em;font-weight:850;margin:0 0 20px;color:inherit;}
+    h3 {font-size:1.24rem;font-weight:800;color:inherit;margin:22px 0 5px;}
+    p {line-height:1.55;margin:0;color:inherit;}
+    .brb-label {margin-bottom:14px;}
+  }
+  .brb-lab {
+    background:#0b2545;color:white;
+    p,small {color:#dce9f6;}
+    .brb-label,h3 {color:#ffbe79;}
+    figure {margin:0;min-width:0;}
+    figure img {width:100%;aspect-ratio:1.1;object-fit:cover;border-radius:22px;}
+    figcaption {
+      display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;
+      margin-top:14px;font-size:clamp(14px,.84rem,18px);color:#dce9f6;
+      a {color:white;text-decoration:underline;text-underline-offset:4px;}
+    }
+    h2 {font-size:clamp(30px,2.8vw,46px);margin-bottom:12px;}
+    .brb-option {
+      margin-top:18px;padding-top:16px;border-top:1px solid #385370;
+      h3 {margin:0 0 6px;font-size:clamp(20px,1.18rem,26px);}
+    }
+    p:not(.brb-label) {font-size:clamp(16px,1rem,21px);line-height:1.48;text-wrap:pretty;}
+    small {display:block;font-size:clamp(14px,.8rem,17px);color:#c5dcf5;}
+  }
+  .brb-split,.brb-trio {display:grid;gap:24px;}
+  .brb-links {display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:22px 0 12px;font-weight:750;
+    a {font-size:clamp(16px,.94rem,20px);}
+    @media(max-width:550px){flex-direction:column;align-items:stretch;text-align:center;gap:14px;}
+    a {color:white;text-decoration:underline;text-underline-offset:4px;}
+    .home-button {background:#ffbe79;color:#0b2545;text-decoration:none;border:0;}
+  }
+  .brb-camps {background:#f3f6fa;color:#0b2545;
+    .brb-label {color:#315e91;}
+  }
+  .brb-trio {margin-top:32px;}
+  .brb-season {background:white;border:1px solid #d9e1ec;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;color:#0b2545;
+    img {width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;}
+    h3,p,span {padding:0 22px;}
+    h3 {font-size:1.42rem;}
+    p {color:#405571;margin-bottom:22px;}
+    span {margin-top:auto;padding-bottom:24px;color:#245987;font-weight:800;}
+    &:hover,&:focus-visible {box-shadow:0 8px 24px #0b25451a;border-color:#477cb0;}
+  }
+  @media(min-width:900px){
+    .brb-split {grid-template-columns: .9fr 1.1fr;align-items:center;gap:5%;}
+    .brb-trio,.home-more-programs__grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @media(max-width:899px){
+    .brb-lab figure img {aspect-ratio:16/9;}
+    .brb-lab figure {order:2;}
+    .brb-season {max-width:540px;margin:auto;width:100%;}
+  }
+}
