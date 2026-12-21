@@ -1,62 +1,72 @@
-name: Send waiver-link emails
-
-# Runs daily at 10:17 UTC (~6:17am EDT in summer, ~5:17am EST in winter).
-# Also manually triggerable from the Actions tab — the workflow_dispatch input
-# lets you flip DRY_RUN for a one-off real send without editing this file.
+name: Parent reminders and waiver links
 
 on:
   schedule:
-    - cron: '17 10 * * *'
+    - cron: '17 1,10,13,16,19,22 * * *'
+  push:
+    branches: [development, master]
+    paths:
+      - '.github/workflows/send-waivers.yml'
+      - 'scripts/emails/*reminder*'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry run only (true) or actually send emails (false)?'
-        type: choice
+        description: 'Preview only, without sending emails'
+        type: boolean
         required: true
-        default: 'true'
-        options:
-          - 'true'
-          - 'false'
+        default: true
       order:
-        description: 'Optional: single order id / vendor code to process'
-        required: false
+        description: 'Optional single order ID or vendor code'
+        type: string
         default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: parent-email-delivery
+  cancel-in-progress: false
 
 jobs:
   send:
+    if: github.repository == 'blueridgeboost/blueridgeboost.github.io' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/development')
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
-      # For scheduled runs this stays "true" (dry-run). For manual runs, the
-      # workflow_dispatch input wins.
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'true' }}
-      # Ecwid
-      ECWID_STORE_ID:    ${{ secrets.ECWID_STORE_ID }}
+      ECWID_STORE_ID: ${{ secrets.ECWID_STORE_ID }}
       ECWID_REST_SECRET: ${{ secrets.ECWID_REST_SECRET }}
-      ECWID_TOKEN:       ${{ secrets.ECWID_TOKEN }}
-      # Jotform
-      JOTFORM_API_KEY:         ${{ secrets.JOTFORM_API_KEY }}
+      ECWID_TOKEN: ${{ secrets.ECWID_TOKEN }}
+      JOTFORM_API_KEY: ${{ secrets.JOTFORM_API_KEY }}
       JOTFORM_STUDENT_FORM_ID: ${{ secrets.JOTFORM_STUDENT_FORM_ID }}
-      JOTFORM_WAIVER_FORM_ID:  ${{ secrets.JOTFORM_WAIVER_FORM_ID }}
-      JOTFORM_Media_FORM_ID:   ${{ secrets.JOTFORM_Media_FORM_ID }}
-      JOTFORM_COPPA_FORM_ID:   ${{ secrets.JOTFORM_COPPA_FORM_ID }}
-      # Mailchimp Transactional (Mandrill)
+      JOTFORM_WAIVER_FORM_ID: ${{ secrets.JOTFORM_WAIVER_FORM_ID }}
+      JOTFORM_Media_FORM_ID: ${{ secrets.JOTFORM_Media_FORM_ID }}
+      JOTFORM_COPPA_FORM_ID: ${{ secrets.JOTFORM_COPPA_FORM_ID }}
       MAILCHIMP_KEY: ${{ secrets.MAILCHIMP_KEY }}
-
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
         with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run send-waiver-links
-        run: |
-          if [ -n "${{ inputs.order }}" ]; then
-            node scripts/rosters/send-waiver-links.mjs --order "${{ inputs.order }}"
-          else
-            node scripts/rosters/send-waiver-links.mjs
-          fi
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/emails
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check configuration
+        run: node scripts/emails/reminder-api.mjs config
+      - name: Check Mailchimp sending account
+        if: ${{ !cancelled() }}
+        run: node scripts/emails/reminder-api.mjs account
+      - name: Check verified sender and DKIM
+        if: ${{ !cancelled() }}
+        run: node scripts/emails/reminder-api.mjs sender
+      - name: Check Jotform links and fields
+        if: ${{ !cancelled() }}
+        run: node scripts/emails/reminder-api.mjs forms
+      - name: Check access to all four sets of responses
+        if: ${{ !cancelled() }}
+        run: node scripts/emails/reminder-api.mjs responses
+      - name: Check Ecwid catalog and orders
+        if: ${{ !cancelled() }}
+        run: node scripts/emails/reminder-api.mjs store
