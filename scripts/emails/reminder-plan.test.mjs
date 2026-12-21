@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {catalog, dueProducts, formIndex, plan, visitDay, campDate} from './reminder-plan.mjs';
-import {ledger,deliver} from './run-reminders.mjs';
+import {ledger,deliver,live} from './run-reminders.mjs';
 import {office} from './reminder-api.mjs';
 
 const now = new Date('2027-03-12T14:00:00Z');
@@ -20,6 +20,16 @@ function run({orders=[order],at=now,forms=blank,products=[product],state=ledger(
     return plan({orders,products:catalog(products,[]),cfg,index:formIndex(forms,at),now:at,from:+at-7*86400000,claimed:state.claimed});
 }
 const before = new Date('2027-03-11T14:00:00Z');
+test('Only an enabled first attempt on the production schedule or manual dispatch can send',()=>{
+    const scheduled={GITHUB_REPOSITORY:'blueridgeboost/blueridgeboost.github.io',GITHUB_REF:'refs/heads/master',
+        DRY_RUN:'false',GITHUB_RUN_ATTEMPT:'1',GITHUB_EVENT_NAME:'schedule'};
+    assert.equal(live(scheduled),true);
+    assert.equal(live({...scheduled,GITHUB_EVENT_NAME:'workflow_dispatch'}),true);
+    for(const change of [{DRY_RUN:'true'},{DRY_RUN:undefined},{GITHUB_RUN_ATTEMPT:'2'},
+        {GITHUB_EVENT_NAME:'push'},{GITHUB_REF:'refs/heads/development'},{GITHUB_REPOSITORY:'fork/example'}]) {
+        assert.equal(live({...scheduled,...change}),false);
+    }
+});
 test('Two calendar days in Charlottesville across daylight saving and midnight',()=>{
     assert.equal(visitDay(new Date('2027-03-14T04:45:00Z')),'2027-03-15');
     assert.equal(visitDay(new Date('2027-11-07T03:45:00Z')),'2027-11-08');
@@ -99,6 +109,14 @@ test('Two camp dates on the same order each receive a single timely visit, with 
     assert.match(first.message.subject,/Design Day/);
     assert.match(second.message.subject,/Engineering/);
     assert.doesNotMatch(second.message.html,/form.jotform.com/);
+});
+test('Two sessions on one order and day have one message, one form and both session times',()=>{
+    const second={...item,selectedOptions:[{name:'Length',value:'PM Half-Day'}]};
+    const rows=run({orders:[{...old,items:[item,second]}]});
+    assert.equal(rows.length,1);
+    assert.equal(rows[0].message.html.match(/Complete student information/g).length,1);
+    assert.match(rows[0].message.html,/9:00 AM/);
+    assert.match(rows[0].message.html,/1:00 PM/);
 });
 test('Weekly camps and bootcamp second-week participants use their actual start',()=>{
     const camps=[{...product,categoryIds:[175336884],attributes:[{name:'Start Date',value:'2027-03-07'}],name:'STEM Bootcamp'}];

@@ -80,13 +80,16 @@ export function campReminder({childName,campName,sessionLabel,startDate,weekLabe
     const {hours,food}=sessionDetails(sessionLabel,kind);
     const name=clean(childName);
     const day=dateLabel(startDate);
-    const what=food ? 'Pack a water bottle and '+food+'.' : 'Pack a water bottle and a snack. For a full day, pack lunch and a second snack too.';
-    return message(`Camp reminder · ${campName}${day?' · '+day:''}`, 'Getting ready for camp', `
-        <p>We’re excited to welcome ${name&&name!=='your child'?esc(name):'your camper'} to <strong>${esc(campName)}</strong>.</p>
+    const group=additional.length>0;
+    const what=food && !group ? 'Pack a water bottle and '+food+'.' : 'Pack a water bottle and a snack. For a full day, pack lunch and a second snack too.';
+    return message(`Camp reminder · ${group?'Blue Ridge Boost':campName}${day?' · '+day:''}`, 'Getting ready for camp', `
+        <p>${group?'We’re looking forward to seeing your family at camp. Here are the sessions on your order.':
+            `We’re excited to welcome ${name&&name!=='your child'?esc(name):'your camper'} to <strong>${esc(campName)}</strong>.`}</p>
+        ${group?'<strong>'+esc(campName)+'</strong>':''}
         ${card(`<strong>${esc(day ? (kind==='day'?'':'Starts ')+day : 'Check your registration for the date.')}</strong><br>
             ${esc(hours)}${weekLabel?'<br>'+esc(weekLabel):''}
             ${care?'<br>Extended care · '+esc(care):''}<br><br>${arrival}`)}
-        ${additional.map(item=>card('<strong>'+esc(item.campName)+'</strong><br>'+esc(sessionDetails(item.sessionLabel,item.kind).hours)+
+        ${additional.map(item=>card('<strong>'+esc(item.campName)+'</strong><br>'+esc(day)+'<br>'+esc(sessionDetails(item.sessionLabel,item.kind).hours)+
             (item.care?'<br>Extended care · '+esc(item.care):''))).join('')}
         ${forms?neededForms(forms):''}
         ${h2('What to bring')}
@@ -145,7 +148,7 @@ export function enrollmentReminder({parentName,orderId,seats,studentUrl,docs}) {
         ${seats.length>8?'<p>For seats beyond the first eight, contact our office so we can add the remaining students.</p>':''}
         ${cta('Complete student information',studentUrl)}` : '<p>We have your student information for this order.</p>'}
         ${pending.length?h2('Forms to review')+'<p>We’re missing the following forms. Open each link to review and complete the form.</p>'+actions:''}
-        ${signed.length?h2('Already on file')+'<p>No action needed for these forms.</p>'+signed.map(d=>'<div>'+esc(d.label)+(dateLabel(d.signedAt)?' · Signed '+esc(dateLabel(d.signedAt)):'')+'</div>').join(''):''}`);
+        ${signed.length?h2('Already on file')+'<p>No action needed for these forms.</p>'+signed.map(d=>'<div>'+esc(d.label)+(dateLabel(d.signedAt)?' · Received '+esc(dateLabel(d.signedAt)):'')+'</div>').join(''):''}`);
 }
 
 // The manual summer sender uses the next enabled Ecwid start, including future seasons.

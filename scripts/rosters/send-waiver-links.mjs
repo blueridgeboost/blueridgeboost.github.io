@@ -7,18 +7,13 @@
 //
 // A signature counts as current if it was submitted within the past 365 days
 // (rolling window ending today).
-// Match key for prior signatures is parentEmail (the sign forms must have a
-// field with unique-name `parentEmail`; if the field isn't there yet the
-// script safely falls back to "please sign").
+// The liability form uses email7. Media and COPPA use parentEmail.
 //
 // SAFETY: defaults to a dry run. Prints the emails that would be sent.
 // Run for real with:  DRY_RUN=false node scripts/rosters/send-waiver-links.mjs
 //
-// PERSISTENCE: on real send this writes last-waiver-email.txt so the next
-// run only picks up newer orders. In GitHub Actions the runner is ephemeral,
-// so that file is lost between runs — readLastProcessed() then falls back
-// to "last 24h", which is fine for a daily cron. If the cron ever misses a
-// day, back-fill manually with --since <date>.
+// Manual one-off tool. This uses last-waiver-email.txt locally. GitHub runs
+// emails/run-reminders.mjs with its own history. Manual sends bypass that history.
 //
 // Other flags:
 //   --since 2026-09-01           # override the last-processed timestamp
@@ -30,6 +25,7 @@
 import dotenv from 'dotenv';
 import path   from 'path';
 import fs     from 'fs/promises';
+import {enrollmentReminder, reminderRecipients} from '../emails/parent-reminders.mjs';
 import mailchimp from '@mailchimp/mailchimp_transactional';
 import { getOrders, getOrderById, getAllProducts, getCategories } from '../ecwid.js';
 
@@ -135,7 +131,7 @@ function findAnswer(submission, predicate) {
 // - parentName: unique-name "parentName", OR any control_textbox whose label
 //   matches /legal guardian|guardian|parent/i (covers the existing
 //   "Legal Guardians Name" field with unique-name shortText3).
-const isEmailField = (q) => q?.name === 'parentEmail';
+const isEmailField = (q) => q?.name === 'parentEmail' || q?.name === 'email7';
 const isNameField  = (q) => q?.name === 'parentName' || (
 	q?.type === 'control_textbox' &&
 	typeof q.text === 'string' &&
@@ -312,35 +308,14 @@ function composeEmail(order, statusByDoc, enrollmentIds) {
 	}
 	const studentUrl = prefillUrl(JOTFORM_STUDENT_FORM_ID, studentPrefill);
 
-	const docLines = SIGN_DOCS.map((doc) => {
-		const s = statusByDoc[doc.key];
-		if (s.signed) {
-			return `<li><strong>${doc.label}:</strong> ✅ Signed on ${fmt(s.signedAt)}.</li>`;
-		}
-		const url = prefillUrl(doc.id, { parentEmail, parentName });
-		return `<li><strong>${doc.label}:</strong> <a href="${url}">Please sign</a>.</li>`;
-	}).join('\n');
-
-	const seatsList = seats.map((n) => `<li>${n}</li>`).join('');
-
-	const html = `
-	  <p>Hi ${parentName || 'there'},</p>
-	  <p>Thanks for your order (#${order.id}). To finish enrollment, please:</p>
-	  <ol>
-	    <li><a href="${studentUrl}"><strong>Enter the student name for each seat</strong></a>. The class/camp for each seat is prefilled — you'll just type a name beside each. If one student is attending everything, check the "Same student for every seat" box and enter their name once.</li>
-	    <li>Complete the documents below:</li>
-	  </ol>
-	  <ul>
-	    ${docLines}
-	  </ul>
-	  ${seatsList ? `<p><strong>On this order (${seats.length} seat${seats.length === 1 ? '' : 's'}):</strong></p><ul>${seatsList}</ul>` : ''}
-	  <p>Thanks,<br/>Blue Ridge Boost</p>
-	`;
-
+	const docs = SIGN_DOCS.map(doc => ({
+		label: doc.label,
+		...statusByDoc[doc.key],
+		url: statusByDoc[doc.key].signed ? undefined : prefillUrl(doc.id, {[doc.key==='waiver'?'email7':'parentEmail']:parentEmail}),
+	}));
 	return {
-		subject: `Please complete enrollment for order #${order.id}`,
-		html,
 		to: parentEmail,
+		...enrollmentReminder({parentName, orderId: order.id, seats, studentUrl, docs}),
 	};
 }
 
@@ -444,7 +419,7 @@ async function main() {
 				message: {
 					from_email: FROM_EMAIL,
 					from_name:  FROM_NAME,
-					to:         [{ email: msg.to, type: 'to' }],
+					...reminderRecipients(msg.to),
 					subject:    msg.subject,
 					html:       msg.html,
 				},

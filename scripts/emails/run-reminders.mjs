@@ -15,8 +15,8 @@ const file = name=>join(env.RUNNER_TEMP, name);
 const write = (name,data)=>writeFileSync(file(name),JSON.stringify(data),{mode:0o600});
 const read = name=>JSON.parse(readFileSync(file(name),'utf8'));
 const out = line=>appendFileSync(env.GITHUB_OUTPUT,line+'\n');
-const live = ()=>env.DRY_RUN==='false' && env.GITHUB_REPOSITORY===repo && env.GITHUB_REF==='refs/heads/master' &&
-    env.GITHUB_RUN_ATTEMPT==='1' && ['schedule','workflow_dispatch'].includes(env.GITHUB_EVENT_NAME);
+export const live = (e=env)=>e.DRY_RUN==='false' && e.GITHUB_REPOSITORY===repo && e.GITHUB_REF==='refs/heads/master' &&
+    e.GITHUB_RUN_ATTEMPT==='1' && ['schedule','workflow_dispatch'].includes(e.GITHUB_EVENT_NAME);
 const artifact = ()=>live()?'parent-delivery-v1':'parent-preview-v1';
 
 export function ledger(secret,now,saved) {
@@ -60,7 +60,9 @@ async function history() {
 }
 
 async function collect(cfg,now,previous) {
-    const state = ledger(cfg.mail,now,previous);
+    // Check the history round-trip on preview runs, without suppressing unsent examples.
+    if (!live() && previous) ledger(cfg.mail,now,previous);
+    const state = ledger(cfg.mail,now,live()?previous:undefined);
     const from = Math.max(launch,+now-7*day);
     const products = catalog(await ecwid(cfg,'products',{enabled:true}),await ecwid(cfg,'categories'));
     const due = dueProducts(products,now);

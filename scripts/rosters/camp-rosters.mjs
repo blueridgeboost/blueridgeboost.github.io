@@ -1,5 +1,7 @@
 // ---------------------------------------------------------------------------
 // One-day camp rosters (npm run one-day-camp-rosters).
+// This is a manual tool. GitHub runs emails/run-reminders.mjs and includes
+// outstanding forms in the two-day camp email. Manual mail bypasses that history.
 //
 // For every enabled one-day camp starting within the next month:
 //   1. Pull orders from Ecwid.
@@ -21,6 +23,7 @@ import path from 'path';
 import os from 'os';
 import fs from 'fs';
 import Papa from 'papaparse';
+import {studentReminder, activeOrder, reminderRecipients} from '../emails/parent-reminders.mjs';
 import mailchimp from '@mailchimp/mailchimp_transactional';
 import {
     getOrdersByProductId,
@@ -267,32 +270,6 @@ function fmtDate(iso) {
     });
 }
 
-function composeParentReminder(parentName, orderEntries) {
-    const items = orderEntries.map((e) => `
-      <li>
-        <strong>${e.campName}</strong> — starts ${fmtDate(e.startDate)}
-        (order #${e.order.id})<br/>
-        <a href="${e.url}">Fill out student information for this order</a>
-      </li>
-    `).join('\n');
-    const html = `
-      <p>Hi ${parentName || 'there'},</p>
-      <p>We're finalizing rosters for the camps you registered for and don't
-      yet have student names for the seats below. Please take a minute to
-      complete the student-information form for each order — each link is
-      already prefilled with your order details, so you'll just need to type
-      names.</p>
-      <ul>${items}</ul>
-      <p>If one student is attending all of these, just check the
-      "Same student for every seat" box on each form and enter their name once.</p>
-      <p>Thanks,<br/>Blue Ridge Boost</p>
-    `;
-    return {
-        subject: 'Please send us your student names for upcoming camp(s)',
-        html,
-    };
-}
-
 function composeOfficeSummary(pendingByEmail) {
     const totalOrders = [...pendingByEmail.values()]
         .reduce((n, p) => n + p.orders.length, 0);
@@ -340,7 +317,7 @@ async function sendEmail({ to, subject, html }) {
         message: {
             from_email: FROM_EMAIL,
             from_name:  FROM_NAME,
-            to:         [{ email: to, type: 'to' }],
+            ...reminderRecipients(to),
             subject,
             html,
         },
@@ -405,7 +382,7 @@ async function main() {
                 rows.push(row);
             }
 
-            if (!submission && seats.length > 0) {
+            if (!submission && seats.length > 0 && activeOrder(order)) {
                 const key = (order.email || '').trim().toLowerCase();
                 if (!key) continue;
                 if (!pendingByEmail.has(key)) {
@@ -416,9 +393,9 @@ async function main() {
                 }
                 const entry = pendingByEmail.get(key);
                 // Avoid listing the same order twice if it covers multiple camps.
-                if (!entry.orders.some((e) => e.order.id === order.id && e.campName === campName)) {
+                if (!entry.orders.some((e) => e.order.id === order.id && e.productId === c.id)) {
                     entry.orders.push({
-                        order,
+                        order, productId: c.id,
                         campName,
                         startDate,
                         url: buildStudentUrlForOrder(order, enrollmentIds),
@@ -450,7 +427,7 @@ async function main() {
     console.log(`\n${pendingByEmail.size} parent(s) with pending forms; ${[...pendingByEmail.values()].reduce((n, p) => n + p.orders.length, 0)} order(s) pending.`);
 
     for (const [email, p] of pendingByEmail) {
-        const msg = composeParentReminder(p.parentName, p.orders);
+        const msg = studentReminder(p.parentName, p.orders);
         await sendEmail({ to: email, subject: msg.subject, html: msg.html });
     }
 
