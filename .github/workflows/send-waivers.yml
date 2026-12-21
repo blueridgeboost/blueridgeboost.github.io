@@ -34,6 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
+      DRY_RUN: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)) && github.ref == 'refs/heads/master' && github.run_attempt == 1 && 'false' || 'true' }}
       ECWID_STORE_ID: ${{ secrets.ECWID_STORE_ID }}
       ECWID_REST_SECRET: ${{ secrets.ECWID_REST_SECRET }}
       ECWID_TOKEN: ${{ secrets.ECWID_TOKEN }}
@@ -53,20 +54,50 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Test scheduling, form matching and recipients
+        run: node --test scripts/emails/*reminder*.test.mjs
       - name: Check configuration
         run: node scripts/emails/reminder-api.mjs config
       - name: Check Mailchimp sending account
-        if: ${{ !cancelled() }}
         run: node scripts/emails/reminder-api.mjs account
       - name: Check verified sender and DKIM
-        if: ${{ !cancelled() }}
         run: node scripts/emails/reminder-api.mjs sender
       - name: Check Jotform links and fields
-        if: ${{ !cancelled() }}
         run: node scripts/emails/reminder-api.mjs forms
-      - name: Check access to all four sets of responses
-        if: ${{ !cancelled() }}
-        run: node scripts/emails/reminder-api.mjs responses
-      - name: Check Ecwid catalog and orders
-        if: ${{ !cancelled() }}
-        run: node scripts/emails/reminder-api.mjs store
+      - name: Locate previous reservations
+        id: history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/emails/run-reminders.mjs history
+      - name: Load earlier reservations
+        if: steps.history.outputs.previous != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ steps.history.outputs.name }}
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.history.outputs.previous }}
+          path: ${{ runner.temp }}/history
+      - name: Check Ecwid and all four forms and prepare family emails
+        env:
+          PREVIOUS_RUN: ${{ steps.history.outputs.previous }}
+          ORDER_FILTER: ${{ inputs.order }}
+        run: node scripts/emails/run-reminders.mjs prepare
+      # Only authenticated duplicate guards leave the runner. No family or order details.
+      - name: Reserve deliveries before contacting Mailchimp
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.history.outputs.name }}
+          path: ${{ runner.temp }}/reservations.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Verify stored reservations
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ steps.history.outputs.name }}
+          path: ${{ runner.temp }}/verified
+      - name: Confirm preview without sending
+        if: env.DRY_RUN == 'true'
+        run: node scripts/emails/run-reminders.mjs deliver
+      - name: Send due messages and verify recipients
+        if: env.DRY_RUN == 'false'
+        run: node scripts/emails/run-reminders.mjs deliver
