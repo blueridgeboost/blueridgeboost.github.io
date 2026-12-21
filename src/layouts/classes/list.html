@@ -165,7 +165,7 @@
               Sign in to Ecwid with the same email you used for Stripe. Eligible classes are discounted automatically when the full class fits your remaining monthly instruction hours. Check the total before paying. Contact us if your discount is missing.
             </p>
             <a class="classes-btn classes-btn--ghost" id="classes-member-signin"
-               href="#classes-list" data-ecwid-page="account">
+               href="/account/#!/~/signin">
               Member Sign In →
             </a>
             <p class="classes-member-banner__member-fine">
@@ -1083,37 +1083,6 @@
 
   // Initialize HS visibility to match the default 'all' pill.
   applyHomeschoolVisibility('all');
-
-  // ── Member Sign In button → Ecwid storefront account page ──────
-  //    The href is a safe fallback (scrolls to the catalog) for the
-  //    brief window before Ecwid.OnAPILoaded fires or if the API
-  //    never loads. Once Ecwid is ready, the click opens the native
-  //    account page so active Core/Plus/Homeschool Lab members land
-  //    straight in their logged-in dashboard — where the 100%-off
-  //    category promotion applies their $0 enrollment price.
-  var signinBtn = document.getElementById('classes-member-signin');
-  if (signinBtn) {
-    signinBtn.addEventListener('click', function (e) {
-      var page = signinBtn.getAttribute('data-ecwid-page') || 'account';
-      try {
-        if (window.Ecwid && Ecwid.openPage) {
-          e.preventDefault();
-          Ecwid.openPage(page);
-          grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          return;
-        }
-      } catch (_) { /* fall through to the href */ }
-      // Ecwid not ready yet — queue the open for when the API loads,
-      // and let the href fallback scroll to the catalog in the meantime.
-      try {
-        if (window.Ecwid && Ecwid.OnAPILoaded && Ecwid.OnAPILoaded.add) {
-          Ecwid.OnAPILoaded.add(function () {
-            try { Ecwid.openPage(page); } catch (_) { /* no-op */ }
-          });
-        }
-      } catch (_) { /* no-op */ }
-    });
-  }
 
   // ── "Buy Now" → "Enroll" relabel ────────────────────────────────
   //    Ecwid product cards render their CTA inside a button whose

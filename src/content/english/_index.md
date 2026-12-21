@@ -24,7 +24,7 @@ lab:
   intro: "Every membership gives your child time to build, code and test ideas with our robotics kits, computers and 3D printers."
   options:
     - title: "Classes + staffed Open Lab"
-      text: "Core, Plus and Homeschool include classes and staffed Open Lab hours. A coach is available while students practice in small groups. Drop-off is welcome."
+      text: "With Core, Plus and Homeschool, you can drop your child off for classes and Open Lab. During Open Lab, a coach looks after a small group of children, helps them settle in and lends a hand with their projects."
     - title: "Open Workshop"
       text: "Open Lab is self-directed with this plan. Students can work on independent projects or join gaming sessions. Students need their own account for each game they play. Students 13 and older can attend on their own. Ages 6–12 need an adult on site or booked coaching."
   note: "Billing pauses automatically from June through August."

@@ -42,9 +42,6 @@
       if(old)return;
       const box=template.content.firstElementChild.cloneNode(true);
       cart.dataset.brbMode='choose';
-      box.querySelector('a').addEventListener('click',()=>{
-        sessionStorage.setItem('brb-return-cart',String(Date.now()));
-      });
       box.querySelector('button').addEventListener('click',()=>{
         cart.dataset.brbMode='guest';
         box.querySelector('strong').textContent='Guest checkout';
@@ -59,13 +56,7 @@
     if(bound || !window.Ecwid?.OnPageLoaded?.add)return;
     bound=true;
     Ecwid.OnPageLoaded.add(()=>refresh(true));
-    Ecwid.OnSetProfile?.add?.(profile=>{
-      if(profile?.id && Date.now()-Number(sessionStorage.getItem('brb-return-cart'))<900000){
-        sessionStorage.removeItem('brb-return-cart');
-        location.hash='!/~/cart';
-      }
-      refresh(true);
-    });
+    Ecwid.OnSetProfile?.add?.(()=>refresh(true));
   }
   let pending=false;
   new MutationObserver(()=>{
