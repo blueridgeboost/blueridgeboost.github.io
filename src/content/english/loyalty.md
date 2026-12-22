@@ -50,6 +50,19 @@ robots: "index, follow"
 </article>
 
 </div>
+
+<h3>Discount applies to:</h3>
+<ul>
+<li>Individual Full-Day Summer Camps</li>
+<li>Individual Half-Day Summer Camps</li>
+<li>School-Break One-Day Camps</li>
+<li>Camp Extended Care</li>
+<li>In-Center Weekend Birthday Party (base packages only)</li>
+<li>Gaming Fridays</li>
+</ul>
+
+Discount does not apply to monthly subscriptions, 3-Week and 6-Week upfront camp packs, tutoring, mobile parties, birthday party add-ons, competition fees, merchandise, and gift cards.
+
 </section>
 
 <section class="loyalty-savings" id="savings" aria-labelledby="savings-heading">
@@ -70,7 +83,7 @@ robots: "index, follow"
         <tbody>
           <tr>
             <th scope="row"><span class="item-name">Summer Camp</span></th>
-            <td class="is-standard">$499.99</td>
+            <td class="savings-price">$499.99</td>
             <td><span class="savings-price">$484.99</span><span class="savings-badge">Save $15.00</span></td>
             <td><span class="savings-price">$454.99</span><span class="savings-badge">Save $45.00</span></td>
             <td class="col-hi"><span class="savings-price">$424.99</span><span class="savings-badge savings-badge--hi">Save $75.00</span></td>
@@ -85,7 +98,7 @@ robots: "index, follow"
           -->
           <tr>
             <th scope="row"><span class="item-name">Day Camp</span></th>
-            <td class="is-standard">$119.00</td>
+            <td class="savings-price">$119.00</td>
             <td><span class="savings-price">$115.43</span><span class="savings-badge">Save $3.57</span></td>
             <td><span class="savings-price">$108.29</span><span class="savings-badge">Save $10.71</span></td>
             <td class="col-hi"><span class="savings-price">$101.15</span><span class="savings-badge savings-badge--hi">Save $17.85</span></td>
@@ -101,7 +114,7 @@ robots: "index, follow"
           -->
           <tr>
             <th scope="row"><span class="item-name">Gaming Friday</span></th>
-            <td class="is-standard">$45.00</td>
+            <td class="savings-price">$45.00</td>
             <td><span class="savings-price">$43.65</span><span class="savings-badge">Save $1.35</span></td>
             <td><span class="savings-price">$40.95</span><span class="savings-badge">Save $4.05</span></td>
             <td class="col-hi"><span class="savings-price">$38.25</span><span class="savings-badge savings-badge--hi">Save $6.75</span></td>
@@ -109,68 +122,33 @@ robots: "index, follow"
         </tbody>
       </table>
     </div>
-    <p class="loyalty-savings__fine">Illustrative pricing. Discounts apply only to eligible SKUs — see the Terms for the full list.</p>
+    <p class="loyalty-savings__fine">Illustrative examples. Discounts are applied at check out, see terms for details.</p>
   </div>
 </section>
 
 <section class="loyalty-perks">
-<h2>Key Perks</h2>
+<h2>Summers</h2>
 <div class="loyalty-perks__grid">
 
 <article class="loyalty-perk loyalty-perk--pause">
-<h3>May Lock-In &amp; Free $0 Summer Pause</h3>
-<p>Stay active through <strong>May</strong> → pay <strong>$0 June–August</strong> → <strong>keep your discount all summer</strong> → return in September to continue your streak.</p>
-<p class="loyalty-perk__micro">Your tier doesn't reset, your billing does.</p>
+<h3>Summer Pause</h3>
+<p>Stay active through May and keep your discount even if you are inactive over the summer. Return in September to continue your streak.</p>
 </article>
 
 <article class="loyalty-perk loyalty-perk--bridge">
-<h3>September 15 Summer-to-Fall Bridge</h3>
-<p>Heavy summer campers who unlock a Path B tier can lock it in for the <strong>entire school year</strong> — and fast-track to <strong>{{< price path="loyalty.fall_bridge.fast_track_percent" plain="true" suffix="% off" >}}</strong> — by enrolling in an active monthly subscription by <strong>September 15</strong>.</p>
-<p class="loyalty-perk__micro">One commitment, nine months of savings.</p>
+<h3>Summer Bridge</h3>
+<p>Summer campers can lock in discounts for the entire school year and fast-track to <strong>{{< price path="loyalty.fall_bridge.fast_track_percent" plain="true" suffix="% off" >}}</strong> by enrolling in a monthly subscription by <strong>September 15</strong>.</p>
 </article>
-
-</div>
-</section>
-
-<section class="loyalty-eligibility">
-<h2>What's Eligible vs. Excluded <small>({{< price path="loyalty.hard_cap_percent" plain="true" suffix="%" >}} Ceiling · Zero Stacking)</small></h2>
-<div class="loyalty-elig-grid">
-
-<div class="loyalty-elig loyalty-elig--yes">
-<h3>✅ Discount Applies</h3>
-<ul>
-<li>Individual Full-Day Summer Camps</li>
-<li>Individual Half-Day Summer Camps</li>
-<li>School-Break One-Day Camps</li>
-<li>Camp Extended Care</li>
-<li>Gaming Fridays</li>
-<li>In-Center Weekend Birthday Party base packages</li>
-</ul>
-</div>
-
-<div class="loyalty-elig loyalty-elig--no">
-<h3>⛔ Net-Rate Programs</h3>
-<ul>
-<li>Monthly subscriptions</li>
-<li>3-Week and 6-Week Upfront Camp Packs</li>
-<li>Tutoring</li>
-<li>Mobile Parties</li>
-<li>Birthday Party add-ons</li>
-<li>Competition fees</li>
-<li>Merchandise</li>
-<li>Gift Cards</li>
-</ul>
-</div>
 
 </div>
 </section>
 
 <section class="loyalty-cta">
-<p>Questions about your tier? <a href="mailto:office@blueridgeboost.com?subject=Loyalty%20Tier%20Question">Email us</a> and we'll pull up your household history. Already a member? <a href="/account/#!/~/signin">Sign in</a> to see your current tier at checkout.</p>
-<p><a href="#loyalty-terms">Jump to the full Official Loyalty Program Terms &amp; Conditions ↓</a></p>
-</section>
+<p>Questions? <a href="mailto:office@blueridgeboost.com?subject=Loyalty%20Tier%20Question">Email us</a>. <br>
+Already a member? <a href="/account/#!/~/signin">Sign in</a> to see your current tier at checkout.</p>
 
-{{< loyalty-terms >}}
+<p><a href="/loyalty-terms/">Details: Program Terms and Conditions</a></p>
+</section>
 
 </div>
 
@@ -194,13 +172,7 @@ robots: "index, follow"
 /* Defensive overrides against any global `h2`/`h3` color rule leaking
    through the layout (the custom loyalty layout drops .content, but
    keep high-specificity white here so dark cards never lose contrast). */
-.loyalty-page .loyalty-hero h2.loyalty-hero__headline,
-.loyalty-page .loyalty-terms__header h2.loyalty-terms__title {
-  color: #ffffff !important;
-}
-.loyalty-page .loyalty-hero h2.loyalty-hero__headline::after,
-.loyalty-page .loyalty-terms__header h2.loyalty-terms__title::after {
-  content: none !important;
+.loyalty-page .loyalty-hero h2.loyalty-hero__headline::after {
   display: none !important;
 }
 .loyalty-page .loyalty-hero__sub,
@@ -222,7 +194,6 @@ robots: "index, follow"
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .loyalty-hero__headline {
@@ -254,7 +225,6 @@ robots: "index, follow"
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .loyalty-hero__pooling p {

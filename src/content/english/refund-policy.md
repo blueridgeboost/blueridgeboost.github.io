@@ -87,7 +87,7 @@ robots: "index, follow"
 <li><strong>Path A (subscription months)</strong> is unaffected by refunds of one-off purchases. A full subscription-month refund removes that month from the Path A streak.</li>
 <li><strong>Early Summer Booking Clawback (Path A).</strong> Separate from refunds, if a household cancels its monthly subscription prior to the May billing cycle after booking discounted summer camps at a Path A tier, Blue Ridge Boost may re-price those camps at the appropriate Guest / Camp Pack / Path B rate and charge the difference. See <a href="/payment-policy/">Payment Policy</a> for details.</li>
 </ul>
-<p>Full rules — including how Camp Pack and Extended Care spend still counts toward Path B — are in the <a href="/loyalty/#loyalty-terms">Official Loyalty Program Terms &amp; Conditions</a>.</p>
+<p>Full rules — including how Camp Pack and Extended Care spend still counts toward Path B — are in the <a href="/loyalty-terms/">Official Loyalty Program Terms &amp; Conditions</a>.</p>
 </div>
 
 <div class="policy-section policy-highlight-warning">

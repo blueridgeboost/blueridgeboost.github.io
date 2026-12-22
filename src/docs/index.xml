@@ -441,7 +441,7 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
  &lt;p class="gaming-price-panel__footnote"&gt;&lt;a href="http://localhost:1313/loyalty/"&gt;How tiers work →&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Homeschool STEM Academy | Blue Ridge Boost</title><link>http://localhost:1313/stem-lab/homeschool/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/stem-lab/homeschool/</guid><description>&lt;div class="lab-page"&gt;
 &lt;a class="lab-return" href="http://localhost:1313/stem-lab/"&gt;← STEM Lab&lt;/a&gt;
 
-&lt;link rel="stylesheet" href="http://localhost:1313/css/stem-lab.min.b7eb2bb94a687fba69e4bae2f3d1bd12d87c672da6fb78cce6917adf19fb12a8.css"&gt;
+&lt;link rel="stylesheet" href="http://localhost:1313/css/stem-lab.min.b46360110a4d222efbe57a394493a697c90c083f31a97c35fed0ac5122c259c0.css"&gt;
 &lt;nav class="studio-nav" aria-label="STEM Lab information"&gt;
  
  
@@ -477,7 +477,7 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 &lt;p class="lab-homeschool__lede"&gt;A full-day, once-weekly drop-off academy (&lt;strong&gt;16 hrs instruction + 8 hrs staffed Open Lab per month&lt;/strong&gt;) for homeschool families. Pick the day that fits your schedule: &lt;strong&gt;Ages 6–12 choose Mondays or Wednesdays&lt;/strong&gt;, and &lt;strong&gt;Ages 13+ choose Tuesdays or Thursdays&lt;/strong&gt; — all running 8:00 AM – 2:00 PM. Ideal for logging STEM &amp;amp; Math transcript hours and building a technical portfolio. &lt;em&gt;(Students bring a packed lunch and water bottle. Want both days? Ask us about a 2-day/week plan!)&lt;/em&gt;&lt;/p&gt;</description></item><item><title>How the Lab works | Blue Ridge Boost</title><link>http://localhost:1313/stem-lab/how-it-works/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/stem-lab/how-it-works/</guid><description>&lt;div class="lab-page"&gt;
 &lt;a class="lab-return" href="http://localhost:1313/stem-lab/"&gt;← STEM Lab&lt;/a&gt;
 
-&lt;link rel="stylesheet" href="http://localhost:1313/css/stem-lab.min.b7eb2bb94a687fba69e4bae2f3d1bd12d87c672da6fb78cce6917adf19fb12a8.css"&gt;
+&lt;link rel="stylesheet" href="http://localhost:1313/css/stem-lab.min.b46360110a4d222efbe57a394493a697c90c083f31a97c35fed0ac5122c259c0.css"&gt;
 &lt;nav class="studio-nav" aria-label="STEM Lab information"&gt;
  
  
@@ -512,7 +512,7 @@ Yes, makeup sessions are provided for classes that fall on holidays. For other a
 &lt;p&gt;Start with Scratch or Python, try LEGO robotics or VEX, or focus on math enrichment and competition math. Coaches help students choose a challenge that fits their experience.&lt;/p&gt;</description></item><item><title>Lab policies | Blue Ridge Boost</title><link>http://localhost:1313/stem-lab/policies/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/stem-lab/policies/</guid><description>&lt;div class="lab-page"&gt;
 &lt;a class="lab-return" href="http://localhost:1313/stem-lab/"&gt;← STEM Lab&lt;/a&gt;
 
-&lt;link rel="stylesheet" href="http://localhost:1313/css/stem-lab.min.b7eb2bb94a687fba69e4bae2f3d1bd12d87c672da6fb78cce6917adf19fb12a8.css"&gt;
+&lt;link rel="stylesheet" href="http://localhost:1313/css/stem-lab.min.b46360110a4d222efbe57a394493a697c90c083f31a97c35fed0ac5122c259c0.css"&gt;
 &lt;nav class="studio-nav" aria-label="STEM Lab information"&gt;
  
  
@@ -568,7 +568,31 @@ $750+ rolling 12-month camp/event spend &lt;small&gt;(~2 Camps or Parties)&lt;/s
 &lt;/article&gt;
 &lt;article class="loyalty-tier loyalty-tier--3"&gt;
 &lt;h3 class="loyalty-tier__name"&gt;Tier 3 · Innovator&lt;/h3&gt;
-&lt;p class="loyalty-tier__percent"&gt;15% Off&lt;/p&gt;</description></item><item><title>Member Account | Blue Ridge Boost</title><link>http://localhost:1313/account/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/account/</guid><description>&lt;div class="account-page"&gt;
+&lt;p class="loyalty-tier__percent"&gt;15% Off&lt;/p&gt;</description></item><item><title>Loyalty Program Terms &amp; Conditions | Blue Ridge Boost</title><link>http://localhost:1313/loyalty-terms/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/loyalty-terms/</guid><description>&lt;section class="loyalty-terms" id="loyalty-terms" aria-labelledby="loyalty-terms-heading"&gt;
+
+ &lt;header class="loyalty-terms__header"&gt;
+ &lt;p class="loyalty-terms__eyebrow"&gt;Official Program Document&lt;/p&gt;
+ &lt;h2 id="loyalty-terms-heading" class="loyalty-terms__title"&gt;Blue Ridge Boost Loyalty Program — Terms &amp;amp; Conditions&lt;/h2&gt;
+ &lt;p class="loyalty-terms__meta"&gt;Updated 2026-12-08 · Governs all tier awards, discounts, and household pooling. All dollar amounts are USD.&lt;/p&gt;
+ &lt;/header&gt;
+
+ 
+ &lt;article class="loyalty-term" id="loyalty-terms-1"&gt;
+ &lt;h3&gt;1. Eligibility &amp;amp; Household Pooling&lt;/h3&gt;
+ &lt;ol&gt;
+ &lt;li&gt;&lt;strong&gt;Who qualifies.&lt;/strong&gt; The Blue Ridge Boost Loyalty Program is open to any customer with an active Blue Ridge Boost account used to purchase tuition, camps, parties, or events for a child in their household.&lt;/li&gt;
+ &lt;li&gt;&lt;strong&gt;One household, one account.&lt;/strong&gt; All siblings at the same primary address pool under one parent login. Subscription months and camp/event spend are summed across the household. Each family is expected to use a single parent login to track tier progress — not a separate account per child.&lt;/li&gt;
+ &lt;li&gt;&lt;strong&gt;Pooling of history.&lt;/strong&gt; Under a single household account, consecutive active &lt;em&gt;subscription months&lt;/em&gt; (Path A) and rolling 12-month camp/event &lt;em&gt;spend&lt;/em&gt; (Path B) are summed across all siblings at the same primary address.&lt;/li&gt;
+ &lt;li&gt;&lt;strong&gt;Higher of the two paths.&lt;/strong&gt; A household earns the &lt;em&gt;higher&lt;/em&gt; of the tier it has achieved under Path A and the tier it has achieved under Path B. Paths are not added together.&lt;/li&gt;
+ &lt;li&gt;&lt;strong&gt;Accurate records.&lt;/strong&gt; Tier calculations reflect the household account on file at the time of purchase. Blue Ridge Boost may request reasonable verification of household address when merging or correcting pooled history.&lt;/li&gt;
+ &lt;/ol&gt;
+ &lt;/article&gt;
+
+ 
+ &lt;article class="loyalty-term" id="loyalty-terms-2"&gt;
+ &lt;h3&gt;2. Eligible Purchases, Exclusions &amp;amp; Non-Stacking 15% Hard Cap&lt;/h3&gt;
+
+ &lt;p&gt;&lt;strong&gt;Eligible for the Loyalty discount:&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Member Account | Blue Ridge Boost</title><link>http://localhost:1313/account/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/account/</guid><description>&lt;div class="account-page"&gt;
 &lt;section class="account-intro"&gt;
  &lt;p&gt;
  Signed in with the email tied to your household? Your Loyalty tier (up to
@@ -788,7 +812,7 @@ $750+ rolling 12-month camp/event spend &lt;small&gt;(~2 Camps or Parties)&lt;/s
 &lt;p&gt;While we do not offer refunds, we value your feedback. We are committed to continuously improving our programs to meet your expectations. If you have concerns or suggestions, please don't hesitate to share them with us.&lt;/p&gt;</description></item><item><title>Robotics competitions | Blue Ridge Boost</title><link>http://localhost:1313/stem-lab/competitions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/stem-lab/competitions/</guid><description>&lt;div class="lab-page"&gt;
 &lt;a class="lab-return" href="http://localhost:1313/stem-lab/"&gt;← STEM Lab&lt;/a&gt;
 
-&lt;link rel="stylesheet" href="http://localhost:1313/css/stem-lab.min.b7eb2bb94a687fba69e4bae2f3d1bd12d87c672da6fb78cce6917adf19fb12a8.css"&gt;
+&lt;link rel="stylesheet" href="http://localhost:1313/css/stem-lab.min.b46360110a4d222efbe57a394493a697c90c083f31a97c35fed0ac5122c259c0.css"&gt;
 &lt;nav class="studio-nav" aria-label="STEM Lab information"&gt;
  
  
@@ -956,7 +980,7 @@ $750+ rolling 12-month camp/event spend &lt;small&gt;(~2 Camps or Parties)&lt;/s
 &lt;img src="http://localhost:1313/images/robotics-lab-team.jpg" alt="Students and coaches working together at the robotics tables" fetchpriority="high"&gt;
 &lt;/header&gt;
 
-&lt;link rel="stylesheet" href="http://localhost:1313/css/stem-lab.min.b7eb2bb94a687fba69e4bae2f3d1bd12d87c672da6fb78cce6917adf19fb12a8.css"&gt;
+&lt;link rel="stylesheet" href="http://localhost:1313/css/stem-lab.min.b46360110a4d222efbe57a394493a697c90c083f31a97c35fed0ac5122c259c0.css"&gt;
 &lt;nav class="studio-nav" aria-label="STEM Lab information"&gt;
  
  
@@ -1013,8 +1037,8 @@ $750+ rolling 12-month camp/event spend &lt;small&gt;(~2 Camps or Parties)&lt;/s
 
 
 &lt;section id="pricing" class="studio-plans" aria-labelledby="plans-title"&gt;
-&lt;h2 id="plans-title"&gt;Choose a membership&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;Open Workshop is self-directed.&lt;/strong&gt; Students work independently on projects or play games. &lt;strong&gt;Core, Plus and Homeschool include staffed Open Lab hours.&lt;/strong&gt; A coach is available to answer questions and help students get unstuck. &lt;a href="http://localhost:1313/stem-lab/how-it-works/"&gt;See how to reserve a session&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Terms and Conditions | Blue Ridge Boost</title><link>http://localhost:1313/terms/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/terms/</guid><description>&lt;div class="policy-page"&gt;
+&lt;h2 id="plans-title"&gt;Memberships&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Core&lt;/strong&gt;, &lt;strong&gt;Plus&lt;/strong&gt; and &lt;strong&gt;Homeschool&lt;/strong&gt; include staffed Open Lab hours with a coach available to answer questions and help students get unstuck. &lt;strong&gt;Open Workshop&lt;/strong&gt; is self-directed.&lt;/p&gt;</description></item><item><title>Terms and Conditions | Blue Ridge Boost</title><link>http://localhost:1313/terms/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>http://localhost:1313/terms/</guid><description>&lt;div class="policy-page"&gt;
 &lt;div class="policy-summary"&gt;
 &lt;div class="policy-summary-icon"&gt;&amp;#128220;&lt;/div&gt;
 &lt;div class="policy-summary-content"&gt;

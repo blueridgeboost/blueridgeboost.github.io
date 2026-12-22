@@ -48,9 +48,10 @@ robots: "index, follow"
 {{< lab-nav >}}
 
 <section id="pricing" class="studio-plans" aria-labelledby="plans-title">
-<h2 id="plans-title">Choose a membership</h2>
-<p><strong>Open Workshop is self-directed.</strong> Students work independently on projects or play games. <strong>Core, Plus and Homeschool include staffed Open Lab hours.</strong> A coach is available to answer questions and help students get unstuck. <a href="/stem-lab/how-it-works/">See how to reserve a session</a>.</p>
-{{< lab-enrollment >}}
+<h2 id="plans-title">Memberships</h2>
+
+<strong>Core</strong>, <strong>Plus</strong> and <strong>Homeschool</strong> include staffed Open Lab hours with a coach available to answer questions and help students get unstuck. <strong>Open Workshop</strong> is self-directed.
+
 <div class="studio-grid">
 <article>
 <div class="studio-plan-top"><h3>Open Workshop</h3><span>Self-directed</span></div>
@@ -119,30 +120,29 @@ robots: "index, follow"
 </section>
 <!-- Weekly Schedule — pulled from SSOT -->
 <section class="lab-section" id="weekly-schedule" aria-labelledby="weekly-schedule-title">
-<h2 class="lab-section-title" id="weekly-schedule-title">Weekly Lab hours</h2>
+<h2 class="lab-section-title" id="weekly-schedule-title">Lab Hours</h2>
 <p class="lab-section-lede">2171 Ivy Road, Charlottesville · <a href="#reserve">Book Open Lab</a>.</p>
 <div class="lab-table-wrap">
 <table class="lab-table lab-table--schedule">
 <thead><tr><th scope="col">Program</th><th scope="col">Days</th><th scope="col">Time</th></tr></thead>
 <tbody>
-<tr><th scope="row">Homeschool Cohort · Ages 6–12</th><td>{{< data path="subscriptions.homeschool.cohorts.younger.days" join=" or " >}}</td><td>{{< data "subscriptions.homeschool.cohorts.younger.time" >}}</td></tr>
-<tr><th scope="row">Homeschool Cohort · Ages 13+</th><td>{{< data path="subscriptions.homeschool.cohorts.older.days" join=" or " >}}</td><td>{{< data "subscriptions.homeschool.cohorts.older.time" >}}</td></tr>
-<tr><th scope="row">After-School Instruction Hours</th><td>{{< data "schedule.instruction_hours.weekday_days" >}}</td><td>{{< data "schedule.instruction_hours.weekday_time" >}}</td></tr>
-<tr><th scope="row">Weekend Instruction Hours</th><td>{{< data "schedule.instruction_hours.weekend_days" >}}</td><td>{{< data "schedule.instruction_hours.weekend_time" >}}</td></tr>
+<tr><th scope="row">Homeschool Cohort (6–12)</th><td>{{< data path="subscriptions.homeschool.cohorts.younger.days" join=" or " >}}</td><td>{{< data "subscriptions.homeschool.cohorts.younger.time" >}}</td></tr>
+<tr><th scope="row">Homeschool Cohort (13+)</th><td>{{< data path="subscriptions.homeschool.cohorts.older.days" join=" or " >}}</td><td>{{< data "subscriptions.homeschool.cohorts.older.time" >}}</td></tr>
+<tr><th scope="row">After-School Instruction</th><td>{{< data "schedule.instruction_hours.weekday_days" >}}</td><td>{{< data "schedule.instruction_hours.weekday_time" >}}</td></tr>
+<tr><th scope="row">Weekend Instruction</th><td>{{< data "schedule.instruction_hours.weekend_days" >}}</td><td>{{< data "schedule.instruction_hours.weekend_time" >}}</td></tr>
 <tr><th scope="row">Open Lab · January</th><td>{{< data "schedule.open_lab.days" >}}</td><td>{{< data "schedule.open_lab.time" >}}</td></tr>
 <tr><th scope="row">Open Lab · January</th><td>{{< data "schedule.open_lab.weekend_days" >}}</td><td>{{< data "schedule.open_lab.weekend_time" >}}</td></tr>
-<tr><th scope="row">🎮 Gaming Fridays</th><td>{{< data "gaming_fridays.day" >}}s</td><td>5:30&nbsp;–&nbsp;8:30&nbsp;PM</td></tr>
-<tr><th scope="row">🎂 Birthday Parties</th><td>{{< data "schedule.birthday_parties.days" >}}</td><td>{{< data "schedule.birthday_parties.time" >}}</td></tr>
+<tr><th scope="row">Gaming Fridays</th><td>{{< data "gaming_fridays.day" >}}s</td><td>5:30&nbsp;–&nbsp;8:30&nbsp;PM</td></tr>
+<tr><th scope="row">Birthday Parties</th><td>{{< data "schedule.birthday_parties.days" >}}</td><td>{{< data "schedule.birthday_parties.time" >}}</td></tr>
 </tbody>
 </table>
 </div>
-<p class="lab-note lab-note--emphasis" style="margin-top: 0.6rem;"><strong>Seasonal heads-up:</strong> Hours may change during school breaks. Confirm your time before visiting.</p>
-<p class="lab-note" style="margin-top: 0.4rem;">Need an off-hours slot for a team or birthday? <a href="mailto:info@blueridgeboost.com?subject=Off-hours%20booking%20inquiry">Email us</a> — we'll check availability.</p>
+<p class="lab-note" style="margin-top: 0.6rem;">Hours may change during school breaks. Confirm your time before visiting.<br>Need an off-hours slot for a team or birthday? <a href="mailto:info@blueridgeboost.com?subject=Off-hours%20booking%20inquiry">Email us</a> — we'll check availability.</p>
 </section>
 
 <!-- Closing CTA -->
 <section class="lab-section lab-closing">
-<h2 class="lab-closing-title"><em>Which plan fits your child?</em></h2>
+<h2 class="lab-closing-title">Find the right plan for your child</h2>
 <p class="lab-closing-text">Meet our coaches, tour the Lab and talk through your child&rsquo;s interests during a free 30-minute visit.</p>
 <div class="lab-cta-row">
 <a class="lab-cta" href="/trial/">Book a trial</a>

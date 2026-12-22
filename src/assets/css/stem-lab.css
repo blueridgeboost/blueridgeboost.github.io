@@ -459,6 +459,7 @@ section.section:has(.lab-page) {
   scroll-margin-top: 5rem;
 }
 .lab-section-title {
+  width: fit-content;
   margin: 0 0 0.55rem !important;
   color: #0b2545;
   font-size: 1.3rem !important;
@@ -466,7 +467,7 @@ section.section:has(.lab-page) {
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
-.lab-page .lab-section-title::after { width: 120px !important; }
+.lab-page .lab-section-title::after { width: 100% !important; }
 .lab-section-lede {
   max-width: 760px;
   margin: 0 0 0.6rem !important;
@@ -773,6 +774,14 @@ section.section:has(.lab-page) {
   white-space: normal;
 }
 .lab-table--schedule tbody th { width: 38%; }
+.lab-table--schedule {
+  width: max-content;
+  min-width: 100%;
+}
+.lab-table--schedule th,
+.lab-table--schedule td {
+  white-space: nowrap;
+}
 
 /* Policy Cards */
 .lab-policies {

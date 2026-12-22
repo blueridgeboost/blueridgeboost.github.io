@@ -127,10 +127,10 @@
     url        = "/mobile-stem/"
     weight     = 3
 
-############ 6. Pricing & Loyalty ############
+############ 6. Loyalty Rewards ############
 [[main]]
     identifier = "pricing"
-    name       = "Pricing & Loyalty"
+    name       = "BRB Rewards"
     url        = "/loyalty/"
     weight     = 6
 

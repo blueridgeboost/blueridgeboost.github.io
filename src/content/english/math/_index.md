@@ -417,6 +417,7 @@ section.section:has(.lab-page) {
   scroll-margin-top: 5rem;
 }
 .lab-section-title {
+  width: fit-content;
   margin: 0 0 0.5rem !important;
   color: #0b2545;
   font-size: 1.2rem !important;
@@ -425,7 +426,7 @@ section.section:has(.lab-page) {
   letter-spacing: -0.015em;
 }
 .lab-page .lab-section-title::after {
-  width: 120px !important;
+  width: 100% !important;
 }
 .lab-section-lede {
   max-width: 720px;

@@ -139,7 +139,7 @@ robots: "index, follow"
 
 </div>
 
-{{< loyalty-terms >}}
+<p class="terms-loyalty-link">For program-specific rules, discounts, and household pooling, read the <a href="/loyalty-terms/">Official Loyalty Program Terms &amp; Conditions</a>.</p>
 
 <div class="policy-notice">
 <p>By enrolling your child in classes provided by Blue Ridge Boost LLC, you agree to be bound by these terms and conditions. If you do not agree to these terms, please do not enroll your child. If you have any questions, please contact us before enrolling.</p>
