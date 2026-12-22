@@ -16,87 +16,81 @@ robots: "index, follow"
 <div class="loyalty-page">
 
 <section class="loyalty-hero">
-  <p class="loyalty-hero__eyebrow">Loyalty &amp; Rewards</p>
-  <h2 class="loyalty-hero__headline">Two Ways to Unlock Up to {{< price path="loyalty.hard_cap_percent" plain="true" suffix="% Off" >}} Camps, Parties &amp; Gaming Fridays</h2>
-  <p class="loyalty-hero__sub">Pick whichever path puts your household higher — we automatically apply the better one at checkout.</p>
+  <p class="loyalty-hero__eyebrow">Loyalty Rewards</p>
+  <h2 class="loyalty-hero__headline">Unlock up to {{< price path="loyalty.hard_cap_percent" plain="true" suffix="% Off" >}} Camps, Parties, and Gaming Fridays</h2>
+  <p class="loyalty-hero__sub">Discounts applied automatically at checkout.</p>
   <div class="loyalty-hero__pooling">
-    <span class="loyalty-hero__pooling-badge">👨‍👩‍👧‍👦 Household Pooling</span>
-    <p>All siblings at the same primary address pool under <strong>one parent login</strong>. Subscription months and camp/event spend are summed across the household.</p>
+    <span class="loyalty-hero__pooling-badge">Household Pooling</span>
+    <p>All children at the same primary address pool under <strong>one parent login</strong>. Subscriptions and spending count across the household.</p>
   </div>
 </section>
 
 <section class="loyalty-tiers">
-<h2>The Three Tiers</h2>
+<h2>Award Tiers</h2>
 <div class="loyalty-tier-grid">
 
 <article class="loyalty-tier loyalty-tier--1">
 <h3 class="loyalty-tier__name">Tier 1 · {{< price path="loyalty.tier1.label" plain="true" >}}</h3>
 <p class="loyalty-tier__percent">{{< price path="loyalty.tier1.percent" plain="true" suffix="% Off" >}}</p>
-<ul class="loyalty-tier__paths">
-<li><strong>Path A:</strong> {{< price path="loyalty.tier1.path_a_months" plain="true" >}} consecutive active subscription months</li>
-<li><strong>Path B:</strong> {{< price path="loyalty.tier1.path_b_spend_min" >}}+ rolling 12-mo camp/event spend <small>({{< price path="loyalty.tier1.path_b_equiv" plain="true" >}})</small></li>
-</ul>
+
+{{< price path="loyalty.tier1.path_a_months" plain="true" >}} consecutive active subscription months or
+{{< price path="loyalty.tier1.path_b_spend_min" >}}+ rolling 12-month camp/event spend <small>({{< price path="loyalty.tier1.path_b_equiv" plain="true" >}})</small>
 </article>
 
 <article class="loyalty-tier loyalty-tier--2">
 <h3 class="loyalty-tier__name">Tier 2 · {{< price path="loyalty.tier2.label" plain="true" >}}</h3>
 <p class="loyalty-tier__percent">{{< price path="loyalty.tier2.percent" plain="true" suffix="% Off" >}}</p>
-<ul class="loyalty-tier__paths">
-<li><strong>Path A:</strong> {{< price path="loyalty.tier2.path_a_months" plain="true" >}} consecutive active subscription months</li>
-<li><strong>Path B:</strong> {{< price path="loyalty.tier2.path_b_spend_min" >}}+ rolling 12-mo camp/event spend <small>({{< price path="loyalty.tier2.path_b_equiv" plain="true" >}})</small></li>
-</ul>
+{{< price path="loyalty.tier2.path_a_months" plain="true" >}} consecutive active subscription months or {{< price path="loyalty.tier2.path_b_spend_min" >}}+ rolling 12-month camp/event spend <small>({{< price path="loyalty.tier2.path_b_equiv" plain="true" >}})</small>
 </article>
 
 <article class="loyalty-tier loyalty-tier--3">
 <h3 class="loyalty-tier__name">Tier 3 · {{< price path="loyalty.tier3.label" plain="true" >}}</h3>
-<p class="loyalty-tier__percent">{{< price path="loyalty.tier3.percent" plain="true" suffix="% Off" >}} <small>— Max Cap</small></p>
-<ul class="loyalty-tier__paths">
-<li><strong>Path A:</strong> {{< price path="loyalty.tier3.path_a_months" plain="true" >}} consecutive active subscription months</li>
-<li><strong>Path B:</strong> {{< price path="loyalty.tier3.path_b_spend_min" >}}+ rolling 12-mo camp/event spend <small>({{< price path="loyalty.tier3.path_b_equiv" plain="true" >}})</small></li>
-</ul>
+<p class="loyalty-tier__percent">{{< price path="loyalty.tier3.percent" plain="true" suffix="% Off" >}}</p>
+{{< price path="loyalty.tier3.path_a_months" plain="true" >}} consecutive active subscription months or {{< price path="loyalty.tier3.path_b_spend_min" >}}+ rolling 12-month camp/event spend <small>({{< price path="loyalty.tier3.path_b_equiv" plain="true" >}})</small>
 </article>
 
 </div>
 </section>
 
 <section class="loyalty-savings" id="savings" aria-labelledby="savings-heading">
-  <h2 id="savings-heading">See Your Real-World Savings</h2>
-  <p class="loyalty-savings__sub">Side-by-side pricing for our most popular items — <strong>Innovator</strong> members save the most.</p>
+  <h2 id="savings-heading">Example Savings</h2>
 
   <div class="loyalty-savings__card">
     <div class="loyalty-savings__scroll">
       <table class="loyalty-savings__table">
         <thead>
           <tr>
-            <th scope="col" class="col-item">Item</th>
+            <th scope="col" class="col-item"></th>
             <th scope="col">Standard</th>
-            <th scope="col">Explorer<small>3% Off</small></th>
-            <th scope="col">Builder<small>9% Off</small></th>
-            <th scope="col" class="col-hi">Innovator<small>15% Off</small></th>
+            <th scope="col">Explorer</th> <!--<small>3% Off</small></th>-->
+            <th scope="col">Builder</th> <!-- <small>9% Off</small></th>-->
+            <th scope="col" class="col-hi">Innovator</th><!--<small>15% Off</small></th>-->
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row"><span class="item-name">Full-Day Summer Camp</span><span class="item-meta">Weekly, Mon–Fri · Ages 6–14</span></th>
+            <th scope="row"><span class="item-name">Summer Camp</span></th>
             <td class="is-standard">$499.99</td>
             <td><span class="savings-price">$484.99</span><span class="savings-badge">Save $15.00</span></td>
             <td><span class="savings-price">$454.99</span><span class="savings-badge">Save $45.00</span></td>
             <td class="col-hi"><span class="savings-price">$424.99</span><span class="savings-badge savings-badge--hi">Save $75.00</span></td>
           </tr>
-          <tr>
+<!--          <tr>
             <th scope="row"><span class="item-name">Half-Day Summer Camp</span><span class="item-meta">Weekly, Mon–Fri · Morning or afternoon</span></th>
             <td class="is-standard">$374.99</td>
             <td><span class="savings-price">$363.74</span><span class="savings-badge">Save $11.25</span></td>
             <td><span class="savings-price">$341.24</span><span class="savings-badge">Save $33.75</span></td>
             <td class="col-hi"><span class="savings-price">$318.74</span><span class="savings-badge savings-badge--hi">Save $56.25</span></td>
           </tr>
+          -->
           <tr>
-            <th scope="row"><span class="item-name">1-Day Camp · Full-Day</span><span class="item-meta">Winter / Spring / Teacher-workday · 8:30 AM – late afternoon</span></th>
+            <th scope="row"><span class="item-name">Day Camp</span></th>
             <td class="is-standard">$119.00</td>
             <td><span class="savings-price">$115.43</span><span class="savings-badge">Save $3.57</span></td>
             <td><span class="savings-price">$108.29</span><span class="savings-badge">Save $10.71</span></td>
             <td class="col-hi"><span class="savings-price">$101.15</span><span class="savings-badge savings-badge--hi">Save $17.85</span></td>
           </tr>
+          <!--
           <tr>
             <th scope="row"><span class="item-name">1-Day Camp · Half-Day</span><span class="item-meta">Winter / Spring / Teacher-workday · AM session</span></th>
             <td class="is-standard">$79.00</td>
@@ -104,8 +98,9 @@ robots: "index, follow"
             <td><span class="savings-price">$71.89</span><span class="savings-badge">Save $7.11</span></td>
             <td class="col-hi"><span class="savings-price">$67.15</span><span class="savings-badge savings-badge--hi">Save $11.85</span></td>
           </tr>
+          -->
           <tr>
-            <th scope="row"><span class="item-name">Gaming Friday</span><span class="item-meta">Single Friday evening · Ages 7–14</span></th>
+            <th scope="row"><span class="item-name">Gaming Friday</span></th>
             <td class="is-standard">$45.00</td>
             <td><span class="savings-price">$43.65</span><span class="savings-badge">Save $1.35</span></td>
             <td><span class="savings-price">$40.95</span><span class="savings-badge">Save $4.05</span></td>
