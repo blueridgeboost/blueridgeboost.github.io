@@ -83,10 +83,11 @@
 
           {{ with .Params.hero_secondary_text }}
             <a
-              class="home-button home-button--secondary"
+              class="home-button home-button--primary"
               href="{{ $.Params.hero_secondary_url }}"
             >
               {{ . }}
+              <span aria-hidden="true">→</span>
             </a>
           {{ end }}
         </div>
@@ -153,7 +154,7 @@
         </figcaption>
       </figure>
       <div>
-        <p class="brb-label">New STEM Lab memberships · Ages 6–18</p>
+        <p class="brb-label">New STEM Lab Memberships - Ages 6 - 18</p>
         <h2 id="lab-heading">{{ .title }}</h2>
         <p>{{ .intro }}</p>
         {{ range .options }}
@@ -173,7 +174,7 @@
   {{ end }}
   <section id="camps" class="brb-camps" aria-labelledby="camp-heading">
     <div class="home-shell">
-      <p class="brb-label">STEM camps · Ages 6–12</p>
+      <p class="brb-label">STEM Camps - Ages 6 - 12</p>
       <h2 id="camp-heading">When school is out, what will you build?</h2>
       <div class="brb-trio">
         {{ range .Params.camp_cards }}

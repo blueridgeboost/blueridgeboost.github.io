@@ -9,10 +9,10 @@ hero_title: "Build a robot."
 hero_highlight: "Bring it to life."
 hero_rest_of_title: ""
 hero_description: >-
-  Explore coding and robotics in our STEM Lab, join a math enrichment or competition math class, or spend a school break at STEM camp.
+  Explore robotics in our STEM Lab, join a math enrichment or competition math class, or spend a school break at STEM camp.
 hero_primary_text: "Explore STEM Lab"
 hero_primary_url: "/stem-lab/"
-hero_secondary_text: "Find a camp"
+hero_secondary_text: "Find a Camp"
 hero_secondary_url: "#camps"
 hero_image: "images/classes/coach.jpg"
 hero_image_alt: "An instructor helping a student with a hands-on STEM project"
@@ -20,13 +20,13 @@ hero_image_alt: "An instructor helping a student with a hands-on STEM project"
 summer_release: "2027-01-01"
 summer_year: 2027
 lab:
-  title: "Two ways to use the Lab"
-  intro: "Every membership gives your child time to build, code and test ideas with our robotics kits, computers and 3D printers."
+  title: "STEM Lab Membership"
+  intro: "Every membership gives your child time to build, code, and test ideas with our robotics kits, computers and 3D printers."
   options:
-    - title: "Classes + staffed Open Lab"
-      text: "With Core, Plus and Homeschool, you can drop your child off for classes and Open Lab. During Open Lab, a coach looks after a small group of children, helps them settle in and lends a hand with their projects."
+    - title: "Classes + Staffed Open Lab"
+      text: "With Core, Plus and Homeschool, you can drop your child off for classes and Open Lab. During Open Lab, a coach looks after a small group of children, helps them settle in, and lends a hand with their projects."
     - title: "Open Workshop"
-      text: "Open Lab is self-directed with this plan. Students can work on independent projects or join gaming sessions. Students need their own account for each game they play. Students 13 and older can attend on their own. Ages 6–12 need an adult on site or booked coaching."
+      text: "Students can work on independent projects or join gaming sessions. Students need their own account for each game they play. Students 13 and older can attend on their own. Ages 6–12 need an adult on site or booked coaching."
   note: "Billing pauses automatically from June through August."
 camp_cards:
   - title: "One-Day Camps"

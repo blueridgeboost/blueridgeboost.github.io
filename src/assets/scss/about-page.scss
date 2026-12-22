@@ -50,7 +50,6 @@ $about-radius-sm:   12px;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .about-section-head {
@@ -270,7 +269,6 @@ $about-radius-sm:   12px;
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   }
 }
@@ -324,7 +322,6 @@ $about-radius-sm:   12px;
   font-size: 0.72rem !important;
   font-weight: 800;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 // Inline "build-out in progress" chip next to the Teen Lab heading
@@ -338,7 +335,6 @@ $about-radius-sm:   12px;
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   vertical-align: middle;
 }
 
@@ -349,7 +345,6 @@ $about-radius-sm:   12px;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
 
   &--amber  { color: #b84a0d; background: #ffe7d4; }
   &--teal   { color: #0d5461; background: #d4f0f5; }

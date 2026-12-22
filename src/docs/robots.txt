@@ -13,4 +13,4 @@ Disallow: /past-classes/
 Disallow: /*?*ecwid*
 Disallow: /*&*ecwid*
 
-Sitemap: https://blueridgeboost.com/sitemap.xml
+Sitemap: http://localhost:1313/sitemap.xml
