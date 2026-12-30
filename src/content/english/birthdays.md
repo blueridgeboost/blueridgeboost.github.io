@@ -13,38 +13,71 @@ aliases: ["/celebrations"]
 
 <div class="container section">
 <div class="birthday-hero-intro">
-<h1 class="birthday-hero-title">Robotics &amp; Gaming Birthday Parties in Charlottesville</h1>
-<p class="birthday-tagline">Robot challenges or favorite games — birthday fun for ages 6+.</p>
-<p class="birthday-hero-facts"><strong>From {{< price "birthdays.packages.basic.price" >}}</strong> · 8 children included · Up to 16 total</p>
-<div class="birthday-cta-wrapper">
-<a class="birthday-cta-btn" href="#book">Check Availability</a>
-<a class="birthday-cta-btn birthday-cta-btn--secondary" href="#packages">View Packages</a>
-</div>
-<div class="birthday-hero-support">
-<p class="birthday-hero-facts--secondary">2–3 hours, depending on package</p>
-<p class="birthday-hero-facts--secondary"><strong>Weekend slots:</strong> {{< data "schedule.birthday_parties.days" >}} · {{< data "schedule.birthday_parties.time" >}} <small>({{< data "schedule.birthday_parties.off_hours_note" >}})</small></p>
-<p class="birthday-hero-note">Guest counts include the birthday child.</p>
-</div>
+<h1 class="birthday-hero-title">Robotics &amp; Gaming Parties</h1>
+<p class="birthday-tagline">Birthday fun for ages 6 and up.</p>
 </div>
 </div>
 
-<div class="container section">
+<div class="container section" id="packages">
 <div class="birthday-section-header">
-<h3>Two Ways to Celebrate</h3>
-<p>Host at our center in our Robotics &amp; Coding Arena, or let us bring the party to your location.</p>
+<p>Choose our Basic or Power-Up Package for a party at our Ivy Road location, or let us bring the party to you!</p>
 </div>
-<div class="party-location-grid">
-<article class="party-location party-location--incenter">
-<p class="party-location__eyebrow">🏢 In-Center Weekend Parties</p>
-<h4 class="party-location__title">Hosted in our Robotics &amp; Coding Arena at 2171 Ivy Rd</h4>
-<p class="party-location__blurb">Our main build floor becomes your private party space. All gear, tables, and setup are ours — you bring the guests.</p>
-<ul class="party-location__perks">
-<li>✅ Base package <strong>eligible for 3%–15% Loyalty discount</strong> when booked for a child in your qualifying household</li>
-<li>✅ All robotics kits, gaming PCs, and party setup included</li>
-<li>✅ Private room for up to 16 children</li>
+<div class="birthday-option-grid">
+<article class="package-card">
+<div class="package-card__head">
+<h4 class="package-card__name"><span aria-hidden="true">🎈</span> Basic</h4>
+<p class="package-card__price">{{< price "birthdays.packages.basic.price" >}}</p>
+<p class="package-card__meta">2 hours</p>
+</div>
+<p class="package-card__summary">Instructor-led gaming or robotics. Bring your own food, cake, and decorations.</p>
+<ul class="package-card__points">
+<li>Gaming or robotics theme</li>
+<li>Dedicated instructor</li>
 </ul>
-<a class="party-location__cta" href="#packages">See Weekend Packages ↓</a>
+<p class="package-card__note">Includes 8 children, additional children {{< price "birthdays.packages.basic.additional_child" >}} each (maximum 16)</p>
+<a class="package-card__cta" href="#book" data-package="basic">Choose Basic</a>
 </article>
+<article class="package-card">
+<div class="package-card__head">
+<h4 class="package-card__name"><span aria-hidden="true">🍄</span> Power-Up</h4>
+<p class="package-card__price">{{< price "birthdays.packages.power_up.price" >}}</p>
+<p class="package-card__meta">2 hours</p>
+</div>
+<p class="package-card__summary">Full party experience provided &mdash; relax and enjoy the party!</p>
+<p class="package-card__points-label">Includes:</p>
+<ul class="package-card__points">
+<li>Gaming or robotics theme</li>
+<li>Dedicated instructor</li>
+<li>Themed decorations</li>
+<li>Balloons</li>
+<li>Pizza and drinks</li>
+<li>Cake or cupcakes</li>
+<li>Goodie bags</li>
+</ul>
+<p class="package-card__note">Includes 8 children, additional children  {{< price "birthdays.packages.power_up.additional_child" >}} each (maximum 16)</p>
+<a class="package-card__cta" href="#book" data-package="power-up">Choose Power-Up</a>
+</article>
+
+<article class="package-card">
+<div class="package-card__head">
+<h4 class="package-card__name"><span aria-hidden="true">🚐</span>Mobile</h4>
+</div>
+<p class="package-card__summary">
+Prefer your home, backyard, or venue? </p>
+<p class="package-card__summary">
+Our Mobile Van brings robotics + gaming activities to your chosen location.</p>
+<ul class="package-card__points">
+<li>Gaming or robotics theme</li>
+<li>Dedicated instructor</li>
+</ul>
+<p class="package-card__summary">
+Contact us for details and scheduling a mobile party.
+</p>
+<a class="package-card__cta" href="/mobile-stems/">Choose Mobile</a>
+</article>
+</div>
+
+<!-- 
 <article class="party-location party-location--mobile">
 <p class="party-location__eyebrow">🚐 Mobile Birthday Parties</p>
 <h4 class="party-location__title">Robots on the Road — we come to you</h4>
@@ -56,6 +89,17 @@ aliases: ["/celebrations"]
 </ul>
 <a class="party-location__cta" href="/mobile-stem/">Learn about Robots on the Road →</a>
 </article>
+</div>
+</div>
+-->
+
+<div class="birthday-section-header">
+<!--<p class="birthday-hero-note">Guest counts include the birthday child.</p>-->
+<div class="birthday-cta-wrapper">
+<a class="birthday-cta-btn" href="#book">Check Availability</a>
+</div>
+<div class="birthday-hero-support">
+<p class="birthday-hero-facts--secondary"><strong>Weekend slots:</strong> {{< data "schedule.birthday_parties.days" >}} · {{< data "schedule.birthday_parties.time" >}} <small>({{< data "schedule.birthday_parties.off_hours_note" >}})</small></p>
 </div>
 </div>
 
@@ -120,123 +164,6 @@ aliases: ["/celebrations"]
 </aside>
 </div>
 
-<div class="container section" id="packages">
-<div class="birthday-section-header">
-<h3>Pick Your Package</h3>
-<p>Every package includes 8 children (the birthday child counts as one), a dedicated instructor, and your chosen theme.</p>
-</div>
-
-{{ partial "member-signin-badge.html" (dict "href" "/account/#!/~/signin") }}
-
-<div class="package-cards">
-<article class="package-card">
-<div class="package-card__head">
-<h4 class="package-card__name"><span aria-hidden="true">🎈</span> Basic</h4>
-<p class="package-card__price">{{< price "birthdays.packages.basic.price" >}}</p>
-<p class="package-card__meta">8 children included · 2 hours</p>
-</div>
-<p class="package-card__summary">Instructor-led gaming or robotics. Bring your own food, cake, and decorations.</p>
-<ul class="package-card__points">
-<li>Gaming or robotics theme</li>
-<li>Dedicated instructor</li>
-</ul>
-<p class="package-card__note">Additional children: {{< price "birthdays.packages.basic.additional_child" >}} each · Maximum 16 children total</p>
-<a class="package-card__cta" href="#book" data-package="basic">Choose Basic</a>
-</article>
-<article class="package-card">
-<div class="package-card__head">
-<h4 class="package-card__name"><span aria-hidden="true">🚀</span> Level-Up</h4>
-<p class="package-card__price">{{< price "birthdays.packages.level_up.price" >}}</p>
-<p class="package-card__meta">8 children included · 2 hours</p>
-</div>
-<p class="package-card__summary">Simple party supplies and food so you can show up and relax.</p>
-<p class="package-card__points-label">Everything in Basic, plus:</p>
-<ul class="package-card__points">
-<li>Basic decorations</li>
-<li>Plates, cups, and napkins</li>
-<li>Cupcakes</li>
-<li>Papa John's pizza and soda</li>
-</ul>
-<p class="package-card__note">Additional children: {{< price "birthdays.packages.level_up.additional_child" >}} each · Maximum 16 children total</p>
-<a class="package-card__cta" href="#book" data-package="level-up">Choose Level-Up</a>
-</article>
-<article class="package-card">
-<div class="package-card__head">
-<h4 class="package-card__name"><span aria-hidden="true">🍄</span> Power-Up</h4>
-<p class="package-card__price">{{< price "birthdays.packages.power_up.price" >}}</p>
-<p class="package-card__meta">8 children included · 2 hours</p>
-</div>
-<p class="package-card__summary">Themed decor, balloons, and goodie bags — a fully dressed party.</p>
-<p class="package-card__points-label">Everything in Level-Up, plus:</p>
-<ul class="package-card__points">
-<li>Themed decorations</li>
-<li>Balloons</li>
-<li>Cake or cupcakes (your choice)</li>
-<li>Juice or lemonade</li>
-<li>Goodie bags</li>
-</ul>
-<p class="package-card__note">Additional children: {{< price "birthdays.packages.power_up.additional_child" >}} each · Maximum 16 children total</p>
-<a class="package-card__cta" href="#book" data-package="power-up">Choose Power-Up</a>
-</article>
-<article class="package-card package-card--featured">
-<span class="package-card__badge">Most Popular</span>
-<div class="package-card__head">
-<h4 class="package-card__name"><span aria-hidden="true">🌟</span> Super-Star</h4>
-<p class="package-card__price">{{< price "birthdays.packages.super_star.price" >}}</p>
-<p class="package-card__meta">8 children included · 3 hours</p>
-</div>
-<p class="package-card__summary">An extra hour, premium food, and a personalized digital invitation.</p>
-<p class="package-card__points-label">Everything in Power-Up, plus:</p>
-<ul class="package-card__points">
-<li>Extra hour (3 hours total)</li>
-<li>Gourmet pizza or sushi</li>
-<li>Organic juice</li>
-<li>Organic fruit platter</li>
-<li>Personalized digital invitation</li>
-</ul>
-<p class="package-card__note">Additional children: {{< price "birthdays.packages.super_star.additional_child" >}} each · Maximum 16 children total</p>
-<a class="package-card__cta" href="#book" data-package="super-star">Choose Super-Star</a>
-</article>
-</div>
-
-<details class="compare-all">
-<summary>Compare all features</summary>
-<div class="pricing-comparison-wrapper">
-<div class="pricing-comparison-scroll">
-<table class="pricing-comparison" role="table">
-<caption class="visually-hidden">Birthday party package comparison</caption>
-<thead>
-<tr>
-<th scope="col" class="feature-col"></th>
-<th scope="col" class="pkg-col pkg-basic"><span class="pkg-icon">🎈</span><span class="pkg-name">Basic</span><span class="pkg-price">{{< price "birthdays.packages.basic.price" >}}</span></th>
-<th scope="col" class="pkg-col pkg-levelup"><span class="pkg-icon">🚀</span><span class="pkg-name">Level-Up</span><span class="pkg-price">{{< price "birthdays.packages.level_up.price" >}}</span></th>
-<th scope="col" class="pkg-col pkg-powerup"><span class="pkg-icon">🍄</span><span class="pkg-name">Power-Up</span><span class="pkg-price">{{< price "birthdays.packages.power_up.price" >}}</span></th>
-<th scope="col" class="pkg-col pkg-superstar"><span class="pkg-badge">Most Popular</span><span class="pkg-icon">🌟</span><span class="pkg-name">Super-Star</span><span class="pkg-price">{{< price "birthdays.packages.super_star.price" >}}</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-pricing"><th scope="row">Children included</th><td>8</td><td>8</td><td>8</td><td>8</td></tr>
-<tr class="row-pricing"><th scope="row">Max children</th><td>16</td><td>16</td><td>16</td><td>16</td></tr>
-<tr class="row-pricing"><th scope="row">Additional child</th><td>{{< price path="birthdays.packages.basic.additional_child" prefix="+" >}}</td><td>{{< price path="birthdays.packages.level_up.additional_child" prefix="+" >}}</td><td>{{< price path="birthdays.packages.power_up.additional_child" prefix="+" >}}</td><td>{{< price path="birthdays.packages.super_star.additional_child" prefix="+" >}}</td></tr>
-<tr class="row-pricing"><th scope="row">Party duration</th><td>2 hours</td><td>2 hours</td><td>2 hours</td><td><strong>3 hours</strong></td></tr>
-<tr class="row-divider"><th scope="row" colspan="5">Features</th></tr>
-<tr><th scope="row">Gaming or robotics</th><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td></tr>
-<tr><th scope="row">Decorations</th><td><span class="dash" aria-label="Not included">—</span></td><td>Basic</td><td><strong>Themed</strong></td><td><strong>Themed</strong></td></tr>
-<tr><th scope="row">Balloons</th><td><span class="dash" aria-label="Not included">—</span></td><td><span class="dash" aria-label="Not included">—</span></td><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td></tr>
-<tr><th scope="row">Plates, cups, napkins</th><td><span class="dash" aria-label="Not included">—</span></td><td>Basic</td><td><strong>Themed</strong></td><td><strong>Themed</strong></td></tr>
-<tr><th scope="row">Cake or cupcakes</th><td><span class="dash" aria-label="Not included">—</span></td><td>Cupcakes</td><td>Your choice</td><td>Your choice</td></tr>
-<tr><th scope="row">Pizza</th><td><span class="dash" aria-label="Not included">—</span></td><td>Papa John's</td><td>Papa John's</td><td><strong>Gourmet or sushi</strong></td></tr>
-<tr><th scope="row">Drinks</th><td><span class="dash" aria-label="Not included">—</span></td><td>Soda</td><td>Juice or lemonade</td><td><strong>Organic juice</strong></td></tr>
-<tr><th scope="row">Fruit platter</th><td><span class="dash" aria-label="Not included">—</span></td><td><span class="dash" aria-label="Not included">—</span></td><td><span class="dash" aria-label="Not included">—</span></td><td><strong>Organic</strong></td></tr>
-<tr><th scope="row">Goodie bags</th><td><span class="dash" aria-label="Not included">—</span></td><td><span class="dash" aria-label="Not included">—</span></td><td><span class="check" aria-label="Included">✓</span></td><td><span class="check" aria-label="Included">✓</span></td></tr>
-<tr><th scope="row">Digital invitation</th><td><span class="dash" aria-label="Not included">—</span></td><td><span class="dash" aria-label="Not included">—</span></td><td><span class="dash" aria-label="Not included">—</span></td><td><strong>Personalized</strong></td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</details>
-</div>
-
 <div class="container section">
 <div class="birthday-section-header">
 <h3>Frequently Asked</h3>
@@ -266,10 +193,9 @@ aliases: ["/celebrations"]
 </section>
 <div class="birthday-help-banner">
 <div class="birthday-help-content">
-<h4>Questions About Your Party?</h4>
+<h4>Questions?</h4>
 <p>We are here to help you plan the perfect celebration!</p>
 <p>Email {{< birthdayemail >}} or call <a href="tel:+14342600636">(434) 260-0636</a></p>
-<p><strong>See you at the party!</strong></p>
 </div>
 </div>
 </div>
@@ -389,6 +315,27 @@ aliases: ["/celebrations"]
   .combo-banner__cta:focus-visible { outline: 3px solid rgba(11, 37, 69, 0.4); outline-offset: 2px; }
 
   /* Package cards */
+  .birthday-option-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 1200px; margin: 0 auto 1.5rem; }
+  .birthday-option-grid > article { min-width: 0; }
+  .birthday-option-grid .party-location { display: flex; flex-direction: column; }
+  .birthday-option-grid .party-location__cta { align-self: flex-start; margin-top: auto; }
+  .birthday-option-grid .package-card { padding: 1.5rem 1.25rem; }
+  .birthday-option-grid .package-card__head { margin-bottom: 1rem; }
+  .birthday-option-grid .package-card .package-card__name { margin-bottom: 0.55rem !important; font-size: 1.1rem; }
+  .birthday-option-grid .package-card .package-card__price { font-size: 1.35rem; }
+  .birthday-option-grid .package-card .package-card__meta { font-size: 0.76rem; }
+  .birthday-option-grid .package-card .package-card__summary { margin-bottom: 0.8rem !important; font-size: 0.82rem; line-height: 1.4; }
+  .birthday-option-grid .package-card .package-card__points-label { font-size: 0.76rem; }
+  .birthday-option-grid .package-card .package-card__points { margin-bottom: 0.8rem !important; }
+  .birthday-option-grid .package-card .package-card__points li { padding: 0.15rem 0; font-size: 0.78rem; line-height: 1.35; }
+  .birthday-option-grid .package-card .package-card__note { margin-bottom: 0.8rem !important; padding: 0.45rem 0.6rem; font-size: 0.72rem; }
+  .birthday-option-grid .package-card__cta { padding: 0.65rem 0.9rem; font-size: 0.85rem; }
+  .birthday-option-grid .party-location { padding: 1.5rem 1.25rem; }
+  .birthday-option-grid .party-location__eyebrow { font-size: 0.74rem; }
+  .birthday-option-grid .party-location__title { font-size: 1rem; }
+  .birthday-option-grid .party-location__blurb { font-size: 0.82rem; line-height: 1.4; }
+  .birthday-option-grid .party-location__perks li { padding: 0.4rem 0; font-size: 0.78rem; line-height: 1.35; }
+  .birthday-option-grid .party-location__cta { padding: 0.55rem 0.9rem; font-size: 0.82rem; }
   .package-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; max-width: 1200px; margin: 0 auto 1.25rem; }
   .package-card { display: flex; flex-direction: column; position: relative; padding: 2rem 1.75rem; background: #fff; border: 1px solid #d9e1ec; border-radius: 14px; box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06); text-align: left; }
   .package-card--featured { border-color: #0b2545; box-shadow: 0 10px 28px rgba(11, 37, 69, 0.14); }
@@ -427,6 +374,7 @@ aliases: ["/celebrations"]
 
   /* Responsive */
   @media (max-width: 760px) {
+    .birthday-option-grid { grid-template-columns: 1fr; }
     .party-choice-grid { grid-template-columns: 1fr; }
     .combo-banner { flex-direction: column; align-items: stretch; text-align: center; }
     .combo-banner__cta { justify-content: center; }
