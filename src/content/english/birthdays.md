@@ -19,8 +19,8 @@ aliases: ["/celebrations"]
 </div>
 
 <div class="container section" id="packages">
-<div class="birthday-section-header">
-<p>Choose our Basic or Power-Up Package for a party at our Ivy Road location, or let us bring the party to you!</p>
+<div class="birthday-section-header birthday-package-intro">
+<p>Choose our <strong>Basic</strong> or <strong>Power-Up</strong> Package for a party at our Ivy Road location, or <strong>Mobile</strong> and let us bring the party to you!</p>
 </div>
 <div class="birthday-option-grid">
 <article class="package-card">
@@ -29,7 +29,7 @@ aliases: ["/celebrations"]
 <p class="package-card__price">{{< price "birthdays.packages.basic.price" >}}</p>
 <p class="package-card__meta">2 hours</p>
 </div>
-<p class="package-card__summary">Instructor-led gaming or robotics. Bring your own food, cake, and decorations.</p>
+<p class="package-card__summary">Instructor-led gaming or robotics. Bring your own food, cake, and decorations and let us take care of the fun.</p>
 <ul class="package-card__points">
 <li>Gaming or robotics theme</li>
 <li>Dedicated instructor</li>
@@ -44,9 +44,7 @@ aliases: ["/celebrations"]
 <p class="package-card__meta">2 hours</p>
 </div>
 <p class="package-card__summary">Full party experience provided &mdash; relax and enjoy the party!</p>
-<p class="package-card__points-label">Includes:</p>
 <ul class="package-card__points">
-<li>Gaming or robotics theme</li>
 <li>Dedicated instructor</li>
 <li>Themed decorations</li>
 <li>Balloons</li>
@@ -106,7 +104,7 @@ Contact us for details and scheduling a mobile party.
 <div class="container section">
 <div class="birthday-section-header">
 <h3>Choose Your Party Experience</h3>
-<p>Pick a gaming or robotics experience — or combine both.</p>
+<p>Pick a gaming or robotics experience — or both!</p>
 </div>
 <div class="party-choice-grid">
 <article class="party-choice-card">
@@ -115,22 +113,12 @@ Contact us for details and scheduling a mobile party.
 </div> -->
 <div class="party-choice-card__body">
 <p class="party-choice-card__label">Gaming</p>
-<h4 class="party-choice-card__title">Favorite games. Birthday bragging rights.</h4>
-<p class="party-choice-card__blurb">Multiplayer fun and friendly competition with friends.</p>
+<p class="party-choice-card__subtitle">Multiplayer fun and friendly competition.</p>
 <ul class="party-choice-card__options">
-<li>Minecraft</li>
-<li>Roblox</li>
-<li>Fortnite</li>
-</ul>
-<details class="party-choice-card__reveal">
-<summary>View all game options</summary>
-<ul class="party-choice-card__options party-choice-card__options--extra">
-<li>Call of Duty <span class="party-choice-card__opt-note">(ages 12+)</span></li>
-<li>Valorant <span class="party-choice-card__opt-note">(ages 12+)</span></li>
-<li>Other games — ask us</li>
+<li>Minecraft, Roblox, Fortnite, Call of Duty<span class="party-choice-card__opt-note">(12+)</span>, Valorant<span class="party-choice-card__opt-note">(12+)</span>, and more (ask us for others)</li>
 </ul>
 </details>
-<a class="party-choice-card__cta" href="#book">Plan a Gaming Party →</a>
+<a class="party-choice-card__cta" href="#book">Plan a Gaming Party</a>
 </div>
 </article>
 <article class="party-choice-card">
@@ -139,38 +127,42 @@ Contact us for details and scheduling a mobile party.
 </div> -->
 <div class="party-choice-card__body">
 <p class="party-choice-card__label">Robotics</p>
-<h4 class="party-choice-card__title">Build it. Battle it. Celebrate.</h4>
-<p class="party-choice-card__blurb">Hands-on robot challenges for a memorable birthday.</p>
+<p class="party-choice-card__subtitle">Hands-on challenges for a memorable birthday.</p>
 <ul class="party-choice-card__options">
-<li>LEGO Robotics</li>
-<li>Sphero Bots</li>
-<li>Battle Bots</li>
-</ul>
-<details class="party-choice-card__reveal">
-<summary>View all robotics activities</summary>
-<ul class="party-choice-card__options party-choice-card__options--extra">
-<li>Sumo Bots <span class="party-choice-card__opt-note">(ages 8+)</span></li>
-<li>VEX IQ Battle Bots <span class="party-choice-card__opt-note">(ages 10+)</span></li>
-<li>Aerial Drones <span class="party-choice-card__opt-note">(ages 10+)</span></li>
+<li>LEGO Robotics, Sphero Bots, Battle Bots, Sumo Bots<span class="party-choice-card__opt-note">(8+)</span>, VEX IQ Battle Bots<span class="party-choice-card__opt-note">(10+)</span>, Aerial Drones<span class="party-choice-card__opt-note">(10+)</span></li>
 </ul>
 </details>
-<a class="party-choice-card__cta" href="#book">Plan a Robotics Party →</a>
+<a class="party-choice-card__cta" href="#book">Plan a Robotics Party</a>
 </div>
 </article>
 </div>
 <aside class="combo-banner">
 <p class="combo-banner__text"><strong>Want both?</strong> Combine gaming + robotics. Add both experiences for {{< price "birthdays.combo_price" >}}.</p>
-<a class="combo-banner__cta" href="#book">Explore Combo →</a>
+<a class="combo-banner__cta" href="#book">Combo Party</a>
 </aside>
 </div>
 
 <div class="container section">
+<section id="book" class="save-the-date-section" aria-labelledby="save-the-date-title">
+<div class="save-the-date-box">
+<h3 id="save-the-date-title">Schedule Your Party</h3>
+<p>Fill out the form below to request your date, package, and theme. Include the birthday child's age and estimated guest count. We'll confirm availability and collect a deposit to hold the date. The deposit counts toward your total and the remaining balance is due the day of the party.</p>
+</div>
+</section>
+<section class="party-booking">
+<div id="party-booking-form" class="form-embed" aria-label="Book a BRB Birthday Party Form">
+<iframe id="JotFormIFrame-262214661365051" title="Book a BRB Birthday Party" allowtransparency="true" allow="geolocation; microphone; camera; fullscreen; payment" src="https://form.jotform.com/262214661365051" frameborder="0" style="min-width:100%;max-width:100%;border:none;" scrolling="no"></iframe>
+</div>
+</section>
+</div>
+
+<div class="container section birthday-faq__section">
 <div class="birthday-section-header">
-<h3>Frequently Asked</h3>
+<h3>Frequently Asked Questions</h3>
 </div>
 <div class="birthday-faq">
 <details class="birthday-faq__item"><summary>Can we bring our own food or cake?</summary><p>Yes — you're welcome to bring your own cake, food, and drinks with any package. Please let us know about any allergies in your guest list so we can accommodate.</p></details>
-<details class="birthday-faq__item"><summary>What times are parties held?</summary><p>In-Center weekend parties run <strong>{{< data "schedule.birthday_parties.days" >}} · {{< data "schedule.birthday_parties.time" >}}</strong>. Off-hours slots (earlier or later on weekends, or weekday evenings) can often be arranged by request — email <a href="mailto:birthdays@blueridgeboost.com">birthdays@blueridgeboost.com</a> to check availability.</p></details>
+<details class="birthday-faq__item"><summary>What times are parties held?</summary><p>In-Center weekend parties run <strong>{{< data "schedule.birthday_parties.days" >}} · {{< data "schedule.birthday_parties.time" >}}</strong>. Off-hours slots (earlier or later on weekends, or weekday evenings) can be arranged by request, email <a href="mailto:birthdays@blueridgeboost.com">birthdays@blueridgeboost.com</a> to check availability.</p></details>
 <details class="birthday-faq__item"><summary>How early can we arrive to set up?</summary><p>Setup access is included in your booked time slot. If you need extra setup time, mention it when you request the party and we'll see what we can do.</p></details>
 <details class="birthday-faq__item"><summary>How many adults can accompany the kids?</summary><p>Parents are welcome to stay. Capacity limits apply to children; accompanying adults don't count toward the 16-child max.</p></details>
 <details class="birthday-faq__item"><summary>What's included for supervision?</summary><p>Each party has a dedicated Blue Ridge Boost instructor who leads the activity and supervises children throughout the session.</p></details>
@@ -179,22 +171,11 @@ Contact us for details and scheduling a mobile party.
 </div>
 </div>
 
-<div class="container section">
-<section id="book" class="save-the-date-section" aria-labelledby="save-the-date-title">
-<div class="save-the-date-box">
-<h3 id="save-the-date-title">Check Availability &amp; Request Your Party</h3>
-<p>Fill out the form below to request your date, package, and theme. Include the birthday child's age and estimated guest count. We'll confirm availability and collect a deposit to hold the date; the deposit goes toward your total and the remaining balance is due the day of the party.</p>
-</div>
-</section>
-<section class="party-booking">
-<div id="party-booking-form" class="form-embed" aria-label="Book a BRB Birthday Party Form">
-<iframe id="JotFormIFrame-262214661365051" title="Book a BRB Birthday Party" allowtransparency="true" allow="geolocation; microphone; camera; fullscreen; payment" src="https://form.jotform.com/262214661365051" frameborder="0" style="min-width:100%;max-width:100%;border:none;" scrolling="no"></iframe>
-</div>
-</section>
+
 <div class="birthday-help-banner">
 <div class="birthday-help-content">
 <h4>Questions?</h4>
-<p>We are here to help you plan the perfect celebration!</p>
+<p class="birthday-help-content__lead">We are here to help you plan the perfect celebration!</p>
 <p>Email {{< birthdayemail >}} or call <a href="tel:+14342600636">(434) 260-0636</a></p>
 </div>
 </div>
@@ -219,7 +200,9 @@ Contact us for details and scheduling a mobile party.
   /* Flatten the global .birthday-section-header h3 pill (white bg + gradient
      border); match the hub's clean navy headings. Same for save-the-date-box. */
   .birthday-section-header h3 { display: block; padding: 0; background: none; border: none; color: #0b2545; font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 850; letter-spacing: -0.02em; }
-  .save-the-date-box { background: none; border: none; box-shadow: none; padding: 0 1rem; }
+  .save-the-date-box { max-width: 900px; margin: 0 auto; padding: 0 1rem; background: none; border: none; box-shadow: none; text-align: left; }
+  .save-the-date-box h3 { text-align: center; }
+  .save-the-date-box p { max-width: none; margin-inline: 0; text-align: left; }
 
   .section { padding-top: 0 !important; padding-bottom: 0 !important; padding-left: 0.5rem; padding-right: 0.5rem; }
   .form-embed { width: 100%; max-width: 700px; margin: 0 auto; }
@@ -258,6 +241,7 @@ Contact us for details and scheduling a mobile party.
 
   /* Section header */
   .birthday-section-header { max-width: 720px; margin: 0 auto 1.5rem; text-align: center; }
+  .birthday-package-intro { max-width: 1000px; }
   .birthday-section-header h3 { margin: 0 0 0.5rem; color: #0b2545; font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 850; letter-spacing: -0.02em; }
   .birthday-section-header p { margin: 0; color: #52657a; font-size: 0.98rem; }
 
@@ -268,8 +252,9 @@ Contact us for details and scheduling a mobile party.
   .party-choice-card__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .party-choice-card__body { padding: 2rem; display: flex; flex-direction: column; flex: 1; text-align: left; }
   /* High-specificity resets so theme typography (h4, ul) can't leak in */
-  .party-choice-card .party-choice-card__label { margin: 0 0 1.25rem !important; padding: 0; color: #3b6ba5; font-size: 0.72rem; font-weight: 800; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; }
+  .party-choice-card .party-choice-card__label { margin: 0 0 1.25rem !important; padding: 0; color: #3b6ba5; font-size: 0.82rem; font-weight: 800; line-height: 1; letter-spacing: 0.02em; }
   .party-choice-card .party-choice-card__title { margin: 0 0 1rem !important; padding: 0; color: #0b2545; font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 850; line-height: 1.2; letter-spacing: -0.02em; }
+  .party-choice-card .party-choice-card__subtitle { margin: 0 0 1rem !important; padding: 0; color: #0b2545; font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 750; line-height: 1.25; letter-spacing: -0.01em; }
   .party-choice-card .party-choice-card__blurb { margin: 0 0 1.5rem !important; padding: 0; color: #52657a; font-size: 0.98rem; line-height: 1.55; }
   .party-choice-card .party-choice-card__options { margin: 0 !important; padding: 0 !important; list-style: none !important; color: #0f1b2d; font-size: 0.95rem; }
   .party-choice-card .party-choice-card__options li { margin: 0; padding: 0.55rem 0; min-height: 0; line-height: 1.4; border-top: 1px solid #e3e9f1; list-style: none; }
@@ -365,12 +350,15 @@ Contact us for details and scheduling a mobile party.
 
   /* FAQ */
   .birthday-faq { max-width: 820px; margin: 0 auto 1.5rem; display: grid; gap: 0.5rem; }
+  .container.section.birthday-faq__section { margin-top: 2rem !important; padding-top: 2rem !important; }
   .birthday-faq__item { background: #fff; border: 1px solid #d9e1ec; border-radius: 10px; padding: 0.3rem 0.9rem; }
   .birthday-faq__item > summary { cursor: pointer; padding: 0.6rem 0; color: #0b2545; font-weight: 700; list-style: none; font-size: 0.95rem; }
   .birthday-faq__item > summary::before { content: "▸ "; display: inline-block; margin-right: 0.35rem; transition: transform 0.2s ease; }
   .birthday-faq__item[open] > summary::before { transform: rotate(90deg); }
   .birthday-faq__item p { margin: 0 0 0.6rem; color: #52657a; font-size: 0.92rem; line-height: 1.55; text-align: left; }
   .birthday-faq__item a { color: #3b6ba5; font-weight: 600; }
+  .birthday-help-content { max-width: none !important; }
+  .birthday-help-content .birthday-help-content__lead { white-space: nowrap; }
 
   /* Responsive */
   @media (max-width: 760px) {
