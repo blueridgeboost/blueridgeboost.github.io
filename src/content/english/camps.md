@@ -75,12 +75,12 @@ robots: "index, follow"
 
 <article class="camps-hub__card">
 <h2>Spring Break Camps</h2>
-<p class="camps-hub__blurb">Make new friends and bring fresh ideas to life.</p>
+<p class="camps-hub__blurb">Choose robotics, Python game design, or Minecraft and Roblox.</p>
 <dl class="camps-hub__facts">
 <div><dt>Dates</dt><dd>Apr. 5–9, 2027</dd></div>
 <div><dt>Booking</dt><dd>Daily or weekly (5 days)</dd></div>
 </dl>
-<a class="camps-hub__action" href="/spring-break-camps/">View Dates &amp; Register</a>
+<a class="camps-hub__action" href="/spring-break-camps/">Explore all three camps</a>
 </article>
 
 <article class="camps-hub__card">

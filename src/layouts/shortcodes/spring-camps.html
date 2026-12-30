@@ -1,0 +1,185 @@
+{{ $weekdays := slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" }}
+<section class="spring" aria-label="Spring break camp choices">
+  <div class="spring-hours">
+    <div><strong>Morning</strong> 9 AM – noon</div>
+    <div><strong>Afternoon</strong> 1 – 4 PM</div>
+    <div><strong>Full day</strong> 9 AM – 4 PM</div>
+    <a href="#camp-store" class="camp-cta">View registration →</a>
+  </div>
+  <p class="spring-intro">Choose a morning or afternoon session, or stay for both projects with a lunch break in between. Each session starts with the basics.</p>
+  {{ range .Page.Params.programs }}
+    {{ $camp := . }}
+    <article id="{{ .id }}" class="spring-camp" aria-labelledby="{{ .id }}-title">
+      <header class="spring-cover">
+        {{ with resources.Get .image }}
+          {{ $photo := .Fill "760x480 Center webp q82" }}
+          <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="">
+        {{ end }}
+        <h2 id="{{ .id }}-title">{{ .title }}</h2>
+        <p>Ages {{ range $i, $group := .groups }}{{ if $i }} and {{ end }}{{ $group.ages }}{{ end }}</p>
+      </header>
+      <div class="spring-sessions">
+        {{ range $period := slice "am" "pm" }}
+          {{ $session := index $camp $period }}
+          <section class="spring-session">
+            <h3><span>{{ upper $period }}</span> {{ $session.name }}</h3>
+            <p>{{ $session.goal }}</p>
+          </section>
+        {{ end }}
+      </div>
+      <details class="spring-plan">
+        <summary aria-label="Day-by-day projects for {{ .title }}">Day-by-day projects</summary>
+        {{ range .groups }}
+          {{ $group := . }}
+          <h4>Ages {{ .ages }}</h4>
+          <dl>
+            {{ range $index, $day := $weekdays }}
+              <div>
+                <dt>{{ $day }}</dt>
+                <dd><strong>AM</strong> {{ index $group.am $index }}</dd>
+                <dd><strong>PM</strong> {{ index $group.pm $index }}</dd>
+              </div>
+            {{ end }}
+          </dl>
+        {{ end }}
+      </details>
+    </article>
+  {{ end }}
+  <div class="spring-notes">
+    <p><strong>Choosing a group at age 9?</strong> The 6–9 group uses guided steps. The 9–12 group gives campers more independent coding and design work.</p>
+    <p><strong>What to bring</strong> · Pack one snack for a half day, or lunch and two snacks for a full day. We provide project materials and computers. Campers using Minecraft or Roblox should bring their own game accounts.</p>
+  </div>
+</section>
+
+<style>
+  .spring {
+    --spring-gap: clamp(18px, 2vw, 30px);
+    margin: 0 auto 2rem;
+    max-width: 1180px;
+    color: var(--camp-navy);
+  }
+  .spring p, .spring dd, .spring dt, .spring summary, .spring-hours {
+    margin: 0;
+    font-size: clamp(16px, .91rem, 19px);
+    line-height: 1.5;
+  }
+  .spring p, .spring dd { color: #405571; }
+  .spring-hours {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    align-items: center;
+    padding: 12px 16px;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--camp-border);
+    border-radius: 14px;
+  }
+  .spring-hours strong { display: block; color: var(--camp-navy); }
+  .spring-hours div + div { border-left: 1px solid var(--camp-border); }
+  .spring .camp-cta { margin-left: 12px; font-size: inherit; }
+  .spring .spring-intro { text-align: center; margin: 1rem auto; text-wrap: balance; }
+  .spring-camp {
+    display: grid;
+    grid-template-columns: 27% minmax(0, 1fr);
+    border: 1px solid var(--camp-border);
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #0b254509;
+    margin-bottom: 1rem;
+  }
+  .spring-cover {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--spring-gap);
+    background: var(--camp-navy);
+    min-height: 180px;
+    align-self: stretch;
+  }
+  .spring-cover img, .spring-cover::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+  .spring-cover::after {
+    content: "";
+    background: linear-gradient(180deg, #0b25450a, #0b2545bb 54%, #0b2545 100%);
+  }
+  .spring-cover h2 {
+    font-size: clamp(22px, 1.32rem, 30px);
+    line-height: 1.14;
+    font-weight: 800;
+    color: white;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .spring-cover p { color: #ffd390; font-weight: 700; }
+  .spring-sessions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: var(--spring-gap) 0 0;
+  }
+  .spring-session { padding: 0 var(--spring-gap); margin-bottom: var(--spring-gap); }
+  .spring-session + .spring-session { border-left: 1px solid var(--camp-border); }
+  .spring-session h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 0 0 10px;
+    font-size: clamp(19px, 1.05rem, 23px);
+    font-weight: 750;
+    line-height: 1.25;
+    color: var(--camp-navy);
+  }
+  .spring-session h3 span {
+    font-size: 14px;
+    font-weight: 800;
+    background: #e7efff;
+    color: #1e49a2;
+    padding: 4px 7px;
+    border-radius: 6px;
+  }
+  .spring-session + .spring-session h3 span { background: #dff4ee; color: #105e52; }
+  .spring-plan { grid-column: 1 / -1; padding: 0 var(--spring-gap); border-top: 1px solid var(--camp-border); }
+  .spring-plan summary {
+    padding: .65rem 0;
+    cursor: pointer;
+    font-weight: 700;
+    color: #214fa1;
+  }
+  .spring-plan h4 { margin: .7rem 0; font-size: 1rem; font-weight: 750; }
+  .spring-plan dl { margin: 0 0 1rem; }
+  .spring-plan dl > div {
+    display: grid;
+    grid-template-columns: 6.5em 1fr 1fr;
+    gap: 16px;
+    border-top: 1px solid var(--camp-border);
+    padding-block: 12px;
+  }
+  .spring-plan dd strong { color: var(--camp-navy); }
+  .spring-notes p + p { margin-top: .6rem; }
+  .spring ~ #camp-store { scroll-margin-top: 110px; }
+  @media (max-width: 950px) {
+    .spring-hours { grid-template-columns: repeat(3, 1fr); row-gap: 14px; }
+    .spring .camp-cta { grid-column: 1 / -1; justify-self: center; margin: 0; }
+    .spring-camp { grid-template-columns: 1fr; }
+    .spring-cover { height: auto; min-height: 165px; }
+    .spring-cover img { object-position: center 43%; }
+  }
+  @media (max-width: 640px) {
+    .spring-hours { grid-template-columns: 1fr; gap: 8px; }
+    .spring-hours div { display: flex; justify-content: space-between; }
+    .spring-hours div + div { border-left: none; }
+    .spring .camp-cta { justify-self: stretch; justify-content: center; margin-top: 4px; }
+    .spring .spring-intro { text-align: left; }
+    .spring-sessions, .spring-plan dl > div { display: block; }
+    .spring-session + .spring-session { border-left: none; }
+    .spring-plan dd { margin-top: 6px; }
+  }
+</style>
