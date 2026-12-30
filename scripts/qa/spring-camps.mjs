@@ -23,6 +23,10 @@ try {
         },
       },
       Customer: {
+        signOut(done) {
+          window.setProfileForTest(null);
+          done(true);
+        },
         get(fn) {
           fn(sessionStorage.qaCustomer ? { id: Number(sessionStorage.qaCustomer) } : null);
         },
@@ -71,15 +75,30 @@ try {
   assert.equal(await find("#sb-tier").count(), 0);
   assert.doesNotMatch(await find(".sb-planner").innerText(), /Preview loyalty pricing/i);
   assert.equal(await find(".sb-signin:visible").count(), 1);
+  const login = find(".sb-signin");
+  assert.equal(await login.getAttribute("href"), "/account/#!/~/signin");
+  assert.match(await login.innerText(), /Sign in for loyalty pricing/);
+  assert.equal(await find("#sb-signout").isVisible(), false);
   for (const group of [0, 999]) {
     await setProfile(group);
     assert.equal(await find(".sb-signin:visible").count(), 0);
     assert.equal(await value("#sb-total"), "$499.99");
+    assert.equal(await value("#sb-account-title"), "Signed in · Standard pricing");
+    assert.match(await value("#sb-account-note"), /No camp discount/);
+    assert(await find("#sb-account-info").isVisible());
+    await click("#sb-signout");
+    assert(await login.isVisible());
   }
-  await setProfile(null);
   for (const [level, full, half] of prices) {
     await setProfile(groups[level]);
     assert.equal(await find(".sb-signin:visible").count(), level ? 0 : 1);
+    if (level) {
+      const tier = week.tiers.find((t) => t.key === level);
+      assert.equal(await value("#sb-account-title"), "Signed in · " + tier.label);
+      assert((await value("#sb-account-note")).includes(tier.percent + "%"));
+      assert(!(await find("#sb-account-info").isVisible()));
+    }
+    assert.equal(await value("#sb-upgrade"), dollars((full - half) / 5).replace(/\.00$/, ""));
     assert.deepEqual(await find(".sb-choice b").allTextContents(), [full, half, half].map(dollars));
     for (const length of ["am", "pm", "full"]) {
       await schedule(length);
@@ -187,15 +206,29 @@ try {
     await page.setViewportSize({ width, height: 850 });
     const overflowing = () =>
       find(".sb-planner").evaluate((el) =>
-        [el, ...el.querySelectorAll("article,fieldset,.sb-summary,.sb-row,.sb-age-options,dialog")]
+        [
+          el,
+          ...el.querySelectorAll("article,fieldset,.sb-loyalty,.sb-summary,.sb-row,.sb-age-options,dialog"),
+        ]
           .filter((e) => e.scrollWidth > e.clientWidth + 1)
           .map((e) => e.className),
       );
     await setProfile(null);
     assert.equal(await find(".sb-signin:visible").count(), 1);
+    const button = await login.boundingBox();
+    const choices = await find(".sb-schedule").boundingBox();
+    assert(
+      button.y + button.height <= choices.y && button.height >= 44,
+      "Sign-in precedes prices at " + width,
+    );
     assert.deepEqual(await overflowing(), [], String(width) + " signed out");
     await setProfile(groups.tier2);
     assert.deepEqual(await overflowing(), [], String(width));
+    await click("#sb-signout");
+    assert(await login.isVisible());
+    assert.equal(await value("#sb-total"), "$499.99");
+    assert(await find("#pick-python").isChecked());
+    await setProfile(groups.tier2);
     const toggles = await find(".spring-plan summary").all();
     assert.equal(toggles.length, 6);
     for (const t of toggles) await t.click();
@@ -210,7 +243,9 @@ try {
   }
   await page.reload();
   assert.equal(await value("#sb-total"), "$454.99");
-  await page.evaluate(() => { sessionStorage.qaCustomer = "43"; });
+  await page.evaluate(() => {
+    sessionStorage.qaCustomer = "43";
+  });
   await page.reload();
   assert.equal(await value("#sb-total"), "$499.99");
   await setProfile(groups.tier3);

@@ -57,6 +57,8 @@ function refresh() {
   for (const input of form.querySelectorAll("[name=schedule]")) {
     input.parentElement.querySelector("b").textContent = money(weeklyPrice(week, input.value, tierKey).total);
   }
+  const extra = weeklyPrice(week, "full", tierKey).total - weeklyPrice(week, "am", tierKey).total;
+  byId("sb-upgrade").textContent = money(extra / 5).replace(/\.00$/, "");
   form.querySelector(".sb-schedule legend span").textContent =
     (week.tiers.find((t) => t.key === tierKey)?.label || "Standard") + " · Per camper, per week";
   byId("sb-return").hidden = saved.length === 0;
@@ -184,9 +186,41 @@ document.addEventListener("brb:after-signin", ({ detail }) => {
   loadLastChoice(draft.current);
 });
 
+const signIn = form.querySelector(".sb-signin");
+const signOut = byId("sb-signout");
+const accountTitle = byId("sb-account-title");
+const accountNote = byId("sb-account-note");
+const guestTitle = accountTitle.textContent;
+const guestNote = accountNote.textContent;
+
+signOut.addEventListener("click", () => {
+  const customer = window.Ecwid?.Customer;
+  if (!customer?.signOut) {
+    location.assign("/account/#!/~/account");
+    return;
+  }
+  signOut.disabled = true;
+  customer.signOut((success) => {
+    signOut.disabled = false;
+    if (!success) accountNote.textContent = "We couldn’t sign you out. Please try again.";
+    // Ecwid's profile change updates the header and all prices together.
+  });
+});
+
 document.addEventListener("brb:pricing", ({ detail: { signedIn, groupId } }) => {
-  for (const link of form.querySelectorAll(".sb-signin")) link.hidden = signedIn;
-  const next = signedIn && groupId ? week.tiers.find((t) => t.groupId === groupId)?.key || "" : "";
+  const tier = signedIn && groupId ? week.tiers.find((t) => t.groupId === groupId) : null;
+  signIn.hidden = signedIn;
+  signOut.hidden = !signedIn;
+  byId("sb-account-info").hidden = !signedIn || !!tier;
+  if (tier) {
+    accountTitle.textContent = "Signed in · " + tier.label;
+    accountNote.textContent =
+      "Your " + tier.percent + "% discount is included in all half-day and full-day prices.";
+  } else {
+    accountTitle.textContent = signedIn ? "Signed in · Standard pricing" : guestTitle;
+    accountNote.textContent = signedIn ? "No camp discount applies to this account." : guestNote;
+  }
+  const next = tier?.key || "";
   if (next === tierKey) return;
   tierKey = next;
   refresh();
