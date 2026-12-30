@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS ol_test_requests (digest TEXT PRIMARY KEY, customer INTEGER NOT NULL, invoice TEXT NOT NULL, start INTEGER NOT NULL, minutes INTEGER NOT NULL, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS ol_jf_watch (booking TEXT PRIMARY KEY REFERENCES ol_bookings(id), submission TEXT UNIQUE NOT NULL, handle TEXT UNIQUE NOT NULL, last_check INTEGER DEFAULT 0, result TEXT DEFAULT 'waiting');

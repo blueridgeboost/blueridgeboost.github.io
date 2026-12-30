@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS ol_login(challenge TEXT PRIMARY KEY, customer INTEGER NOT NULL, proof TEXT NOT NULL, created INTEGER NOT NULL, attempts INTEGER DEFAULT 0); CREATE INDEX IF NOT EXISTS ol_login_time ON ol_login(created);

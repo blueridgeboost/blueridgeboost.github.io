@@ -1,0 +1,22 @@
+name = "brb-stripe-lab"
+main = "preflight.mjs"
+compatibility_date = "2025-06-01"
+workers_dev = true
+preview_urls = false
+[triggers]
+crons = ["*/2 * * * *"]
+[vars]
+SITE = "https://blueridgeboost.com"
+ECWID_STORE_ID = "106136041"
+MODE = "live"
+ENABLE_CHECKOUT = "no"
+WRITE_CREDITS = "no"
+SUMMER_PAUSE = "no"
+BOOKING = "no"
+AUTO_LAB = "no"
+JOTFORM_LIVE = "no"
+STAFF_EMAIL = "nora@blueridgeboost.com"
+[[d1_databases]]
+binding = "DB"
+database_name = "brb-stripe-lab"
+database_id = "69dff8c6-22eb-4c49-af5c-3d3fd12fbcf0"

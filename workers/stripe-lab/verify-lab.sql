@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS ol_references(
+ digest TEXT PRIMARY KEY, invoice TEXT NOT NULL, customer INTEGER NOT NULL,
+ start INTEGER NOT NULL, minutes INTEGER NOT NULL, activity TEXT NOT NULL,
+ student_hash TEXT NOT NULL, age INTEGER NOT NULL, adult INTEGER NOT NULL,
+ expires INTEGER NOT NULL, materials TEXT NOT NULL DEFAULT '');
+CREATE INDEX IF NOT EXISTS ol_ref_expiry ON ol_references(expires);
+CREATE TABLE IF NOT EXISTS ol_sync(id INTEGER PRIMARY KEY,checked INTEGER,verified INTEGER,failed INTEGER);
