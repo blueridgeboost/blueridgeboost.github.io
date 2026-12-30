@@ -20,11 +20,17 @@ try {
   const value = (s) => find(s).textContent();
   const schedule = (s) => click("[name=schedule][value=" + s + "]");
   const week = JSON.parse(await value("#spring-week"));
-  week.sessions.forEach((s, i) => (s.id = i + 1));
+  assert.equal(new Set(week.sessions.map((s) => s.id)).size, 6);
+  assert(week.sessions.every((s) => Number.isSafeInteger(s.id) && s.id > 0));
+  assert.equal(await find("#sb-camper, .sb-planner input[type=text]").count(), 0);
   const drafts = productDrafts(week);
   assert.equal(new Set(drafts.map((d) => d.sku)).size, 6);
   assert(drafts.every((d) => !d.enabled && d.quantity === 0 && d.price === 374.99));
-  assert(drafts.every((d) => d.options[1].type === "SELECT" && d.options[1].choices.length));
+  assert(
+    drafts.every(
+      (d) => d.options.length === 1 && d.options[0].type === "SELECT" && d.options[0].choices.length,
+    ),
+  );
   assert.equal(await find("#my-store-106136041").count(), 0);
   const prices = [
     ["", 49999, 37499],
@@ -47,7 +53,7 @@ try {
         for (const am of slots("am"))
           for (const pm of slots("pm")) {
             const cart = previewCart(week);
-            await addRegistration(cart, week, { schedule: length, name: "Test Camper", age, am, pm });
+            await addRegistration(cart, week, { schedule: length, age, am, pm });
             for (const applied of [true, false]) {
               const quote = cart.quote(level, applied);
               assert.equal(quote.total, length === "full" ? full : half);
@@ -58,21 +64,23 @@ try {
     }
   }
   console.log(cases, "cart and tier checks passed");
-  const choice = { name: "Test One", schedule: "full", am: "lego", pm: "roblox", age: "6–9" };
+  const choice = { schedule: "full", am: "lego", pm: "roblox", age: "6–9" };
   const cart = previewCart(week);
   await addRegistration(cart, week, { ...choice, schedule: "am" });
-  await addRegistration(cart, week, { ...choice, schedule: "pm", name: "Test Two" });
+  await addRegistration(cart, week, { ...choice, schedule: "pm" });
   assert.equal(cart.quote("tier2").total, 68248);
-  await assert.rejects(addRegistration(cart, week, choice), /already/);
-  await assert.rejects(
-    addRegistration(cart, week, { ...choice, name: "Test Three", am: "python" }),
-    /eligible/,
-  );
+  const siblings = previewCart(week);
+  await addRegistration(siblings, week, choice);
+  await addRegistration(siblings, week, choice);
+  assert.equal(siblings.quote("tier2", true).total, 90998);
+  await assert.rejects(addRegistration(cart, week, { ...choice, am: "python" }), /eligible/);
   const pm = week.sessions.find((s) => s.key === "roblox");
   pm.capacity = 1;
-  await assert.rejects(addRegistration(cart, week, { ...choice, name: "Test Three" }), /unavailable/);
+  await assert.rejects(addRegistration(cart, week, { ...choice }), /unavailable/);
   assert.equal(cart.quote("").subtotal, 74998);
-  console.log("Independent campers, duplicate names, ineligible ages and sold-out rollback passed");
+  console.log(
+    "Independent campers, identical sibling schedules, ineligible ages and sold-out rollback passed",
+  );
 
   await click(".sb-age label:last-child");
   await click("[data-am=python]");
@@ -85,7 +93,6 @@ try {
   await click("label[for=pick-minecraft-redstone]");
   assert.equal(await value("#sb-pm"), "Minecraft Redstone Escape");
   await find("#sb-tier").selectOption("tier2");
-  await find("#sb-camper").fill("Test One");
   await click(".sb-primary[type=submit]");
   assert.equal(await value("#sb-bill-total"), "$454.99");
   await click("#sb-another");
@@ -94,9 +101,9 @@ try {
   assert(!(await find(".sb-pairs").isVisible()));
   await click(".sb-age label:first-child");
   await click("label[for=pick-roblox]");
-  await find("#sb-camper").fill("Test Two");
   await click(".sb-primary[type=submit]");
   assert.equal(await value("#sb-bill-total"), "$796.23");
+  assert.match(await value("#sb-registrations"), /Camper 1.*Camper 2/s);
   assert.equal(await value("#sb-savings"), "−$78.75");
   assert.equal(await find("#sb-registrations section").count(), 2);
   await find("#sb-registrations button").first().click();

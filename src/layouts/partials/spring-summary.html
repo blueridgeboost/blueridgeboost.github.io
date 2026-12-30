@@ -22,11 +22,9 @@
         <option value="{{ . }}">{{ $tier.label }} · {{ $tier.percent }}% off</option>
       {{ end }}
     </select>
-    <label for="sb-camper">Camper’s name</label>
-    <input type="text" id="sb-camper" autocomplete="off" maxlength="80" placeholder="First and last name" required>
     <button class="sb-primary" type="submit">Review registration <span aria-hidden="true">→</span></button>
     <button id="sb-return" type="button" hidden>View saved campers</button>
-    <p class="sb-preview">Local preview · Use a sample name. No seats are reserved or payments taken.</p>
+    <p class="sb-preview">Local preview · No seats are reserved or payments taken.</p>
     <p id="sb-error" role="alert"></p>
   </div>
 </aside>
@@ -40,6 +38,7 @@
     <p class="sb-money"><span id="sb-review-tier"></span><span id="sb-savings"></span></p>
     <p class="sb-money sb-total">Total for the week <strong id="sb-bill-total"></strong></p>
   </div>
+  <p>After checkout, you’ll receive a student information form by email, just like for one-day camps.</p>
   <p class="sb-preview">Checkout preview only. No registration or payment has been submitted.</p>
   <div class="sb-actions">
     <button class="sb-edit" type="button">Edit selections</button>

@@ -134,3 +134,26 @@ test('Delivery verifies both the parent and CC. Rejection, transport failure or 
         await assert.rejects(deliver([message],send));
     }
 });
+
+
+test('Spring Break uses the one-day student form and sends one combined AM/PM visit reminder',()=>{
+    const products=['AM','PM'].map((period,i)=>({
+        id:120+i,enabled:true,categoryIds:[175628338],sku:'SB27-'+period+'-TEST',
+        name:'April 5–9, 2027 · '+period+' · Activity '+(i+1)
+    }));
+    const items=products.map(p=>({productId:p.id,name:p.name,quantity:1,
+        selectedOptions:[{name:'Age group',value:'6–9'}]}));
+    const enrollment=run({orders:[{...order,items}],products});
+    assert.equal(enrollment.length,1);
+    const html=enrollment[0].message.html;
+    assert.equal((html.match(/form.jotform.com\/123\?/g)||[]).length,1);
+    assert.match(html,/product1=/);
+    assert.match(html,/product2=/);
+    assert.match(html,/Same student for every seat/);
+    const visits=run({at:new Date('2027-04-03T14:00:00Z'),orders:[{...old,items}],products});
+    assert.equal(visits.length,1);
+    assert.match(visits[0].message.html,/Morning · 9:00 AM – noon/);
+    assert.match(visits[0].message.html,/Afternoon · 1:00 PM – 4:00 PM/);
+    assert.equal(run({at:new Date('2027-04-03T14:00:00Z'),orders:[{...old,items}],
+        products:products.map(p=>({...p,enabled:false}))}).length,0);
+});

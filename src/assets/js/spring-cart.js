@@ -1,6 +1,5 @@
-// One product per activity, shared by half-day and full-day registrations.
-// Both the cart preview and the promotions handler use integer cents.
-const camper = "Camper's Name";
+// Each activity has one product. Only age group is collected in Ecwid.
+// Student details belong on the same post-purchase form as one-day camps.
 const group = "Age group";
 
 export function productDrafts(week) {
@@ -14,22 +13,19 @@ export function productDrafts(week) {
     isShippingRequired: false,
     categoryIds: [week.category],
     options: [
-      { name: camper, type: "TEXTFIELD", required: true },
       { name: group, type: "SELECT", required: true, choices: session.ages.map((text) => ({ text })) },
     ],
   }));
 }
 
-const normalize = (name) => name.trim().replace(/\s+/g, " ").toLowerCase();
-
 export function registrationLines(week, choice) {
   const periods = { full: ["am", "pm"], am: ["am"], pm: ["pm"] }[choice.schedule];
-  if (!Array.isArray(periods) || !choice.name.trim()) throw Error("Enter the camper’s name.");
+  if (!Array.isArray(periods)) throw Error("Choose a schedule.");
   return periods.map((period) => {
     const item = week.sessions.find((s) => s.period === period && s.key === choice[period]);
     if (!item?.ages.includes(choice.age))
       throw Error("Choose an eligible " + period.toUpperCase() + " camp.");
-    return { id: item.id, quantity: 1, options: { [camper]: choice.name.trim(), [group]: choice.age } };
+    return { id: item.id, quantity: 1, options: { [group]: choice.age } };
   });
 }
 
@@ -40,8 +36,10 @@ export function weeklyPrice(week, schedule, tierKey) {
   return { base, savings, total: base - savings };
 }
 
-// verifiedTier comes from the account lookup in production, never a cart field.
-export function springPromotion(week, { storeId, cart }, verifiedTier) {
+// Each explicit full-day choice links two seats. Never infer a pair from
+// matching ages alone, since two siblings can take separate half days.
+// Supply the verified household tier and saved pairings at the server boundary.
+export function springPromotion(week, { storeId, cart }, verifiedTier, pairs = []) {
   const none = { discounts: [] };
   if (
     storeId !== week.store ||
@@ -53,47 +51,54 @@ export function springPromotion(week, { storeId, cart }, verifiedTier) {
   )
     return none;
   const half = weeklyPrice(week, "half", verifiedTier);
-  const pairs = new Map();
+  const full = weeklyPrice(week, "full", verifiedTier);
+  const seats = new Map();
+  const products = new Set();
+  let cents = 0,
+    fullDays = 0;
   for (const item of cart.items) {
     const session = week.sessions.find((s) => s.id === item.productId);
+    const count = item.quantity;
     if (
       !session ||
       !Number.isSafeInteger(session.id) ||
       item.sku !== session.sku ||
-      item.quantity !== 1 ||
+      !Number.isSafeInteger(count) ||
+      count < 1 ||
       item.isCustomerSetPrice ||
       !Array.isArray(item.selectedOptions)
     )
       continue;
-    // Ecwid can already have applied the category loyalty rate to each half.
-    // Only account for a known tier amount, never stack another promotion.
+    const age = item.selectedOptions.find((o) => o.name === group)?.value;
+    if (!session.ages.includes(age)) continue;
     const prior = Math.round((item.discounts?.total ?? 0) * 100);
-    if (prior !== 0 && prior !== half.savings) continue;
+    if (prior !== 0 && prior !== count * half.savings) continue;
     const price = Math.round(item.price * 100);
-    if (price !== week.half && price !== week.half - prior) continue;
-    const option = (key) => item.selectedOptions.find((o) => o.name === key)?.value;
-    const name = option(camper);
-    const age = option(group);
-    if (typeof name !== "string" || !normalize(name) || !session.ages.includes(age)) continue;
-    const key = JSON.stringify([normalize(name), age]);
-    if (!pairs.has(key)) pairs.set(key, { am: [], pm: [], prior: 0 });
-    pairs.get(key).prior += prior;
-    pairs.get(key)[session.period].push(session.id);
+    if (price !== week.half && price !== week.half - prior / count) continue;
+    const key = session.id + "/" + age;
+    seats.set(key, (seats.get(key) || 0) + count);
+    // Apply only the amount that the category's loyalty rate hasn't covered.
+    const remaining = count * half.savings - prior;
+    if (remaining) products.add(session.id);
+    cents += remaining;
   }
-  const products = new Set();
-  let cents = 0;
-  let fullDays = 0;
-  for (const { am, pm, prior } of pairs.values()) {
-    if (am.length > 1 || pm.length > 1) continue;
-    const full = am.length && pm.length;
-    const rate = weeklyPrice(week, full ? "full" : "half", verifiedTier);
-    const adjustment = (am.length + pm.length) * week.half - prior - rate.total;
-    if (adjustment <= 0) continue;
-    if (full) fullDays++;
-    cents += adjustment;
-    for (const id of [...am, ...pm]) products.add(id);
+  for (const { am, pm, age } of pairs) {
+    if (
+      !week.sessions.some((s) => s.period === "am" && s.id === am && s.ages.includes(age)) ||
+      !week.sessions.some((s) => s.period === "pm" && s.id === pm && s.ages.includes(age))
+    )
+      continue;
+    const a = am + "/" + age,
+      p = pm + "/" + age;
+    if (!seats.get(a) || !seats.get(p)) continue;
+    seats.set(a, seats.get(a) - 1);
+    seats.set(p, seats.get(p) - 1);
+    products.add(am);
+    products.add(pm);
+    fullDays++;
+    cents += 2 * half.total - full.total;
   }
-  if (!cents) return none;
+  if (cents <= 0) return none;
   const tier = week.tiers.find((t) => t.key === verifiedTier);
   return {
     discounts: [
@@ -109,78 +114,53 @@ export function springPromotion(week, { storeId, cart }, verifiedTier) {
   };
 }
 
-// Ecwid's storefront API adds one item at a time. Do not leave the first half
-// in the cart if the second sells out. Never clear an unrelated existing cart.
+// Commit the registration as a unit. A sold-out second activity must not leave
+// an extra morning seat, even when another camper chose the same morning.
 export async function addRegistration(cart, week, choice) {
   const lines = registrationLines(week, choice);
-  const get = () => new Promise((resolve) => cart.get(resolve));
-  const existing = await get();
-  if (
-    existing.items.some(
-      (row) =>
-        week.sessions.some((s) => s.id === row.product.id) &&
-        normalize(row.options?.[camper] || "") === normalize(choice.name),
-    )
-  ) {
-    throw Error("This camper already has a selection for this week. Edit it before adding another.");
-  }
-  const added = [];
-  try {
-    for (const line of lines) {
-      const ok = await new Promise((resolve) => cart.addProduct({ ...line, callback: resolve }));
-      if (!ok) throw Error("This session is unavailable. Please choose another camp.");
-      added.push(line);
-    }
-  } catch (error) {
-    for (const line of added.reverse()) {
-      const current = await get();
-      const index = current.items.findIndex(
-        (row) =>
-          row.product.id === line.id &&
-          row.quantity === 1 &&
-          row.options?.[camper] === line.options[camper] &&
-          row.options[group] === choice.age,
-      );
-      if (index < 0 || !(await new Promise((resolve) => cart.removeProduct(index, resolve)))) {
-        throw Error("Check your cart for an incomplete registration before continuing.");
-      }
-    }
-    throw error;
-  }
+  cart.addSeats(lines);
 }
 
-// Memory only. No Ecwid calls, account data, persistent storage or payment.
+// This preview holds the seat groups in memory only. It never contacts Ecwid.
 export function previewCart(week) {
-  const items = [];
+  const seats = new Map();
+  const pairs = [];
   return {
-    get(callback) {
-      callback({ items });
-    },
-    addProduct({ id, quantity, options, callback }) {
-      const product = week.sessions.find((s) => s.id === id);
-      if (!product || items.filter((i) => i.product.id === id).length >= (product.capacity ?? Infinity))
-        return callback(false);
-      items.push({ product, quantity, options });
-      callback(true);
-    },
-    removeProduct(index, callback) {
-      callback(items.splice(index, 1).length === 1);
+    addSeats(lines) {
+      for (const { id } of lines) {
+        const product = week.sessions.find((s) => s.id === id);
+        const used = [...seats.values()]
+          .filter((s) => s.productId === id)
+          .reduce((n, s) => n + s.quantity, 0);
+        if (!product || used >= (product.capacity ?? Infinity))
+          throw Error("This session is unavailable. Please choose another camp.");
+      }
+      for (const { id, options } of lines) {
+        const age = options[group],
+          key = id + "/" + age;
+        const product = week.sessions.find((s) => s.id === id);
+        const item = seats.get(key) || {
+          productId: id,
+          sku: product.sku,
+          price: week.half / 100,
+          quantity: 0,
+          selectedOptions: [{ name: group, value: age }],
+        };
+        item.quantity++;
+        seats.set(key, item);
+      }
+      if (lines.length === 2) pairs.push({ am: lines[0].id, pm: lines[1].id, age: lines[0].options[group] });
     },
     quote(tier, categoryLoyalty = false) {
       const prior = categoryLoyalty ? weeklyPrice(week, "half", tier).savings : 0;
-      const cart = {
-        items: items.map(({ product, options, quantity }) => ({
-          productId: product.id,
-          sku: product.sku,
-          price: week.half / 100,
-          quantity,
-          discounts: { total: prior / 100 },
-          selectedOptions: Object.entries(options).map(([name, value]) => ({ name, value })),
-        })),
-      };
-      const { discounts } = springPromotion(week, { storeId: week.store, cart }, tier);
-      const subtotal = cart.items.length * week.half;
-      const discount = cart.items.length * prior + Math.round((discounts[0]?.value || 0) * 100);
+      const items = Array.from(seats.values(), (item) => ({
+        ...item,
+        discounts: { total: (prior * item.quantity) / 100 },
+      }));
+      const { discounts } = springPromotion(week, { storeId: week.store, cart: { items } }, tier, pairs);
+      const count = items.reduce((n, s) => n + s.quantity, 0);
+      const subtotal = count * week.half;
+      const discount = count * prior + Math.round((discounts[0]?.value || 0) * 100);
       return { subtotal, discount, total: subtotal - discount };
     },
   };

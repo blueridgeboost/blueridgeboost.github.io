@@ -7,7 +7,7 @@
   {{ range .sessions }}
     {{ $ages := slice }}
     {{ range .groups }}{{ $ages = $ages | append .ages }}{{ end }}
-    {{ $sessions = $sessions | append (dict "key" .id "title" .title "period" $period "ages" $ages "sku" (printf "SB27-%s-%s" (upper $period) (upper .id))) }}
+    {{ $sessions = $sessions | append (dict "id" .ecwid_id "key" .id "title" .title "period" $period "ages" $ages "sku" (printf "SB27-%s-%s" (upper $period) (upper .id))) }}
   {{ end }}
 {{ end }}
 {{ $tiers := slice }}

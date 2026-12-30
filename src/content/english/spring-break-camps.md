@@ -38,6 +38,7 @@ periods:
     time: 9 AM – noon
     sessions:
       - id: lego
+        ecwid_id: 885390270
         title: LEGO Rescue Robots
         image: images/classes/legobots.jpg
         goal: Build a motorized rescue vehicle, test how much it can carry and program it to deliver supplies.
@@ -57,6 +58,7 @@ periods:
               - Use a sensor to trigger a stop or release at the delivery point.
               - Run a timed rescue mission and tune the design for repeatable results.
       - id: python
+        ecwid_id: 885388593
         title: Create Games with Python
         image: images/computersibs.jpg
         goal: Write a treasure hunt in Python where players choose the path. Code a locked door, hidden keys and two possible endings.
@@ -69,6 +71,7 @@ periods:
               - Use a loop to let players retry a puzzle and add a second ending.
               - Swap adventures, test unexpected answers and fix dead ends.
       - id: minecraft-agent
+        ecwid_id: 885388592
         title: Minecraft Island Rescue
         image: images/mine.jpg
         goal: Turn a Minecraft Education island into a rescue base. Code the Agent to build a route from the shore to safety.
@@ -93,6 +96,7 @@ periods:
     time: 1 – 4 PM
     sessions:
       - id: sphero
+        ecwid_id: 885388590
         title: Sphero Maze Runners
         image: images/classes/indi.jpg
         goal: Design a maze for a rolling robot. Experiment with turns and speed until it reaches the finish line.
@@ -112,6 +116,7 @@ periods:
               - Build a maze, swap it with another team and debug the route.
               - Complete an autonomous maze run and explain the trickiest turn.
       - id: roblox
+        ecwid_id: 885388591
         title: Roblox Studio Obstacle Course
         image: images/classes/grouproblox.jpg
         goal: Design a course in Roblox Studio with jumps, checkpoints and a finish line. Swap games with a friend to test each other’s designs.
@@ -131,6 +136,7 @@ periods:
               - Add checkpoints and test how the course handles a missed jump.
               - Run a playtest, revise the hardest stage and demonstrate the script.
       - id: minecraft-redstone
+        ecwid_id: 885388594
         title: Minecraft Redstone Escape
         image: images/gamenight.jpg
         crop: 510x204 TopRight

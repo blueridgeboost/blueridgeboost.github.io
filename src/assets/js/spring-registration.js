@@ -3,12 +3,7 @@ import { addRegistration, previewCart, weeklyPrice } from "./spring-cart.js";
 const byId = (id) => document.getElementById(id);
 const form = byId("camp-store");
 const week = JSON.parse(byId("spring-week").textContent);
-// Deliberately synthetic IDs. This development-only planner never touches window.Ecwid.
-week.sessions.forEach((s, i) => {
-  s.id = -(i + 1);
-});
 const tier = byId("sb-tier");
-const camper = byId("sb-camper");
 const review = form.querySelector("dialog");
 const money = (cents) => "$" + (cents / 100).toFixed(2);
 const selected = (key) => form.elements.namedItem(key).value;
@@ -76,14 +71,9 @@ for (const button of pairs) {
   });
 }
 form.addEventListener("change", refresh);
-camper.addEventListener("input", () =>
-  camper.setCustomValidity(camper.value.trim() ? "" : "Enter a camper’s name."),
-);
 
 function loadLastChoice() {
   const choice = saved[editing];
-  camper.value = choice?.name || "";
-  camper.setCustomValidity("");
   for (const key of ["schedule", "age", "am", "pm"]) {
     for (const radio of form.querySelectorAll("[name=" + key + "]")) {
       radio.checked = radio.value === (choice?.[key] || (key === "schedule" ? "full" : ""));
@@ -120,7 +110,7 @@ async function showReview(choices) {
     base += rate.base;
     total += rate.total;
     const row = append(list, "section", "");
-    append(row, "h3", choice.name + " · Ages " + choice.age);
+    append(row, "h3", "Camper " + (i + 1) + " · Ages " + choice.age);
     append(row, "strong", schedules[choice.schedule] + " · " + money(rate.total));
     if (choice.am) append(row, "p", "9 AM – noon · " + session(choice.am).title);
     if (choice.schedule === "full") append(row, "p", "Noon – 1 PM · Supervised lunch");
@@ -151,7 +141,7 @@ async function showReview(choices) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (review.open) return;
-  const choice = { name: camper.value.trim(), age: selected("age"), schedule: selected("schedule") };
+  const choice = { age: selected("age"), schedule: selected("schedule") };
   for (const period of ["am", "pm"]) {
     if (choice.schedule === "full" || choice.schedule === period) choice[period] = selected(period);
   }
