@@ -1,9 +1,9 @@
-import { addRegistration, previewCart, weeklyPrice } from "./spring-cart.js";
+import { addRegistration, previewCart, registrationLines, weeklyPrice } from "./spring-cart.js";
 
 const byId = (id) => document.getElementById(id);
 const form = byId("camp-store");
 const week = JSON.parse(byId("spring-week").textContent);
-const tier = byId("sb-tier");
+let tierKey = "";
 const review = form.querySelector("dialog");
 const money = (cents) => "$" + (cents / 100).toFixed(2);
 const selected = (key) => form.elements.namedItem(key).value;
@@ -17,7 +17,7 @@ let editing = 0;
 function savings(labelId, valueId, amount) {
   const label = byId(labelId);
   label.parentElement.hidden = !amount;
-  const level = week.tiers.find((t) => t.key === tier.value);
+  const level = week.tiers.find((t) => t.key === tierKey);
   label.textContent = level ? level.label + " · " + level.percent + "% off" : "";
   byId(valueId).textContent = "−" + money(amount);
 }
@@ -49,18 +49,16 @@ function refresh() {
   }
   form.querySelector(".sb-jump").hidden = !age || !selected("am") || !selected("pm");
   byId("sb-format").textContent = schedules[schedule] + (age ? " · Ages " + age : "");
-  const rate = weeklyPrice(week, schedule, tier.value);
+  const rate = weeklyPrice(week, schedule, tierKey);
   byId("sb-base").textContent = money(rate.base);
   byId("sb-base").parentElement.hidden = !rate.savings;
   savings("sb-tier-name", "sb-off", rate.savings);
   byId("sb-total").textContent = money(rate.total);
   for (const input of form.querySelectorAll("[name=schedule]")) {
-    input.parentElement.querySelector("b").textContent = money(
-      weeklyPrice(week, input.value, tier.value).total,
-    );
+    input.parentElement.querySelector("b").textContent = money(weeklyPrice(week, input.value, tierKey).total);
   }
   form.querySelector(".sb-schedule legend span").textContent =
-    (week.tiers.find((t) => t.key === tier.value)?.label || "Standard") + " · Per camper, per week";
+    (week.tiers.find((t) => t.key === tierKey)?.label || "Standard") + " · Per camper, per week";
   byId("sb-return").hidden = saved.length === 0;
 }
 
@@ -72,8 +70,7 @@ for (const button of pairs) {
 }
 form.addEventListener("change", refresh);
 
-function loadLastChoice() {
-  const choice = saved[editing];
+function loadLastChoice(choice = saved[editing]) {
   for (const key of ["schedule", "age", "am", "pm"]) {
     for (const radio of form.querySelectorAll("[name=" + key + "]")) {
       radio.checked = radio.value === (choice?.[key] || (key === "schedule" ? "full" : ""));
@@ -100,13 +97,13 @@ function append(parent, tag, text) {
 async function showReview(choices) {
   const cart = previewCart(week);
   for (const choice of choices) await addRegistration(cart, week, choice);
-  const bill = cart.quote(tier.value, true);
+  const bill = cart.quote(tierKey, true);
   const list = byId("sb-registrations");
   list.replaceChildren();
   let base = 0;
   let total = 0;
   choices.forEach((choice, i) => {
-    const rate = weeklyPrice(week, choice.schedule, tier.value);
+    const rate = weeklyPrice(week, choice.schedule, tierKey);
     base += rate.base;
     total += rate.total;
     const row = append(list, "section", "");
@@ -157,5 +154,43 @@ form.addEventListener("submit", async (event) => {
 form.querySelector(".sb-close").onclick = () => review.close();
 form.querySelector(".sb-edit").onclick = () => edit(editing);
 byId("sb-another").onclick = () => edit(saved.length);
+
+// Keep only anonymous camp selections in the existing, short-lived sign-in return.
+document.addEventListener("brb:before-signin", ({ detail }) => {
+  detail.spring = {
+    dates: week.dates,
+    saved,
+    editing,
+    current: Object.fromEntries(["schedule", "age", "am", "pm"].map((key) => [key, selected(key)])),
+  };
+});
+document.addEventListener("brb:after-signin", ({ detail }) => {
+  const draft = detail?.spring;
+  if (
+    draft?.dates !== week.dates ||
+    !Array.isArray(draft.saved) ||
+    !Number.isInteger(draft.editing) ||
+    draft.editing < 0 ||
+    draft.editing > draft.saved.length
+  )
+    return;
+  try {
+    for (const choice of draft.saved) registrationLines(week, choice);
+  } catch {
+    return;
+  }
+  saved.push(...draft.saved);
+  editing = draft.editing;
+  loadLastChoice(draft.current);
+});
+
+document.addEventListener("brb:pricing", ({ detail: { signedIn, groupId } }) => {
+  for (const link of form.querySelectorAll(".sb-signin")) link.hidden = signedIn;
+  const next = signedIn && groupId ? week.tiers.find((t) => t.groupId === groupId)?.key || "" : "";
+  if (next === tierKey) return;
+  tierKey = next;
+  refresh();
+  if (review.open) showReview([...saved]);
+});
 byId("sb-return").onclick = () => showReview([...saved]);
 refresh();

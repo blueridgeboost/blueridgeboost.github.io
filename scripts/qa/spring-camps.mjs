@@ -12,6 +12,34 @@ try {
   await page.route("**/*", (r) =>
     new URL(r.request().url()).hostname === "localhost" ? r.continue() : r.abort(),
   );
+  // Use Ecwid-shaped profiles without contacting the live storefront.
+  await page.addInitScript(() => {
+    const listeners = [];
+    window.xProductBrowser = () => {};
+    window.Ecwid = {
+      OnSetProfile: {
+        add(fn) {
+          listeners.push(fn);
+        },
+      },
+      Customer: {
+        get(fn) {
+          fn(sessionStorage.qaCustomer ? { id: Number(sessionStorage.qaCustomer) } : null);
+        },
+      },
+      init() {},
+      openPage() {},
+    };
+    window.setProfileForTest = (groupId) => {
+      if (groupId === null) delete sessionStorage.qaCustomer;
+      else sessionStorage.qaCustomer = "42";
+      const customer = groupId === null ? null : { id: 42 };
+      if (groupId) customer.membership = { id: groupId };
+      listeners.forEach((fn) => fn(customer));
+    };
+  });
+  const setProfile = (group) => page.evaluate((id) => window.setProfileForTest(id), group);
+  const groups = { "": null, tier1: 28911501, tier2: 28911502, tier3: 28911751 };
   const base = "http://localhost:1313";
   await page.goto(base + "/spring-break-camps/", { waitUntil: "load" });
   page.setDefaultTimeout(3000);
@@ -40,8 +68,19 @@ try {
   ];
   const dollars = (cents) => "$" + (cents / 100).toFixed(2);
   let cases = 0;
+  assert.equal(await find("#sb-tier").count(), 0);
+  assert.doesNotMatch(await find(".sb-planner").innerText(), /Preview loyalty pricing/i);
+  assert.equal(await find(".sb-signin:visible").count(), 1);
+  for (const group of [0, 999]) {
+    await setProfile(group);
+    assert.equal(await find(".sb-signin:visible").count(), 0);
+    assert.equal(await value("#sb-total"), "$499.99");
+  }
+  await setProfile(null);
   for (const [level, full, half] of prices) {
-    await find("#sb-tier").selectOption(level);
+    await setProfile(groups[level]);
+    assert.equal(await find(".sb-signin:visible").count(), level ? 0 : 1);
+    assert.deepEqual(await find(".sb-choice b").allTextContents(), [full, half, half].map(dollars));
     for (const length of ["am", "pm", "full"]) {
       await schedule(length);
       assert.equal(await value("#sb-total"), dollars(length === "full" ? full : half));
@@ -92,7 +131,35 @@ try {
   await click("[data-am=lego]");
   await click("label[for=pick-minecraft-redstone]");
   assert.equal(await value("#sb-pm"), "Minecraft Redstone Escape");
-  await find("#sb-tier").selectOption("tier2");
+  await setProfile(null);
+  assert.equal(await value("#sb-total"), "$499.99");
+  await click(".sb-primary[type=submit]");
+  await click("#sb-another");
+  await schedule("am");
+  await click(".sb-age label:last-child");
+  await click("label[for=pick-python]");
+  const campUrl = page.url();
+  await click(".sb-signin:visible");
+  await page.waitForURL(/\/account\/\?brb-signin=.*#!\/\~\/signin$/);
+  await setProfile(groups.tier2);
+  await page.waitForURL(campUrl);
+  await page.waitForLoadState();
+  assert.equal(await find(".sb-signin:visible").count(), 0);
+  assert.equal(await value("#sb-total"), "$341.24");
+  assert.equal(await find("#pick-python").isChecked(), true);
+  await click("#sb-return");
+  assert.equal(await value("#sb-bill-total"), "$454.99");
+  await setProfile(null);
+  assert.equal(await value("#sb-bill-total"), "$499.99");
+  await setProfile(groups.tier2);
+  assert.equal(await value("#sb-bill-total"), "$454.99");
+  await click(".sb-close");
+  await click(".sb-primary[type=submit]");
+  assert.equal(await value("#sb-bill-total"), "$796.23");
+  await find("#sb-registrations button").last().click();
+  await click(".sb-edit");
+  assert.equal(await value("#sb-pm"), "Minecraft Redstone Escape");
+  console.log("Guest, general, unknown, logout and sign-in return with saved and in-progress choices passed");
   await click(".sb-primary[type=submit]");
   assert.equal(await value("#sb-bill-total"), "$454.99");
   await click("#sb-another");
@@ -124,6 +191,10 @@ try {
           .filter((e) => e.scrollWidth > e.clientWidth + 1)
           .map((e) => e.className),
       );
+    await setProfile(null);
+    assert.equal(await find(".sb-signin:visible").count(), 1);
+    assert.deepEqual(await overflowing(), [], String(width) + " signed out");
+    await setProfile(groups.tier2);
     assert.deepEqual(await overflowing(), [], String(width));
     const toggles = await find(".spring-plan summary").all();
     assert.equal(toggles.length, 6);
@@ -137,6 +208,16 @@ try {
     await click(".sb-close");
     console.log(width, "layout, schedules and review passed");
   }
+  await page.reload();
+  assert.equal(await value("#sb-total"), "$454.99");
+  await page.evaluate(() => { sessionStorage.qaCustomer = "43"; });
+  await page.reload();
+  assert.equal(await value("#sb-total"), "$499.99");
+  await setProfile(groups.tier3);
+  await setProfile(0);
+  await page.reload();
+  assert.equal(await value("#sb-total"), "$499.99");
+  console.log("Rate restored on reload and cleared for another account or change to standard");
   // The summer pricing page embeds an unrelated live Ecwid category browser.
   await page.addInitScript(() => {
     window.xProductBrowser = () => {};

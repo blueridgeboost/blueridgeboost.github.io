@@ -13,7 +13,7 @@
 {{ $tiers := slice }}
 {{ range slice "tier1" "tier2" "tier3" }}
   {{ $tier := index hugo.Data.pricing.loyalty . }}
-  {{ $tiers = $tiers | append (dict "key" . "label" $tier.label "percent" $tier.percent) }}
+  {{ $tiers = $tiers | append (dict "key" . "label" $tier.label "percent" $tier.percent "groupId" $tier.ecwid_group_id) }}
 {{ end }}
 <script type="application/json" id="spring-week">{{ dict "store" 106136041 "category" 175628338 "dates" .week_label "half" $half "full" $full "tiers" $tiers "sessions" $sessions | jsonify | safeJS }}</script>
 <fieldset class="sb-schedule">
@@ -30,6 +30,7 @@
   </div>
   <p>Choose a full day for both activities and supervised lunch. It’s {{ printf "$%.2f" (div (sub $full $half) 500.0) | strings.TrimSuffix ".00" }} more per day at the standard rate.</p>
   <p><a href="/loyalty/">Loyalty savings</a> apply to both half-day and full-day weeks.</p>
+  <a class="sb-signin" href="/account/#!/~/signin">Sign in to see your tier prices</a>
 </fieldset>
 <fieldset class="sb-age">
   <legend>Choose an age group</legend>

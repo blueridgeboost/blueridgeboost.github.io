@@ -14,14 +14,7 @@
     <p class="sb-money sb-total">Weekly total <strong id="sb-total"></strong></p>
   </div>
   <div class="sb-check">
-    <label for="sb-tier">Preview loyalty pricing</label>
-    <select id="sb-tier">
-      <option value="">Guest · Standard price</option>
-      {{ range slice "tier1" "tier2" "tier3" }}
-        {{ $tier := index hugo.Data.pricing.loyalty . }}
-        <option value="{{ . }}">{{ $tier.label }} · {{ $tier.percent }}% off</option>
-      {{ end }}
-    </select>
+    <a class="sb-signin" href="/account/#!/~/signin">Sign in to see your tier prices</a>
     <button class="sb-primary" type="submit">Review registration <span aria-hidden="true">→</span></button>
     <button id="sb-return" type="button" hidden>View saved campers</button>
     <p class="sb-preview">Local preview · No seats are reserved or payments taken.</p>

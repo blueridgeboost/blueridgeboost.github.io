@@ -289,6 +289,7 @@ stacking_allowed   = false
 path_b_window_days = 365
 
   [loyalty.tier1]
+  ecwid_group_id   = 28911501
   key              = "explorer"
   label            = "Explorer"
   percent          = 3
@@ -299,6 +300,7 @@ path_b_window_days = 365
   path_b_equiv     = "~2 Camps or Parties"
 
   [loyalty.tier2]
+  ecwid_group_id   = 28911502
   key              = "builder"
   label            = "Builder"
   percent          = 9
@@ -309,6 +311,7 @@ path_b_window_days = 365
   path_b_equiv     = "~3 Full-Day Camps"
 
   [loyalty.tier3]
+  ecwid_group_id   = 28911751
   key              = "innovator"
   label            = "Innovator"
   percent          = 15

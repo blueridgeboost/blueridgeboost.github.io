@@ -14,11 +14,11 @@
 .sb-planner [hidden] {display:none!important}
 .sb-planner *, .sb-planner *::before, .sb-planner *::after {box-sizing:border-box}
 .sb-planner fieldset {border:0;padding:0;margin:0 0 22px;min-width:0}
-.sb-planner :is(button, select, input, label) {font:inherit;color:inherit;letter-spacing:normal;line-height:1.35}
-.sb-planner :is(button, select, input[type=radio], label) {cursor:pointer}
+.sb-planner :is(button, input, label) {font:inherit;color:inherit;letter-spacing:normal;line-height:1.35}
+.sb-planner :is(button, input[type=radio], label) {cursor:pointer}
 .sb-planner button {border:0;background:none;padding:0}
-.sb-planner :is(button,input,select):focus-visible {outline:3px solid #3875eb;outline-offset:3px}
-.sb-planner :is(input,select,button) {scroll-margin-block:150px 80px}
+.sb-planner :is(button,input,.sb-signin):focus-visible {outline:3px solid #3875eb;outline-offset:3px}
+.sb-planner :is(input,.sb-signin,button) {scroll-margin-block:150px 80px}
 .sb-planner input[type=radio] {
   margin:0;appearance:auto;accent-color:var(--blue);width:19px;height:19px;
   padding:0;flex-shrink:0;box-shadow:none;
@@ -86,8 +86,17 @@
 .sb-planner .sb-total {font-weight:700;color:var(--ink);font-size:17px}
 .sb-total strong {font-size:25px;letter-spacing:-.035em}
 .sb-planner .sb-check {padding:10px 22px 20px}
-.sb-check label {display:block;font-size:15px;font-weight:700;margin:0 0 6px}
-.sb-check :is(input,select) {width:100%;min-height:46px;background:white;border:1px solid #aec2dc;padding:9px 10px;border-radius:9px;margin:0 0 15px}
+.sb-planner .sb-signin {
+  display:block;text-align:center;color:var(--blue);background:white;border:1px solid currentColor;
+  border-radius:10px;padding:12px 8px;margin-bottom:12px;font-size:16px;line-height:1.35;
+  font-weight:700;text-decoration:none
+}
+.sb-planner .sb-signin:hover {background:var(--mist);color:#123c96}
+.sb-planner .sb-schedule .sb-signin {display:none}
+@media(max-width:1100px), (max-height:800px) {
+  .sb-planner .sb-check .sb-signin {display:none}
+  .sb-planner .sb-schedule .sb-signin {display:block;margin:12px 0 0}
+}
 .sb-planner button.sb-primary {background:var(--blue);color:white;font-weight:750;border-radius:10px;padding:14px 12px;width:100%}
 .sb-planner button.sb-primary:hover {background:#123c96}
 .sb-planner .sb-preview {font-size:14px;line-height:1.45;color:#516783;margin-top:12px}

@@ -30,6 +30,7 @@
     const record = read();
     clear();
     if (record?.returned && record.url === start.href) {
+      document.dispatchEvent(new CustomEvent('brb:after-signin', {detail:record.state}));
       const pill = [...document.querySelectorAll('.classes-filter__pill')]
         .find(el => el.dataset.pill === record.pill && record.pill !== 'all');
       if (pill && !start.hash.startsWith('#!')) pill.click();
@@ -73,9 +74,11 @@
     const login = new URL(account + loginHash, location.origin);
     const id = Date.now().toString(36);
     login.searchParams.set('brb-signin',id);
+    const state = {};
+    document.dispatchEvent(new CustomEvent('brb:before-signin', {detail:state}));
     try {
       sessionStorage.setItem(key, JSON.stringify({
-        id, url:destination.href, until:Date.now()+maxAge, y,
+        id, state, url:destination.href, until:Date.now()+maxAge, y,
         pill:document.querySelector('.classes-filter__pill.is-active')?.dataset.pill
       }));
     } catch (_) { return; }
@@ -83,8 +86,24 @@
     location.assign(login.href);
   }, true);
 
-  function profile(customer) {
+  // Ecwid's sign-in event includes membership. Customer.get can omit it on
+  // return or reload. Keep a short-lived display hint for this tab only.
+  function profile(customer, profileChanged = false) {
     signedIn = !!customer?.id;
+    let groupId = signedIn ? Number(customer.membership?.id) || null : null;
+    const rateKey = 'brb-ecwid-rate';
+    try {
+      if (groupId) {
+        sessionStorage.setItem(rateKey, JSON.stringify({
+          customer:customer.id, groupId, until:Date.now()+maxAge
+        }));
+      } else if (signedIn && !profileChanged && !customer.membership) {
+        const hint = JSON.parse(sessionStorage.getItem(rateKey));
+        if (hint?.customer === customer.id && hint.until > Date.now()) groupId = hint.groupId;
+      }
+      if (!groupId) sessionStorage.removeItem(rateKey);
+    } catch (_) { /* Direct Ecwid profile updates still work without storage. */ }
+    document.dispatchEvent(new CustomEvent('brb:pricing', {detail:{signedIn, groupId}}));
     if (signedIn && attempt) {
       const record = read();
       if (record && record.id === attempt && !record.returned) {
@@ -119,7 +138,7 @@
       return;
     }
     bound = true;
-    store.OnSetProfile.add(profile);
+    store.OnSetProfile.add(customer => profile(customer, true));
     store.OnPageLoaded?.add?.(() => store.Customer.get(profile));
     store.Customer.get(profile);
   }
