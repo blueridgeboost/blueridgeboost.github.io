@@ -1,0 +1,25 @@
+name = "brb-stripe-lab-staging"
+main = "staging.mjs"
+compatibility_date = "2025-06-01"
+workers_dev = true
+preview_urls = false
+[triggers]
+crons = ["*/5 * * * *"]
+[vars]
+AUTO_LAB = "yes"
+BOOKING = "yes"
+PRICE_OPEN_WORKSHOP = "price_1UoSqfJtb4CcQh5TyPC4VctP"
+PRICE_CORE_ROBOTICS = "price_1UoSqXJtb4CcQh5TqzvA5HAy"
+PRICE_PLUS_ROBOTICS = "price_1UoSqcJtb4CcQh5TCOY4Hw0h"
+PRICE_HOMESCHOOL = "price_1UoSqhJtb4CcQh5Tl4Vz07Zl"
+SITE = "http://localhost:1313"
+MODE = "test"
+ECWID_STORE_ID = "106136041"
+ENABLE_CHECKOUT = "yes"
+WRITE_CREDITS = "no"
+SUMMER_PAUSE = "yes"
+[[d1_databases]]
+binding = "DB"
+database_name = "brb-stripe-lab-staging"
+database_id = "4e521e06-839d-46c9-b54c-e3fa62e9656a"
+
