@@ -1,0 +1,7 @@
+{{- $pricing := hugo.Data.pricing -}}
+{{- $week := index $pricing.summer_camps (.Get 0) -}}
+{{- $tier := index $pricing.loyalty (.Get 1) -}}
+{{- $base := math.Round (mul $week.weekly_base 100) -}}
+{{- $savings := math.Round (div (mul $base $tier.percent) 100.0) -}}
+{{- $amount := cond (eq (.Get 2) "savings") $savings (sub $base $savings) -}}
+{{- printf "$%.2f" (div $amount 100.0) -}}

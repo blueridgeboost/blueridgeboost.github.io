@@ -35,18 +35,18 @@ robots: "index, follow"
 </thead>
 <tbody>
 <tr>
-<th scope="row">Break camps (per day)</th>
+<th scope="row">Winter break (per day)</th>
 <td>$115</td>
 <td>$165</td>
 </tr>
 <tr>
-<th scope="row">Summer camps (per week)</th>
+<th scope="row">Spring break &amp; summer (per week)</th>
 <td>{{< price "summer_camps.half_day.weekly_base" >}}</td>
 <td>{{< price "summer_camps.full_day.weekly_base" >}}</td>
 </tr>
 </tbody>
 </table>
-<p class="camps-hub__price-note">Summer camps include multi-week packages and loyalty-member discounts — see <a href="/summer-camps/">Summer Camps</a> for full pricing.</p>
+<p class="camps-hub__price-note"><a href="/loyalty/">Loyalty savings</a> apply to half-day and full-day weeks for spring break and summer. <a href="/summer-camps/">Summer packages</a> have separate pricing.</p>
 </section>
 
 {{ partial "member-signin-badge.html" (dict "href" "/account/#!/~/signin") }}
@@ -78,7 +78,7 @@ robots: "index, follow"
 <p class="camps-hub__blurb">Choose a morning or afternoon camp in robotics, coding or game design. Pair two sessions for a full day.</p>
 <dl class="camps-hub__facts">
 <div><dt>Dates</dt><dd>Apr. 5–9, 2027</dd></div>
-<div><dt>Booking</dt><dd>Daily or weekly (5 days)</dd></div>
+<div><dt>Booking</dt><dd>Full-day or half-day week</dd></div>
 </dl>
 <a class="camps-hub__action" href="/spring-break-camps/">Explore AM &amp; PM camps</a>
 </article>

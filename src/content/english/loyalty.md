@@ -53,8 +53,7 @@ robots: "index, follow"
 
 <h3>Discount applies to:</h3>
 <ul>
-<li>Individual Full-Day Summer Camps</li>
-<li>Individual Half-Day Summer Camps</li>
+<li>Full-day and half-day weeks at Spring Break and Summer Camps</li>
 <li>School-Break One-Day Camps</li>
 <li>Camp Extended Care</li>
 <li>In-Center Weekend Birthday Party (base packages only)</li>
@@ -82,20 +81,19 @@ Discount does not apply to monthly subscriptions, 3-Week and 6-Week upfront camp
         </thead>
         <tbody>
           <tr>
-            <th scope="row"><span class="item-name">Summer Camp</span></th>
-            <td class="savings-price">$499.99</td>
-            <td><span class="savings-price">$484.99</span><span class="savings-badge">Save $15.00</span></td>
-            <td><span class="savings-price">$454.99</span><span class="savings-badge">Save $45.00</span></td>
-            <td class="col-hi"><span class="savings-price">$424.99</span><span class="savings-badge savings-badge--hi">Save $75.00</span></td>
+            <th scope="row"><span class="item-name">Full-Day Camp</span><span class="item-meta">Spring break or summer · Weekly</span></th>
+            <td class="savings-price">{{< price "summer_camps.full_day.weekly_base" >}}</td>
+            <td><span class="savings-price">{{< camp-rate "full_day" "tier1" >}}</span><span class="savings-badge">Save {{< camp-rate "full_day" "tier1" "savings" >}}</span></td>
+            <td><span class="savings-price">{{< camp-rate "full_day" "tier2" >}}</span><span class="savings-badge">Save {{< camp-rate "full_day" "tier2" "savings" >}}</span></td>
+            <td class="col-hi"><span class="savings-price">{{< camp-rate "full_day" "tier3" >}}</span><span class="savings-badge savings-badge--hi">Save {{< camp-rate "full_day" "tier3" "savings" >}}</span></td>
           </tr>
-<!--          <tr>
-            <th scope="row"><span class="item-name">Half-Day Summer Camp</span><span class="item-meta">Weekly, Mon–Fri · Morning or afternoon</span></th>
-            <td class="is-standard">$374.99</td>
-            <td><span class="savings-price">$363.74</span><span class="savings-badge">Save $11.25</span></td>
-            <td><span class="savings-price">$341.24</span><span class="savings-badge">Save $33.75</span></td>
-            <td class="col-hi"><span class="savings-price">$318.74</span><span class="savings-badge savings-badge--hi">Save $56.25</span></td>
+          <tr>
+            <th scope="row"><span class="item-name">Half-Day Camp</span><span class="item-meta">Spring break or summer · Weekly</span></th>
+            <td class="savings-price">{{< price "summer_camps.half_day.weekly_base" >}}</td>
+            <td><span class="savings-price">{{< camp-rate "half_day" "tier1" >}}</span><span class="savings-badge">Save {{< camp-rate "half_day" "tier1" "savings" >}}</span></td>
+            <td><span class="savings-price">{{< camp-rate "half_day" "tier2" >}}</span><span class="savings-badge">Save {{< camp-rate "half_day" "tier2" "savings" >}}</span></td>
+            <td class="col-hi"><span class="savings-price">{{< camp-rate "half_day" "tier3" >}}</span><span class="savings-badge savings-badge--hi">Save {{< camp-rate "half_day" "tier3" "savings" >}}</span></td>
           </tr>
-          -->
           <tr>
             <th scope="row"><span class="item-name">Day Camp</span></th>
             <td class="savings-price">$119.00</td>

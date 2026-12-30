@@ -157,31 +157,31 @@ robots: "index, follow"
     <span class="camp-loyalty__icon">⭐</span>
     <h2>Loyalty Member Camp Pricing</h2>
   </div>
-  <p class="camp-loyalty__lede">Already a Blue Ridge Boost household? Your Loyalty Tier applies automatically to single weekly camp rates.</p>
+  <p class="camp-loyalty__lede">Your loyalty rate applies to individual half-day and full-day weeks. Sign in before checkout to receive your discount.</p>
   <table class="camp-loyalty-table">
     <thead><tr><th scope="col">Tier</th><th scope="col">Discount</th><th scope="col">Full-Day / Week</th><th scope="col">Half-Day / Week</th></tr></thead>
     <tbody>
       <tr>
         <th scope="row">{{< price path="loyalty.tier1.label" plain="true" >}} (Tier 1)</th>
         <td>{{< price path="loyalty.tier1.percent" plain="true" suffix="% off" >}}</td>
-        <td>{{< price "summer_camps.full_day.loyalty.tier1.price" >}}</td>
-        <td>{{< price "summer_camps.half_day.loyalty.tier1.price" >}}</td>
+        <td>{{< camp-rate "full_day" "tier1" >}}</td>
+        <td>{{< camp-rate "half_day" "tier1" >}}</td>
       </tr>
       <tr>
         <th scope="row">{{< price path="loyalty.tier2.label" plain="true" >}} (Tier 2)</th>
         <td>{{< price path="loyalty.tier2.percent" plain="true" suffix="% off" >}}</td>
-        <td>{{< price "summer_camps.full_day.loyalty.tier2.price" >}}</td>
-        <td>{{< price "summer_camps.half_day.loyalty.tier2.price" >}}</td>
+        <td>{{< camp-rate "full_day" "tier2" >}}</td>
+        <td>{{< camp-rate "half_day" "tier2" >}}</td>
       </tr>
       <tr>
         <th scope="row">{{< price path="loyalty.tier3.label" plain="true" >}} (Tier 3)</th>
         <td>{{< price path="loyalty.tier3.percent" plain="true" suffix="% off" >}}</td>
-        <td>{{< price "summer_camps.full_day.loyalty.tier3.price" >}}</td>
-        <td>{{< price "summer_camps.half_day.loyalty.tier3.price" >}}</td>
+        <td>{{< camp-rate "full_day" "tier3" >}}</td>
+        <td>{{< camp-rate "half_day" "tier3" >}}</td>
       </tr>
     </tbody>
   </table>
-  <p class="camp-loyalty__note">Sign in to your Blue Ridge Boost account before checkout to apply your household tier automatically. <a href="/loyalty/">Learn how tiers work →</a></p>
+  <p class="camp-loyalty__note"><a href="/loyalty/">See how your household qualifies →</a></p>
 </section>
 
 <!-- Extended Care -->

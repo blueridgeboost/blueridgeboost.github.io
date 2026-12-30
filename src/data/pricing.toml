@@ -4,8 +4,7 @@
 # Hugo auto-loads anything under src/data/*.toml into `site.Data.<basename>`.
 # Reference from any template with:
 #   {{ site.Data.pricing.subscriptions.core.monthly }}
-# or iterate:
-#   {{ range site.Data.pricing.summer_camps.full_day.loyalty }} … {{ end }}
+# Weekly camp loyalty rates are calculated by the camp-rate shortcode.
 #
 # Loyalty rule: 15% HARD CAP, ZERO STACKING. The Explorer/Builder/Innovator
 # percent applies to a single eligible SKU at a time. Items flagged
@@ -169,24 +168,6 @@ season_months = [6, 7, 8]
   weekly_base     = 499.99
   loyalty_eligible = true  # base weekly rate only; packages below are excluded
 
-    [summer_camps.full_day.loyalty.tier1]
-    label   = "Explorer (5% off)"
-    percent = 5
-    price   = 474.99
-    savings = 25.00
-
-    [summer_camps.full_day.loyalty.tier2]
-    label   = "Builder (10% off)"
-    percent = 10
-    price   = 449.99
-    savings = 50.00
-
-    [summer_camps.full_day.loyalty.tier3]
-    label   = "Innovator (15% off)"
-    percent = 15
-    price   = 424.99
-    savings = 75.00
-
     # Package deals — Excluded from Loyalty % (zero stacking)
     [summer_camps.full_day.packages.weeks_3]
     weeks            = 3
@@ -212,24 +193,6 @@ season_months = [6, 7, 8]
   pm_end          = "15:30"
   weekly_base     = 374.99
   loyalty_eligible = true
-
-    [summer_camps.half_day.loyalty.tier1]
-    label   = "Explorer (5% off)"
-    percent = 5
-    price   = 356.24
-    savings = 18.75
-
-    [summer_camps.half_day.loyalty.tier2]
-    label   = "Builder (10% off)"
-    percent = 10
-    price   = 337.49
-    savings = 37.50
-
-    [summer_camps.half_day.loyalty.tier3]
-    label   = "Innovator (15% off)"
-    percent = 15
-    price   = 318.74
-    savings = 56.25
 
     [summer_camps.half_day.packages.weeks_3]
     weeks            = 3
@@ -377,8 +340,7 @@ path_b_window_days = 365
   # ── Eligibility lists (discount applies vs excluded) ───────────────────────
   [loyalty.eligibility]
   eligible = [
-    "Individual Full-Day Summer Camps",
-    "Individual Half-Day Summer Camps",
+    "Individual full-day and half-day weeks at Spring Break and Summer Camps",
     "School-Break One-Day Camps",
     "Gaming Fridays",
     "In-Center Weekend Birthday Party base packages",

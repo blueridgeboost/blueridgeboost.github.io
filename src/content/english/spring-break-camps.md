@@ -26,6 +26,12 @@ keywords:
   - STEM enrichment programs Charlottesville
 robots: "index, follow"
 
+week_label: April 5–9, 2027
+pairings:
+  - {title: Robotics Adventure, label: LEGO + Sphero, am: lego, pm: sphero}
+  - {title: Game Creators, label: "Python + Roblox · 9–12", am: python, pm: roblox}
+  - {title: Minecraft Masters, label: Island Rescue + Redstone, am: minecraft-agent, pm: minecraft-redstone}
+
 periods:
   - id: am
     title: Morning
@@ -147,17 +153,3 @@ periods:
 ---
 
 {{< spring-camps >}}
-
-<!-- Store Section -->
-<section class="camp-store-section" id="camp-store">
-  <div class="camp-store-header">
-    <h2>Spring break registration</h2>
-    <p>Questions about a session or age group? <a href="mailto:camps@blueridgeboost.com">Email our camp team</a>.</p>
-  </div>
-  <div class="camp-store-container" id="my-store-106136041">
-    <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&data_platform=code" charset="utf-8"></script>
-    <script type="text/javascript">
-      xProductBrowser("views=grid(20,5) list(60) table(60)","categoryView=grid","id=my-store-106136041","defaultCategoryId=175628338");
-    </script>
-  </div>
-</section>

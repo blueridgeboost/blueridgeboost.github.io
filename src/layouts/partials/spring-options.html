@@ -1,0 +1,53 @@
+{{ $rates := hugo.Data.pricing.summer_camps }}
+{{ $half := math.Round (mul $rates.half_day.weekly_base 100) }}
+{{ $full := math.Round (mul $rates.full_day.weekly_base 100) }}
+{{ $sessions := slice }}
+{{ range .periods }}
+  {{ $period := .id }}
+  {{ range .sessions }}
+    {{ $ages := slice }}
+    {{ range .groups }}{{ $ages = $ages | append .ages }}{{ end }}
+    {{ $sessions = $sessions | append (dict "key" .id "title" .title "period" $period "ages" $ages "sku" (printf "SB27-%s-%s" (upper $period) (upper .id))) }}
+  {{ end }}
+{{ end }}
+{{ $tiers := slice }}
+{{ range slice "tier1" "tier2" "tier3" }}
+  {{ $tier := index hugo.Data.pricing.loyalty . }}
+  {{ $tiers = $tiers | append (dict "key" . "label" $tier.label "percent" $tier.percent) }}
+{{ end }}
+<script type="application/json" id="spring-week">{{ dict "store" 106136041 "category" 175628338 "dates" .week_label "half" $half "full" $full "tiers" $tiers "sessions" $sessions | jsonify | safeJS }}</script>
+<fieldset class="sb-schedule">
+  <legend>Choose your schedule <span>Weekly rates per camper</span></legend>
+  <div class="sb-row">
+    {{ range slice (slice "full" "Full day" "9 AM – 4 PM" $full) (slice "am" "Morning" "9 AM – noon" $half) (slice "pm" "Afternoon" "1 – 4 PM" $half) }}
+      <label class="sb-choice">
+        <input type="radio" name="schedule" value="{{ index . 0 }}" {{ if eq (index . 0) "full" }}checked{{ end }}>
+        <strong>{{ index . 1 }}</strong>
+        <span>{{ index . 2 }}</span>
+        <b>{{ printf "$%.2f" (div (index . 3) 100.0) }}</b>
+      </label>
+    {{ end }}
+  </div>
+  <p>Choose a full day for both activities and supervised lunch. It’s {{ printf "$%.2f" (div (sub $full $half) 500.0) | strings.TrimSuffix ".00" }} more per day at the standard rate.</p>
+  <p><a href="/loyalty/">Loyalty savings</a> apply to both half-day and full-day weeks.</p>
+</fieldset>
+<fieldset class="sb-age">
+  <legend>Choose an age group</legend>
+  <div class="sb-age-options">
+    <label><input type="radio" name="age" value="6–9" required> Ages 6–9 <span>More guidance</span></label>
+    <label><input type="radio" name="age" value="9–12" required> Ages 9–12 <span>More independence</span></label>
+  </div>
+  <p>Nine-year-olds can join either group.</p>
+</fieldset>
+<section class="sb-pairs">
+  <h2>Pick a pairing <span>or mix and match below</span></h2>
+  <div class="sb-row">
+    {{ range .pairings }}
+      <button type="button" data-am="{{ .am }}" data-pm="{{ .pm }}" aria-pressed="false">
+        <strong>{{ .title }}</strong>
+        <span>{{ .label }}</span>
+      </button>
+    {{ end }}
+  </div>
+  <a href="#week-summary" class="sb-jump" hidden>Review my week ↓</a>
+</section>

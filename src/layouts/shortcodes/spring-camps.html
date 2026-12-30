@@ -1,16 +1,31 @@
 {{ $weekdays := slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" }}
 <section class="spring" aria-label="Spring break camp choices">
+  {{ $preview := and hugo.IsServer (eq hugo.Environment "development") }}
+  {{ if $preview }}
+    {{ $style := resources.Get "css/spring-registration.css" | fingerprint }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+    {{ $script := resources.Get "js/spring-registration.js" | js.Build (dict "targetPath" "js/spring-registration.js") | fingerprint }}
+    <script src="{{ $script.RelPermalink }}" defer></script>
+    <form class="sb-planner" id="camp-store" autocomplete="off">
+      <div class="sb-main">
+      {{ partial "spring-options.html" .Page.Params }}
+  {{ else }}
   <div class="spring-intro">
     <p>Choose a morning or afternoon camp, or pick one of each for a <strong>full day (9 AM – 4 PM)</strong> with a lunch break.</p>
     <a href="#camp-store" class="camp-cta">View registration →</a>
   </div>
 
+  {{ end }}
   {{ range .Page.Params.periods }}
     <section class="spring-period" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
       <h2 id="{{ .id }}-title"><span>{{ upper .id }}</span> {{ .title }} <small>{{ .time }}</small></h2>
-      <div class="spring-grid">
+      {{ $period := .id }}
+      <div class="spring-grid" role="group" aria-labelledby="{{ .id }}-title">
         {{ range .sessions }}
           <article id="{{ .id }}" class="spring-camp" aria-labelledby="{{ .id }}-title">
+            {{ if $preview }}
+              <input type="radio" id="pick-{{ .id }}" name="{{ $period }}" value="{{ .id }}" aria-labelledby="{{ .id }}-title" required>
+            {{ end }}
             {{ $crop := .crop }}
             {{ with resources.Get .image }}
               {{ $source := . }}
@@ -19,7 +34,7 @@
               <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="">
             {{ end }}
             <div class="spring-copy">
-              <h3 id="{{ .id }}-title">{{ .title }}</h3>
+              <h3 id="{{ .id }}-title">{{ if $preview }}<label for="pick-{{ .id }}">{{ .title }}</label>{{ else }}{{ .title }}{{ end }}</h3>
               <p class="spring-ages">Ages {{ range $i, $group := .groups }}{{ if $i }} and {{ end }}{{ $group.ages }}{{ end }}</p>
               <p>{{ .goal }}</p>
             </div>
@@ -27,6 +42,7 @@
               <summary aria-label="Day-by-day projects for {{ .title }}">Day-by-day projects</summary>
               {{ range .groups }}
                 {{ $group := . }}
+                <div data-ages="{{ .ages }}">
                 <h4>Ages {{ .ages }}</h4>
                 <dl>
                   {{ range $index, $day := $weekdays }}
@@ -34,6 +50,7 @@
                     <dd>{{ index $group.days $index }}</dd>
                   {{ end }}
                 </dl>
+                </div>
               {{ end }}
             </details>
           </article>
@@ -43,10 +60,17 @@
   {{ end }}
 
   <div class="spring-notes">
-    <p><strong>Choosing a group at age 9?</strong> The 6–9 group uses guided steps. The 9–12 group gives campers more independent coding and design work.</p>
+    {{ if not $preview }}<p><strong>Choosing a group at age 9?</strong> The 6–9 group uses guided steps. The 9–12 group gives campers more independent coding and design work.</p>{{ end }}
     <p><strong>What to bring</strong> · Pack one snack for a half day, or lunch and two snacks for a full day. We provide project materials and computers. Campers using Minecraft or Roblox should bring their own game accounts.</p>
   </div>
+  {{ if $preview }}
+      <p class="sb-contact">Questions? <a href="mailto:camps@blueridgeboost.com">Email our camp team</a></p>
+      </div>
+      {{ partial "spring-summary.html" .Page.Params }}
+    </form>
+  {{ end }}
 </section>
+{{ if not $preview }}{{ partial "spring-store.html" . }}{{ end }}
 
 <style>
   .spring {

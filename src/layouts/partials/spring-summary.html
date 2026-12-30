@@ -1,0 +1,48 @@
+<aside class="sb-summary" id="week-summary" aria-labelledby="summary-title">
+  <div class="sb-heading">
+    <span>{{ .week_label }}</span>
+    <h2 id="summary-title">Your camp week</h2>
+  </div>
+  <div class="sb-recap" aria-live="polite" aria-atomic="true">
+    <p id="sb-format"></p>
+    <dl>
+      <div><dt>AM</dt><dd id="sb-am"></dd></div>
+      <div><dt>PM</dt><dd id="sb-pm"></dd></div>
+    </dl>
+    <p class="sb-money">Standard rate <span id="sb-base"></span></p>
+    <p class="sb-money"><span id="sb-tier-name"></span><span id="sb-off"></span></p>
+    <p class="sb-money sb-total">Weekly total <strong id="sb-total"></strong></p>
+  </div>
+  <div class="sb-check">
+    <label for="sb-tier">Preview loyalty pricing</label>
+    <select id="sb-tier">
+      <option value="">Guest · Standard price</option>
+      {{ range slice "tier1" "tier2" "tier3" }}
+        {{ $tier := index hugo.Data.pricing.loyalty . }}
+        <option value="{{ . }}">{{ $tier.label }} · {{ $tier.percent }}% off</option>
+      {{ end }}
+    </select>
+    <label for="sb-camper">Camper’s name</label>
+    <input type="text" id="sb-camper" autocomplete="off" maxlength="80" placeholder="First and last name" required>
+    <button class="sb-primary" type="submit">Review registration <span aria-hidden="true">→</span></button>
+    <button id="sb-return" type="button" hidden>View saved campers</button>
+    <p class="sb-preview">Local preview · Use a sample name. No seats are reserved or payments taken.</p>
+    <p id="sb-error" role="alert"></p>
+  </div>
+</aside>
+<dialog class="sb-review" aria-labelledby="sb-review-title">
+  <button class="sb-close" type="button" aria-label="Close review">×</button>
+  <h2 id="sb-review-title">Review registration</h2>
+  <p>{{ .week_label }} · 2171 Ivy Road</p>
+  <div id="sb-registrations"></div>
+  <div class="sb-bill">
+    <p class="sb-money">Weekly rate <span id="sb-subtotal"></span></p>
+    <p class="sb-money"><span id="sb-review-tier"></span><span id="sb-savings"></span></p>
+    <p class="sb-money sb-total">Total for the week <strong id="sb-bill-total"></strong></p>
+  </div>
+  <p class="sb-preview">Checkout preview only. No registration or payment has been submitted.</p>
+  <div class="sb-actions">
+    <button class="sb-edit" type="button">Edit selections</button>
+    <button class="sb-primary" id="sb-another" type="button">Add another camper</button>
+  </div>
+</dialog>

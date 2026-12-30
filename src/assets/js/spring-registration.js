@@ -1,0 +1,171 @@
+import { addRegistration, previewCart, weeklyPrice } from "./spring-cart.js";
+
+const byId = (id) => document.getElementById(id);
+const form = byId("camp-store");
+const week = JSON.parse(byId("spring-week").textContent);
+// Deliberately synthetic IDs. This development-only planner never touches window.Ecwid.
+week.sessions.forEach((s, i) => {
+  s.id = -(i + 1);
+});
+const tier = byId("sb-tier");
+const camper = byId("sb-camper");
+const review = form.querySelector("dialog");
+const money = (cents) => "$" + (cents / 100).toFixed(2);
+const selected = (key) => form.elements.namedItem(key).value;
+const session = (key) => week.sessions.find((s) => s.key === key);
+const schedules = { full: "Full day", am: "Morning only", pm: "Afternoon only" };
+const pairs = [...form.querySelectorAll("[data-am]")];
+const eligible = (s, age) => !age || s.ages.includes(age);
+const saved = [];
+let editing = 0;
+
+function savings(labelId, valueId, amount) {
+  const label = byId(labelId);
+  label.parentElement.hidden = !amount;
+  const level = week.tiers.find((t) => t.key === tier.value);
+  label.textContent = level ? level.label + " · " + level.percent + "% off" : "";
+  byId(valueId).textContent = "−" + money(amount);
+}
+
+function refresh() {
+  const schedule = selected("schedule");
+  const age = selected("age");
+  byId("sb-error").textContent = "";
+  form.querySelector(".sb-pairs").hidden = schedule !== "full";
+  for (const s of week.sessions) {
+    const card = byId(s.key);
+    const input = byId("pick-" + s.key);
+    card.hidden = !eligible(s, age);
+    if (card.hidden) input.checked = false;
+    input.disabled = card.hidden || (schedule !== "full" && schedule !== s.period);
+    card.querySelectorAll("[data-ages]").forEach((el) => (el.hidden = !!age && el.dataset.ages !== age));
+    card.querySelector(".spring-ages").textContent = "Ages " + (age || s.ages.join(" and "));
+  }
+  for (const period of ["am", "pm"]) {
+    const output = byId("sb-" + period);
+    const visible = schedule === "full" || schedule === period;
+    output.parentElement.hidden = byId(period).hidden = !visible;
+    output.textContent = session(selected(period))?.title || "Choose a camp";
+  }
+  for (const button of pairs) {
+    const { am, pm } = button.dataset;
+    button.hidden = !eligible(session(am), age) || !eligible(session(pm), age);
+    button.setAttribute("aria-pressed", selected("am") === am && selected("pm") === pm);
+  }
+  form.querySelector(".sb-jump").hidden = !age || !selected("am") || !selected("pm");
+  byId("sb-format").textContent = schedules[schedule] + (age ? " · Ages " + age : "");
+  const rate = weeklyPrice(week, schedule, tier.value);
+  byId("sb-base").textContent = money(rate.base);
+  byId("sb-base").parentElement.hidden = !rate.savings;
+  savings("sb-tier-name", "sb-off", rate.savings);
+  byId("sb-total").textContent = money(rate.total);
+  for (const input of form.querySelectorAll("[name=schedule]")) {
+    input.parentElement.querySelector("b").textContent = money(
+      weeklyPrice(week, input.value, tier.value).total,
+    );
+  }
+  form.querySelector(".sb-schedule legend span").textContent =
+    (week.tiers.find((t) => t.key === tier.value)?.label || "Standard") + " · Per camper, per week";
+  byId("sb-return").hidden = saved.length === 0;
+}
+
+for (const button of pairs) {
+  button.addEventListener("click", () => {
+    for (const period of ["am", "pm"]) byId("pick-" + button.dataset[period]).checked = true;
+    refresh();
+  });
+}
+form.addEventListener("change", refresh);
+camper.addEventListener("input", () =>
+  camper.setCustomValidity(camper.value.trim() ? "" : "Enter a camper’s name."),
+);
+
+function loadLastChoice() {
+  const choice = saved[editing];
+  camper.value = choice?.name || "";
+  camper.setCustomValidity("");
+  for (const key of ["schedule", "age", "am", "pm"]) {
+    for (const radio of form.querySelectorAll("[name=" + key + "]")) {
+      radio.checked = radio.value === (choice?.[key] || (key === "schedule" ? "full" : ""));
+    }
+  }
+  refresh();
+}
+
+function edit(index) {
+  review.close();
+  editing = index;
+  loadLastChoice();
+  form.querySelector("[name=schedule]:checked").focus({ preventScroll: true });
+  form.scrollIntoView({ block: "start" });
+}
+
+function append(parent, tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+
+async function showReview(choices) {
+  const cart = previewCart(week);
+  for (const choice of choices) await addRegistration(cart, week, choice);
+  const bill = cart.quote(tier.value, true);
+  const list = byId("sb-registrations");
+  list.replaceChildren();
+  let base = 0;
+  let total = 0;
+  choices.forEach((choice, i) => {
+    const rate = weeklyPrice(week, choice.schedule, tier.value);
+    base += rate.base;
+    total += rate.total;
+    const row = append(list, "section", "");
+    append(row, "h3", choice.name + " · Ages " + choice.age);
+    append(row, "strong", schedules[choice.schedule] + " · " + money(rate.total));
+    if (choice.am) append(row, "p", "9 AM – noon · " + session(choice.am).title);
+    if (choice.schedule === "full") append(row, "p", "Noon – 1 PM · Supervised lunch");
+    if (choice.pm) append(row, "p", "1 – 4 PM · " + session(choice.pm).title);
+    if (choices.length > 1) {
+      const change = append(row, "button", "Edit");
+      change.type = "button";
+      change.onclick = () => edit(i);
+      const remove = append(row, "button", "Remove");
+      remove.type = "button";
+      remove.onclick = () => {
+        const remaining = saved.filter((_, index) => index !== i);
+        editing = 0;
+        showReview(remaining).then(() => loadLastChoice());
+      };
+    }
+  });
+  if (total !== bill.total) throw Error("The weekly price changed. Please check your selections.");
+  saved.splice(0, saved.length, ...choices);
+  byId("sb-subtotal").textContent = money(base);
+  savings("sb-review-tier", "sb-savings", base - total);
+  byId("sb-bill-total").textContent = money(bill.total);
+  byId("sb-return").hidden = false;
+  if (!review.open) review.showModal();
+  review.scrollTop = 0;
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (review.open) return;
+  const choice = { name: camper.value.trim(), age: selected("age"), schedule: selected("schedule") };
+  for (const period of ["am", "pm"]) {
+    if (choice.schedule === "full" || choice.schedule === period) choice[period] = selected(period);
+  }
+  const next = [...saved];
+  next[editing] = choice;
+  try {
+    await showReview(next);
+  } catch (error) {
+    byId("sb-error").textContent = error.message;
+  }
+});
+
+form.querySelector(".sb-close").onclick = () => review.close();
+form.querySelector(".sb-edit").onclick = () => edit(editing);
+byId("sb-another").onclick = () => edit(saved.length);
+byId("sb-return").onclick = () => showReview([...saved]);
+refresh();
