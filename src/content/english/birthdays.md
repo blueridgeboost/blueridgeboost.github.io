@@ -1,6 +1,6 @@
 ---
 title: "Birthday Parties | Blue Ridge Boost"
-description: "Robotics and gaming birthday parties in Charlottesville, VA for ages 6 and up. Packages from $349.99 — hands-on fun for up to 16 children."
+description: "Robotics and gaming birthday parties in Charlottesville, VA for ages 6 and up. Packages from $349.99. Larger groups welcome, subject to availability."
 draft: false
 layout: single
 style: justify-text-center
@@ -20,7 +20,7 @@ aliases: ["/celebrations"]
 
 <div class="container section" id="packages">
 <div class="birthday-section-header birthday-package-intro">
-<p>Choose our <strong>Basic</strong> or <strong>Power-Up</strong> Package for a party at our Ivy Road location, or <strong>Mobile</strong> and let us bring the party to you!</p>
+<p>Choose gaming, robotics or both at 2171 Ivy Road. At your venue, we offer robotics only.</p>
 </div>
 <div class="birthday-option-grid">
 <article class="package-card">
@@ -29,12 +29,13 @@ aliases: ["/celebrations"]
 <p class="package-card__price">{{< price "birthdays.packages.basic.price" >}}</p>
 <p class="package-card__meta">2 hours</p>
 </div>
-<p class="package-card__summary">Instructor-led gaming or robotics. Bring your own food, cake, and decorations and let us take care of the fun.</p>
+<p class="package-card__summary">We lead the activities. You choose the snacks, cake and decorations and bring what you like.</p>
 <ul class="package-card__points">
-<li>Gaming or robotics theme</li>
-<li>Dedicated instructor</li>
+<li>Two hours at our Ivy Road center</li>
+<li>A dedicated instructor for your group</li>
+<li>Gaming computers or robotics kits</li>
 </ul>
-<p class="package-card__note">Includes 8 children, additional children {{< price "birthdays.packages.basic.additional_child" >}} each (maximum 16)</p>
+<p class="package-card__note">Includes {{< data "birthdays.children_included" >}} children. {{< price "birthdays.packages.basic.additional_child" >}} per extra child.</p>
 <a class="package-card__cta" href="#book" data-package="basic">Choose Basic</a>
 </article>
 <article class="package-card">
@@ -43,58 +44,39 @@ aliases: ["/celebrations"]
 <p class="package-card__price">{{< price "birthdays.packages.power_up.price" >}}</p>
 <p class="package-card__meta">2 hours</p>
 </div>
-<p class="package-card__summary">Full party experience provided &mdash; relax and enjoy the party!</p>
+<p class="package-card__summary">Skip the shopping and decorating. Enjoy the party while we take care of the details.</p>
 <ul class="package-card__points">
-<li>Dedicated instructor</li>
-<li>Themed decorations</li>
-<li>Balloons</li>
-<li>Pizza and drinks</li>
-<li>Cake or cupcakes</li>
+<li>Everything in Basic, including a dedicated instructor</li>
+<li>Pizza, drinks and cake or cupcakes</li>
+<li>Themed decorations and balloons</li>
 <li>Goodie bags</li>
 </ul>
-<p class="package-card__note">Includes 8 children, additional children  {{< price "birthdays.packages.power_up.additional_child" >}} each (maximum 16)</p>
+<p class="package-card__note">Includes {{< data "birthdays.packages.power_up.children_included" >}} children. {{< price "birthdays.packages.power_up.additional_child" >}} per extra child.</p>
 <a class="package-card__cta" href="#book" data-package="power-up">Choose Power-Up</a>
 </article>
 
 <article class="package-card">
 <div class="package-card__head">
-<h4 class="package-card__name"><span aria-hidden="true">🚐</span>Mobile</h4>
+<h4 class="package-card__name"><span aria-hidden="true">🎂</span> Mobile</h4>
+<p class="package-card__price">{{< price "birthdays.packages.mobile.price" >}}</p>
+<p class="package-card__meta">{{< data "birthdays.packages.mobile.duration_hours" >}} hours</p>
 </div>
-<p class="package-card__summary">
-Prefer your home, backyard, or venue? </p>
-<p class="package-card__summary">
-Our Mobile Van brings robotics + gaming activities to your chosen location.</p>
+<p class="package-card__summary">We bring the robots to your place. You take care of the food and decorations.</p>
 <ul class="package-card__points">
-<li>Gaming or robotics theme</li>
-<li>Dedicated instructor</li>
+<li>Two instructors lead robot challenges</li>
+<li>We set up and pack up</li>
+<li>Travel included within {{< data "birthdays.packages.mobile.included_minutes" >}} minutes of Ivy Road</li>
 </ul>
-<p class="package-card__summary">
-Contact us for details and scheduling a mobile party.
-</p>
-<a class="package-card__cta" href="/mobile-stems/">Choose Mobile</a>
-</article>
-</div>
-
-<!-- 
-<article class="party-location party-location--mobile">
-<p class="party-location__eyebrow">🚐 Mobile Birthday Parties</p>
-<h4 class="party-location__title">Robots on the Road — we come to you</h4>
-<p class="party-location__blurb">Prefer your home, backyard, or venue? Our Mobile Van brings robotics + gaming activities to your chosen location.</p>
-<ul class="party-location__perks">
-<li>⚠️ <strong>Not eligible</strong> for the Loyalty % (travel-logistics pricing is net rate)</li>
-<li>✅ Same hands-on activities, fully staffed by BRB instructors</li>
-<li>✅ Also books: schools, PTAs, corporate team-building events</li>
-</ul>
-<a class="party-location__cta" href="/mobile-stem/">Learn about Robots on the Road →</a>
+<p class="package-card__note">Includes {{< data "birthdays.packages.mobile.children_included" >}} children. {{< price "birthdays.packages.mobile.additional_child" >}} per extra child.</p>
+<a class="package-card__cta" href="/mobile-stem/?event=birthday">Choose Mobile</a>
 </article>
 </div>
 </div>
--->
 
 <div class="birthday-section-header">
-<!--<p class="birthday-hero-note">Guest counts include the birthday child.</p>-->
+<p class="birthday-hero-note">Larger groups welcome, subject to availability.</p>
 <div class="birthday-cta-wrapper">
-<a class="birthday-cta-btn" href="#book">Check Availability</a>
+<a class="birthday-cta-btn" href="#book">Check Ivy Road availability</a>
 </div>
 <div class="birthday-hero-support">
 <p class="birthday-hero-facts--secondary"><strong>Weekend slots:</strong> {{< data "schedule.birthday_parties.days" >}} · {{< data "schedule.birthday_parties.time" >}} <small>({{< data "schedule.birthday_parties.off_hours_note" >}})</small></p>
@@ -103,7 +85,7 @@ Contact us for details and scheduling a mobile party.
 
 <div class="container section">
 <div class="birthday-section-header">
-<h3>Choose Your Party Experience</h3>
+<h3>Choose Your Ivy Road Party Experience</h3>
 <p>Pick a gaming or robotics experience — or both!</p>
 </div>
 <div class="party-choice-grid">
@@ -137,7 +119,7 @@ Contact us for details and scheduling a mobile party.
 </article>
 </div>
 <aside class="combo-banner">
-<p class="combo-banner__text"><strong>Want both?</strong> Combine gaming + robotics. Add both experiences for {{< price "birthdays.combo_price" >}}.</p>
+<p class="combo-banner__text"><strong>Want both?</strong> Combine gaming and robotics at Ivy Road. Add both experiences for {{< price "birthdays.combo_price" >}}.</p>
 <a class="combo-banner__cta" href="#book">Combo Party</a>
 </aside>
 </div>
@@ -145,8 +127,9 @@ Contact us for details and scheduling a mobile party.
 <div class="container section">
 <section id="book" class="save-the-date-section" aria-labelledby="save-the-date-title">
 <div class="save-the-date-box">
-<h3 id="save-the-date-title">Schedule Your Party</h3>
-<p>Fill out the form below to request your date, package, and theme. Include the birthday child's age and estimated guest count. We'll confirm availability and collect a deposit to hold the date. The deposit counts toward your total and the remaining balance is due the day of the party.</p>
+<h3 id="save-the-date-title">Request a Party at Ivy Road</h3>
+<p>Hosting at your own venue? <a href="/mobile-stem/?event=birthday">Request a mobile robotics party.</a></p>
+<p>Choose Ivy Road and select a date on our shared birthday calendar. The $200 deposit goes toward your party total. We’ll send a separate form for your theme and package. The balance is due on the day of your party.</p>
 </div>
 </section>
 <section class="party-booking">
@@ -163,11 +146,11 @@ Contact us for details and scheduling a mobile party.
 <div class="birthday-faq">
 <details class="birthday-faq__item"><summary>Can we bring our own food or cake?</summary><p>Yes — you're welcome to bring your own cake, food, and drinks with any package. Please let us know about any allergies in your guest list so we can accommodate.</p></details>
 <details class="birthday-faq__item"><summary>What times are parties held?</summary><p>In-Center weekend parties run <strong>{{< data "schedule.birthday_parties.days" >}} · {{< data "schedule.birthday_parties.time" >}}</strong>. Off-hours slots (earlier or later on weekends, or weekday evenings) can be arranged by request, email <a href="mailto:birthdays@blueridgeboost.com">birthdays@blueridgeboost.com</a> to check availability.</p></details>
-<details class="birthday-faq__item"><summary>How early can we arrive to set up?</summary><p>Setup access is included in your booked time slot. If you need extra setup time, mention it when you request the party and we'll see what we can do.</p></details>
-<details class="birthday-faq__item"><summary>How many adults can accompany the kids?</summary><p>Parents are welcome to stay. Capacity limits apply to children; accompanying adults don't count toward the 16-child max.</p></details>
-<details class="birthday-faq__item"><summary>What's included for supervision?</summary><p>Each party has a dedicated Blue Ridge Boost instructor who leads the activity and supervises children throughout the session.</p></details>
+<details class="birthday-faq__item"><summary>How early can we arrive to set up?</summary><p>At Ivy Road, setup access is included in your booked time slot. For mobile parties, please allow our team 30–45 minutes before the party to set up. If you need extra setup time, mention it when you request the party and we'll see what we can do.</p></details>
+<details class="birthday-faq__item"><summary>How many adults can accompany the kids?</summary><p>Parents are welcome to stay. Only children count toward the package price. If you’re bringing a large group, let us know so we can confirm space for everyone.</p></details>
+<details class="birthday-faq__item"><summary>What's included for supervision?</summary><p>A dedicated instructor leads each party at Ivy Road. Two instructors travel to mobile parties.</p></details>
 <details class="birthday-faq__item"><summary>Is the space accessible?</summary><p>Yes — our Charlottesville location is on one level with step-free access from the parking area.</p></details>
-<details class="birthday-faq__item"><summary>What's the deposit and cancellation policy?</summary><p>A deposit is collected to hold your date and is credited toward your total. The remaining balance is due the day of the party. For current deposit amount and reschedule/cancellation terms, please contact us at <a href="mailto:birthdays@blueridgeboost.com">birthdays@blueridgeboost.com</a>.</p></details>
+<details class="birthday-faq__item"><summary>What's the deposit and cancellation policy?</summary><p>Your $200 deposit counts toward the total. Ivy Road balances are due the day of the party. Mobile dates require staff approval after payment, with the balance due the week of the event. For rescheduling or cancellation questions, contact <a href="mailto:birthdays@blueridgeboost.com">birthdays@blueridgeboost.com</a>.</p></details>
 </div>
 </div>
 
@@ -313,8 +296,8 @@ Contact us for details and scheduling a mobile party.
   .birthday-option-grid .package-card .package-card__points-label { font-size: 0.76rem; }
   .birthday-option-grid .package-card .package-card__points { margin-bottom: 0.8rem !important; }
   .birthday-option-grid .package-card .package-card__points li { padding: 0.15rem 0; font-size: 0.78rem; line-height: 1.35; }
-  .birthday-option-grid .package-card .package-card__note { margin-bottom: 0.8rem !important; padding: 0.45rem 0.6rem; font-size: 0.72rem; }
-  .birthday-option-grid .package-card__cta { padding: 0.65rem 0.9rem; font-size: 0.85rem; }
+  .birthday-option-grid .package-card .package-card__note { margin: auto 0 0.8rem !important; padding: 0.45rem 0.6rem; font-size: 0.72rem; }
+  .birthday-option-grid .package-card__cta { margin-top: 0; padding: 0.65rem 0.9rem; font-size: 0.85rem; }
   .birthday-option-grid .party-location { padding: 1.5rem 1.25rem; }
   .birthday-option-grid .party-location__eyebrow { font-size: 0.74rem; }
   .birthday-option-grid .party-location__title { font-size: 1rem; }

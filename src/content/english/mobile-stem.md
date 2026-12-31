@@ -4,7 +4,7 @@ description: "Off-site school enrichment, PTA STEM Nights, corporate team-buildi
 draft: false
 layout: single
 section: "mobile-stem"
-aliases: ["/robots-on-the-road"]
+aliases: ["/robots-on-the-road", "/mobile-stems"]
 keywords:
   - mobile STEM Charlottesville
   - PTA STEM night
@@ -19,8 +19,8 @@ robots: "index, follow"
 
 <section class="mobile-stem-hero">
   <p class="mobile-stem-hero__eyebrow">📍 Blue Ridge Boost · Off-Site</p>
-  <h1 class="mobile-stem-hero__title">We bring the STEM to you.</h1>
-  <p class="mobile-stem-hero__sub">Our instructors travel to your location with portable robotics kits, laptops, and gaming hardware — the same staff who teach at our 2171 Ivy Rd center. Perfect for schools, PTAs, companies, and off-site birthday parties.</p>
+  <h1 class="mobile-stem-hero__title">We bring robotics to you.</h1>
+  <p class="mobile-stem-hero__sub">Our instructors bring robotics kits to your school, office or party venue. We set up the equipment, guide hands-on robot challenges and pack everything up afterward.</p>
   <a class="mobile-stem-hero__cta" href="#inquire">Request an Off-Site Booking →</a>
 </section>
 
@@ -33,7 +33,7 @@ robots: "index, follow"
       <p>In-class enrichment visits, after-school clubs, pre-K to high school.</p>
       <ul>
         <li>45-minute to half-day sessions</li>
-        <li>LEGO SPIKE Prime, VEX IQ, Arduino, Scratch</li>
+        <li>LEGO SPIKE Prime and VEX IQ robotics kits</li>
         <li>We bring all equipment and WiFi hotspot</li>
         <li>Virginia SOL alignment available on request</li>
       </ul>
@@ -44,14 +44,14 @@ robots: "index, follow"
       <p>Evening family events. Several activity stations rotate so every attendee gets a turn.</p>
       <ul>
         <li>Up to ~50 attendees</li>
-        <li>Mix of robotics, coding, and gaming stations</li>
+        <li>Hands-on robotics stations for families</li>
         <li>We handle setup, breakdown, and supervision</li>
       </ul>
     </article>
     <article class="mobile-audience-card">
       <div class="mobile-audience-card__icon">🏢</div>
       <h3>Corporate Team-Building</h3>
-      <p>On-site at your office, retreat venue, or conference. Structured robotics or coding challenges with team rankings.</p>
+      <p>On-site at your office, retreat venue, or conference. Teams compete in robotics challenges.</p>
       <ul>
         <li>60 to 180-minute formats</li>
         <li>Groups of 4-6 per team; up to 40 participants</li>
@@ -60,13 +60,14 @@ robots: "index, follow"
     </article>
     <article class="mobile-audience-card">
       <div class="mobile-audience-card__icon">🎂</div>
-      <h3>Mobile Birthday Parties</h3>
-      <p>Prefer to host at home, a backyard, or a community space? We bring the robots to you.</p>
+      <h3>Mobile Robotics Birthday Parties</h3>
+      <p>Two instructors lead {{< data "birthdays.packages.mobile.duration_hours" >}} hours of hands-on robotics at your indoor venue. We bring the equipment, set it up and pack it away. You provide the tables, chairs, food and decorations.</p>
       <ul>
-        <li>Up to 16 children</li>
-        <li>Same hands-on activities as our in-center parties</li>
-        <li>Note: Mobile parties are net rate — <a href="/loyalty/">loyalty discounts</a> apply only to in-center weekend packages</li>
+        <li><strong>{{< price "birthdays.packages.mobile.price" >}} for up to {{< data "birthdays.packages.mobile.children_included" >}} children</strong>, including the birthday child. Add {{< price "birthdays.packages.mobile.additional_child" >}} per extra child. Larger groups welcome, subject to availability.</li>
+        <li>First {{< data "birthdays.packages.mobile.included_minutes" >}} minutes each way from 2171 Ivy Road included. Add {{< price "birthdays.packages.mobile.per_minute" >}} per extra minute of one-way drive time, charged once.</li>
+        <li>Mobile parties are excluded from <a href="/loyalty/">loyalty discounts</a>.</li>
       </ul>
+      <a href="?event=birthday" id="ms-party-link">See dates &amp; pay a mobile deposit →</a>
     </article>
   </div>
 </section>
@@ -76,7 +77,7 @@ robots: "index, follow"
   <ol class="mobile-stem-steps">
     <li><strong>Tell us about your event.</strong> Date, audience, indoor room, group size, and what you'd like them to leave with.</li>
     <li><strong>We'll propose a format &amp; quote.</strong> Pricing varies with staff count, equipment needed, travel distance from Charlottesville, and session length.</li>
-    <li><strong>Lock the date.</strong> A deposit holds your spot; the balance is due the week of the event.</li>
+    <li><strong>Confirm your date.</strong> For mobile birthdays, pay the {{< price "birthdays.packages.mobile.deposit" >}} deposit when you request your date. Staff will confirm availability and travel within two business days. The balance is due the week of the event.</li>
     <li><strong>We arrive ready to set up.</strong> Instructors show up 30–45 min early with a few bins of portable equipment. You get a fully-run STEM experience with no prep on your end.</li>
   </ol>
 
@@ -95,24 +96,10 @@ robots: "index, follow"
 
 <section class="mobile-stem-inquire" id="inquire">
   <h2>Request a Booking</h2>
-  <p>Fill out a short inquiry and we'll reply within two business days with available dates and a format recommendation.</p>
+  <p>For birthdays, choose Mobile Birthday to see dates and pay a deposit. For other events, request a quote and we’ll reply within two business days.</p>
 
-  <!--
-    Success banner shown after a successful (or best-effort fire-and-forget)
-    submission to Jotform. Starts hidden; the inline script reveals it.
-  -->
-  <div class="ms-success" id="ms-success" hidden role="status" aria-live="polite">
-    <div class="ms-success__icon" aria-hidden="true">🎉</div>
-    <div class="ms-success__body">
-      <strong>Thanks — your inquiry is in!</strong>
-      <span>We'll reply within two business days with available dates and a format recommendation. Keep an eye on your inbox (and spam folder, just in case).</span>
-    </div>
-  </div>
-
-  <!--
-    Jotform-wired inquiry form. Posts via fetch no-cors so CORS can't block it.
-    Mirrors the /trial/ page's wiring (simple_spc = FORMID-FORMID, honeypot,
-    keepalive). NOTE: blank lines are intentionally omitted inside this form
+  <!-- Native POST lets Jotform display its confirmation or validation errors.
+    Avoid blank lines in this raw HTML block
     — Goldmark treats a blank line inside a raw-HTML block as the block's
     end, so any 4-space-indented tag that follows renders as an indented
     code block. Keep all form markup flowing without blank-line breaks.
@@ -120,8 +107,7 @@ robots: "index, follow"
   <form class="ms-form" id="ms-form"
         action="https://submit.jotform.com/submit/263368294186065"
         method="POST"
-        enctype="multipart/form-data"
-        novalidate>
+        enctype="multipart/form-data">
     <!-- Jotform hidden fields (keep values as published by the form) -->
     <input type="hidden" name="formID"        value="263368294186065">
     <!-- Jotform's silent anti-spam check requires the FORMID-FORMID
@@ -135,7 +121,7 @@ robots: "index, follow"
          a bot. `website` is Jotform's native "Should be Empty" trap;
          `company_url` is a second BRB trap. Both are text inputs
          positioned off-screen (NOT display:none, since smart bots skip
-         display:none fields). The submit handler aborts the Jotform POST
+         display:none fields). The submit handler stops the Jotform POST
          if either is non-empty. -->
     <label class="ms-honeypot" aria-hidden="true">Website<input type="text" name="website" value="" tabindex="-1" autocomplete="off"></label>
     <label class="ms-honeypot" aria-hidden="true">Company URL<input type="text" name="company_url" value="" tabindex="-1" autocomplete="off"></label>
@@ -165,9 +151,30 @@ robots: "index, follow"
         </label>
         <label class="ms-pill-card">
           <input type="radio" name="ms-event-type" value="Mobile Birthday Party">
-          <span class="ms-pill-card__inner"><strong>🎂 Mobile Birthday</strong><small>At your home or venue</small></span>
+          <span class="ms-pill-card__inner"><strong>🎂 Mobile Birthday</strong><small>Robotics at your venue</small></span>
         </label>
       </div>
+    </fieldset>
+    <fieldset id="ms-party" class="ms-step" hidden disabled data-location-key="partyLocation" data-kids-key="numberOf" data-drive-key="onewayDrive"
+      data-deposit="{{< price path="birthdays.packages.mobile.deposit" plain="true" >}}"
+      data-base="{{< price path="birthdays.packages.mobile.price" plain="true" >}}"
+      data-included="{{< data "birthdays.packages.mobile.children_included" >}}"
+      data-extra="{{< price path="birthdays.packages.mobile.additional_child" plain="true" >}}"
+      data-minutes="{{< data "birthdays.packages.mobile.included_minutes" >}}"
+      data-rate="{{< price path="birthdays.packages.mobile.per_minute" plain="true" >}}">
+      <legend>1 · Estimate your party</legend>
+      <p>Two instructors lead two hours of hands-on robotics for up to {{< data "birthdays.packages.mobile.children_included" >}} children for {{< price "birthdays.packages.mobile.price" >}}. Each extra child is {{< price "birthdays.packages.mobile.additional_child" >}}. We set up and pack away our equipment outside the two hours.</p>
+      <div class="ms-grid-2">
+        <label class="ms-field"><span class="ms-field__label">Number of children, including the birthday child</span><input id="ms-kids" type="number" required min="1" step="1" value="{{< data "birthdays.packages.mobile.children_included" >}}"></label>
+        <label class="ms-field"><span class="ms-field__label">One-way drive from Blue Ridge Boost in minutes (optional)</span><input id="ms-drive" type="number" min="0" max="1440" placeholder="From 2171 Ivy Road"></label>
+      </div>
+      <p>We include {{< data "birthdays.packages.mobile.included_minutes" >}} minutes each way from 2171 Ivy Road, Charlottesville. Each extra minute of the one-way drive adds {{< price "birthdays.packages.mobile.per_minute" >}} to your total, charged once. We confirm travel time with your quote.</p>
+      <output id="ms-total" for="ms-kids ms-drive" aria-live="polite"></output>
+      <details class="ms-needs"><summary>What do I need to provide?</summary><p>An indoor space, tables, chairs and nearby parking. We arrive 30–45 minutes early to set up. Please bring your own food and decorations. Loyalty discounts do not apply to mobile parties.</p></details>
+      <h3>2 · Request your date</h3>
+      <p>Larger groups welcome, subject to availability. We host one birthday party per day. Choose a Friday from 5–7 p.m. or a Saturday or Sunday from 4–6 p.m. Dates open 60 days ahead. Please book at least 48 hours in advance.</p>
+      <p>On the shared calendar, check that <strong>Mobile</strong> is selected, enter your venue address, choose an available date and pay the {{< price "birthdays.packages.mobile.deposit" >}} deposit through Stripe. It counts toward your total.</p>
+      <p><strong>Your mobile date is pending staff approval.</strong> We’ll confirm availability and travel within two business days. The remaining balance is due the week of your party.</p>
     </fieldset>
     <!-- Step 2 — Logistics -->
     <fieldset class="ms-step">
@@ -191,8 +198,8 @@ robots: "index, follow"
           <input type="text" name="q8_q8_textbox6" required placeholder="e.g. 45 kids · Grades 3–5">
         </label>
         <label class="ms-field ms-field--full">
-          <span class="ms-field__label">STEM topics of interest (optional)</span>
-          <input type="text" name="q9_q9_textbox7" placeholder="e.g. Robotics, 3D printing, engineering challenges">
+          <span class="ms-field__label">Robotics interests (optional)</span>
+          <input type="text" name="q9_q9_textbox7" placeholder="e.g. Building robots or programming them to navigate a maze">
         </label>
       </div>
     </fieldset>
@@ -218,6 +225,7 @@ robots: "index, follow"
         </label>
       </div>
     </fieldset>
+    <p id="ms-alert" role="alert" hidden></p>
     <button type="submit" class="ms-submit" id="ms-submit">
       Send Inquiry <span aria-hidden="true">→</span>
     </button>
@@ -452,20 +460,11 @@ robots: "index, follow"
 .mobile-stem-inquire h2,
 .mobile-stem-inquire > p { text-align: center; }
 
-.ms-success {
-  display: flex;
-  gap: 0.9rem;
-  align-items: flex-start;
-  margin: 0 0 1.25rem;
-  padding: 1rem 1.1rem;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  border-radius: 12px;
-  color: #064e3b;
-}
-.ms-success__icon { font-size: 1.6rem; line-height: 1.1; }
-.ms-success__body strong { display: block; margin-bottom: 0.2rem; color: #064e3b; font-size: 1.02rem; }
-.ms-success__body span { color: #065f46; font-size: 0.92rem; line-height: 1.5; }
+.ms-birthday-request ~ .mobile-stem-hero, .ms-birthday-request ~ .mobile-stem-audience { display: none; }
+#inquire, #ms-party { scroll-margin-top: 6rem; }
+.ms-form [hidden] { display: none !important; }
+#ms-total { white-space: pre-line; margin: 1rem 0; line-height: 1.7; display: block; color: var(--ms-navy); font-weight: 700; background: var(--ms-soft); padding: 0.85rem; border-radius: 10px; }
+#ms-alert { color: #912222; }
 
 .ms-form {
   display: block;
@@ -542,6 +541,8 @@ robots: "index, follow"
   gap: 0.7rem;
   margin-top: 0.5rem;
 }
+.ms-needs summary { cursor: pointer; color: var(--ms-navy); font-weight: 700; }
+.ms-step, .ms-field, .ms-field input { min-width: 0; }
 .ms-field { display: flex; flex-direction: column; gap: 0.3rem; }
 .ms-field--full { grid-column: 1 / -1; }
 .ms-field__label { color: var(--ms-navy); font-size: 0.82rem; font-weight: 700; }
@@ -617,30 +618,42 @@ robots: "index, follow"
 </style>
 
 <script>
-/*
-  /mobile-stem/ inquiry form:
-    • pill-card radio visuals
-    • submit: validate → disable button → "Sending… ⏳"
-    • fire-and-forget POST to Jotform (no-cors, keepalive)
-    • on completion (or 2.5s safety timeout), reveal success banner,
-      hide the form, and scroll the banner into view
-*/
 (function () {
-  var form      = document.getElementById('ms-form');
-  var successEl = document.getElementById('ms-success');
-  var submitBtn = document.getElementById('ms-submit');
+  var form = document.getElementById('ms-form');
   if (!form) return;
-
-  var PAGE_LOAD_TS = Date.now();
-  var MIN_FILL_MS  = 3500;
+  var submitBtn = document.getElementById('ms-submit');
+  var alertBox = document.getElementById('ms-alert');
+  var party = document.getElementById('ms-party');
+  var kids = document.getElementById('ms-kids');
+  var drive = document.getElementById('ms-drive');
+  var total = document.getElementById('ms-total');
+  var birthday = form.querySelector('[value="Mobile Birthday Party"]');
+  var generalSteps = form.querySelectorAll('#ms-party ~ fieldset');
+  var reassurance = form.querySelector('.ms-reassure');
+  var price = party.dataset;
+  var dollars = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+  function estimate() {
+    if (!kids.validity.valid || !drive.validity.valid) {
+      total.textContent = 'Enter the number of children to see your estimate. Use whole minutes for the drive.';
+      return;
+    }
+    var extra = Math.max(0, kids.valueAsNumber - Number(price.included)) * Number(price.extra);
+    var subtotal = Number(price.base) + extra;
+    var travel = Math.max(0, Number(drive.value) - Number(price.minutes)) * Number(price.rate);
+    var amount = subtotal + travel;
+    var suffix = drive.value ? '' : ' before any travel fee';
+    var deposit = Number(price.deposit);
+    total.textContent = 'Estimated total ' + dollars.format(amount) + suffix +
+      (drive.value ? ' (includes ' + dollars.format(travel) + ' travel)' : '') +
+      '\nDeposit today ' + dollars.format(deposit) +
+      '\nEstimated balance ' + dollars.format(amount - deposit) + suffix;
+  }
+  party.addEventListener('input', estimate);
 
   var eventTypeHidden = document.getElementById('ms-event-type-hidden');
   var orgNameInput    = document.getElementById('ms-org-name');
 
-  // ── Invisible bot-detection helpers ──────────────────────────
-  //    Each returns true if the submission looks bot-generated. All
-  //    checks are silent — detected submissions show the normal
-  //    success banner so the bot "sees" success and moves on.
+  // Keep the existing spam checks, but give families a way to correct a flagged field.
   var SPAM_RE = /(https?:\/\/|www\.|<a\s|bitcoin|crypto|\bseo\b|casino)/i;
 
   function hasSpamLink(s) {
@@ -671,9 +684,7 @@ robots: "index, follow"
     for (var h = 0; h < honeypots.length; h++) {
       if ((honeypots[h].value || '').trim() !== '') return true;
     }
-    // (2) Speed trap — real submissions take >3.5 s.
-    if (Date.now() - PAGE_LOAD_TS < MIN_FILL_MS) return true;
-    // (3) Content filters on free-text fields.
+    // Check free-text fields.
     var nameEl  = form.querySelector('[name="q2_q2_textbox0"]');
     var phoneEl = form.querySelector('[name="q4_q4_textbox2"]');
     var notesEl = form.querySelector('[name="q10_q10_textarea8"]');
@@ -692,83 +703,91 @@ robots: "index, follow"
     if (!eventTypeHidden) return;
     var picked = form.querySelector('input[name="ms-event-type"]:checked');
     var pickedVal = picked ? picked.value : '';
-    var orgVal = (orgNameInput && orgNameInput.value || '').trim();
+    var orgVal = birthday.checked ? '' : orgNameInput.value.trim();
     eventTypeHidden.value = orgVal
       ? (pickedVal ? pickedVal + ' — ' + orgVal : orgVal)
       : pickedVal;
   }
 
-  // Pill-card radio visuals + hidden-field sync
-  form.querySelectorAll('.ms-pill-card input').forEach(function (input) {
-    input.addEventListener('change', function () {
-      form.querySelectorAll('.ms-pill-card').forEach(function (card) {
-        card.classList.toggle('is-selected', card.querySelector('input').checked);
-      });
-      syncEventTypeHidden();
+  function updateType() {
+    var mobile = birthday.checked;
+    form.querySelectorAll('.ms-pill-card').forEach(function (card) {
+      card.classList.toggle('is-selected', card.querySelector('input').checked);
     });
-  });
-  if (orgNameInput) orgNameInput.addEventListener('input', syncEventTypeHidden);
-
-  var completed = false;
-  function showSuccess() {
-    if (completed) return;
-    completed = true;
-    if (successEl) {
-      successEl.hidden = false;
-      form.hidden = true;
-      successEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    // Safety: make sure the composed q5 payload reflects the latest state.
+    party.hidden = party.disabled = !mobile;
+    generalSteps.forEach(function (step) { step.hidden = step.disabled = mobile; });
+    reassurance.hidden = mobile;
+    alertBox.hidden = true;
+    submitBtn.textContent = mobile ? 'Choose a date & pay the ' + dollars.format(Number(price.deposit)) + ' deposit →' : 'Send inquiry →';
     syncEventTypeHidden();
+    if (mobile) estimate();
+  }
+  form.querySelectorAll('.ms-pill-card input').forEach(function (input) {
+    input.addEventListener('change', updateType);
+  });
+  orgNameInput.addEventListener('input', syncEventTypeHidden);
+  document.getElementById('ms-party-link').addEventListener('click', function (event) {
+    event.preventDefault();
+    birthday.checked = true;
+    updateType();
+    party.scrollIntoView();
+  });
+  if (new URLSearchParams(location.search).get('event') === 'birthday') {
+    birthday.checked = true;
+    // Put the birthday inquiry first so late-loading fonts cannot shift an anchor.
+    var inquiry = document.getElementById('inquire');
+    inquiry.parentElement.prepend(inquiry);
+    inquiry.classList.add('ms-birthday-request');
+    inquiry.querySelector('h2').textContent = 'Request a Mobile Robotics Party';
+    inquiry.querySelector('p').textContent = 'We bring robotics kits to your home or indoor venue in the Charlottesville area.';
+    birthday.closest('fieldset').hidden = true;
+    form.querySelectorAll('.ms-step__num').forEach(function (num) { num.hidden = true; });
+    var otherEvents = document.createElement('a');
+    otherEvents.href = '/mobile-stem/#inquire';
+    otherEvents.textContent = 'Request a school, PTA or corporate event instead';
+    inquiry.appendChild(otherEvents);
+  }
+  updateType();
+  window.addEventListener('pageshow', function () {
+    submitBtn.disabled = false;
+    updateType();
+  });
 
-    if (submitBtn) {
-      submitBtn.dataset.state = 'submitting';
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = 'Sending… <span aria-hidden="true">⏳</span>';
-    }
-
-    // Silent bot filter: fake-succeed on screen, skip the Jotform POST
-    // entirely so spam never reaches our inbox.
-    if (looksLikeBotSubmission()) {
-      showSuccess();
+  // Modify the outgoing fields only, so Back or a retry preserves the original inputs.
+  form.addEventListener('formdata', function (event) {
+    var data = event.formData;
+    var notes = form.elements.q10_q10_textarea8.value.trim();
+    data.set('q10_q10_textarea8', (notes + ' [verified-web]').trim());
+  });
+  form.addEventListener('submit', function (event) {
+    if (birthday.checked) {
+      event.preventDefault();
+      estimate();
+      // Use the existing Jotform appointment and Stripe payment together.
+      // Never fall back to an Ivy Road booking if a field mapping is missing.
+      var locationKey = party.dataset.locationKey;
+      if (!locationKey) {
+        alertBox.hidden = false;
+        alertBox.textContent = 'Mobile checkout is unavailable. No payment has been taken. Please call (434) 260-0636 for help.';
+        return;
+      }
+      var checkout = new URL('https://pci.jotform.com/form/262214661365051');
+      checkout.searchParams.set(locationKey, 'Mobile');
+      if (party.dataset.kidsKey) checkout.searchParams.set(party.dataset.kidsKey, kids.value);
+      if (party.dataset.driveKey && drive.value) checkout.searchParams.set(party.dataset.driveKey, drive.value);
+      window.location.assign(checkout.href);
       return;
     }
-
-    var payload = new FormData(form);
-    // Append a quiet [verified-web] tag to the notes field so Jotform
-    // can tell real website submissions from bots POSTing directly to
-    // submit.jotform.com. The tag only lives in the payload.
-    try {
-      var notesEl = form.querySelector('[name="q10_q10_textarea8"]');
-      var notes = (notesEl && notesEl.value || '').trim();
-      payload.set('q10_q10_textarea8', notes ? notes + ' [verified-web]' : '[verified-web]');
-    } catch (_) { /* FormData.set unsupported → leave payload as-is */ }
-
-    // Fire-and-forget: no-cors returns an opaque response we can't read.
-    // Jotform's server-side email notification fires regardless, and
-    // keepalive lets the request survive if the parent navigates.
-    fetch(form.action, {
-      method: 'POST',
-      body: payload,
-      mode: 'no-cors',
-      credentials: 'omit',
-      keepalive: true
-    })
-    .catch(function () { /* swallow — we still want to show success */ })
-    .finally(showSuccess);
-
-    // Safety net: if the fetch hangs >2.5s, show success anyway.
-    setTimeout(showSuccess, 2500);
+    if (looksLikeBotSubmission()) {
+      event.preventDefault();
+      alertBox.hidden = false;
+      alertBox.textContent = 'Please check your name and phone number and remove web links. If you still need help, call (434) 260-0636.';
+      return;
+    }
+    alertBox.hidden = true;
+    syncEventTypeHidden();
+    submitBtn.disabled = true;
+    // Use the normal form navigation so Jotform itself reports success or failure.
   });
 })();
 </script>
