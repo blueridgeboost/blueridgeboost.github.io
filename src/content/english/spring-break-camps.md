@@ -26,7 +26,7 @@ keywords:
   - STEM enrichment programs Charlottesville
 robots: "index, follow"
 
-registration_open: false
+registration_open: true
 week_label: April 5–9, 2027
 pairings:
   - {title: Robotics Adventure, label: LEGO + Sphero, am: lego, pm: sphero}
