@@ -1,3 +1,4 @@
+import { prepareCart } from "./spring-checkout.js";
 import { addRegistration, previewCart, registrationLines, weeklyPrice } from "./spring-cart.js";
 
 const byId = (id) => document.getElementById(id);
@@ -228,3 +229,36 @@ document.addEventListener("brb:pricing", ({ detail: { signedIn, groupId } }) => 
 });
 byId("sb-return").onclick = () => showReview([...saved]);
 refresh();
+
+// Only the explicitly opened build renders a cart button.
+const checkout = byId("sb-checkout");
+if (checkout) {
+  const message = byId("sb-cart-message");
+  const link = byId("sb-cart-link");
+  let pending = false;
+  review.addEventListener("cancel", (event) => { if (pending) event.preventDefault(); });
+  review.addEventListener("close", () => {
+    message.textContent = "";
+    link.hidden = true;
+  });
+  checkout.addEventListener("click", async () => {
+    if (pending || !saved.length) return;
+    pending = true;
+    const buttons = [...review.querySelectorAll("button")];
+    buttons.forEach(button => button.disabled = true);
+    message.textContent = "Checking availability and pricing…";
+    link.hidden = true;
+    const tier = tierKey;
+    try {
+      await prepareCart(window.Ecwid?.Cart, week, saved, tier);
+      if (tier !== tierKey) throw Error("Your sign-in changed. Check your cart total before paying.");
+      location.assign(link.href);
+    } catch (error) {
+      message.textContent = error.message;
+      link.hidden = false;
+    } finally {
+      pending = false;
+      buttons.forEach(button => button.disabled = false);
+    }
+  });
+}

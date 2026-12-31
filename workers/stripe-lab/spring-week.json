@@ -1,0 +1,100 @@
+{
+  "category": 175628338,
+  "dates": "April 5–9, 2027",
+  "full": 49999,
+  "half": 37499,
+  "sessions": [
+    {
+      "ages": [
+        "6–9",
+        "9–12"
+      ],
+      "capacity": 18,
+      "id": 885390270,
+      "key": "lego",
+      "period": "am",
+      "sku": "SB27-AM-LEGO",
+      "title": "LEGO Rescue Robots"
+    },
+    {
+      "ages": [
+        "9–12"
+      ],
+      "capacity": 16,
+      "id": 885388593,
+      "key": "python",
+      "period": "am",
+      "sku": "SB27-AM-PYTHON",
+      "title": "Create Games with Python"
+    },
+    {
+      "ages": [
+        "6–9",
+        "9–12"
+      ],
+      "capacity": 16,
+      "id": 885388592,
+      "key": "minecraft-agent",
+      "period": "am",
+      "sku": "SB27-AM-MINECRAFT-AGENT",
+      "title": "Minecraft Island Rescue"
+    },
+    {
+      "ages": [
+        "6–9",
+        "9–12"
+      ],
+      "capacity": 18,
+      "id": 885388590,
+      "key": "sphero",
+      "period": "pm",
+      "sku": "SB27-PM-SPHERO",
+      "title": "Sphero Maze Runners"
+    },
+    {
+      "ages": [
+        "6–9",
+        "9–12"
+      ],
+      "capacity": 16,
+      "id": 885388591,
+      "key": "roblox",
+      "period": "pm",
+      "sku": "SB27-PM-ROBLOX",
+      "title": "Roblox Studio Obstacle Course"
+    },
+    {
+      "ages": [
+        "6–9",
+        "9–12"
+      ],
+      "capacity": 16,
+      "id": 885388594,
+      "key": "minecraft-redstone",
+      "period": "pm",
+      "sku": "SB27-PM-MINECRAFT-REDSTONE",
+      "title": "Minecraft Redstone Escape"
+    }
+  ],
+  "store": 106136041,
+  "tiers": [
+    {
+      "groupId": 28911501,
+      "key": "tier1",
+      "label": "Explorer",
+      "percent": 3
+    },
+    {
+      "groupId": 28911502,
+      "key": "tier2",
+      "label": "Builder",
+      "percent": 9
+    },
+    {
+      "groupId": 28911751,
+      "key": "tier3",
+      "label": "Innovator",
+      "percent": 15
+    }
+  ]
+}

@@ -1,77 +1,64 @@
 {{ $weekdays := slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" }}
+{{ $style := resources.Get "css/spring-registration.css" | fingerprint }}
+{{ $script := resources.Get "js/spring-registration.js" | js.Build (dict "targetPath" "js/spring-registration.js") | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">
+<script src="{{ $script.RelPermalink }}" defer></script>
 <section class="spring" aria-label="Spring break camp choices">
-  {{ $preview := and hugo.IsServer (eq hugo.Environment "development") }}
-  {{ if $preview }}
-    {{ $style := resources.Get "css/spring-registration.css" | fingerprint }}
-    <link rel="stylesheet" href="{{ $style.RelPermalink }}">
-    {{ $script := resources.Get "js/spring-registration.js" | js.Build (dict "targetPath" "js/spring-registration.js") | fingerprint }}
-    <script src="{{ $script.RelPermalink }}" defer></script>
-    <form class="sb-planner" id="camp-store" autocomplete="off">
-      <div class="sb-main">
+  {{ if not .Page.Params.registration_open }}
+    <p class="spring-status"><strong>Registration is not open yet.</strong> Plan your week and check prices below. Questions? <a href="mailto:camps@blueridgeboost.com">Email our camp team</a>.</p>
+  {{ end }}
+  <form class="sb-planner" id="camp-store" autocomplete="off">
+    <div class="sb-main">
       {{ partial "spring-options.html" .Page.Params }}
-  {{ else }}
-  <div class="spring-intro">
-    <p>Choose a morning or afternoon camp, or pick one of each for a <strong>full day (9 AM – 4 PM)</strong> with a lunch break.</p>
-    <a href="#camp-store" class="camp-cta">View registration →</a>
-  </div>
-
-  {{ end }}
-  {{ range .Page.Params.periods }}
-    <section class="spring-period" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
-      <h2 id="{{ .id }}-title"><span>{{ upper .id }}</span> {{ .title }} <small>{{ .time }}</small></h2>
-      {{ $period := .id }}
-      <div class="spring-grid" role="group" aria-labelledby="{{ .id }}-title">
-        {{ range .sessions }}
-          <article id="{{ .id }}" class="spring-camp" aria-labelledby="{{ .id }}-title">
-            {{ if $preview }}
-              <input type="radio" id="pick-{{ .id }}" name="{{ $period }}" value="{{ .id }}" aria-labelledby="{{ .id }}-title" required>
-            {{ end }}
-            {{ $crop := .crop }}
-            {{ with resources.Get .image }}
-              {{ $source := . }}
-              {{ with $crop }}{{ $source = $source.Crop . }}{{ end }}
-              {{ $photo := $source.Fill "800x320 Center webp q82" }}
-              <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="">
-            {{ end }}
-            <div class="spring-copy">
-              <h3 id="{{ .id }}-title">{{ if $preview }}<label for="pick-{{ .id }}">{{ .title }}</label>{{ else }}{{ .title }}{{ end }}</h3>
-              <p class="spring-ages">Ages {{ range $i, $group := .groups }}{{ if $i }} and {{ end }}{{ $group.ages }}{{ end }}</p>
-              <p>{{ .goal }}</p>
-            </div>
-            <details class="spring-plan">
-              <summary aria-label="Day-by-day projects for {{ .title }}">Day-by-day projects</summary>
-              {{ range .groups }}
-                {{ $group := . }}
-                <div data-ages="{{ .ages }}">
-                <h4>Ages {{ .ages }}</h4>
-                <dl>
-                  {{ range $index, $day := $weekdays }}
-                    <dt>{{ $day }}</dt>
-                    <dd>{{ index $group.days $index }}</dd>
-                  {{ end }}
-                </dl>
+      {{ range .Page.Params.periods }}
+        <section class="spring-period" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+          <h2 id="{{ .id }}-title"><span>{{ upper .id }}</span> {{ .title }} <small>{{ .time }}</small></h2>
+          {{ $period := .id }}
+          <div class="spring-grid" role="group" aria-labelledby="{{ .id }}-title">
+            {{ range .sessions }}
+              <article id="{{ .id }}" class="spring-camp" aria-labelledby="{{ .id }}-title">
+                <input type="radio" id="pick-{{ .id }}" name="{{ $period }}" value="{{ .id }}" aria-labelledby="{{ .id }}-title" required>
+                {{ $crop := .crop }}
+                {{ with resources.Get .image }}
+                  {{ $source := . }}
+                  {{ with $crop }}{{ $source = $source.Crop . }}{{ end }}
+                  {{ $photo := $source.Fill "800x320 Center webp q82" }}
+                  <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="">
+                {{ end }}
+                <div class="spring-copy">
+                  <h3 id="{{ .id }}-title"><label for="pick-{{ .id }}">{{ .title }}</label></h3>
+                  <p class="spring-ages">Ages {{ range $i, $group := .groups }}{{ if $i }} and {{ end }}{{ $group.ages }}{{ end }}</p>
+                  <p>{{ .goal }}</p>
                 </div>
-              {{ end }}
-            </details>
-          </article>
-        {{ end }}
-      </div>
-    </section>
-  {{ end }}
+                <details class="spring-plan">
+                  <summary aria-label="Day-by-day projects for {{ .title }}">Day-by-day projects</summary>
+                  {{ range .groups }}
+                    {{ $group := . }}
+                    <div data-ages="{{ .ages }}">
+                    <h4>Ages {{ .ages }}</h4>
+                    <dl>
+                      {{ range $index, $day := $weekdays }}
+                        <dt>{{ $day }}</dt>
+                        <dd>{{ index $group.days $index }}</dd>
+                      {{ end }}
+                    </dl>
+                    </div>
+                  {{ end }}
+                </details>
+              </article>
+            {{ end }}
+          </div>
+        </section>
+      {{ end }}
 
-  <div class="spring-notes">
-    {{ if not $preview }}<p><strong>Choosing a group at age 9?</strong> The 6–9 group uses guided steps. The 9–12 group gives campers more independent coding and design work.</p>{{ end }}
-    <p><strong>What to bring</strong> · Pack one snack for a half day, or lunch and two snacks for a full day. We provide project materials and computers. Campers using Minecraft or Roblox should bring their own game accounts.</p>
-  </div>
-  {{ if $preview }}
+      <div class="spring-notes">
+        <p><strong>What to bring</strong> · Pack one snack for a half day, or lunch and two snacks for a full day. We provide project materials and computers. Campers using Minecraft or Roblox should bring their own game accounts.</p>
+      </div>
       <p class="sb-contact">Questions? <a href="mailto:camps@blueridgeboost.com">Email our camp team</a></p>
-      </div>
-      {{ partial "spring-summary.html" .Page.Params }}
-    </form>
-  {{ end }}
+    </div>
+    {{ partial "spring-summary.html" .Page.Params }}
+  </form>
 </section>
-{{ if not $preview }}{{ partial "spring-store.html" . }}{{ end }}
-
 <style>
   .spring {
     --spring-padding: clamp(18px, 1.65vw, 25px);
@@ -85,19 +72,10 @@
     line-height: 1.5;
   }
   .spring p, .spring dd { color: #405571; }
-  .spring-intro {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-    padding: 16px var(--spring-padding);
-    border: 1px solid var(--camp-border);
-    border-radius: 14px;
-    background: white;
-  }
-  .spring-intro p { max-width: 74ch; text-wrap: pretty; }
-  .spring-intro strong { white-space: nowrap; }
-  .spring .camp-cta { flex: none; font-size: clamp(16px, .91rem, 19px); }
+  .spring .spring-status { margin: 0 0 18px; font-size: 16px; }
+  .sb-review #sb-checkout { margin-top: 18px; }
+  .sb-review #sb-checkout:disabled { opacity: .65; cursor: wait; }
+  .sb-review #sb-cart-message { margin-top: 12px; font-size: 16px; }
   .spring-period { margin-block: 1.5rem; scroll-margin-top: 110px; }
   .spring-period h2 {
     display: flex;
@@ -157,11 +135,8 @@
   .spring-plan dl { margin: 0 0 1rem; }
   .spring-plan dt { margin-top: .6rem; font-weight: 700; }
   .spring-notes p + p { margin-top: .6rem; }
-  .spring ~ #camp-store { scroll-margin-top: 110px; }
   @media (max-width: 850px) {
     .spring-grid { grid-template-columns: 1fr; }
-    .spring-intro { flex-direction: column; align-items: stretch; gap: 12px; }
-    .spring .camp-cta { justify-content: center; }
     .spring-camp img { max-height: 185px; object-fit: cover; }
   }
 </style>

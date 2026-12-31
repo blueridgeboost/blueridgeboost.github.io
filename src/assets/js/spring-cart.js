@@ -1,6 +1,7 @@
-// Each activity has one product. Only age group is collected in Ecwid.
+// Each activity has one product. Age and the linked session identify the booking.
 // Student details belong on the same post-purchase form as one-day camps.
 const group = "Age group";
+export const scheduleFor = (partner) => partner ? "Full day with " + partner.title : "Half day";
 
 export function productDrafts(week) {
   return week.sessions.map((session) => ({
@@ -9,11 +10,14 @@ export function productDrafts(week) {
     price: week.half / 100,
     enabled: false,
     unlimited: false,
-    quantity: 0,
+    quantity: session.capacity ?? 0,
     isShippingRequired: false,
     categoryIds: [week.category],
     options: [
       { name: group, type: "SELECT", required: true, choices: session.ages.map((text) => ({ text })) },
+      { name: "Schedule", type: "SELECT", required: true,
+        choices: [undefined, ...week.sessions.filter(s => s.period !== session.period)]
+          .map(partner => ({ text: scheduleFor(partner) })) },
     ],
   }));
 }
@@ -25,7 +29,10 @@ export function registrationLines(week, choice) {
     const item = week.sessions.find((s) => s.period === period && s.key === choice[period]);
     if (!item?.ages.includes(choice.age))
       throw Error("Choose an eligible " + period.toUpperCase() + " camp.");
-    return { id: item.id, quantity: 1, options: { [group]: choice.age } };
+    const partner = choice.schedule === "full"
+      ? week.sessions.find(s => s.key === choice[period === "am" ? "pm" : "am"])
+      : undefined;
+    return { id: item.id, quantity: 1, options: { [group]: choice.age, Schedule: scheduleFor(partner) } };
   });
 }
 

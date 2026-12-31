@@ -1,4 +1,5 @@
 import { addRegistration, previewCart, productDrafts } from "../../src/assets/js/spring-cart.js";
+import workerWeek from "../../workers/stripe-lab/spring-week.json" with { type: "json" };
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const b = await chromium.launch({ channel: "chrome", headless: true });
@@ -44,23 +45,49 @@ try {
   });
   const setProfile = (group) => page.evaluate((id) => window.setProfileForTest(id), group);
   const groups = { "": null, tier1: 28911501, tier2: 28911502, tier3: 28911751 };
-  const base = "http://localhost:1313";
+  const base = "http://localhost:" + Number(process.env.SPRING_QA_PORT || 1313);
   await page.goto(base + "/spring-break-camps/", { waitUntil: "load" });
   page.setDefaultTimeout(3000);
   const find = (s) => page.locator(s);
   const click = (s) => find(s).click();
   const value = (s) => find(s).textContent();
   const schedule = (s) => click("[name=schedule][value=" + s + "]");
+  assert.equal(await find(".sb-planner").count(), 1, "The static build must include the planner");
+  const open = await find("#sb-checkout").count() === 1;
+  if (!open) assert.match(await value(".spring-status"), /Registration is not open yet/);
   const week = JSON.parse(await value("#spring-week"));
+  assert.deepEqual(week, workerWeek, "Published prices and products must match the discount service");
   assert.equal(new Set(week.sessions.map((s) => s.id)).size, 6);
   assert(week.sessions.every((s) => Number.isSafeInteger(s.id) && s.id > 0));
   assert.equal(await find("#sb-camper, .sb-planner input[type=text]").count(), 0);
+  if (open) {
+    // This browser test blocks every external request, even when the local
+    // production fixture renders the live checkout button.
+    await page.evaluate(() => {
+      const items = [];
+      window.Ecwid.Cart = {
+        get(done) { done({ items: structuredClone(items), total: 499.99 }); },
+        addProduct({ id, options, quantity, callback }) {
+          items.push({ product: { id }, options, quantity });
+          callback(true);
+        },
+        removeProduct(i, done) { items.splice(i, 1); done(true); },
+      };
+    });
+    await click(".sb-age label:first-child");
+    await click("[data-am=lego]");
+    await click(".sb-primary[type=submit]");
+    await click("#sb-checkout");
+    await page.waitForURL(/\/account\/#!\/~\/cart$/);
+    console.log("Enabled build handed off to the simulated cart");
+    await page.goto(base + "/spring-break-camps/", { waitUntil: "load" });
+  }
   const drafts = productDrafts(week);
   assert.equal(new Set(drafts.map((d) => d.sku)).size, 6);
-  assert(drafts.every((d) => !d.enabled && d.quantity === 0 && d.price === 374.99));
+  assert(drafts.every((d) => !d.enabled && d.quantity === (/-(LEGO|SPHERO)$/.test(d.sku) ? 18 : 16) && d.price === 374.99));
   assert(
     drafts.every(
-      (d) => d.options.length === 1 && d.options[0].type === "SELECT" && d.options[0].choices.length,
+      (d) => d.options.length === 2 && d.options[0].type === "SELECT" && d.options[0].choices.length,
     ),
   );
   assert.equal(await find("#my-store-106136041").count(), 0);
