@@ -364,12 +364,11 @@ path_b_window_days = 365
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Birthday Parties
-#   4 packages + combo add-on; each package includes 8 children, max 16.
+#   Packages include 8 children unless overridden below. Larger groups are subject to availability.
 #   loyalty_eligible = false on packages (no stacking with promos).
 # ─────────────────────────────────────────────────────────────────────────────
 [birthdays]
 children_included = 8
-children_max      = 16
 combo_price       = 99.99        # add both gaming + robotics
 loyalty_eligible  = false
 
@@ -392,7 +391,18 @@ loyalty_eligible  = false
   icon             = "🍄"
   price            = 599.99
   duration_hours   = 2
+  children_included = 12
   additional_child = 18
+
+  [birthdays.packages.mobile]
+  name = "Mobile"
+  price = 599.99
+  deposit = 200
+  children_included = 12
+  additional_child = 20
+  duration_hours = 2
+  included_minutes = 15  # one-way drive from 2171 Ivy Road
+  per_minute = 2.50      # charged once, covers both directions
 
   [birthdays.packages.super_star]
   name             = "Super-Star"
