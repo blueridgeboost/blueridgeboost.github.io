@@ -1,0 +1,52 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const project=process.argv[2]||path.resolve(__dirname,'../..');
+const source=fs.readFileSync(process.argv[3]||path.join(project,'src/assets/js/script.js'),'utf8');
+const code=source.slice(source.indexOf('function toggleChip('));
+const delay=n=>new Promise(r=>setTimeout(r,n));
+async function test(delayed){
+  const events={},handlers={},dataLayer=[];
+  const ecwid=Object.fromEntries(['OnAPILoaded','OnCartChanged','OnPageLoaded','OnOrderPlaced'].map(k=>[k,{add(fn){(handlers[k]??=[]).push(fn)}}]));
+  ecwid.Cart={get(done){done({items:[]})}};
+  const ctx={document:{cookie:'',addEventListener:(k,f)=>events[k]=f},setTimeout,clearTimeout,URLSearchParams,TextEncoder,location:{search:''},dataLayer,console};
+  ctx.window=ctx;
+  if(!delayed)ctx.Ecwid=ecwid;
+  vm.runInNewContext(code+'\necwid2gtm();ecwid2gtm();',ctx);
+  ctx.Ecwid=ecwid;
+  await Promise.all([events['ecwid-ready'](),events.DOMContentLoaded(),...(handlers.OnAPILoaded||[]).map(cb=>cb())]);
+  await delay(145);
+  for(const name of ['OnOrderPlaced','OnPageLoaded','OnCartChanged'])assert.equal(handlers[name].length,1,name);
+  const items=['AM','PM'].map(sku=>({product:{sku,name:'Simulated '+sku,price:374.99},quantity:1}));
+  const pushed=name=>dataLayer.filter(x=>x.event===name);
+  const change=items=>handlers.OnCartChanged[0]({items,currency:'USD'});
+  await change(items.slice(0,1));
+  const second=change(items);
+  let ready=false;
+  const done=ctx.brbWaitForCartTags().then(()=>{ready=true;});
+  await second;
+  const adds=pushed('brb_add_to_cart');
+  assert.equal(adds.length,2);
+  assert.deepEqual(adds.map(item=>item.ecommerce.items[0].item_id),['AM','PM']);
+  adds[0].eventCallback();await delay(5);assert.equal(ready,false);
+  adds[1].eventCallback();await done;assert.equal(ready,true);
+  await change([]);
+  assert.equal(pushed('brb_remove_from_cart').length,1);
+  await change(items);
+  const start=Date.now();
+  await ctx.brbWaitForCartTags();
+  assert(Date.now()-start<2200,'Blocked tracking must not trap checkout');
+  for(const [orderNumber,total,lines] of [['TEST-AM',374.99,items.slice(0,1)],['TEST-DAY',499.99,items],['TEST-TIER',424.99,items]]){
+    await handlers.OnOrderPlaced[0]({orderNumber,total,currency:'USD',items:lines});
+    const purchase=pushed('brb_purchase').at(-1);
+    assert.equal(purchase.event_id,orderNumber);
+    assert.equal(purchase.ecommerce.transaction_id,orderNumber);
+    assert.equal(purchase.ecommerce.value,total);
+    assert.equal(purchase.ecommerce.currency,'USD');
+    assert.equal(purchase.ecommerce.items.length,lines.length);
+  }
+  assert.equal(pushed('brb_purchase').length,3);
+  console.log(delayed?'Deferred':'Immediate','Ecwid initialization passed: one handler each, two adds, removal, timeout, three distinct purchases with matching IDs and totals.');
+}
+Promise.all([test(true),test(false)]).catch(err=>{console.error(err);process.exitCode=1});

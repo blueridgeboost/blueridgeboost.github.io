@@ -252,6 +252,7 @@ if (checkout) {
     try {
       await prepareCart(window.Ecwid?.Cart, week, saved, tier);
       if (tier !== tierKey) throw Error("Your sign-in changed. Check your cart total before paying.");
+      await window.brbWaitForCartTags?.();
       location.assign(link.href);
     } catch (error) {
       message.textContent = error.message;
