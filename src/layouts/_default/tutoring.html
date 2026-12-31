@@ -1,0 +1,50 @@
+{{ define "main" }}
+{{ $styles := resources.Get "scss/tutoring-page.scss" | toCSS | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}">
+<div class="tutoring-page" id="main-content">
+  <section class="tutor-intro" aria-labelledby="tutor-title">
+    <div class="tutor-wrap tutor-hero">
+      <div>
+        <p class="tutor-label">Charlottesville &amp; online</p>
+        <h1 id="tutor-title">Tutoring at your <span>student’s pace.</span></h1>
+        <p class="tutor-lead">{{ .Params.intro }}</p>
+        <div class="tutor-actions">
+          <a class="tutor-primary" href="#request">Request a tutor <span aria-hidden="true">→</span></a>
+          <a href="#options">Explore options <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="tutor-photo">
+        {{ $photo := resources.Get "images/brbhomeschool.jpg" }}
+        {{ $small := $photo.Resize "640x webp q85" }}
+        {{ $large := $photo.Resize "1200x webp q85" }}
+        <img src="{{ $large.RelPermalink }}" width="{{ $large.Width }}" height="{{ $large.Height }}"
+          srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1200w"
+          sizes="(max-width: 760px) 92vw, (max-width: 1280px) 45vw, 550px"
+          fetchpriority="high" alt="A student smiling in front of a whiteboard at Blue Ridge Boost">
+        <svg aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="7">
+          <path d="M10 53l28 4M23 18l25 22M64 6l-2 23"/>
+        </svg>
+      </div>
+    </div>
+    <section class="tutor-wrap tutor-rates" aria-labelledby="rates">
+      <div>
+        <h2 id="rates">Hourly rates</h2>
+        <p>Rates vary by subject and tutor.</p>
+      </div>
+      <dl>
+        {{ range slice "elementary" "middle" "high" }}
+          {{ $level := index hugo.Data.pricing.tutoring . }}
+          <div>
+            <dt>{{ $level.label }} <span>Grades {{ replace $level.grades "-" "–" }}</span></dt>
+            <dd>From <strong>${{ $level.hourly_from }}</strong>/hr</dd>
+          </div>
+        {{ end }}
+      </dl>
+    </section>
+  </section>
+
+  <div class="tutor-wrap">
+    {{ .Content }}
+  </div>
+</div>
+{{ end }}

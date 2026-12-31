@@ -1,0 +1,226 @@
+$text-dark: #10213f;
+$text-color: #40516f;
+$color-primary: #1554d1;
+$darkest-blue: #0b2f6b;
+$border-color: #d7e2ee;
+
+// Tutoring landing page
+.tutoring-page {
+  // Keep text stable while the store widget loads.
+  font-size: medium;
+  color: $text-color;
+  background: white;
+  line-height: 1.6;
+
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  h1, h2, h3 { color: $text-dark; font-weight: 800; letter-spacing: -.035em; line-height: 1.15; }
+  h2 { font-size: clamp(1.8em, 3vw, 2.5em); }
+  h3 { font-size: 1.4em; }
+  p { color: inherit; font-size: 1.05em; line-height: 1.6; }
+  a { color: $color-primary; font-weight: 700; text-underline-offset: .2em; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 3px solid $darkest-blue; outline-offset: 4px; }
+}
+
+.tutor-wrap { width: 90%; max-width: 1180px; margin-inline: auto; }
+
+.tutor-intro {
+  background: linear-gradient(110deg, #f5faff, #e6f1ff);
+  padding-block: clamp(2em, 5vw, 4.5em) clamp(1.5em, 3vw, 3em);
+}
+
+.tutor-hero {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  align-items: center;
+  gap: 6%;
+
+  .tutor-label {
+    display: flex;
+    align-items: center;
+    gap: .7em;
+    font-size: .83em;
+    font-weight: 800;
+    letter-spacing: .12em;
+    color: $color-primary;
+    text-transform: uppercase;
+
+    &::before { content: ""; width: 2em; height: 3px; background: currentColor; }
+  }
+
+  h1 {
+    margin-block: .25em .32em;
+    font-size: clamp(2.25em, 4.9vw, 4.1em);
+    line-height: 1.04;
+    letter-spacing: -.05em;
+    span { display: block; color: $color-primary; }
+  }
+
+  .tutor-lead { max-width: 49ch; font-size: clamp(1.05em, 1.5vw, 1.22em); }
+}
+
+.tutor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75em 1.5em;
+  margin-top: 1.65em;
+
+  a { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; }
+  .tutor-primary {
+    padding: .85em 1.35em;
+    color: white;
+    background: $color-primary;
+    border-radius: .75em;
+    box-shadow: 0 5px 12px rgba($color-primary, .15);
+    &:hover { background: $darkest-blue; text-decoration: none; }
+  }
+}
+
+.tutor-photo {
+  position: relative;
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.42;
+    object-fit: cover;
+    object-position: 50% 60%;
+    border-radius: 1.6em;
+    box-shadow: 10px 10px 0 #b7dcf6;
+  }
+  svg { position: absolute; width: 14%; top: -7%; left: -7%; color: #f7a62a; }
+}
+
+.tutor-rates {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  align-items: center;
+  margin-top: clamp(2em, 4.5vw, 4em);
+  padding: 1.6em clamp(1.25em, 3vw, 2.5em);
+  background: white;
+  border-radius: 1.15em;
+  box-shadow: 0 4px 18px rgba($text-dark, .06);
+
+  h2 { font-size: 1.55em; }
+  p { font-size: .94em; margin: .35em 1.25em 0 0; max-width: 19ch; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); }
+  dl > div { padding-left: clamp(1em, 3vw, 3em); border-left: 1px solid #d7e2ee; }
+  dt { font-size: 1.08em; font-weight: 750; color: $text-dark; }
+  dt span { display: block; font-weight: 400; font-size: .92em; color: $text-color; }
+  dd { margin-top: .25em; font-size: .93em; }
+  strong { color: $color-primary; font-size: 1.65em; letter-spacing: -.035em; line-height: 1.2; }
+}
+
+.tutor-options {
+  padding-block: clamp(2.5em, 5vw, 4.5em);
+  > p { margin-top: .9em; max-width: 69ch; }
+}
+
+.tutor-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5em;
+  margin-top: 1.75em;
+
+  article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.35em, 3vw, 2.1em);
+    background: #f1f6ff;
+    border-radius: 1.15em;
+    &:last-child { background: #ecf8f6; }
+    &:last-child svg, &:last-child a { color: #08695d; }
+  }
+  svg { width: 2em; margin-bottom: .9em; color: $color-primary; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+  p { margin: .7em 0 1.15em; }
+  a { margin-top: auto; }
+}
+
+.tutor-request {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.85fr);
+  gap: clamp(2em, 5vw, 5em);
+  align-items: start;
+  border-top: 1px solid $border-color;
+  padding-block: clamp(2.5em, 5vw, 4em);
+
+  h3 { font-size: 1.1em; margin-top: 1.25em; }
+  p { margin: .8em 0; }
+  a { overflow-wrap: anywhere; }
+  iframe { display: block; width: 100%; border: 0; }
+  #tutoring-form { border: 1px solid $border-color; border-radius: 1em; overflow: hidden; }
+}
+
+@media (min-width: 961px) and (min-height: 760px) {
+  .tutor-help { position: sticky; top: 96px; }
+}
+
+@media (max-width: 960px) {
+  .tutor-rates {
+    grid-template-columns: 1fr;
+    gap: 1em;
+    p { max-width: none; margin-right: 0; }
+    dl > div:first-child { padding: 0; border: 0; }
+  }
+  .tutor-request { grid-template-columns: 1fr; gap: 1.25em; }
+  .tutor-help { display: contents; }
+  .tutor-contact { grid-row: 3; }
+  .tutor-actions { gap: .5em 1em; }
+}
+
+@media (max-width: 760px) {
+  .tutor-hero, .tutor-choices { grid-template-columns: 1fr; gap: 1.3em; }
+  .tutor-hero h1 { font-size: clamp(1.85em, 10vw, 3.25em); }
+  .tutor-actions { margin-top: 1.15em; gap: .5em .9em; }
+  .tutor-actions a { font-size: .95em; gap: .35em; }
+  .tutor-actions .tutor-primary { padding: .75em .9em; }
+  .tutor-photo {
+    margin: .5em .5em 0 0;
+    img { aspect-ratio: 1.8; border-radius: 1em; box-shadow: 7px 7px 0 #b7dcf6; }
+    svg { width: 2.8em; top: -1em; left: -.9em; }
+  }
+}
+
+@media (max-width: 640px) {
+  // Use the full Jotform page when the embedded calendar would be clipped.
+  .tutor-request #tutoring-form { display: none; }
+  .tutor-contact { grid-row: auto; }
+  .tutor-request .tutor-external {
+    display: inline-block;
+    margin-top: .5em;
+    padding: .85em 1.25em;
+    background: $color-primary;
+    border-radius: .75em;
+    color: white;
+  }
+
+  .tutor-rates {
+    padding-block: 1.25em;
+    gap: .4em;
+    dl { grid-template-columns: 1fr; }
+    dl > div, dl > div:first-child {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: .75em 0;
+      border-left: 0;
+    }
+    dl > div + div { border-top: 1px solid $border-color; }
+    dl > div:last-child { padding-bottom: 0; }
+    dt { font-size: 1em; }
+    dd { margin: 0; }
+    strong { font-size: 1.35em; }
+  }
+}
+
+@media (max-width: 420px) {
+  // Keep the site navigation and footer within the phone viewport.
+  html:has(.tutoring-page) { font-size: medium; }
+  .site-header .header-inner { padding-inline: 10px; gap: 6px; }
+  .site-header .brand .brand-text strong { font-size: clamp(14px, 4vw, 16px); }
+  .site-footer .footer-brand .brand { min-width: 0; white-space: normal; }
+  .site-footer .footerGrid { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+}
