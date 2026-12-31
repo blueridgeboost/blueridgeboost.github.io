@@ -183,7 +183,7 @@ function ecwid2gtm() {
   }
 
   function toGa4Item(p) {
-    const id = p?.sku ?? p?.id ?? p?.productId ?? '';
+    const id = p?.sku || p?.product?.sku || p?.productId || p?.product?.id || p?.id || '';
     const name = p?.name ?? p?.product?.name ?? '';
     // Ecwid sometimes keeps price at p.price; sometimes p.product.price
     const price = Number(p?.price ?? p?.product?.price ?? 0);
@@ -199,8 +199,8 @@ function ecwid2gtm() {
   function clearEcommerce() { window.dataLayer.push({ ecommerce: null }); }
 
   function lineKey(it) {
-    const id = it?.id ?? it?.productId ?? it?.sku ?? it?.product.sku ?? it?.product.Id ?? '';
-    const sku = it?.sku ?? it?.product.sku ?? '';
+    const id = it?.id ?? it?.productId ?? it?.product?.id ?? it?.sku ?? it?.product?.sku ?? '';
+    const sku = it?.sku || it?.product?.sku || '';
     const opts = (it?.selectedOptions || []).map(o => (o.name || '') + '=' + (o.value || '')).join('|');
     return String(id) + '|' + String(sku) + '|' + opts;
   }
@@ -259,12 +259,38 @@ function ecwid2gtm() {
     return {};
   }
 
+  // Give pending add events a chance to finish before leaving for checkout.
+  // The local timeout keeps checkout usable even when tags are blocked.
+  const pendingAdds = new Set();
+  window.brbWaitForCartTags = () => Promise.all([...pendingAdds]);
+  function trackAdd() {
+    let resolve;
+    const done = new Promise(finish => { resolve = finish; });
+    pendingAdds.add(done);
+    const finish = () => {
+      clearTimeout(timer);
+      pendingAdds.delete(done);
+      resolve();
+    };
+    const timer = setTimeout(finish, 1500);
+    return { eventCallback: finish, eventTimeout: 1400 };
+  }
+
+  // Several readiness signals can overlap. Bind each Ecwid event source once,
+  // while allowing a later signal to retry any APIs that were not ready yet.
+  const boundSources = new WeakSet();
+  function firstBinding(source) {
+    if (boundSources.has(source)) return false;
+    boundSources.add(source);
+    return true;
+  }
+
   async function bindEcwid() {
     const ecwid = await waitFor(() => window.Ecwid);
     if (!ecwid) return; // Ecwid not present in this context
 
     // Seed the previous-cart snapshot once at start
-    if (Ecwid.Cart?.get) {
+    if (Ecwid.Cart?.get && firstBinding(Ecwid.Cart)) {
       try {
         Ecwid.Cart.get(function(cart) {
           __brb_prevCart = cart ? JSON.parse(JSON.stringify(cart)) : null;
@@ -276,7 +302,7 @@ function ecwid2gtm() {
     // Cart changed -> add_to_cart / remove_from_cart (with customer PII)
     // -----------------------------------------------------------------------
     const onCartChanged = await waitFor(() => Ecwid.OnCartChanged && Ecwid.OnCartChanged.add);
-    if (onCartChanged) {
+    if (onCartChanged && firstBinding(Ecwid.OnCartChanged)) {
       Ecwid.OnCartChanged.add(async function(cart) {
         var oldCart = __brb_prevCart ? JSON.parse(JSON.stringify(__brb_prevCart)) : null;
         // Overwrite the snapshot immediately with the new cart
@@ -306,12 +332,14 @@ function ecwid2gtm() {
           }
         });
 
+        const addTracking = addedLines.length ? trackAdd() : null;
         const customerPii = await getCustomerPii();
 
         if (addedLines.length) {
           var itemsA = addedLines.map(toGa4Item);
           var valueA = addedLines.reduce((s, it) => s + Number(it.price ?? it.product?.price ?? 0) * Number(it.quantity || 1), 0);
           pushEvent('brb_add_to_cart', {
+            ...addTracking,
             ecommerce: {
               currency: (cart?.cost && cart.cost.currency) || cart?.currency || getCurrency(),
               value: +valueA.toFixed(2),
@@ -346,7 +374,7 @@ function ecwid2gtm() {
       return;
     }
 
-    Ecwid.OnPageLoaded.add(function(page) {
+    if (firstBinding(Ecwid.OnPageLoaded)) Ecwid.OnPageLoaded.add(function(page) {
       switch (page.type) {
         case 'SIGN_IN':
           pushEvent('brb_sign_in', {});
@@ -433,7 +461,7 @@ function ecwid2gtm() {
     // deduplication occurs correctly 
     // -----------------------------------------------------------------------
     const onOrderPlaced = await waitFor(() => Ecwid.OnOrderPlaced && Ecwid.OnOrderPlaced.add);
-    if (onOrderPlaced) {
+    if (onOrderPlaced && firstBinding(Ecwid.OnOrderPlaced)) {
       Ecwid.OnOrderPlaced.add(async function(order) {
 
       const items = (order?.items || []).map(it => ({
