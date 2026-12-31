@@ -1,3 +1,4 @@
+import {springDiscount} from "./spring-discount.mjs";
 import {booking} from './open-lab.mjs';
 import {quote,settleOrders} from './ledger.mjs';
 // All amounts are USD cents. Hours are per paid monthly subscription.
@@ -175,7 +176,12 @@ export default {
     if(new URL(req.url).pathname.startsWith('/discount/')) {
       if(req.method!=='POST'||env.WRITE_CREDITS!=='yes'||!env.ECWID_TOKEN||!env.DISCOUNT_PATH||env.DISCOUNT_PATH.length<32||
          new URL(req.url).pathname!=='/discount/'+env.DISCOUNT_PATH)return new Response(null,{status:404});
-      try {return Response.json({discounts:await quote(await req.json(),env,Math.floor(Date.now()/1000))});}
+      try {
+        const body=await req.json();
+        const classes=await quote(body,env,Math.floor(Date.now()/1000));
+        if(classes.length || env.SPRING_2027 !== 'yes')return Response.json({discounts:classes});
+        return Response.json({discounts:springDiscount(body)});
+      }
       catch {console.error('Class discount failed');return Response.json({discounts:[]});}
     }
     try {return await checkout(req,env,Math.floor(Date.now()/1000));}
