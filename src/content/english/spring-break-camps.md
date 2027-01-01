@@ -42,7 +42,6 @@ periods:
         ecwid_id: 885390270
         capacity: 18
         title: LEGO Rescue Robots
-        image: images/classes/legobots.jpg
         goal: Build a motorized rescue vehicle, test how much it can carry and program it to deliver supplies.
         groups:
           - ages: 6–9
@@ -63,7 +62,6 @@ periods:
         ecwid_id: 885388593
         capacity: 16
         title: Create Games with Python
-        image: images/computersibs.jpg
         goal: Write a treasure hunt in Python where players choose the path. Code a locked door, hidden keys and two possible endings.
         groups:
           - ages: 9–12
@@ -77,7 +75,6 @@ periods:
         ecwid_id: 885388592
         capacity: 16
         title: Minecraft Island Rescue
-        image: images/mine.jpg
         goal: Turn a Minecraft Education island into a rescue base. Code the Agent to build a route from the shore to safety.
         groups:
           - ages: 6–9
@@ -103,7 +100,6 @@ periods:
         ecwid_id: 885388590
         capacity: 18
         title: Sphero Maze Runners
-        image: images/classes/indi.jpg
         goal: Design a maze for a rolling robot. Experiment with turns and speed until it reaches the finish line.
         groups:
           - ages: 6–9
@@ -124,7 +120,6 @@ periods:
         ecwid_id: 885388591
         capacity: 16
         title: Roblox Studio Obstacle Course
-        image: images/classes/grouproblox.jpg
         goal: Design a course in Roblox Studio with jumps, checkpoints and a finish line. Swap games with a friend to test each other’s designs.
         groups:
           - ages: 6–9
@@ -145,8 +140,6 @@ periods:
         ecwid_id: 885388594
         capacity: 16
         title: Minecraft Redstone Escape
-        image: images/gamenight.jpg
-        crop: 510x204 TopRight
         goal: Build an escape room in Minecraft Education. Hide clues, wire up secret doors and challenge a friend to find the exit.
         groups:
           - ages: 6–9

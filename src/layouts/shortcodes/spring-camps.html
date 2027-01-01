@@ -18,13 +18,10 @@
             {{ range .sessions }}
               <article id="{{ .id }}" class="spring-camp" aria-labelledby="{{ .id }}-title">
                 <input type="radio" id="pick-{{ .id }}" name="{{ $period }}" value="{{ .id }}" aria-labelledby="{{ .id }}-title" required>
-                {{ $crop := .crop }}
-                {{ with resources.Get .image }}
-                  {{ $source := . }}
-                  {{ with $crop }}{{ $source = $source.Crop . }}{{ end }}
-                  {{ $photo := $source.Fill "800x320 Center webp q82" }}
-                  <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="">
-                {{ end }}
+                {{ $cover := resources.Get (printf "images/camps/spring-2027/%d.webp" (int .ecwid_id)) }}
+                {{/* The top 73% contains the illustration without the printed session details. */}}
+                {{ $preview := $cover.Fill "480x348 Top webp q84" }}
+                <img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" loading="lazy" alt="">
                 <div class="spring-copy">
                   <h3 id="{{ .id }}-title"><label for="pick-{{ .id }}">{{ .title }}</label></h3>
                   <p class="spring-ages">Ages {{ range $i, $group := .groups }}{{ if $i }} and {{ end }}{{ $group.ages }}{{ end }}</p>
@@ -32,6 +29,7 @@
                 </div>
                 <details class="spring-plan">
                   <summary aria-label="Day-by-day projects for {{ .title }}">Day-by-day projects</summary>
+                  <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" loading="lazy" alt="">
                   {{ range .groups }}
                     {{ $group := . }}
                     <div data-ages="{{ .ages }}">
@@ -113,6 +111,7 @@
     box-shadow: 0 5px 18px #0b254509;
   }
   .spring-camp img { display: block; width: 100%; height: auto; }
+  .sb-planner .spring-plan img { max-width: 300px; margin: 0 auto 16px; border-radius: 10px; }
   .spring-copy { padding: var(--spring-padding); flex: 1; }
   .spring-camp h3 {
     margin: 0;
@@ -137,6 +136,12 @@
   .spring-notes p + p { margin-top: .6rem; }
   @media (max-width: 850px) {
     .spring-grid { grid-template-columns: 1fr; }
-    .spring-camp img { max-height: 185px; object-fit: cover; }
+    .spring-camp > img { aspect-ratio: 1.65; object-fit: cover; }
+  }
+  @media (min-width: 540px) and (max-width: 850px) {
+    .spring-camp { display: grid; grid-template-columns: 38% 1fr; align-items: center; }
+    .sb-planner .spring-camp > input { right: auto; left: 14px; }
+    .sb-planner .spring-camp > img { aspect-ratio: 1.3; border-radius: 14px; }
+    .spring-plan { grid-column: 1 / -1; }
   }
 </style>
