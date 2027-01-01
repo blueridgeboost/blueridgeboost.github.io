@@ -1,0 +1,22 @@
+<style>
+  .lab-homeschool__intro { display: flow-root; margin-bottom: 1rem; }
+  .lab-homeschool__covers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    float: right;
+    width: 48%;
+    margin: 0 0 .65rem 1rem;
+  }
+  .lab-homeschool__covers img { display: block; width: 100%; height: auto; margin: 0; border-radius: 12px; }
+  .lab-page .lab-homeschool__intro .lab-homeschool__lede { margin: 0; }
+  @media (max-width: 960px) {
+    .lab-homeschool__covers { float: none; width: 100%; max-width: 500px; margin: 0 auto 1rem; }
+  }
+</style>
+<div class="lab-homeschool__covers">
+  {{ range slice "engineering" "math" }}
+    {{ $cover := resources.Get (printf "images/classes/homeschool/%s.webp" .) }}
+    <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="Homeschool {{ title . }}">
+  {{ end }}
+</div>

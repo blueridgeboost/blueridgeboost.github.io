@@ -22,7 +22,11 @@ lab_topic: "homeschool"
 <div class="lab-homeschool__meta-item"><span>Ages 13+</span><strong>Choose Tuesday OR Thursday<br>{{< data "subscriptions.homeschool.cohorts.older.time" >}}</strong></div>
 <div class="lab-homeschool__meta-item"><span>Tuition</span><strong>{{< price "subscriptions.homeschool.monthly" >}}<small> / student / month</small><br><small>1 day/week &middot; 24 hrs/mo</small></strong></div>
 </div>
+<div class="lab-homeschool__intro">
+{{< homeschool-covers >}}
 <p class="lab-homeschool__lede">A full-day, once-weekly drop-off academy (<strong>{{< price path="subscriptions.homeschool.instruction_hours" plain="true" >}} hrs instruction + {{< price path="subscriptions.homeschool.lab_hours" plain="true" >}} hrs staffed Open Lab per month</strong>) for homeschool families. Pick the day that fits your schedule: <strong>Ages 6–12 choose Mondays or Wednesdays</strong>, and <strong>Ages 13+ choose Tuesdays or Thursdays</strong> — all running 8:00 AM – 2:00 PM. Ideal for logging STEM &amp; Math transcript hours and building a technical portfolio. <em>(Students bring a packed lunch and water bottle. Want both days? Ask us about a 2-day/week plan!)</em></p>
+
+</div>
 
 <aside class="lab-homeschool__rationale" aria-label="Why we split cohorts by age">
 <p class="lab-homeschool__rationale-eyebrow">💡 Why the age split?</p>
