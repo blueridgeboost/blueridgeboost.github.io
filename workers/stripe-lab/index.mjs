@@ -1,4 +1,5 @@
 import {springDiscount} from "./spring-discount.mjs";
+import {summerDiscount} from "./summer-discount.mjs";
 import {booking} from './open-lab.mjs';
 import {quote,settleOrders} from './ledger.mjs';
 // All amounts are USD cents. Hours are per paid monthly subscription.
@@ -179,8 +180,9 @@ export default {
       try {
         const body=await req.json();
         const classes=await quote(body,env,Math.floor(Date.now()/1000));
-        if(classes.length || env.SPRING_2027 !== 'yes')return Response.json({discounts:classes});
-        return Response.json({discounts:springDiscount(body)});
+        if(classes.length)return Response.json({discounts:classes});
+        const summer = env.SUMMER_2027 === 'yes' ? summerDiscount(body) : null;
+        return Response.json({discounts:summer ?? (env.SPRING_2027 === 'yes' ? springDiscount(body) : [])});
       }
       catch {console.error('Class discount failed');return Response.json({discounts:[]});}
     }

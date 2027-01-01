@@ -12,8 +12,8 @@
     {{ if and .IsHome .Params.summer_release }}
       {{ $soon := lt now (time.AsTime .Params.summer_release "America/New_York") }}
       <a class="utility-bar__announce" href="/summer-camps/">
-        <span class="utility-bar__announce-full">Summer camps {{ .Params.summer_year }} · {{ if $soon }}Full schedule coming {{ time.Format "January 2, 2006" .Params.summer_release }}{{ else }}Explore camps throughout summer break{{ end }} →</span>
-        <span class="utility-bar__announce-short">Summer {{ .Params.summer_year }} · {{ if $soon }}Schedule {{ time.Format "Jan 2" .Params.summer_release }}{{ else }}Explore camps{{ end }} →</span>
+        <span class="utility-bar__announce-full">Summer camps {{ .Params.summer_year }} · {{ if $soon }}Full schedule coming {{ time.Format "January 2, 2006" .Params.summer_release }}{{ else }}Registration is open for June 1–August 6{{ end }} →</span>
+        <span class="utility-bar__announce-short">Summer {{ .Params.summer_year }} · {{ if $soon }}Schedule {{ time.Format "Jan 2" .Params.summer_release }}{{ else }}Registration open{{ end }} →</span>
       </a>
     {{ else }}
     <a class="utility-bar__announce" href="{{ "/loyalty/" | relLangURL }}">

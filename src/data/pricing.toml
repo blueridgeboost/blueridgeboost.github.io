@@ -153,7 +153,7 @@ loyalty_eligible     = false
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Summer Camps (June–August)
-#   Full-day: 8:30 AM – 3:30 PM (7 hours)
+#   Full-day: 9 AM – 4 PM (7 hours)
 #   Half-day: 3 hours
 # ─────────────────────────────────────────────────────────────────────────────
 [summer_camps]
@@ -163,8 +163,8 @@ season_months = [6, 7, 8]
   [summer_camps.full_day]
   name            = "Summer Camp — Full Day"
   hours_per_day   = 7
-  day_start       = "08:30"
-  day_end         = "15:30"
+  day_start       = "09:00"
+  day_end         = "16:00"
   weekly_base     = 499.99
   loyalty_eligible = true  # base weekly rate only; packages below are excluded
 
@@ -187,10 +187,10 @@ season_months = [6, 7, 8]
   [summer_camps.half_day]
   name            = "Summer Camp — Half Day"
   hours_per_day   = 3
-  am_start        = "08:30"
-  am_end          = "11:30"
-  pm_start        = "12:30"
-  pm_end          = "15:30"
+  am_start        = "09:00"
+  am_end          = "12:00"
+  pm_start        = "13:00"
+  pm_end          = "16:00"
   weekly_base     = 374.99
   loyalty_eligible = true
 
@@ -217,36 +217,36 @@ loyalty_eligible = false
 
   [extended_care.morning]
   label         = "Morning Extended Care"
-  start         = "07:30"
-  end           = "08:30"
+  start         = "08:00"
+  end           = "09:00"
   hours_per_wk  = 5
   weekly        = 49
   hourly_rate   = 9.80
 
   [extended_care.afternoon]
   label         = "Afternoon Extended Care"
-  start         = "15:30"
+  start         = "16:00"
   end           = "17:30"
-  hours_per_wk  = 10
+  hours_per_wk  = 7.5
   weekly        = 99
-  hourly_rate   = 9.90
+  hourly_rate   = 13.20
 
   [extended_care.bundle_am_pm]
   label         = "AM + PM Bundle"
-  schedule      = "7:30–8:30 AM & 3:30–5:30 PM"
-  hours_per_wk  = 15
+  schedule      = "8–9 AM & 4–5:30 PM"
+  hours_per_wk  = 12.5
   weekly        = 129
   savings       = 19
-  hourly_rate   = 8.60
+  hourly_rate   = 10.32
 
   [extended_care.drop_in_am]
   label         = "Single-Day AM Drop-In"
-  time          = "07:30–08:30"
+  time          = "08:00–09:00"
   daily         = 15
 
   [extended_care.drop_in_pm]
   label         = "Single-Day PM Drop-In"
-  time          = "15:30–17:30"
+  time          = "16:00–17:30"
   daily         = 25
 
 # ─────────────────────────────────────────────────────────────────────────────

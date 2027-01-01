@@ -33,10 +33,20 @@ test('Empty or combined parent addresses never produce a shared reminder', () =>
     }
 });
 
+test('Summer AM and PM products show their session times and booked care in one reminder',()=>{
+    const care = 'Before + after care (8–9 AM and 4–5:30 PM)';
+    const morning=weeklyRegistration({name:'Minecraft',sku:'SU27-W01-AM-MC'},
+        {selectedOptions:[{name:'Extended care',value:care}]},'2027-06-01');
+    const afternoon=weeklyRegistration({name:'Robotics',sku:'SU27-W01-PM-LEGO'}, {},'2027-06-01');
+    const {html}=campReminder({...morning, additional:[afternoon]});
+    assert.match(html,/Morning · 9:00 AM – noon/);
+    assert.match(html,/Afternoon · 1:00 PM – 4:00 PM/);
+    assert.ok(html.includes(care));
+});
 test('Summer time, food, location and privacy',()=>{
     for (const [label,hours,food] of [
-        ['AM','8:30 AM – 11:30 AM','one snack'],['PM','12:30 PM – 3:30 PM','one snack'],
-        ['Full-Day','8:30 AM – 3:30 PM','lunch and two snacks'],
+        ['AM','9:00 AM – noon','one snack'],['PM','1:00 PM – 4:00 PM','one snack'],
+        ['Full-Day','9:00 AM – 4:00 PM','lunch and two snacks'],
     ]) {
         const {html,subject}=campReminder({...event,sessionLabel:label});
         assert.ok(html.includes(hours)&&html.includes(food)&&html.includes('Door 5'));
@@ -48,10 +58,10 @@ test('Summer time, food, location and privacy',()=>{
 });
 test('Explicit times override defaults and unrecognized sessions never acquire an invented time',()=>{
     const explicit=campReminder({...event,sessionLabel:'AM (9:15 AM – noon)'});
-    assert.match(explicit.html,/9:15 AM/);assert.doesNotMatch(explicit.html,/8:30 AM/);
+    assert.match(explicit.html,/9:15 AM/);assert.doesNotMatch(explicit.html,/9:00 AM/);
     const missing=campReminder({...event,sessionLabel:'',childName:''});
     assert.match(missing.html,/Check your registration/);
-    assert.doesNotMatch(missing.html,/8:30 AM|undefined/);
+    assert.doesNotMatch(missing.html,/9:00 AM|undefined/);
 });
 test('Next enabled summer date is season-independent and old listings are not sent',()=>{
     const camp=(value,enabled=true)=>({enabled,attributes:[{name:'Start Date',value}]});

@@ -1,0 +1,10 @@
+{{ $rates := partial "camp-rates.html" . }}
+{{ $rates = merge $rates (dict "careLabels" (dict "before" "Before care (8–9 AM)" "after" "After care (4–5:30 PM)" "both" "Before + after care (8–9 AM and 4–5:30 PM)")) }}
+{{ $packages := slice }}
+{{ $camp := hugo.Data.pricing.summer_camps }}
+{{ range slice "weeks_3" "weeks_6" }}
+  {{ $half := index $camp.half_day.packages . }}
+  {{ $full := index $camp.full_day.packages . }}
+  {{ $packages = $packages | append (dict "weeks" $half.weeks "half" (mul 100 $half.per_week) "full" (mul 100 $full.per_week)) }}
+{{ end }}
+{{ return (merge $rates (dict "packages" $packages)) }}

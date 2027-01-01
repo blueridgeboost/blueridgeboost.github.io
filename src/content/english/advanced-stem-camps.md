@@ -81,15 +81,15 @@ robots: "index, follow"
     <ul class="camp-details-list">
       <li>
         <span class="detail-label">Full-day</span>
-        <span class="detail-value">8:30 AM – 3:30 PM</span>
+        <span class="detail-value">9 AM – 4 PM</span>
       </li>
       <li>
         <span class="detail-label">Half-day AM</span>
-        <span class="detail-value">8:30 – 11:30 AM</span>
+        <span class="detail-value">9 AM – noon</span>
       </li>
       <li>
         <span class="detail-label">Half-day PM</span>
-        <span class="detail-value">12:30 – 3:30 PM</span>
+        <span class="detail-value">1 – 4 PM</span>
       </li>
       <li>
         <span class="detail-label">Ratio</span>
@@ -133,8 +133,8 @@ robots: "index, follow"
   </div>
   <p class="camp-extended-care__lede">Need earlier drop-off or later pickup? Add extended care by the week or drop in by the day.</p>
   <ul class="camp-details-list">
-    <li><span class="detail-label">Morning (7:30–8:30 AM)</span><span class="detail-value">{{< price path="extended_care.morning.weekly" suffix="/wk" >}}</span></li>
-    <li><span class="detail-label">Afternoon (3:30–5:30 PM)</span><span class="detail-value">{{< price path="extended_care.afternoon.weekly" suffix="/wk" >}}</span></li>
+    <li><span class="detail-label">Morning (8–9 AM)</span><span class="detail-value">{{< price path="extended_care.morning.weekly" suffix="/wk" >}}</span></li>
+    <li><span class="detail-label">Afternoon (4–5:30 PM)</span><span class="detail-value">{{< price path="extended_care.afternoon.weekly" suffix="/wk" >}}</span></li>
     <li><span class="detail-label">AM + PM Bundle</span><span class="detail-value">{{< price path="extended_care.bundle_am_pm.weekly" suffix="/wk" >}} <small>(save {{< price path="extended_care.bundle_am_pm.savings" suffix="/wk" >}})</small></span></li>
     <li><span class="detail-label">Drop-in AM</span><span class="detail-value">{{< price path="extended_care.drop_in_am.daily" suffix="/day" >}}</span></li>
     <li><span class="detail-label">Drop-in PM</span><span class="detail-value">{{< price path="extended_care.drop_in_pm.daily" suffix="/day" >}}</span></li>

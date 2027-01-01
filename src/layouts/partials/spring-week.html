@@ -1,6 +1,3 @@
-{{ $rates := hugo.Data.pricing.summer_camps }}
-{{ $half := math.Round (mul $rates.half_day.weekly_base 100) }}
-{{ $full := math.Round (mul $rates.full_day.weekly_base 100) }}
 {{ $sessions := slice }}
 {{ range .periods }}
   {{ $period := .id }}
@@ -10,11 +7,4 @@
     {{ $sessions = $sessions | append (dict "id" .ecwid_id "capacity" .capacity "key" .id "title" .title "period" $period "ages" $ages "sku" (printf "SB27-%s-%s" (upper $period) (upper .id))) }}
   {{ end }}
 {{ end }}
-{{ $tiers := slice }}
-{{ range slice "tier1" "tier2" "tier3" }}
-  {{ $tier := index hugo.Data.pricing.loyalty . }}
-  {{ $tiers = $tiers | append (dict "key" . "label" $tier.label "percent" $tier.percent "groupId" $tier.ecwid_group_id) }}
-{{ end }}
-{{ $extended := hugo.Data.pricing.extended_care }}
-{{ $care := dict "before" (mul $extended.morning.weekly 100) "after" (mul $extended.afternoon.weekly 100) "both" (mul $extended.bundle_am_pm.weekly 100) }}
-{{ return (dict "store" 106136041 "category" 175628338 "dates" .week_label "half" $half "full" $full "tiers" $tiers "sessions" $sessions "care" $care) }}
+{{ return (merge (partial "camp-rates.html" .) (dict "store" 106136041 "category" 175628338 "dates" .week_label "sessions" $sessions)) }}

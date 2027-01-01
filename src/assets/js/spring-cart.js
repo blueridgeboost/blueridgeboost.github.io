@@ -37,7 +37,7 @@ export function productDrafts(week) {
           .map(partner => ({ text: scheduleFor(partner) })) },
       { name: careName, type: "CHECKBOX", required: false,
         choices: Object.keys(careLabels).filter(k => carePeriod(k) === session.period)
-          .map(k => ({text: careLabels[k], priceModifier: week.care[k]/100, priceModifierType: "ABSOLUTE"})) },
+          .map(k => ({text: (week.careLabels ?? careLabels)[k], priceModifier: week.care[k]/100, priceModifierType: "ABSOLUTE"})) },
     ],
   }));
 }
@@ -55,7 +55,7 @@ export function registrationLines(week, choice) {
       ? week.sessions.find(s => s.key === choice[period === "am" ? "pm" : "am"])
       : undefined;
     const options = { [group]: choice.age, Schedule: scheduleFor(partner) };
-    if (care !== "none" && carePeriod(care) === period) options[careName] = careLabels[care];
+    if (care !== "none" && carePeriod(care) === period) options[careName] = (week.careLabels ?? careLabels)[care];
     return { id: item.id, quantity: 1, options };
   });
 }
@@ -136,7 +136,7 @@ export function springPromotion(week, { storeId, cart }, verifiedTier, pairs = [
   return {
     discounts: [
       {
-        description: ["Spring Break", fullDays && "Full-day pricing", tier?.label]
+        description: [week.promotionName || "Spring Break", fullDays && "Full-day pricing", tier?.label]
           .filter(Boolean)
           .join(" · "),
         type: "ABSOLUTE",

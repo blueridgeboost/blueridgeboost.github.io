@@ -28,7 +28,7 @@ function iso(value) {
 
 export function campDate(p) {
     const sku = text(p.sku).match(/\b(\d{4}-\d{1,2}-\d{1,2})\b/)?.[1];
-    const label = text(p.name).match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:\s*[–-]\s*\d{1,2})?,?\s+(\d{4})\b/i);
+    const label = text(p.name).match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:\s*[–-]\s*(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+)?\d{1,2})?,?\s+(\d{4})\b/i);
     const named = label && iso(label[3]+'-'+(1+'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').indexOf(lower(label[1]).slice(0,3)))+'-'+label[2]);
     return iso(attr(p,'start date')) || iso(attr(p,'date')) || iso(sku) || named || undefined;
 }

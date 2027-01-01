@@ -39,6 +39,18 @@
 {{ if eq .Params.section "account" }}
   {{ with site.GetPage "/spring-break-camps" }}
     <script type="application/json" id="spring-week">{{ partial "spring-week.html" .Params | jsonify | safeJS }}</script>
+    {{ $weeks := slice }}
+    {{ range hugo.Data.summer2027 }}
+      {{ $sessions := slice }}
+      {{ range .tracks }}
+        {{ range .sessions }}
+          {{ $ages := cond (eq (index .groups 0).age "8–9") (slice "8–9" "9–12") (slice "6–7" "8–9" "9–12") }}
+          {{ $sessions = $sessions | append (dict "id" .ecwid_id "title" .title "period" .period "ages" $ages) }}
+        {{ end }}
+      {{ end }}
+      {{ $weeks = $weeks | append (dict "sessions" $sessions "dates" (printf "%s, 2027" .dates) "days" .days) }}
+    {{ end }}
+    <script type="application/json" id="summer-cart">{{ dict "weeks" $weeks "rates" (partial "summer-rates.html" .) | jsonify | safeJS }}</script>
     {{ $cart := resources.Get "js/spring-summary.js" | js.Build (dict "targetPath" "js/spring-summary.js") | fingerprint }}
     <script defer src="{{ $cart.RelPermalink }}"></script>
   {{ end }}

@@ -118,6 +118,9 @@ test('Two sessions on one order and day have one message, one form and both sess
     assert.match(rows[0].message.html,/9:00 AM/);
     assert.match(rows[0].message.html,/1:00 PM/);
 });
+test('A summer week spanning two months starts on the first listed day',()=>{
+    assert.equal(campDate({name:'June 28–July 2, 2027 · AM · Coding'}),'2027-06-28');
+});
 test('Weekly camps and bootcamp second-week participants use their actual start',()=>{
     const camps=[{...product,categoryIds:[175336884],attributes:[{name:'Start Date',value:'2027-03-07'}],name:'STEM Bootcamp'}];
     assert.deepEqual(dueProducts(catalog(camps,[]),now),[101]);
@@ -125,7 +128,7 @@ test('Weekly camps and bootcamp second-week participants use their actual start'
     assert.match(run({products:camps,orders})[0].message.html,/March 14/);
     assert.equal(run({products:camps,orders:[old]}).length,0);
     const summer=[{...product,categoryIds:[175336884],attributes:[{name:'Start Date',value:'2027-03-14'}]}];
-    assert.match(run({products:summer,orders:[old]})[0].message.html,/8:30 AM/);
+    assert.match(run({products:summer,orders:[old]})[0].message.html,/9:00 AM/);
 });
 test('Delivery verifies both the parent and CC. Rejection, transport failure or a missing CC fails the batch',async()=>{
     const [{message}]=run();

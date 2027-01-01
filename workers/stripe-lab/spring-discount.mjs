@@ -1,16 +1,27 @@
 // Only called inside the authenticated Ecwid promotions callback. Keep the
 // store, SKU, price and loyalty allowlist independent of the shopper's browser.
 import {scheduleFor, springPromotion, weeklyPrice, careLabels, careName, carePeriod, careValue} from "../../src/assets/js/spring-cart.js";
-import week from "./spring-week.json" with { type: "json" };
+import spring from "./spring-week.json" with { type: "json" };
 
 export function springDiscount(body) {
+  const valid = validateWeek(body, spring);
+  if (!valid) return [];
+  const {tier, items, pairs, testPair} = valid;
+  const request = {storeId: spring.store, cart: {...body.cart, items, membershipBasedDiscount: 0}};
+  const result = springPromotion(spring, request, tier, pairs).discounts;
+  if (testPair) console.log(result.length ? "spring-rate:applied" : "spring-rate:no-pair");
+  return result;
+}
+
+export function validateWeek(body, week) {
+  const labels = week.careLabels ?? careLabels;
   const cart = body?.cart;
   // Emit only fixed reason codes for the two robotics products. No cart data.
   const testPair = Array.isArray(cart?.items) && cart.items.length === 2 &&
     [885390270,885388590].every(id => cart.items.some(i => i?.productId === id));
   const skip = code => {
     if (testPair) console.log("spring-rate:" + code);
-    return [];
+    return null;
   };
   if (String(body?.storeId) !== String(week.store) || !Array.isArray(cart?.items) ||
       !cart.items.length || cart.items.length > 60 || cart.discountCoupon || cart.couponDiscount ||
@@ -40,7 +51,7 @@ export function springDiscount(body) {
     const charged = Math.round(item.price * 100);
     // An unchecked checkbox can still be present. Match the actual catalog
     // surcharge in the authenticated cart, never the display string alone.
-    const rates = option ? ["none", ...Object.keys(careLabels).filter(k =>
+    const rates = option ? ["none", ...Object.keys(labels).filter(k =>
       carePeriod(k) === s.period && (k !== "both" || schedule !== scheduleFor()))] : ["none"];
     const care = rates.find(k => {
       const value = week.half + (week.care[k] || 0);
@@ -52,7 +63,7 @@ export function springDiscount(body) {
       if (option.selections?.length > 1 || option.valuesArray?.length > 1) return skip("multiple-care");
       const selection = option.selections?.[0];
       const label = selection?.selectionTitle || option.valuesArray?.[0] || careValue(option.value);
-      const known = Object.keys(careLabels).find(k => careLabels[k] === label);
+      const known = Object.keys(labels).find(k => labels[k] === label);
       if (known && known !== care) return skip("care-label");
       const modifier = selection?.selectionModifier ?? option.priceModifier;
       if (modifier && Number(modifier) !== 0 && Math.round(Number(modifier)*100) !== fee) return skip("fee");
@@ -84,8 +95,5 @@ export function springDiscount(body) {
   for (const amount of [cart.discount, cart.membershipBasedDiscount]) {
     if (amount && Math.round(amount * 100) !== native) return skip("native");
   }
-  const request = {storeId: week.store, cart: {...cart, items, membershipBasedDiscount: 0}};
-  const result = springPromotion(week, request, tier, pairs).discounts;
-  if (testPair) console.log(result.length ? "spring-rate:applied" : "spring-rate:no-pair");
-  return result;
+  return {tier,items,pairs,testPair};
 }
