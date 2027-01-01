@@ -1,0 +1,144 @@
+{{ $summerOpen := .Page.Params.registration_open }}
+{{ $style := resources.Get "css/summer-registration.css" | minify | fingerprint }}
+{{ $script := resources.Get "js/summer-registration.js" | js.Build (dict "targetPath" "js/summer-registration.js" "minify" true) | fingerprint }}
+{{ $weeks := hugo.Data.summer2027 }}
+{{ $photos := dict "mc" "mine.jpg" "roblox" "classes/grouproblox.jpg" "lego" "classes/legobots.jpg" "bricks" "legocomputer.jpg" "build" "classes/build.jpg" "battle" "brbrobotics.jpg" "sumo" "classes/sumo.png" "science" "science.jpg" "micro" "classes/computerroom.jpg" "code" "computersibs.jpg" "vex" "classes/indi.jpg" }}
+{{ $images := dict }}
+{{ range $key, $path := $photos }}
+  {{ $photo := (resources.Get (printf "images/%s" $path)).Fill "640x300 Center webp q82" }}
+  {{ $images = merge $images (dict $key $photo.RelPermalink) }}
+{{ end }}
+{{ $rates := partial "summer-rates.html" . }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">
+<script type="application/json" id="summer-data">{{ dict "weeks" $weeks "images" $images "rates" $rates | jsonify | safeJS }}</script>
+<script defer src="{{ $script.RelPermalink }}"></script>
+<section class="summer" id="camp-store" aria-label="Summer camp planner">
+  <div class="su-intro">
+    <div>
+      <span class="su-eyebrow">Ages 6–12 &nbsp;·&nbsp; 2171 Ivy Road, Charlottesville</span>
+      <h1>Summer Camps 2027</h1>
+    </div>
+    <button id="su-view" class="su-secondary" hidden>Review plan</button>
+  </div>
+
+  <div class="su-discounts">
+    <div>
+      <p><strong>Book 3+ weeks to save on each week, or 6+ to save more.</strong> Half days and full days count separately.</p>
+      <p>Sign in to get the better of your loyalty and multi-week rates. Discounts apply to tuition only.</p>
+    </div>
+    <a href="/account/#!/~/signin" id="su-login">Sign in for loyalty pricing →</a>
+    <span role="status" id="su-member"></span>
+  </div>
+
+  <h2 class="su-step" id="su-dates-heading"><span>1</span>Choose a week</h2>
+  <div class="su-weeks" role="group" aria-labelledby="su-dates-heading">
+    {{ range $i, $week := $weeks }}
+      <button data-week="{{ $i }}" aria-pressed="{{ eq $i 0 }}">
+        <span>Week {{ add $i 1 }}{{ if eq (int .days) 4 }} · 4 days{{ end }}</span>
+        <strong>{{ .dates }}</strong>
+      </button>
+    {{ end }}
+  </div>
+  <div class="su-mobile">
+    <select id="su-week" aria-labelledby="su-dates-heading">
+      {{ range $i, $week := $weeks }}
+        <option value="{{ $i }}">Week {{ add $i 1 }} · {{ .dates }}{{ if eq (int .days) 4 }} (4 days){{ end }}</option>
+      {{ end }}
+    </select>
+  </div>
+  <noscript>Turn on JavaScript to plan a week, or email <a href="mailto:camps@blueridgeboost.com">camps@blueridgeboost.com</a> for help.</noscript>
+
+  <div class="su-heading" id="su-focus" tabindex="-1">
+    <h2 class="su-step"><span>2</span>Choose an age group and schedule</h2>
+    <p id="su-date" aria-live="polite"></p>
+  </div>
+  <div class="su-controls">
+    <label>Camper’s age
+      <select id="su-age">
+        <option value="">Select age</option>
+        <option>6–7</option><option>8–9</option><option>9–12</option>
+      </select>
+    </label>
+    <div class="su-schedules" role="group" aria-label="Schedule and weekly tuition per camper">
+      <button data-schedule="full">Full day<small>9 AM–4 PM</small><strong></strong></button>
+      <button data-schedule="am">AM only<small>9 AM–noon</small><strong></strong></button>
+      <button data-schedule="pm">PM only<small>1–4 PM</small><strong></strong></button>
+    </div>
+  </div>
+  <div class="su-layout">
+    <div>
+      <h2 class="su-step"><span>3</span>Pick your camps</h2>
+      <p class="su-hint" id="su-help"></p>
+      <div id="su-tracks"></div>
+      <button class="su-jump" id="su-jump" hidden>Review week ↓</button>
+    </div>
+    <aside class="su-summary" tabindex="-1" id="su-summary" aria-label="Weekly selection">
+      <div class="su-review-heading">
+        <h2 class="su-step"><span>4</span>Review your week</h2>
+        <p id="su-title"></p>
+      </div>
+      <div id="su-picks"></div>
+      <label>Extended care (optional)
+        <select id="su-care"></select>
+      </label>
+      <p id="su-hours" class="su-hint"></p>
+      <div id="su-bill" aria-live="polite"></div>
+      <p class="su-hint" id="su-offer"></p>
+      <button id="su-add" class="su-primary">Add to plan</button>
+      <p id="su-message" role="status"></p>
+      <button id="su-back" class="su-text" hidden>Review saved weeks</button>
+      {{ if not $summerOpen }}
+        <p class="su-hint">Registration hasn’t opened yet. Saving a plan won’t reserve a spot.</p>
+      {{ end }}
+    </aside>
+  </div>
+
+  <dialog id="su-project" aria-labelledby="su-project-title">
+    <div class="su-row"><span id="su-project-when" class="su-eyebrow"></span><button class="su-text" data-close>Close ×</button></div>
+    <h2 id="su-project-title"></h2>
+    <div id="su-days"></div>
+  </dialog>
+  <dialog id="su-review" aria-labelledby="su-review-title">
+    <div class="su-row"><h2 id="su-review-title">Your summer plan</h2><button class="su-text" data-close>Close ×</button></div>
+    <p class="su-hint">You can add more weeks or campers here. Your total updates automatically.</p>
+    <div id="su-savings" aria-live="polite"></div>
+    <div id="su-items"></div>
+    <div class="su-row su-total"><strong>Estimated total</strong><strong id="su-total"></strong></div>
+    <p id="su-status" role="status"></p>
+    {{ if $summerOpen }}
+      <button class="su-primary" id="su-checkout">Continue to checkout →</button>
+      <a id="su-cart" href="/account/#!/~/cart" hidden>Review your cart</a>
+    {{ else }}
+      <p class="su-hint">Registration hasn’t opened yet. Download a copy to keep your choices. No seats are reserved.</p>
+      <button class="su-primary" id="su-download">Download plan</button>
+    {{ end }}
+    <div class="su-more"><button class="su-secondary" id="su-next">Add another week</button><button class="su-secondary" id="su-other">Add a camper</button></div>
+  </dialog>
+
+  <div class="su-faq">
+    <h2>Planning your week</h2>
+    <details><summary>Which age group should I choose?</summary>
+      <p>Most camps have projects for ages 6–9 and 9–12. Roblox starts at 8. For a nine-year-old, choose 8–9 for more guidance or 9–12 for a bigger challenge. Open the daily activities to compare projects.</p>
+    </details>
+    <details><summary>What does a full day look like?</summary>
+      <p>Morning camp runs from 9 AM to noon. Full-day campers have a supervised lunch break from noon to 1 PM. Afternoon camp runs from 1 to 4 PM. We build in snack and movement breaks and have one staff member for every ten campers.</p>
+    </details>
+    <details><summary>What should we bring?</summary>
+      <p>We provide the computers and materials. Bring a snack for a half day or a packed lunch and two snacks for a full day. Bring your own account for gaming.</p>
+    </details>
+    {{ $care := hugo.Data.pricing.extended_care }}
+    <details><summary>Can I add early drop-off or late pickup?</summary>
+      <p>Before care runs from 8 to 9 AM (${{ $care.morning.weekly }} per week). After care runs from 4 to 5:30 PM (${{ $care.afternoon.weekly }} per week). Add both to a full day for ${{ $care.bundle_am_pm.weekly }} per week. Single days cost ${{ $care.drop_in_am.daily }} before camp or ${{ $care.drop_in_pm.daily }} after camp.</p>
+    </details>
+    <details><summary>How do multi-week packages and loyalty discounts work?</summary>
+      {{ $camp := hugo.Data.pricing.summer_camps }}
+      <p>Book different weeks in one order. They don’t have to be consecutive. AM and PM half days count together. Full days count separately. Two campers on the same schedule in the same week count as one week.</p>
+      <p>We automatically apply the better of your loyalty and multi-week discounts to each week. They don’t stack. June 1–4 and July 6–9 cost 20% less than the five-day rates below. Extended care stays at its regular price.</p>
+      {{ range slice "weeks_3" "weeks_6" }}
+        {{ $half := index $camp.half_day.packages . }}{{ $full := index $camp.full_day.packages . }}
+        <p><strong>{{ $half.weeks }}+ weeks</strong> · Half day ${{ $half.per_week }}/week · Full day ${{ $full.per_week }}/week</p>
+      {{ end }}
+    </details>
+    <p>Questions about camp? <a href="mailto:camps@blueridgeboost.com">Email our camp team</a>.</p>
+  </div>
+</section>

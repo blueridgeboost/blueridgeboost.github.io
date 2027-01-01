@@ -46,10 +46,11 @@ function message(subject, heading, content, contact='office@blueridgeboost.com')
     return {subject:clean(subject),html};
 }
 
+const campHours = {am:'9:00 AM – noon',pm:'1:00 PM – 4:00 PM',full:'9:00 AM – 4:00 PM'};
 const times = {
-    summer: {am:'8:30 AM – 11:30 AM',pm:'12:30 PM – 3:30 PM',full:'8:30 AM – 3:30 PM'},
+    summer: campHours,
     bootcamp: {am:'8:30 AM – 1:00 PM',pm:'12:30 PM – 5:00 PM',full:'8:30 AM – 5:00 PM'},
-    day: {am:'9:00 AM – noon',pm:'1:00 PM – 4:00 PM',full:'9:00 AM – 4:00 PM'},
+    day: campHours,
 };
 function sessionDetails(label,kind) {
     const value = clean(label);
@@ -159,7 +160,9 @@ export function nextCampStart(camps, today = new Date().toLocaleDateString('sv-S
 
 export function weeklyRegistration(camp,item,startDate,bootcamp=false) {
     const choice = key => clean(item.selectedOptions?.find(o=>o?.name===key)?.value);
-    const sessionLabel = (bootcamp?choice('Session'):choice('Session Time')) || choice('Length');
+    // Summer 2027 products use a separate SKU for each half of the day.
+    const period = !bootcamp && /^SU27-W\d{2}-(AM|PM)-/.exec(camp.sku)?.[1];
+    const sessionLabel = (bootcamp?choice('Session'):choice('Session Time')) || choice('Length') || period || '';
     const selectedDates = bootcamp && sessionLabel.match(/\(([^()]+)\)/)?.[1];
     const end = camp.attributes?.find(a=>/^end date$/i.test(a.name))?.value;
     // Full-day week 2 starts in the second week. Preserve the dates on the actual booking.
@@ -174,7 +177,7 @@ export function weeklyRegistration(camp,item,startDate,bootcamp=false) {
         startDate,sessionLabel,
         weekLabel:selectedDates&&!/\d:\d\d/.test(selectedDates)?selectedDates:
             !bootcamp && end>startDate && dateLabel(end)?'Ends '+dateLabel(end):'',
-        care:choice('Extended Care'),
+        care:choice('Extended Care') || choice('Extended care'),
     };
 }
 

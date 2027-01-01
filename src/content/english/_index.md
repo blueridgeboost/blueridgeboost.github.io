@@ -41,10 +41,10 @@ camp_cards:
     action: "Explore spring break"
   - title: "Summer Camps"
     image: "images/drone.jpg"
-    text: "Weeklong camps run throughout summer break."
+    text: "Choose from ten weeks of morning, afternoon and full-day camps, June 1–August 6."
     url: "/summer-camps/"
     seasonal: true
-    action: "Explore summer camps"
+    action: "Register for summer camps"
 
 more_programs:
   - title: "STEM Classes"

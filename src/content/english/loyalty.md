@@ -55,12 +55,14 @@ robots: "index, follow"
 <ul>
 <li>Full-day and half-day weeks at Spring Break and Summer Camps</li>
 <li>School-Break One-Day Camps</li>
-<li>Camp Extended Care</li>
+<li>Camp extended care outside of spring break and summer</li>
 <li>In-Center Weekend Birthday Party (base packages only)</li>
 <li>Gaming Fridays</li>
 </ul>
 
-Discount does not apply to monthly subscriptions, 3-Week and 6-Week upfront camp packs, tutoring, mobile parties, birthday party add-ons, competition fees, merchandise, and gift cards.
+For <a href="/summer-camps/">summer camps</a>, we automatically apply the better of your loyalty and multi-week rates to tuition. Half-day and full-day weeks count separately. We charge the regular rate for extended care during spring break and summer.
+
+Discounts do not apply to monthly subscriptions, tutoring, mobile parties, birthday party add-ons, competition fees, merchandise, and gift cards.
 
 </section>
 

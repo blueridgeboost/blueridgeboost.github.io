@@ -1,6 +1,14 @@
 import { careLabels, scheduleFor, weeklyPrice } from "./spring-cart.js";
 
-const week = JSON.parse(document.getElementById("spring-week").textContent);
+const spring = JSON.parse(document.getElementById("spring-week").textContent);
+const summer = JSON.parse(document.getElementById("summer-cart")?.textContent || '{"weeks":[]}');
+const catalogs = [{...spring, label:"Spring Break", careLabels}, ...summer.weeks.map(w => ({
+  ...summer.rates, ...w, label:"Summer Camps", full:Math.round(summer.rates.full * w.days / 5)
+}))];
+const byProduct = new Map();
+for (const week of catalogs) for (const session of week.sessions) {
+  if (session.id) byProduct.set(session.id, {week,session});
+}
 const dollars = cents => "$" + (cents / 100).toFixed(2);
 const text = el => el?.textContent.trim() || "";
 const normalize = value => value.replace(/\s+/g, " ").trim();
@@ -10,8 +18,9 @@ const normalize = value => value.replace(/\s+/g, " ").trim();
 function readSeat(row) {
   const link = row.querySelector("a.ec-cart-item__title");
   const id = Number(link?.getAttribute("href")?.match(/\/p\/(\d+)/)?.[1]);
-  const session = week.sessions.find(s => s.id === id);
-  if (!session) return;
+  const match = byProduct.get(id);
+  if (!match) return;
+  const {week,session} = match;
   const options = {};
   for (const option of row.querySelectorAll(".ec-cart-item__option")) {
     const key = text(option.querySelector(".ec-cart-option--key")).replace(/:$/, "").trim();
@@ -21,7 +30,7 @@ function readSeat(row) {
   const age = options["Age group"];
   const count = Number(row.querySelector("select")?.value);
   if (!session.ages.includes(age) || !Number.isSafeInteger(count) || count < 1) return;
-  return { session, age, count, schedule: options.Schedule, care: options["Extended care"] };
+  return { week, session, age, count, schedule: options.Schedule, care: options["Extended care"] };
 }
 
 function booking(side) {
@@ -30,9 +39,11 @@ function booking(side) {
   const seats = rows.map(readSeat);
   const am = seats.find(s => s?.session.period === "am");
   const pm = seats.find(s => s?.session.period === "pm");
-  if (!am || !pm || am.age !== pm.age || am.count !== pm.count ||
+  if (!am || !pm || am.week !== pm.week || am.age !== pm.age || am.count !== pm.count ||
       am.schedule !== scheduleFor(pm.session) || pm.schedule !== scheduleFor(am.session) ||
       (am.care && pm.care)) return;
+  const {week} = am;
+  const {careLabels} = week;
   const label = am.care || pm.care;
   const care = label ? Object.keys(careLabels).find(k => careLabels[k] === label) : "none";
   if (!care || (am.care && care === "after") || (pm.care && care !== "after")) return;
@@ -40,22 +51,23 @@ function booking(side) {
   const table = side.querySelector(".ec-cart__summary");
   if (!table || table.querySelectorAll("tr").length !== 3) return;
   const discount = text(table.querySelector(".ec-cart-summary__row--discount"));
-  if (!discount.includes("Spring Break") || !discount.includes("Full-day pricing")) return;
+  if (!discount.includes(week.label) || !discount.includes("Full-day pricing")) return;
   // Ecwid includes a hidden second currency amount in textContent.
   const total = table.querySelector(".ec-cart-summary__total")?.innerText.replace(/[,\s]/g, "");
   const {count, age} = am;
   for (const tier of [null, ...week.tiers]) {
     const price = weeklyPrice(week, "full", tier?.key, care);
     if (dollars(price.total * count) !== total || (tier && !discount.includes(tier.label))) continue;
-    return {age, count, morning:am.session.title, afternoon:pm.session.title, care, price, tier};
+    return {dates:week.dates, camp:week.label === "Summer Camps" ? "Summer Camp" : "Spring Break Camp",
+      careLabel:careLabels[care], age, count, morning:am.session.title, afternoon:pm.session.title, care, price, tier};
   }
 }
 
 function summary(info) {
-  const {count, age, morning, afternoon, price, care, tier} = info;
+  const {count, age, morning, afternoon, price, tier} = info;
   const box = document.createElement("section");
   box.className = "brb-booking";
-  box.setAttribute("aria-label", "Spring Break registration");
+  box.setAttribute("aria-label", info.camp + " registration");
   function line(tag, label, value) {
     const el = document.createElement(tag);
     el.textContent = label;
@@ -67,15 +79,15 @@ function summary(info) {
     box.append(el);
     return el;
   }
-  line("h2", "Spring Break Camp");
-  line("p", week.dates + " · Ages " + age);
+  line("h2", info.camp);
+  line("p", info.dates + " · Ages " + age);
   line("p", count + (count === 1 ? " camper" : " campers") + " · Full day");
   line("div", "AM", morning);
   line("div", "PM", afternoon);
   line("div", "Full-day tuition", dollars(price.base * count)).className = "brb-tuition";
   if (tier) line("div", tier.label + " savings", "−" + dollars(price.savings * count));
   if (price.fee) {
-    const [name, hours] = careLabels[care].split(" (");
+    const [name, hours] = info.careLabel.split(" (");
     line("div", name, dollars(price.fee * count));
     line("p", hours.slice(0,-1));
   }

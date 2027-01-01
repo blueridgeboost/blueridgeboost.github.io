@@ -24,8 +24,8 @@ robots: "index, follow"
 <h1>STEM Camps in Charlottesville</h1>
 <p class="camps-hub__intro-tagline">Build Robots &middot; Create Games &middot; Explore Engineering</p>
 <p class="camps-hub__intro-desc">Camps for ages 6–12 on school days off, breaks, and summer.</p>
-<p class="camps-hub__intro-meta"><span><strong>Summer:</strong> 8:30 AM – 3:30 PM (full day)</span><span class="camps-hub__intro-sep" aria-hidden="true">|</span><span><strong>Break camps:</strong> see each camp for schedule</span></p>
-<p class="camps-hub__intro-reassure">Equipment included · No experience needed · Extended care available for summer</p>
+<p class="camps-hub__intro-meta"><span><strong>Summer:</strong> 9 AM – 4 PM (full day)</span><span class="camps-hub__intro-sep" aria-hidden="true">|</span><span><strong>Break camps:</strong> see each camp for schedule</span></p>
+<p class="camps-hub__intro-reassure">Equipment included · No experience needed · Extended care from 8–9 AM and 4–5:30 PM for spring break and summer</p>
 </header>
 
 <section class="camps-hub__price-panel" aria-label="Camp pricing">
@@ -46,7 +46,7 @@ robots: "index, follow"
 </tr>
 </tbody>
 </table>
-<p class="camps-hub__price-note"><a href="/loyalty/">Loyalty savings</a> apply to half-day and full-day weeks for spring break and summer. <a href="/summer-camps/">Summer packages</a> have separate pricing.</p>
+<p class="camps-hub__price-note"><a href="/loyalty/">Loyalty savings</a> apply to half-day and full-day weeks for spring break and summer. For <a href="/summer-camps/">summer camps</a>, we automatically apply the better of your loyalty and multi-week rates.</p>
 </section>
 
 {{ partial "member-signin-badge.html" (dict "href" "/account/#!/~/signin") }}
@@ -85,10 +85,10 @@ robots: "index, follow"
 
 <article class="camps-hub__card">
 <h2>Summer Camps</h2>
-<p class="camps-hub__blurb">Find new interests and grow your confidence all summer.</p>
+<p class="camps-hub__blurb">Choose a week, then pick a morning camp, an afternoon camp or both.</p>
 <dl class="camps-hub__facts">
-<div><dt>Dates</dt><dd>May 31 – August 2027</dd></div>
-<div><dt>Booking</dt><dd>Weekly sessions</dd></div>
+<div><dt>Dates</dt><dd>June 1 – August 6, 2027</dd></div>
+<div><dt>Booking</dt><dd>Full-day or half-day week</dd></div>
 </dl>
 <a class="camps-hub__action" href="/summer-camps/">View Dates &amp; Register</a>
 </article>

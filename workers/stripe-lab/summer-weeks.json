@@ -1,0 +1,795 @@
+{
+  "care": {
+    "after": 9900,
+    "before": 4900,
+    "both": 12900
+  },
+  "careLabels": {
+    "after": "After care (4–5:30 PM)",
+    "before": "Before care (8–9 AM)",
+    "both": "Before + after care (8–9 AM and 4–5:30 PM)"
+  },
+  "full": 49999,
+  "half": 37499,
+  "tiers": [
+    {
+      "groupId": 28911501,
+      "key": "tier1",
+      "label": "Explorer",
+      "percent": 3
+    },
+    {
+      "groupId": 28911502,
+      "key": "tier2",
+      "label": "Builder",
+      "percent": 9
+    },
+    {
+      "groupId": 28911751,
+      "key": "tier3",
+      "label": "Innovator",
+      "percent": 15
+    }
+  ],
+  "store": 106136041,
+  "weeks": [
+    {
+      "dates": "June 1–4, 2027",
+      "half": 29999,
+      "full": 39999,
+      "sessions": [
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 16,
+          "id": 885551493,
+          "key": "mc-am",
+          "period": "am",
+          "sku": "SU27-W01-AM-MC",
+          "title": "Dragon Hatchling Rescue"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 16,
+          "id": 885569504,
+          "key": "mc-pm",
+          "period": "pm",
+          "sku": "SU27-W01-PM-MC",
+          "title": "Secret Bases & Hidden Doors"
+        },
+        {
+          "ages": [
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 16,
+          "id": 885565582,
+          "key": "roblox-am",
+          "period": "am",
+          "sku": "SU27-W01-AM-ROBLOX",
+          "title": "Sky-High Obby"
+        },
+        {
+          "ages": [
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 16,
+          "id": 885551496,
+          "key": "roblox-pm",
+          "period": "pm",
+          "sku": "SU27-W01-PM-ROBLOX",
+          "title": "Superpower Simulator"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 28,
+          "id": 885566064,
+          "key": "lego-am",
+          "period": "am",
+          "sku": "SU27-W01-AM-LEGO",
+          "title": "Dino Park Breakout"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 28,
+          "id": 885566067,
+          "key": "lego-pm",
+          "period": "pm",
+          "sku": "SU27-W01-PM-LEGO",
+          "title": "The Mermaid’s Lost Crown"
+        }
+      ],
+      "days": 4
+    },
+    {
+      "dates": "June 7–11, 2027",
+      "half": 37499,
+      "full": 49999,
+      "sessions": [
+        {
+          "ages": [
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 19,
+          "id": 885566061,
+          "key": "roblox-am",
+          "period": "am",
+          "sku": "SU27-W02-AM-ROBLOX",
+          "title": "The Three-Gem Heist"
+        },
+        {
+          "ages": [
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 19,
+          "id": 885565574,
+          "key": "roblox-pm",
+          "period": "pm",
+          "sku": "SU27-W02-PM-ROBLOX",
+          "title": "The Shopkeeper’s Secret"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885566063,
+          "key": "mc-am",
+          "period": "am",
+          "sku": "SU27-W02-AM-MC",
+          "title": "Survive the First Night"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885565577,
+          "key": "mc-pm",
+          "period": "pm",
+          "sku": "SU27-W02-PM-MC",
+          "title": "The Wizard’s Vanishing Tower"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885569507,
+          "key": "bricks-am",
+          "period": "am",
+          "sku": "SU27-W02-AM-BRICKS",
+          "title": "Unicorn Rescue Rangers"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885565580,
+          "key": "bricks-pm",
+          "period": "pm",
+          "sku": "SU27-W02-PM-BRICKS",
+          "title": "The Giant’s Tiny Village"
+        }
+      ],
+      "days": 5
+    },
+    {
+      "dates": "June 14–18, 2027",
+      "half": 37499,
+      "full": 49999,
+      "sessions": [
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885565572,
+          "key": "mc-am",
+          "period": "am",
+          "sku": "SU27-W03-AM-MC",
+          "title": "Lost in the Ice Caves"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885569502,
+          "key": "mc-pm",
+          "period": "pm",
+          "sku": "SU27-W03-PM-MC",
+          "title": "The Two-Key Vault"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 36,
+          "id": 885565578,
+          "key": "lego-am",
+          "period": "am",
+          "sku": "SU27-W03-AM-LEGO",
+          "title": "Pocket Dragon Workshop"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 36,
+          "id": 885551498,
+          "key": "lego-pm",
+          "period": "pm",
+          "sku": "SU27-W03-PM-LEGO",
+          "title": "The Royal Seal"
+        }
+      ],
+      "days": 5
+    },
+    {
+      "dates": "June 21–25, 2027",
+      "half": 37499,
+      "full": 49999,
+      "sessions": [
+        {
+          "ages": [
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 19,
+          "id": 885569505,
+          "key": "roblox-am",
+          "period": "am",
+          "sku": "SU27-W04-AM-ROBLOX",
+          "title": "Catch the Runaway Pets"
+        },
+        {
+          "ages": [
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 19,
+          "id": 885565570,
+          "key": "roblox-pm",
+          "period": "pm",
+          "sku": "SU27-W04-PM-ROBLOX",
+          "title": "The Wild Magic Shop"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 10,
+          "id": 885566058,
+          "key": "code-am",
+          "period": "am",
+          "sku": "SU27-W04-AM-CODE",
+          "title": "Pixel Pet Playground"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 10,
+          "id": 885566053,
+          "key": "code-pm",
+          "period": "pm",
+          "sku": "SU27-W04-PM-CODE",
+          "title": "Meteor Dash"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885569510,
+          "key": "battle-am",
+          "period": "am",
+          "sku": "SU27-W04-AM-BATTLE",
+          "title": "Trolls vs. Treasure Carts"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885566065,
+          "key": "battle-pm",
+          "period": "pm",
+          "sku": "SU27-W04-PM-BATTLE",
+          "title": "Capture the Phoenix Feather"
+        }
+      ],
+      "days": 5
+    },
+    {
+      "dates": "June 28–July 2, 2027",
+      "half": 37499,
+      "full": 49999,
+      "sessions": [
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885566055,
+          "key": "code-am",
+          "period": "am",
+          "sku": "SU27-W05-AM-CODE",
+          "title": "The Spellbook With Two Endings"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885565583,
+          "key": "code-pm",
+          "period": "pm",
+          "sku": "SU27-W05-PM-CODE",
+          "title": "The Enchanted Orchestra"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885551500,
+          "key": "lego-am",
+          "period": "am",
+          "sku": "SU27-W05-AM-LEGO",
+          "title": "The Dragon Keeper’s Castle"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885551497,
+          "key": "lego-pm",
+          "period": "pm",
+          "sku": "SU27-W05-PM-LEGO",
+          "title": "Build a Wild Carnival Ride"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885566069,
+          "key": "build-am",
+          "period": "am",
+          "sku": "SU27-W05-AM-BUILD",
+          "title": "Spin to Win"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885566054,
+          "key": "build-pm",
+          "period": "pm",
+          "sku": "SU27-W05-PM-BUILD",
+          "title": "Cargo Gliders"
+        }
+      ],
+      "days": 5
+    },
+    {
+      "dates": "July 6–9, 2027",
+      "half": 29999,
+      "full": 39999,
+      "sessions": [
+        {
+          "ages": [
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 19,
+          "id": 885566066,
+          "key": "roblox-am",
+          "period": "am",
+          "sku": "SU27-W06-AM-ROBLOX",
+          "title": "The Goblin King’s Riddle"
+        },
+        {
+          "ages": [
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 19,
+          "id": 885569503,
+          "key": "roblox-pm",
+          "period": "pm",
+          "sku": "SU27-W06-PM-ROBLOX",
+          "title": "Dragon Ranch Tycoon"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885565573,
+          "key": "code-am",
+          "period": "am",
+          "sku": "SU27-W06-AM-CODE",
+          "title": "Arcade Architects"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885565569,
+          "key": "code-pm",
+          "period": "pm",
+          "sku": "SU27-W06-PM-CODE",
+          "title": "Mini Golf Masters"
+        }
+      ],
+      "days": 4
+    },
+    {
+      "dates": "July 12–16, 2027",
+      "half": 37499,
+      "full": 49999,
+      "sessions": [
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885565571,
+          "key": "mc-am",
+          "period": "am",
+          "sku": "SU27-W07-AM-MC",
+          "title": "The Floating Fairy Isles"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885565581,
+          "key": "mc-pm",
+          "period": "pm",
+          "sku": "SU27-W07-PM-MC",
+          "title": "The Last Crystal"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885565576,
+          "key": "micro-am",
+          "period": "am",
+          "sku": "SU27-W07-AM-MICRO",
+          "title": "Reaction Time Arcade"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885551499,
+          "key": "micro-pm",
+          "period": "pm",
+          "sku": "SU27-W07-PM-MICRO",
+          "title": "Secret Agent Gadgets"
+        }
+      ],
+      "days": 5
+    },
+    {
+      "dates": "July 19–23, 2027",
+      "half": 37499,
+      "full": 49999,
+      "sessions": [
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885566057,
+          "key": "vex-am",
+          "period": "am",
+          "sku": "SU27-W08-AM-VEX",
+          "title": "VEX 123 · Zoo Express"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885566051,
+          "key": "vex-pm",
+          "period": "pm",
+          "sku": "SU27-W08-PM-VEX",
+          "title": "Sphero indi · Color Road Rally"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885566060,
+          "key": "build-am",
+          "period": "am",
+          "sku": "SU27-W08-AM-BUILD",
+          "title": "How Much Treasure Can It Hold?"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885566056,
+          "key": "build-pm",
+          "period": "pm",
+          "sku": "SU27-W08-PM-BUILD",
+          "title": "Canyon Cable Cars"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885565568,
+          "key": "science-am",
+          "period": "am",
+          "sku": "SU27-W08-AM-SCIENCE",
+          "title": "The Potion Maker’s Missing Recipe"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885569508,
+          "key": "science-pm",
+          "period": "pm",
+          "sku": "SU27-W08-PM-SCIENCE",
+          "title": "The Siren’s Song"
+        }
+      ],
+      "days": 5
+    },
+    {
+      "dates": "July 26–30, 2027",
+      "half": 37499,
+      "full": 49999,
+      "sessions": [
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885565575,
+          "key": "mc-am",
+          "period": "am",
+          "sku": "SU27-W09-AM-MC",
+          "title": "The Missing Dragon Egg"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 20,
+          "id": 885569501,
+          "key": "mc-pm",
+          "period": "pm",
+          "sku": "SU27-W09-PM-MC",
+          "title": "Escape the Haunted Mansion"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885566059,
+          "key": "sumo-am",
+          "period": "am",
+          "sku": "SU27-W09-AM-SUMO",
+          "title": "Sumo Bots · Robot Strongman"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885566062,
+          "key": "sumo-pm",
+          "period": "pm",
+          "sku": "SU27-W09-PM-SUMO",
+          "title": "Sumo Bots · Ring Champions"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885565584,
+          "key": "bricks-am",
+          "period": "am",
+          "sku": "SU27-W09-AM-BRICKS",
+          "title": "Labyrinth of the Minotaur"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 18,
+          "id": 885569506,
+          "key": "bricks-pm",
+          "period": "pm",
+          "sku": "SU27-W09-PM-BRICKS",
+          "title": "The Library Behind the Wall"
+        }
+      ],
+      "days": 5
+    },
+    {
+      "dates": "August 2–6, 2027",
+      "half": 37499,
+      "full": 49999,
+      "sessions": [
+        {
+          "ages": [
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 16,
+          "id": 885569509,
+          "key": "roblox-am",
+          "period": "am",
+          "sku": "SU27-W10-AM-ROBLOX",
+          "title": "Flight School for Wizards"
+        },
+        {
+          "ages": [
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 16,
+          "id": 885565579,
+          "key": "roblox-pm",
+          "period": "pm",
+          "sku": "SU27-W10-PM-ROBLOX",
+          "title": "Mini-Game Mashup"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 16,
+          "id": 885566052,
+          "key": "science-am",
+          "period": "am",
+          "sku": "SU27-W10-AM-SCIENCE",
+          "title": "Save the Ice Dragon"
+        },
+        {
+          "ages": [
+            "6–7",
+            "8–9",
+            "9–12"
+          ],
+          "capacity": 16,
+          "id": 885566068,
+          "key": "science-pm",
+          "period": "pm",
+          "sku": "SU27-W10-PM-SCIENCE",
+          "title": "The Shadow Shapeshifters"
+        }
+      ],
+      "days": 5
+    }
+  ],
+  "packages": [
+    {
+      "full": 48500,
+      "half": 36500,
+      "weeks": 3
+    },
+    {
+      "full": 47500,
+      "half": 35500,
+      "weeks": 6
+    }
+  ]
+}

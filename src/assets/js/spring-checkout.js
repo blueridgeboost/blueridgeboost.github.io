@@ -1,4 +1,5 @@
-import { registrationLines, weeklyPrice, careName, careValue } from "./spring-cart.js";
+import {pricePlan} from "./camp-pricing.js";
+import { registrationLines, careName, careValue } from "./spring-cart.js";
 
 function operation(run) {
   return new Promise((resolve, reject) => {
@@ -24,25 +25,28 @@ function matches(cart, lines) {
 }
 
 export async function prepareCart(api, week, choices, tier) {
-  if (!api?.get || !api.addProduct || !api.removeProduct || !choices.length)
+  return prepareCampCart(api, choices.map(choice => ({week, choice})), tier);
+}
+
+export async function prepareCampCart(api, registrations, tier) {
+  if (!api?.get || !api.addProduct || !api.removeProduct || !registrations.length)
     throw Error("The store is not ready. Please try again in a moment.");
   const get = () => operation(done => api.get(done));
   const lines = new Map();
-  let due = 0;
-  for (const choice of choices) {
+  const {total:due} = pricePlan(registrations, tier);
+  for (const {week, choice} of registrations) {
     for (const line of registrationLines(week, choice)) {
       const k = key(line.id, line.options);
       if (lines.has(k)) lines.get(k).quantity++;
       else lines.set(k, line);
     }
-    due += weeklyPrice(week, choice.schedule, tier, choice.care).total;
   }
   const wanted = [...lines.values()];
   const priced = cart => matches(cart, wanted) && Number.isFinite(cart.total) && Math.round(cart.total * 100) === due;
   const initial = await get();
   if (priced(initial)) return;
   if (!matches(initial, []))
-    throw Error("Your cart already has items. Please review them before starting a separate Spring Break order.");
+    throw Error("Your cart already has items. Please review them before starting a separate camp order.");
 
   const added = [];
   try {
