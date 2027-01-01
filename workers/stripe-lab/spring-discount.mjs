@@ -1,6 +1,6 @@
 // Only called inside the authenticated Ecwid promotions callback. Keep the
 // store, SKU, price and loyalty allowlist independent of the shopper's browser.
-import {scheduleFor, springPromotion, weeklyPrice} from "../../src/assets/js/spring-cart.js";
+import {scheduleFor, springPromotion, weeklyPrice, careLabels, careName, carePeriod, careValue} from "../../src/assets/js/spring-cart.js";
 import week from "./spring-week.json" with { type: "json" };
 
 export function springDiscount(body) {
@@ -29,15 +29,39 @@ export function springDiscount(body) {
     if (!s || s.sku !== item.sku) return skip("catalog");
     if (item.isCustomerSetPrice || !Number.isSafeInteger(quantity) ||
         quantity < 1 || quantity > s.capacity) return skip("count");
-    if (!Array.isArray(opts) || opts.length !== 2 || opts.some(o => Number(o.priceModifier ?? 0) !== 0)) return skip("options");
+    if (!Array.isArray(opts)) return skip("options");
+    const seat = opts.filter(o => o.name !== careName);
+    if (seat.length !== 2 || opts.length > 3 || seat.some(o => Number(o.priceModifier ?? 0) !== 0)) return skip("options");
     const age = opts.find(o => o.name === "Age group")?.value;
     const schedule = opts.find(o => o.name === "Schedule")?.value;
+    // Verify the add-on against our catalog, then calculate promotions on tuition only.
+    const option = opts.find(o => o.name === careName);
     const prior = Math.round((item.discounts?.total ?? 0) * 100);
-    const price = Math.round(item.price * 100);
+    const charged = Math.round(item.price * 100);
+    // An unchecked checkbox can still be present. Match the actual catalog
+    // surcharge in the authenticated cart, never the display string alone.
+    const rates = option ? ["none", ...Object.keys(careLabels).filter(k =>
+      carePeriod(k) === s.period && (k !== "both" || schedule !== scheduleFor()))] : ["none"];
+    const care = rates.find(k => {
+      const value = week.half + (week.care[k] || 0);
+      return charged === value || charged === value - prior / quantity;
+    });
+    if (!care) return skip("care-rate");
+    const fee = week.care[care] || 0;
+    if (option) {
+      if (option.selections?.length > 1 || option.valuesArray?.length > 1) return skip("multiple-care");
+      const selection = option.selections?.[0];
+      const label = selection?.selectionTitle || option.valuesArray?.[0] || careValue(option.value);
+      const known = Object.keys(careLabels).find(k => careLabels[k] === label);
+      if (known && known !== care) return skip("care-label");
+      const modifier = selection?.selectionModifier ?? option.priceModifier;
+      if (modifier && Number(modifier) !== 0 && Math.round(Number(modifier)*100) !== fee) return skip("fee");
+    }
+    const price = charged - fee;
     if (!s.ages.includes(age) || (prior !== 0 && prior !== quantity * half.savings) ||
         (price !== week.half && price !== week.half - prior / quantity)) return skip("pricing");
     native += prior;
-    items.push({...item, quantity});
+    items.push({...item, price: price / 100, quantity});
     if (schedule === scheduleFor()) continue;
     // Full-day seats must name each other, in the same age group. Half days
     // for siblings never create a pair, even for the same two activities.

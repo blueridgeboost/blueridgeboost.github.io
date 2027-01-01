@@ -9,8 +9,9 @@
       <div><dt>AM</dt><dd id="sb-am"></dd></div>
       <div><dt>PM</dt><dd id="sb-pm"></dd></div>
     </dl>
-    <p class="sb-money">Standard rate <span id="sb-base"></span></p>
+    <p class="sb-money">Camp tuition <span id="sb-base"></span></p>
     <p class="sb-money"><span id="sb-tier-name"></span><span id="sb-off"></span></p>
+    <p class="sb-money" hidden><span id="sb-care-label"></span><span id="sb-care-price"></span></p>
     <p class="sb-money sb-total">Weekly total <strong id="sb-total"></strong></p>
   </div>
   <div class="sb-check">
@@ -26,8 +27,9 @@
   <p>{{ .week_label }} · 2171 Ivy Road</p>
   <div id="sb-registrations"></div>
   <div class="sb-bill">
-    <p class="sb-money">Weekly rate <span id="sb-subtotal"></span></p>
+    <p class="sb-money">Camp tuition <span id="sb-subtotal"></span></p>
     <p class="sb-money"><span id="sb-review-tier"></span><span id="sb-savings"></span></p>
+    <p class="sb-money" hidden>Extended care <span id="sb-review-care"></span></p>
     <p class="sb-money sb-total">Total for the week <strong id="sb-bill-total"></strong></p>
   </div>
   {{ if .registration_open }}

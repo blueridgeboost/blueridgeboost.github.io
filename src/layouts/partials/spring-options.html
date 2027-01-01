@@ -1,21 +1,8 @@
-{{ $rates := hugo.Data.pricing.summer_camps }}
-{{ $half := math.Round (mul $rates.half_day.weekly_base 100) }}
-{{ $full := math.Round (mul $rates.full_day.weekly_base 100) }}
-{{ $sessions := slice }}
-{{ range .periods }}
-  {{ $period := .id }}
-  {{ range .sessions }}
-    {{ $ages := slice }}
-    {{ range .groups }}{{ $ages = $ages | append .ages }}{{ end }}
-    {{ $sessions = $sessions | append (dict "id" .ecwid_id "capacity" .capacity "key" .id "title" .title "period" $period "ages" $ages "sku" (printf "SB27-%s-%s" (upper $period) (upper .id))) }}
-  {{ end }}
-{{ end }}
-{{ $tiers := slice }}
-{{ range slice "tier1" "tier2" "tier3" }}
-  {{ $tier := index hugo.Data.pricing.loyalty . }}
-  {{ $tiers = $tiers | append (dict "key" . "label" $tier.label "percent" $tier.percent "groupId" $tier.ecwid_group_id) }}
-{{ end }}
-<script type="application/json" id="spring-week">{{ dict "store" 106136041 "category" 175628338 "dates" .week_label "half" $half "full" $full "tiers" $tiers "sessions" $sessions | jsonify | safeJS }}</script>
+{{ $week := partial "spring-week.html" . }}
+{{ $half := $week.half }}
+{{ $full := $week.full }}
+<script type="application/json" id="spring-week">{{ $week | jsonify | safeJS }}</script>
+{{ $extended := hugo.Data.pricing.extended_care }}
 <div class="sb-loyalty">
   <div role="status" aria-atomic="true">
     <strong id="sb-account-title">Returning family?</strong>
@@ -44,6 +31,16 @@
     {{ end }}
   </div>
   <p>A full day includes both activities and supervised lunch for <strong id="sb-upgrade">{{ printf "$%.2f" (div (sub $full $half) 500.0) | strings.TrimSuffix ".00" }}</strong> more per day.</p>
+</fieldset>
+<fieldset class="sb-care">
+  <legend>Extended care <span>Optional · Per camper, per week</span></legend>
+  <div class="sb-care-options">
+    <label><input type="radio" name="care" value="none" checked><strong>No extended care</strong><b>$0</b><span>Regular camp hours</span></label>
+    <label><input type="radio" name="care" value="before"><strong>Before care</strong><b>+${{ $extended.morning.weekly }}</b><span>8–9 AM</span></label>
+    <label><input type="radio" name="care" value="after"><strong>After care</strong><b>+${{ $extended.afternoon.weekly }}</b><span>4–5:30 PM</span></label>
+    <label><input type="radio" name="care" value="both"><strong>Before + after care</strong><b>+${{ $extended.bundle_am_pm.weekly }}</b><span>8–9 AM and 4–5:30 PM · Save ${{ sub (add $extended.morning.weekly $extended.afternoon.weekly) $extended.bundle_am_pm.weekly }}</span></label>
+  </div>
+  <p>Loyalty discounts apply to camp tuition only.</p>
 </fieldset>
 <fieldset class="sb-age">
   <legend>Choose an age group</legend>

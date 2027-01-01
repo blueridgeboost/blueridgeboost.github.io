@@ -12,9 +12,10 @@ const base = {schedule:"full",age:"6–9",am:"lego",pm:"roblox"};
 const line = ({id,options,quantity}) => {
   const s = week.sessions.find(s => s.id === id);
   const draft = products.find(p => p.sku === s.sku);
-  for(const {name,choices} of draft.options) assert(choices.some(c=>c.text===options[name]));
-  return {productId:id,sku:s.sku,amount:quantity,price:374.99,
-    selectedOptions:Object.entries(options).map(([name,value])=>({name,value}))};
+  for(const {name,choices,required} of draft.options) if(required || name in options) assert(choices.some(c=>c.text===options[name]));
+  const selectedOptions=Object.entries(options).map(([name,value])=>({name,value,
+    priceModifier:draft.options.find(o=>o.name===name).choices.find(c=>c.text===value).priceModifier||0}));
+  return {productId:id,sku:s.sku,amount:quantity,price:374.99+selectedOptions.reduce((n,o)=>n+o.priceModifier,0),selectedOptions};
 };
 function payload(choices, tier, native=false) {
   const items = choices.flatMap(c=>registrationLines(week,c)).map(line);
@@ -31,11 +32,12 @@ for (const age of ["6–9","9–12"]) {
     for(const p of pm) choices.push({age,am:a.key,pm:p.key,schedule:"full"});
   }
   for (const p of pm) choices.push({age,pm:p.key,schedule:"pm"});
-  for (const c of choices) for (const tier of [null,...week.tiers]) for(const native of [true,false]) {
-    const body=payload([c],tier,native);
+  for (const c of choices) for (const tier of [null,...week.tiers]) for(const native of [true,false])
+  for (const care of {am:["none","before"],pm:["none","after"],full:["none","both","before","after"]}[c.schedule]) {
+    const body=payload([{...c,care}],tier,native);
     const [discount]=springDiscount(body);
-    const total=body.cart.items.length*week.half-Math.round(body.cart.discount*100)-Math.round((discount?.value??0)*100);
-    assert.equal(total,weeklyPrice(week,c.schedule,tier?.key).total);
+    const total=body.cart.items.reduce((n,i)=>n+Math.round(i.price*100),0)-Math.round(body.cart.discount*100)-Math.round((discount?.value??0)*100);
+    assert.equal(total,weeklyPrice(week,c.schedule,tier?.key).total+({none:0,before:4900,after:9900,both:12900})[care]);
     cases++;
   }
 }
@@ -80,6 +82,37 @@ function mockCart({reject,price=499.99}={}){
     removeProduct(i,done){items.splice(i,1);done(true)}};
 }
 const api=mockCart();
+assert.throws(()=>registrationLines(week,{...base,schedule:"am",care:"after"}),/care/);
+assert.throws(()=>registrationLines(week,{...base,schedule:"pm",care:"both"}),/care/);
+const bundle={...base,care:"both"};
+const altered=payload([bundle],null);
+const checkbox=structuredClone(altered);
+const empty={name:"Extended care",type:"CHOICES",selections:[],valuesArray:[],value:""};
+checkbox.cart.items[1].selectedOptions.push(empty);
+const noCare=payload([base],null);
+for (const item of noCare.cart.items) item.selectedOptions.push(empty);
+assert.equal(discountValue(noCare),249.99);
+empty.value = "None";
+assert.equal(discountValue(noCare),249.99);
+const formatted = structuredClone(altered);
+formatted.cart.items[0].selectedOptions[2].value += " (+$129)";
+assert.equal(discountValue(formatted),249.99);
+formatted.cart.items[0].price += 1;
+assert.deepEqual(springDiscount(formatted),[]);
+const checked=checkbox.cart.items[0].selectedOptions[2];
+checked.type="CHOICES";
+checked.selections=[{selectionTitle:checked.value,selectionModifier:129,selectionModifierType:"ABSOLUTE"}];
+checked.valuesArray=[checked.value];
+delete checked.value;
+assert.equal(discountValue(checkbox),249.99);
+checked.selections.push(checked.selections[0]);
+assert.deepEqual(springDiscount(checkbox),[]);
+altered.cart.items[0].selectedOptions[2].priceModifier=1;
+assert.deepEqual(springDiscount(altered),[]);
+const twins=mockCart({price:1128.98});
+await prepareCart(twins,week,[base,bundle],"");
+assert.deepEqual(twins.items.map(i=>i.quantity),[1,2,1]);
+assert.equal(discountValue(payload([base,bundle],null)),499.98);
 await prepareCart(api,week,[base],"");
 await prepareCart(api,week,[base],"");
 assert.equal(api.items.length,2);

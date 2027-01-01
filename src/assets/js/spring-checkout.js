@@ -1,4 +1,4 @@
-import { registrationLines, weeklyPrice } from "./spring-cart.js";
+import { registrationLines, weeklyPrice, careName, careValue } from "./spring-cart.js";
 
 function operation(run) {
   return new Promise((resolve, reject) => {
@@ -8,7 +8,7 @@ function operation(run) {
 }
 
 function key(id, options) {
-  return JSON.stringify([id, options?.["Age group"], options?.Schedule]);
+  return JSON.stringify([id, options?.["Age group"], options?.Schedule, careValue(options?.[careName])]);
 }
 
 // Ecwid merges identical seats. Compare the entire cart before removing a
@@ -35,7 +35,7 @@ export async function prepareCart(api, week, choices, tier) {
       if (lines.has(k)) lines.get(k).quantity++;
       else lines.set(k, line);
     }
-    due += weeklyPrice(week, choice.schedule, tier).total;
+    due += weeklyPrice(week, choice.schedule, tier, choice.care).total;
   }
   const wanted = [...lines.values()];
   const priced = cart => matches(cart, wanted) && Number.isFinite(cart.total) && Math.round(cart.total * 100) === due;

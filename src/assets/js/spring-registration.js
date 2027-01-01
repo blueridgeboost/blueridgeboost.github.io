@@ -1,5 +1,5 @@
 import { prepareCart } from "./spring-checkout.js";
-import { addRegistration, previewCart, registrationLines, weeklyPrice } from "./spring-cart.js";
+import { addRegistration, previewCart, registrationLines, weeklyPrice, allowsCare, careLabels } from "./spring-cart.js";
 
 const byId = (id) => document.getElementById(id);
 const form = byId("camp-store");
@@ -13,6 +13,7 @@ const schedules = { full: "Full day", am: "Morning only", pm: "Afternoon only" }
 const pairs = [...form.querySelectorAll("[data-am]")];
 const eligible = (s, age) => !age || s.ages.includes(age);
 const saved = [];
+const choiceKeys = ["schedule", "age", "am", "pm", "care"];
 let editing = 0;
 
 function savings(labelId, valueId, amount) {
@@ -26,6 +27,10 @@ function savings(labelId, valueId, amount) {
 function refresh() {
   const schedule = selected("schedule");
   const age = selected("age");
+  for (const input of form.querySelectorAll("[name=care]")) {
+    input.parentElement.hidden = input.disabled = !allowsCare(schedule, input.value);
+  }
+  if (!allowsCare(schedule, selected("care"))) form.elements.namedItem("care").value = "none";
   byId("sb-error").textContent = "";
   form.querySelector(".sb-pairs").hidden = schedule !== "full";
   for (const s of week.sessions) {
@@ -50,9 +55,13 @@ function refresh() {
   }
   form.querySelector(".sb-jump").hidden = !age || !selected("am") || !selected("pm");
   byId("sb-format").textContent = schedules[schedule] + (age ? " · Ages " + age : "");
-  const rate = weeklyPrice(week, schedule, tierKey);
+  const care = selected("care");
+  const rate = weeklyPrice(week, schedule, tierKey, care);
   byId("sb-base").textContent = money(rate.base);
-  byId("sb-base").parentElement.hidden = !rate.savings;
+  byId("sb-base").parentElement.hidden = !rate.savings && !rate.fee;
+  byId("sb-care-price").parentElement.hidden = !rate.fee;
+  byId("sb-care-label").textContent = careLabels[care]?.split(" (")[0] || "";
+  byId("sb-care-price").textContent = money(rate.fee);
   savings("sb-tier-name", "sb-off", rate.savings);
   byId("sb-total").textContent = money(rate.total);
   for (const input of form.querySelectorAll("[name=schedule]")) {
@@ -74,9 +83,9 @@ for (const button of pairs) {
 form.addEventListener("change", refresh);
 
 function loadLastChoice(choice = saved[editing]) {
-  for (const key of ["schedule", "age", "am", "pm"]) {
+  for (const key of choiceKeys) {
     for (const radio of form.querySelectorAll("[name=" + key + "]")) {
-      radio.checked = radio.value === (choice?.[key] || (key === "schedule" ? "full" : ""));
+      radio.checked = radio.value === (choice?.[key] || (key === "schedule" ? "full" : key === "care" ? "none" : ""));
     }
   }
   refresh();
@@ -104,9 +113,11 @@ async function showReview(choices) {
   const list = byId("sb-registrations");
   list.replaceChildren();
   let base = 0;
+  let fees = 0;
   let total = 0;
   choices.forEach((choice, i) => {
-    const rate = weeklyPrice(week, choice.schedule, tierKey);
+    const rate = weeklyPrice(week, choice.schedule, tierKey, choice.care);
+    fees += rate.fee;
     base += rate.base;
     total += rate.total;
     const row = append(list, "section", "");
@@ -115,6 +126,7 @@ async function showReview(choices) {
     if (choice.am) append(row, "p", "9 AM – noon · " + session(choice.am).title);
     if (choice.schedule === "full") append(row, "p", "Noon – 1 PM · Supervised lunch");
     if (choice.pm) append(row, "p", "1 – 4 PM · " + session(choice.pm).title);
+    append(row, "p", rate.fee ? careLabels[choice.care] + " · " + money(rate.fee) : "No extended care");
     if (choices.length > 1) {
       const change = append(row, "button", "Edit");
       change.type = "button";
@@ -131,7 +143,9 @@ async function showReview(choices) {
   if (total !== bill.total) throw Error("The weekly price changed. Please check your selections.");
   saved.splice(0, saved.length, ...choices);
   byId("sb-subtotal").textContent = money(base);
-  savings("sb-review-tier", "sb-savings", base - total);
+  savings("sb-review-tier", "sb-savings", base + fees - total);
+  byId("sb-review-care").parentElement.hidden = !fees;
+  byId("sb-review-care").textContent = money(fees);
   byId("sb-bill-total").textContent = money(bill.total);
   byId("sb-return").hidden = false;
   if (!review.open) review.showModal();
@@ -141,7 +155,7 @@ async function showReview(choices) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (review.open) return;
-  const choice = { age: selected("age"), schedule: selected("schedule") };
+  const choice = { age: selected("age"), schedule: selected("schedule"), care: selected("care") };
   for (const period of ["am", "pm"]) {
     if (choice.schedule === "full" || choice.schedule === period) choice[period] = selected(period);
   }
@@ -164,7 +178,7 @@ document.addEventListener("brb:before-signin", ({ detail }) => {
     dates: week.dates,
     saved,
     editing,
-    current: Object.fromEntries(["schedule", "age", "am", "pm"].map((key) => [key, selected(key)])),
+    current: Object.fromEntries(choiceKeys.map((key) => [key, selected(key)])),
   };
 });
 document.addEventListener("brb:after-signin", ({ detail }) => {

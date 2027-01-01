@@ -1,24 +1,26 @@
 <template id="brb-choice-template">
   <section class="brb-choice" aria-label="Checkout options">
-    <strong>How would you like to check out?</strong>
-    <a href="#!/~/signin">Sign in for member benefits</a>
-    <p>Use your household email for loyalty rewards and eligible discounts.</p>
+    <strong>Checkout</strong>
+    <a href="#!/~/signin">Sign in for loyalty pricing</a>
+    <p>Use the email from your previous bookings.</p>
     <button type="button">Continue as guest</button>
-    <p>Pay the regular price without loyalty benefits or discounts.</p>
+    <p>Guest checkout doesn’t include loyalty rewards or tier discounts.</p>
   </section>
 </template>
 <style>
 @media(max-width:600px){.classes-hero .classes-eyebrow,.classes-eyebrow{white-space:normal!important;max-width:100%;flex-wrap:wrap;box-sizing:border-box}}
-.ec-cart .brb-choice{display:grid;gap:10px;padding:20px;background:#f3f7ff;border:1px solid #cedcf4;border-radius:14px;margin:0 0 20px;color:#132849;text-align:left}
-.ec-cart .brb-choice strong{font:bold 19px/1.3 Arial,sans-serif}
-.ec-cart .brb-choice p{font:15px/1.45 Arial,sans-serif;color:#405475;margin:0}
-.ec-cart .brb-choice :is(button,a){font:bold 16px/1.35 Arial,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box;text-align:center;border-radius:9px;padding:13px 10px;border:1px solid #2254b5;background:white;color:#16469f}
-.ec-cart .brb-choice a{background:#2158c8;color:white}
+/* The embedded store resets sections and links to block and inline. */
+.ec-cart section.brb-choice{display:grid!important;grid-template-columns:minmax(0,1fr);gap:9px;padding:18px;background:#f3f7ff;border:1px solid #cedcf4;border-radius:14px;margin:0 0 20px;color:#132849;text-align:left;box-sizing:border-box;width:100%}
+.ec-cart .brb-choice>strong{display:block;font:bold 20px/1.3 Arial,sans-serif;margin-bottom:5px}
+.ec-cart .brb-choice>p{font:14px/1.45 Arial,sans-serif;color:#405475;margin:0}
+.ec-cart .brb-choice>:is(button,a){display:block!important;width:100%;white-space:normal!important;height:auto!important;min-height:46px;font:bold 16px/1.35 Arial,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box;text-align:center;border-radius:9px;padding:12px 9px;border:1px solid #2254b5;background:white;color:#16469f}
+.ec-cart .brb-choice>button{margin-top:8px}
+.ec-cart .brb-choice>a,.ec-cart .brb-choice>a:visited{background:#2158c8;color:white!important}
 .ec-cart .brb-choice :is(button,a):focus-visible{outline:3px solid #ed9128;outline-offset:3px}
 .ec-cart[data-brb-mode="choose"] .ec-cart__steps,
 .ec-cart[data-brb-mode] .ec-cart-discount-group__coupon,
 .ec-cart[data-brb-mode="guest"] .brb-choice button,
-.ec-cart[data-brb-mode="guest"] .brb-choice a+p{display:none!important}
+.ec-cart[data-brb-mode="guest"] .brb-choice p{display:none!important}
 </style>
 <script>
 (() => {

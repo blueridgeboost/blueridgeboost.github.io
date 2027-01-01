@@ -1,6 +1,23 @@
 // Each activity has one product. Age and the linked session identify the booking.
 // Student details belong on the same post-purchase form as one-day camps.
 const group = "Age group";
+export const careName = "Extended care";
+export const careLabels = {
+  before: "Before care (8–9 AM)",
+  after: "After care (4–5:30 PM)",
+  both: "Before + after care (8–9 AM and 4–5:30 PM)",
+};
+export function allowsCare(schedule, care) {
+  return care === "none" || (Object.hasOwn(careLabels, care) &&
+    (schedule === "full" || (schedule === "am" && care === "before") || (schedule === "pm" && care === "after")));
+}
+export function carePeriod(care) {
+  // The full-day bundle is charged once on the morning seat.
+  return care === "after" ? "pm" : "am";
+}
+export function careValue(value) {
+  return Array.isArray(value) ? value.join(", ") : value || "";
+}
 export const scheduleFor = (partner) => partner ? "Full day with " + partner.title : "Half day";
 
 export function productDrafts(week) {
@@ -18,6 +35,9 @@ export function productDrafts(week) {
       { name: "Schedule", type: "SELECT", required: true,
         choices: [undefined, ...week.sessions.filter(s => s.period !== session.period)]
           .map(partner => ({ text: scheduleFor(partner) })) },
+      { name: careName, type: "CHECKBOX", required: false,
+        choices: Object.keys(careLabels).filter(k => carePeriod(k) === session.period)
+          .map(k => ({text: careLabels[k], priceModifier: week.care[k]/100, priceModifierType: "ABSOLUTE"})) },
     ],
   }));
 }
@@ -25,6 +45,8 @@ export function productDrafts(week) {
 export function registrationLines(week, choice) {
   const periods = { full: ["am", "pm"], am: ["am"], pm: ["pm"] }[choice.schedule];
   if (!Array.isArray(periods)) throw Error("Choose a schedule.");
+  const care = choice.care ?? "none";
+  if (!allowsCare(choice.schedule, care)) throw Error("Choose extended care that fits your schedule.");
   return periods.map((period) => {
     const item = week.sessions.find((s) => s.period === period && s.key === choice[period]);
     if (!item?.ages.includes(choice.age))
@@ -32,15 +54,19 @@ export function registrationLines(week, choice) {
     const partner = choice.schedule === "full"
       ? week.sessions.find(s => s.key === choice[period === "am" ? "pm" : "am"])
       : undefined;
-    return { id: item.id, quantity: 1, options: { [group]: choice.age, Schedule: scheduleFor(partner) } };
+    const options = { [group]: choice.age, Schedule: scheduleFor(partner) };
+    if (care !== "none" && carePeriod(care) === period) options[careName] = careLabels[care];
+    return { id: item.id, quantity: 1, options };
   });
 }
 
-export function weeklyPrice(week, schedule, tierKey) {
+export function weeklyPrice(week, schedule, tierKey, care = "none") {
+  if (!allowsCare(schedule, care)) throw Error("Choose extended care that fits your schedule.");
+  const fee = care === "none" ? 0 : week.care[care];
   const tier = week.tiers.find((t) => t.key === tierKey);
   const base = schedule === "full" ? week.full : week.half;
   const savings = Math.round((base * (tier?.percent || 0)) / 100);
-  return { base, savings, total: base - savings };
+  return { base, savings, fee, total: base - savings + fee };
 }
 
 // Each explicit full-day choice links two seats. Never infer a pair from
@@ -132,6 +158,7 @@ export async function addRegistration(cart, week, choice) {
 export function previewCart(week) {
   const seats = new Map();
   const pairs = [];
+  let fees = 0;
   return {
     addSeats(lines) {
       for (const { id } of lines) {
@@ -143,6 +170,8 @@ export function previewCart(week) {
           throw Error("This session is unavailable. Please choose another camp.");
       }
       for (const { id, options } of lines) {
+        const care = Object.keys(careLabels).find(k => careLabels[k] === options[careName]);
+        if (care) fees += week.care[care];
         const age = options[group],
           key = id + "/" + age;
         const product = week.sessions.find((s) => s.id === id);
@@ -166,7 +195,7 @@ export function previewCart(week) {
       }));
       const { discounts } = springPromotion(week, { storeId: week.store, cart: { items } }, tier, pairs);
       const count = items.reduce((n, s) => n + s.quantity, 0);
-      const subtotal = count * week.half;
+      const subtotal = count * week.half + fees;
       const discount = count * prior + Math.round((discounts[0]?.value || 0) * 100);
       return { subtotal, discount, total: subtotal - discount };
     },

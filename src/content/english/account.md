@@ -21,7 +21,7 @@ sitemap_exclude: true
   </p>
 </section>
 
-<p>STEM Lab families can <a href="/stem-lab/#pricing">compare plans</a>, <a href="/classes/#classes-list">choose classes</a> or <a href="/stem-lab/#reserve">request Open Lab time</a>. Use the same email for your store account and Stripe membership.</p>
+<p class="account-lab">STEM Lab families can <a href="/stem-lab/#pricing">compare plans</a>, <a href="/classes/#classes-list">choose classes</a> or <a href="/stem-lab/#reserve">request Open Lab time</a>. Use the same email for your store account and Stripe membership.</p>
 
 <div id="brb-account-storefront">
   <script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?106136041&data_platform=code" charset="utf-8"></script>
@@ -62,4 +62,35 @@ sitemap_exclude: true
   color: #0866E8;
   font-weight: 600;
 }
+main:has(.account-page .ec-cart) .page-header,
+.account-page:has(.ec-cart) > :is(.account-lab,.account-intro) { display:none }
+.account-page:has(.ec-cart) {margin-top:0;padding:0;max-width:1020px}
+.account-page .ec-cart .brb-booking {
+  display:block;box-sizing:border-box;color:#132849;text-align:left;
+  font:16px/1.45 Arial,sans-serif;margin:0 0 12px;
+}
+.account-page .ec-cart .brb-booking h2 {
+  display:block;font:bold 22px/1.25 Arial,sans-serif;margin:0 0 6px;color:#132849;
+}
+.account-page .ec-cart .brb-booking p {
+  display:block;margin:0 0 3px;font:15px/1.45 Arial,sans-serif;color:#465b78;
+}
+.account-page .ec-cart .brb-booking div {
+  display:flex!important;gap:10px;justify-content:space-between;align-items:baseline;
+  color:#364f6f;font:16px/1.4 Arial,sans-serif;margin-top:9px;
+}
+.account-page .ec-cart .brb-booking b {
+  font:bold 16px/1.35 Arial,sans-serif;text-align:right;color:#132849;
+}
+.account-page .ec-cart .brb-booking .brb-tuition {border-top:1px solid #cddbed;padding-top:14px;margin-top:16px}
+.account-page .ec-cart .brb-booking button {
+  display:block;cursor:pointer;text-decoration:underline;color:#174fae;border:0;background:transparent;
+  font:bold 15px/1.4 Arial,sans-serif;padding:12px 0 6px;margin-top:4px;
+}
+.account-page .ec-cart .brb-booking button:focus-visible {outline:2px solid #174fae}
+.account-page .brb-booking:not(.brb-expanded) ~ .ec-cart__products,
+.account-page .brb-booking:not(.brb-expanded) ~ .ec-cart__summary :is(.ec-cart-summary__row--items,.ec-cart-summary__row--discount) {
+  display:none!important;
+}
+.account-page .brb-booking.brb-expanded > :is(div,p,h2) {display:none!important}
 </style>

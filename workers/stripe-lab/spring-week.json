@@ -3,6 +3,7 @@
   "dates": "April 5–9, 2027",
   "full": 49999,
   "half": 37499,
+  "care": { "before": 4900, "after": 9900, "both": 12900 },
   "sessions": [
     {
       "ages": [

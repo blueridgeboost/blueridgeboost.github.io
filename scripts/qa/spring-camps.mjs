@@ -87,7 +87,8 @@ try {
   assert(drafts.every((d) => !d.enabled && d.quantity === (/-(LEGO|SPHERO)$/.test(d.sku) ? 18 : 16) && d.price === 374.99));
   assert(
     drafts.every(
-      (d) => d.options.length === 2 && d.options[0].type === "SELECT" && d.options[0].choices.length,
+      (d) => d.options.length === 3 && d.options[0].type === "SELECT" && d.options[0].choices.length &&
+          d.options[2].name === "Extended care" && !d.options[2].required,
     ),
   );
   assert.equal(await find("#my-store-106136041").count(), 0);
@@ -149,6 +150,36 @@ try {
     }
   }
   console.log(cases, "cart and tier checks passed");
+  const care = (v) => click('[name=care][value='+v+']');
+  await setProfile(null);
+  await click(".sb-age label:first-child");
+  await click("[data-am=lego]");
+  await care("both");
+  assert.equal(await value("#sb-total"), "$628.99");
+  await setProfile(groups.tier3);
+  assert.equal(await value("#sb-total"), "$553.99");
+  await click(".sb-primary[type=submit]");
+  assert.equal(await value("#sb-review-care"), "$129.00");
+  assert.equal(await value("#sb-savings"), "−$75.00");
+  await click("#sb-another");
+  assert(await find("[name=care][value=none]").isChecked());
+  await schedule("pm");
+  assert.equal(await find("[name=care]:visible").count(),2);
+  await care("after");
+  await click(".sb-age label:first-child");
+  await click("label[for=pick-roblox]");
+  await click(".sb-primary[type=submit]");
+  assert.equal(await value("#sb-bill-total"), "$971.73");
+  assert.equal(await value("#sb-review-care"), "$228.00");
+  await find("#sb-registrations button").first().click();
+  assert(await find("[name=care][value=both]").isChecked());
+  await schedule("am");
+  assert(await find("[name=care][value=none]").isChecked());
+  assert.equal(await find("[name=care]:visible").count(),2);
+  await care("before");
+  assert.equal(await value("#sb-total"), "$367.74");
+  await setProfile(null);
+  await page.reload();
   const choice = { schedule: "full", am: "lego", pm: "roblox", age: "6–9" };
   const cart = previewCart(week);
   await addRegistration(cart, week, { ...choice, schedule: "am" });
