@@ -47,12 +47,23 @@ function row(title, value, cls = "") {
   line.append(node("span", title), node("strong", value));
   return line;
 }
+function campCover(session, variant) {
+  const img = node("img", "", "su-cover");
+  img.alt = ""; // The session title, date and time are already in the planner.
+  img.width = variant === "preview" ? 480 : 720;
+  img.height = variant === "preview" ? 348 : 720;
+  img.loading = "lazy";
+  img.src = images[session.id][variant];
+  return img;
+}
+
 function showProject(session) {
   const w = weeks[draft.week];
   get("project-when").textContent = w.dates + " · " + times[session.period];
   get("project-title").textContent = session.title;
   const body = get("days");
   body.replaceChildren();
+  if (images[session.id]) body.append(campCover(session, "cover"));
   for (const group of session.groups) {
     if (draft.age && (group.age === "9–12") !== (draft.age === "9–12")) continue;
     const list = node("dl");
@@ -73,10 +84,7 @@ function drawTracks(w) {
     const sessions = w.sessions.filter(s => s.topic === track.name && periods(draft.schedule).includes(s.period));
     if (draft.age && !sessions[0].ages.includes(draft.age)) continue;
     const card = node("article", "", "su-card");
-    const img = node("img");
-    img.src = images[track.key];
-    img.alt = "";
-    card.append(img, node("h3", track.name));
+    card.append(node("h3", track.name));
     for (const s of sessions) {
       const section = node("div", "", "su-session");
       const pick = action("", () => {
@@ -84,6 +92,7 @@ function drawTracks(w) {
         refresh();
       }, "su-pick");
       pick.dataset.key = s.key;
+      if (images[s.id]) pick.append(campCover(s, "preview"));
       const labels = draft.age ? [s.groups[draft.age === "9–12" ? 1 : 0].age] : s.groups.map(g => g.age);
       pick.append(node("span", s.period.toUpperCase() + " · " + times[s.period]), node("strong", s.title),
         node("small", "Ages " + labels.join(" and ")));
