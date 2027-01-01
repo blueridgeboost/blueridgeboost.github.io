@@ -36,3 +36,10 @@
 {{ end }}
 
 {{ partial "checkout-choice.html" . }}
+{{ if eq .Params.section "account" }}
+  {{ with site.GetPage "/spring-break-camps" }}
+    <script type="application/json" id="spring-week">{{ partial "spring-week.html" .Params | jsonify | safeJS }}</script>
+    {{ $cart := resources.Get "js/spring-summary.js" | js.Build (dict "targetPath" "js/spring-summary.js") | fingerprint }}
+    <script defer src="{{ $cart.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
