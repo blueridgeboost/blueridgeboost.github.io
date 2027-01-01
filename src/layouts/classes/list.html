@@ -212,6 +212,9 @@
              - Homeschool Engineering → All, Robotics, Homeschool */}}
       <div id="classes-homeschool-grid" class="classes-hs-grid">
         <article class="classes-hs-card classes-hs-card--math" data-hs-show="math">
+          {{ with (resources.Get "images/classes/homeschool/math.webp").Fill "640x464 Top webp q84" }}
+            <img class="classes-hs-card__art" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" alt="">
+          {{ end }}
           <header class="classes-hs-card__head">
             <span class="classes-hs-card__eyebrow">Homeschool · Math</span>
             <h3 class="classes-hs-card__title">Homeschool Math</h3>
@@ -236,6 +239,9 @@
         </article>
 
         <article class="classes-hs-card classes-hs-card--engineering" data-hs-show="engineering">
+          {{ with (resources.Get "images/classes/homeschool/engineering.webp").Fill "640x464 Top webp q84" }}
+            <img class="classes-hs-card__art" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" alt="">
+          {{ end }}
           <header class="classes-hs-card__head">
             <span class="classes-hs-card__eyebrow">Homeschool · Engineering</span>
             <h3 class="classes-hs-card__title">Homeschool Engineering</h3>
@@ -735,6 +741,16 @@
   box-shadow: 0 4px 14px rgba(11, 31, 63, 0.06);
 }
 .classes-hs-card--math { border-top-color: var(--cp-orange); }
+.classes-hs-card__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
 .classes-hs-card__head { margin-bottom: 0.65rem; }
 .classes-hs-card__eyebrow {
   display: inline-block;
