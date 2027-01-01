@@ -55,22 +55,32 @@
 .summer .su-hint {font-size:14px;color:#475e79; margin:12px 0 15px}
 #su-tracks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:13px}
 .su-card, .su-summary {display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px #1e37650a}
-.su-card {padding:0 13px 14px}
-.su-card img {height:clamp(105px,10vw,140px); width:calc(100% + 26px);max-width:none;margin:0 -13px 13px;object-fit:cover;border-radius:15px 15px 0 0}
+.su-card {padding:14px 13px;container-type:inline-size}
 .su-card h3 {margin-bottom:12px;line-height:1.2;letter-spacing:-.02em}
 .su-session {margin-bottom:10px}
 .summer .su-pick {display:flex;flex-direction:column;align-items:start;gap:5px;position:relative;width:100%;text-align:left;padding:12px;min-height:108px}
+/* Preview the illustration here. Daily activities shows the entire square cover. */
+.su-pick .su-cover {display:block;width:calc(100% + 20px);max-width:none;height:auto;aspect-ratio:1.55;object-fit:cover;margin:-10px -10px 5px;border-radius:7px 7px 0 0}
+#su-days .su-cover {float:right;width:min(40%,210px);height:auto;border-radius:12px;margin:15px 0 12px 16px}
+#su-days dl {clear:both}
 .su-pick strong {font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.22}
 .su-pick span {font-size:12px;letter-spacing:0;padding-right:20px}
 .su-pick small {font-size:13px;color:#486080;font-weight:600;margin-top:auto}
-.su-pick::after {content:"";position:absolute;right:10px;top:11px;width:18px;height:18px;border-radius:50%;border:1.5px solid #9aaccb}
+.su-pick::after {content:"";position:absolute;right:10px;top:11px;background:white;box-shadow:0 0 0 2px white;width:18px;height:18px;border-radius:50%;border:1.5px solid #9aaccb}
 .su-pick[aria-pressed=true]::after {border:5px solid var(--blue);background:#fff}
 .su-card .su-secondary {margin-top:auto;padding-inline:4px;font-size:14px}
 @supports(grid-template-rows:subgrid) {
   #su-tracks {row-gap:0}
-  .su-card {display:grid;grid-row:span 5;grid-template-rows:subgrid;margin-bottom:14px}
+  .su-card {display:grid;grid-row:span 4;grid-template-rows:subgrid;margin-bottom:14px}
+  .su-card:has(.su-session:last-child) {grid-row:span 2}
   .su-session {display:flex;flex-direction:column;align-items:start}
   .su-session .su-pick {flex:1}
+}
+@container (min-width: 280px) {
+  .summer .su-pick:has(.su-cover) {display:grid;grid-template-columns:min(36%,160px) 1fr;grid-template-rows:1fr auto 1fr;column-gap:12px}
+  .su-pick .su-cover {grid-row:1/-1;align-self:center;width:100%;aspect-ratio:1.18;margin:0;border-radius:7px}
+  .su-pick:has(.su-cover) span {align-self:end}
+  .su-pick:has(.su-cover) small {margin-top:0}
 }
 .su-summary {position:sticky;top:90px;padding:19px;align-self:start}
 .su-review-heading {padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -126,9 +136,8 @@ body:has(.summer dialog[open]) {overflow:hidden}
   .su-discounts {flex-direction:column;align-items:start;gap:8px;padding:12px 14px;margin-bottom:18px}
   .su-discounts p {font-size:14px}
   #su-date {margin-left:38px;font-size:14px}
-  .su-card {display:flex;grid-row:auto}
+  #su-tracks .su-card {display:flex;grid-row:auto}
   #su-tracks {grid-template-columns:1fr}
-  .su-card img {height:140px}
   .su-session .su-pick {min-height:0}
   .su-summary {display:flex}
   .su-schedules strong {font-size:15px}

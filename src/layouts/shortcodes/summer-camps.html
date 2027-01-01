@@ -2,11 +2,11 @@
 {{ $style := resources.Get "css/summer-registration.css" | minify | fingerprint }}
 {{ $script := resources.Get "js/summer-registration.js" | js.Build (dict "targetPath" "js/summer-registration.js" "minify" true) | fingerprint }}
 {{ $weeks := hugo.Data.summer2027 }}
-{{ $photos := dict "mc" "mine.jpg" "roblox" "classes/grouproblox.jpg" "lego" "classes/legobots.jpg" "bricks" "legocomputer.jpg" "build" "classes/build.jpg" "battle" "brbrobotics.jpg" "sumo" "classes/sumo.png" "science" "science.jpg" "micro" "classes/computerroom.jpg" "code" "computersibs.jpg" "vex" "classes/indi.jpg" }}
 {{ $images := dict }}
-{{ range $key, $path := $photos }}
-  {{ $photo := (resources.Get (printf "images/%s" $path)).Fill "640x300 Center webp q82" }}
-  {{ $images = merge $images (dict $key $photo.RelPermalink) }}
+{{ range resources.Match "images/camps/summer-2027/*.webp" }}
+  {{/* The artwork occupies the top 73% of each square Ecwid cover. */}}
+  {{ $preview := .Fill "480x348 Top webp q84" }}
+  {{ $images = merge $images (dict (path.BaseName .Name) (dict "cover" .RelPermalink "preview" $preview.RelPermalink)) }}
 {{ end }}
 {{ $rates := partial "summer-rates.html" . }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">

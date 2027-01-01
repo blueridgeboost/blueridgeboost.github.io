@@ -7,11 +7,16 @@ import {prepareCampCart} from "../../src/assets/js/spring-checkout.js";
 const html = await (await fetch("http://localhost:1313/summer-camps/")).text();
 const json = html.match(/<script[^>]*id=["']?summer-data["']?[^>]*>([\s\S]*?)<\/script>/);
 assert.ok(json, "Hugo should render summer data");
-const {weeks:data, rates} = JSON.parse(json[1]);
+const {weeks:data, rates, images} = JSON.parse(json[1]);
 assert.deepEqual(rates.careLabels, careLabels, "Summer care options must match Spring Break checkout");
 assert.equal(data.length, 10);
 const weeks = data.map((week, i) => summerWeek(week, i, rates));
-assert.equal(weeks.flatMap(w => w.sessions).length, 52);
+const sessions = weeks.flatMap(w => w.sessions);
+assert.equal(sessions.length, 52);
+for (const {id, title} of sessions) {
+  assert.ok(images[id]?.cover.endsWith("/" + id + ".webp"), "Missing summer cover for " + title);
+  assert.ok(images[id].preview.includes("/" + id + "_"), "Mismatched preview for " + title);
+}
 assert.equal(weeks.flatMap(w => w.sessions.flatMap(s => s.groups.flatMap(g => g.days))).length, 500);
 const test = structuredClone(weeks);
 let id = 0, count = 0;
