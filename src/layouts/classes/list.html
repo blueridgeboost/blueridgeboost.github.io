@@ -115,7 +115,7 @@
           <span class="classes-tracks__icon" aria-hidden="true">🏠</span>
           <h3 class="classes-tracks__title">Homeschool STEM</h3>
           <p class="classes-tracks__age">Daytime · Ages 6–18</p>
-          <p class="classes-tracks__desc">Coding, math and engineering. See the January Wednesday schedule and individual class times.</p>
+          <p class="classes-tracks__desc">Coding, math and engineering. See Tuesday and Wednesday schedules and individual class times.</p>
           <a class="classes-tracks__cta" href="#january-wednesdays">Browse Homeschool ↓</a>
         </div>
 
@@ -1048,6 +1048,9 @@
 
   // Ecwid can scroll past the timetable to its own grid after loading the category.
   // Correct that jump only until the parent starts navigating the page.
+  function homeschoolTarget() {
+    return document.getElementById(location.hash === '#january-tuesdays' ? 'january-tuesdays' : 'january-wednesdays');
+  }
   function keepScheduleVisible() {
     var controller = new AbortController();
     var options = { passive: true, signal: controller.signal };
@@ -1058,7 +1061,7 @@
     window.addEventListener('scroll', function () {
       if (Math.abs(grid.getBoundingClientRect().top) < 2) {
         stop();
-        document.getElementById('january-wednesdays').scrollIntoView({behavior: 'instant'});
+        homeschoolTarget().scrollIntoView({behavior: 'instant'});
       }
     }, options);
   }
@@ -1087,7 +1090,7 @@
       if (!openEcwidCategory(categoryId) && window.Ecwid && Ecwid.OnAPILoaded) {
         Ecwid.OnAPILoaded.add(function () { openEcwidCategory(categoryId); });
       }
-      var target = pillKey === 'homeschool' ? document.getElementById('january-wednesdays') : grid;
+      var target = pillKey === 'homeschool' ? homeschoolTarget() : grid;
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
@@ -1125,7 +1128,7 @@
   });
 
   // Direct schedule links need the same filter as Browse Homeschool.
-  if (location.hash === "#january-wednesdays") {
+  if (location.hash === "#january-wednesdays" || location.hash === "#january-tuesdays") {
     document.querySelector(".classes-filter__pill[data-pill=homeschool]").click();
   } else {
     applyHomeschoolVisibility("all");

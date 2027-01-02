@@ -1,77 +1,107 @@
 {{- $plan := hugo.Data.pricing.subscriptions.homeschool -}}
 {{- $wed := $plan.january_wednesdays -}}
+{{- $tue := $plan.january_tuesdays -}}
 <style>
-  #january-wednesdays { scroll-margin-top: 1rem; margin: 1.25rem 0; color: #132849; }
-  #january-wednesdays h3 { margin: 0 0 .35rem; font-size: 1.35rem; font-weight: 800; color: inherit; }
-  #january-wednesdays p { font-size: .96rem; margin: .35rem 0; line-height: 1.5; }
-  #january-wednesdays dl { margin: 1rem 0; border: 1px solid #d6e1ee; border-radius: .9rem; overflow: hidden; }
-  #january-wednesdays dl > div { display: grid; grid-template-columns: 10.5rem 1fr; padding: .6rem 1rem; gap: .25rem 1rem; align-items: center; background: white; font-size: .93rem; }
-  #january-wednesdays dl > div + div { border-top: 1px solid #d6e1ee; }
-  #january-wednesdays dl > div.hs-lesson { background: #eff5ff; padding-block: .85rem; }
-  #january-wednesdays dt { font-weight: 600; font-variant-numeric: tabular-nums; }
-  #january-wednesdays dd { display: flex; flex-wrap: wrap; gap: .25rem .6rem; justify-content: space-between; align-items: center; margin: 0; }
-  #january-wednesdays dd small { display: block; font-size: .86rem; color: #445b77; }
-  #january-wednesdays .hs-included { background: #e5f6f1; border-left: .25rem solid #157361; border-radius: .55rem; padding: .8rem 1rem; margin: .9rem 0; }
-  #january-wednesdays .hs-included p { margin: 0; color: #143f3b; }
-  #january-wednesdays .hs-included p + p { margin-top: .2rem; }
-  #january-wednesdays .hs-rate { text-align: right; white-space: nowrap; color: #1e4bb2; }
-  #january-wednesdays .hs-rate small { font-size: .78rem; font-weight: 600; }
-  #january-wednesdays .hs-rate b { font-size: 1rem; }
+  .hs-schedule { scroll-margin-top: 1rem; margin: 1.25rem 0; color: #132849; }
+  .hs-schedule h3 { margin: 0 0 .35rem; font-size: 1.35rem; font-weight: 800; color: inherit; }
+  .hs-schedule p { font-size: .96rem; margin: .35rem 0; line-height: 1.5; }
+  .hs-schedule dl { margin: 1rem 0; border: 1px solid #d6e1ee; border-radius: .9rem; overflow: hidden; }
+  .hs-schedule dl > div { display: grid; grid-template-columns: 10.5rem 1fr; padding: .6rem 1rem; gap: .25rem 1rem; align-items: center; background: white; font-size: .93rem; }
+  .hs-schedule dl > div + div { border-top: 1px solid #d6e1ee; }
+  .hs-schedule dl > div.hs-lesson { background: #eff5ff; padding-block: .85rem; }
+  .hs-schedule dt { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hs-schedule dd { display: flex; flex-wrap: wrap; gap: .25rem .6rem; justify-content: space-between; align-items: center; margin: 0; }
+  .hs-schedule dd small { display: block; font-size: .86rem; color: #445b77; }
+  .hs-schedule .hs-included { background: #e5f6f1; border-left: .25rem solid #157361; border-radius: .55rem; padding: .8rem 1rem; margin: .9rem 0; }
+  .hs-schedule .hs-included p { margin: 0; color: #143f3b; }
+  .hs-schedule .hs-included p + p { margin-top: .2rem; }
+  .hs-schedule .hs-rate { text-align: right; white-space: nowrap; color: #1e4bb2; }
+  .hs-schedule .hs-rate small { font-size: .78rem; font-weight: 600; }
+  .hs-schedule .hs-rate b { font-size: 1rem; }
   .hs-other-days { margin: 1rem 0 1.25rem; }
   .hs-other-days summary { cursor: pointer; font-weight: 700; color: #214ba4; padding-block: .6rem; }
-  #january-wednesdays .hs-subject { flex: 1 1 11rem; min-width: 0; }
-  #january-wednesdays .hs-purchase { display: flex; align-items: center; gap: .9rem; margin-left: auto; }
-  #january-wednesdays .hs-add { background: #2652bd; color: white; border: 0; border-radius: .55rem; padding: .65rem 1rem; min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; }
-  #january-wednesdays .hs-add:hover { background: #173d96; }
-  #january-wednesdays .hs-details { display: inline-block; padding-block: .2rem; color: #1e4bb2; font-size: .86rem; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
-  #january-wednesdays .hs-details:hover { color: #132849; }
-  #january-wednesdays .hs-details:focus-visible,
-  #january-wednesdays .hs-add:focus-visible { outline: 3px solid #132849; outline-offset: 3px; }
-  #january-wednesdays .hs-add:disabled { opacity: .65; cursor: wait; }
-  #january-wednesdays .hs-feedback { flex-basis: 100%; font-size: .88rem; }
-  #january-wednesdays .hs-feedback:not(:empty) { margin-top: .35rem; }
-  #january-wednesdays .hs-feedback a { color: #173d96; text-decoration: underline; font-weight: 700; }
+  .hs-schedule .hs-subject { flex: 1 1 11rem; min-width: 0; }
+  .hs-schedule .hs-purchase { display: flex; align-items: center; gap: .9rem; margin-left: auto; }
+  .hs-schedule .hs-add { background: #2652bd; color: white; border: 0; border-radius: .55rem; padding: .65rem 1rem; min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; }
+  .hs-schedule .hs-add:hover { background: #173d96; }
+  .hs-schedule .hs-details { display: inline-block; padding-block: .2rem; color: #1e4bb2; font-size: .86rem; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+  .hs-schedule .hs-details:hover { color: #132849; }
+  .hs-schedule .hs-details:focus-visible,
+  .hs-schedule .hs-add:focus-visible { outline: 3px solid #132849; outline-offset: 3px; }
+  .hs-schedule .hs-add:disabled { opacity: .65; cursor: wait; }
+  .hs-schedule .hs-feedback { flex-basis: 100%; font-size: .88rem; }
+  .hs-schedule .hs-feedback:not(:empty) { margin-top: .35rem; }
+  .hs-schedule .hs-feedback a { color: #173d96; text-decoration: underline; font-weight: 700; }
   @media(max-width: 620px) {
-    #january-wednesdays dl > div { grid-template-columns: 1fr; padding-inline: .8rem; }
-    #january-wednesdays dt { font-size: .84rem; }
-    #january-wednesdays .hs-purchase { width: 100%; margin: .45rem 0 0; justify-content: space-between; }
-    #january-wednesdays .hs-rate { text-align: left; }
+    .hs-schedule dl > div { grid-template-columns: 1fr; padding-inline: .8rem; }
+    .hs-schedule dt { font-size: .84rem; }
+    .hs-schedule .hs-purchase { width: 100%; margin: .45rem 0 0; justify-content: space-between; }
+    .hs-schedule .hs-rate { text-align: left; }
+  }
+  .hs-days { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.25rem 0; }
+  .hs-days a { padding: .65rem 1rem; background: #edf4ff; border: 1px solid #c4d5f2; border-radius: .55rem; color: #173d96; font-weight: 700; }
+  .hs-days a:hover, .hs-days a:focus-visible { background: #dceaff; }
+  .hs-subject summary { cursor: pointer; }
+  .hs-subject details[open] { margin-bottom: .5rem; }
+  .hs-subject details[open] summary { margin-bottom: .25rem; }
+  .hs-schedule .hs-photo { width: 8rem; height: auto; border-radius: .5rem; }
+  .hs-schedule .hs-subject summary { display: list-item; }
+  @media(max-width: 620px) {
+    .hs-schedule .hs-photo { width: 100%; max-height: 12rem; object-fit: cover; margin-bottom: .5rem; }
   }
 </style>
-<section id="january-wednesdays" aria-labelledby="hs-wednesday-title">
-  <h3 id="hs-wednesday-title">Wednesday homeschool schedule</h3>
-  <p><strong>{{ $wed.dates }}</strong> · {{ $plan.cohorts.younger.age_range }}</p>
+<nav class="hs-days" aria-label="Homeschool schedules">
+  <a href="#january-wednesdays">Wednesday · {{ $plan.cohorts.younger.age_range }}</a>
+  <a href="#january-tuesdays">Tuesday · {{ $plan.cohorts.older.age_range }}</a>
+</nav>
+{{ range $day := slice $wed $tue }}
+{{ $id := printf "january-%ss" (lower $day.day) }}
+{{ $cohort := index $plan.cohorts $day.cohort }}
+<section class="hs-schedule" id="{{ $id }}" aria-labelledby="{{ $id }}-title">
+  <h3 id="{{ $id }}-title">{{ $day.day }} homeschool schedule</h3>
+  <p><strong>{{ $day.dates }}</strong> · {{ $cohort.age_range }}</p>
   <div class="hs-included">
     <p><strong>Homeschool subscription · ${{ $plan.monthly }} per student per month</strong></p>
-    <p>The full Wednesday program (8 AM–2 PM) includes all three classes, Open Lab and breaks. If you’re enrolled for Wednesdays, there’s no extra charge or separate sign-up.</p>
+    <p>The full {{ $day.day }} program (8 AM–2 PM) includes {{ $day.included }}. If you’re enrolled for {{ $day.day }}s, there’s no extra charge or separate sign-up.</p>
   </div>
-  <p><strong>Prefer just one class?</strong> The à la carte prices below cover one student for all four Wednesdays in that subject. Students join the full-day group for their class.</p>
+  <p><strong>Prefer just one class?</strong> The à la carte prices below cover one student for all four {{ $day.day }}s in that subject. Students join the full-day group for their class.</p>
+  {{ if not $day.sales_open }}<p><strong>Registration for individual {{ $day.day }} classes isn’t open yet.</strong></p>{{ end }}
   <dl>
-    {{ range $wed.schedule }}
+    {{ range $day.schedule }}
     <div{{ if .price }} class="hs-lesson"{{ end }}>
       <dt>{{ .time }}</dt>
       <dd>
         {{ if .price }}
-          <span class="hs-subject">
+          {{ with .photo }}
+            {{ $photo := (resources.Get (printf "images/classes/homeschool/%s" .)).Resize "720x webp q85" }}
+            <img class="hs-photo" src="{{ $photo.RelPermalink }}" alt="" width="{{ $photo.Width }}" height="{{ $photo.Height }}" loading="lazy">
+          {{ end }}
+          <div class="hs-subject">
             <strong>{{ .activity }}</strong>
             <small>{{ .project }}</small>
+            {{ if $day.sales_open }}
             <a class="hs-details" href="/account/#!/~/product/id={{ .ecwid_product_id }}" aria-label="View class details for {{ .activity }}">View class details</a>
-          </span>
+            {{ else }}
+            <details><summary class="hs-details">View class details</summary>{{ .description }}</details>
+            {{ end }}
+          </div>
           <span class="hs-purchase">
             <span class="hs-rate"><small>À la carte</small><b>${{ .price }}</b></span>
-            <button class="hs-add" type="button" data-product="{{ .ecwid_product_id }}" aria-label="Add {{ .activity }} to cart for all four Wednesdays, ${{ .price }}">Add to cart</button>
+            {{ if $day.sales_open }}
+            <button class="hs-add" type="button" data-product="{{ .ecwid_product_id }}" aria-label="Add {{ .activity }} to cart for all four {{ $day.day }}s, ${{ .price }}">Add to cart</button>
+            {{ end }}
           </span>
-          <span class="hs-feedback" role="status"></span>
+          {{ if $day.sales_open }}<span class="hs-feedback" role="status"></span>{{ end }}
         {{ else }}{{ .activity }}{{ end }}
       </dd>
     </div>
     {{ end }}
   </dl>
 </section>
+{{ end }}
 <script>
 (() => {
-  const schedule = document.getElementById("january-wednesdays");
-  const buttons = schedule.querySelectorAll(".hs-add");
+  const buttons = document.querySelectorAll("#january-wednesdays .hs-add, #january-tuesdays .hs-add");
   const cartUrl = "/account/#!/~/cart";
   for (const button of buttons) {
     button.addEventListener("click", () => {
