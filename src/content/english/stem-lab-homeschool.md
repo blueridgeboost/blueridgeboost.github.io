@@ -36,7 +36,7 @@ lab_topic: "homeschool"
 {{< homeschool-wednesdays >}}
 
 <details class="hs-other-days">
-<summary>{{< data "subscriptions.homeschool.cohorts.older.days" >}} schedule · Ages 13+</summary>
+<summary>More about Tuesday subjects and equipment · Ages 13+</summary>
 <ul class="lab-homeschool__breakdown">
 <li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Engineering &amp; Robotics Instruction</strong><span>VEX Robotics &middot; LEGO SPIKE Prime &middot; Arduino &amp; Electronics &middot; Python/C++ &middot; 3D CAD &amp; 3D Printing</span></div></li>
 <li><span class="lab-homeschool__hours">2 hrs</span><div><strong>Math &amp; Applied STEM</strong><span>Algebra through Precalculus plus physics and engineering math</span></div></li>

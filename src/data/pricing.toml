@@ -91,7 +91,25 @@ member_class_claim_note = "Sign in to Ecwid with the same email you used for Str
   # curriculum, tools, or challenges always gets them, in either cohort.
   cohort_split_rationale = "Our cohorts are grouped by age for peer socializing — not to cap what a student can learn or build. Instruction is fully individualized across both cohorts, so any student can access curriculum, tools, and challenges designed for older or more advanced ages the moment they're ready."
 
+    [subscriptions.homeschool.january_tuesdays]
+    day = "Tuesday"
+    cohort = "older"
+    dates = "January 12, 19, 26 and February 2, 2027"
+    included = "2 hours of math, 2 hours of robotics and 2 hours for breaks and individual projects in staffed Open Lab"
+    sales_open = true
+    schedule = [
+      { time = "8:00–8:30 AM", activity = "Individual projects in staffed Open Lab" },
+      { time = "8:30–10:45 AM", activity = "High School Math", project = "Algebra I through Precalculus · Includes a break from 9:30 to 9:45 AM", photo = "tuesday-math.jpg", price = 179, ecwid_product_id = 885643882, description = "Choose Blue Ridge Boost’s Algebra I, Geometry, Algebra II or Precalculus curriculum, or follow your own homeschool course. After an hour of guided practice and a 15-minute break, students apply math to the crane project from 9:45 to 10:45 AM. We provide the measurements, so students can take math on its own." },
+      { time = "10:45–11:15 AM", activity = "Lunch and time with friends" },
+      { time = "11:15 AM–1:15 PM", activity = "Robotics · Mechanical Foundations", project = "Build and test a motorized crane with REV DUO", photo = "tuesday-robotics.jpg", price = 179, ecwid_product_id = 885647109, description = "Can your crane lift a load 20 cm without tipping? Build a stable frame, add a motor and compare two gear ratios. On the last Tuesday, demonstrate three controlled lifts and explain how you improved your design. Students can join robotics without taking the morning math class." },
+      { time = "1:15–2:00 PM", activity = "Individual projects in staffed Open Lab" }
+    ]
+
     [subscriptions.homeschool.january_wednesdays]
+    day = "Wednesday"
+    cohort = "younger"
+    included = "all three classes, Open Lab and breaks"
+    sales_open = true
     dates = "January 6, 13, 20 and 27, 2027"
     schedule = [
       { time = "8:00–8:30 AM", activity = "Arrival and independent building" },

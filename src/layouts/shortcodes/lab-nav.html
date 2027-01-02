@@ -26,7 +26,7 @@
     // Late storefront styles can resize the content above a deep link.
     // Keep the heading in place until the visitor starts interacting.
     const initial = location.hash;
-    if (initial && (links.some(link => link.hash === initial) || (initial === "#january-wednesdays" && {{ eq .Page.Params.lab_topic "homeschool" }}))) {
+    if (initial && (links.some(link => link.hash === initial) || (["#january-wednesdays", "#january-tuesdays"].includes(initial) && {{ eq .Page.Params.lab_topic "homeschool" }}))) {
       const controller = new AbortController();
       const alignTarget = () => {
         const target = document.getElementById(initial.slice(1));
