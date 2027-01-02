@@ -115,8 +115,8 @@
           <span class="classes-tracks__icon" aria-hidden="true">🏠</span>
           <h3 class="classes-tracks__title">Homeschool STEM</h3>
           <p class="classes-tracks__age">Daytime · Ages 6–18</p>
-          <p class="classes-tracks__desc">Homeschool Math &amp; Homeschool Engineering — one full day per week ({{ $hsY.time }}).</p>
-          <a class="classes-tracks__cta" href="#classes-list">Browse Homeschool ↓</a>
+          <p class="classes-tracks__desc">Coding, math and engineering. See the January Wednesday schedule and individual class times.</p>
+          <a class="classes-tracks__cta" href="#january-wednesdays">Browse Homeschool ↓</a>
         </div>
 
       </nav>
@@ -211,6 +211,9 @@
              - Homeschool Math → All, Math, Homeschool
              - Homeschool Engineering → All, Robotics, Homeschool */}}
       <div id="classes-homeschool-grid" class="classes-hs-grid">
+        <div id="classes-wednesday-schedule" hidden>
+          {{ partial "homeschool-wednesdays.html" . }}
+        </div>
         <article class="classes-hs-card classes-hs-card--math" data-hs-show="math">
           {{ with (resources.Get "images/classes/homeschool/math.webp").Fill "640x464 Top webp q84" }}
             <img class="classes-hs-card__art" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" alt="">
@@ -224,7 +227,7 @@
             <strong>Ages 13+:</strong> {{ $hsODays }} · {{ $hsO.time }}
           </p>
           <p class="classes-hs-card__desc">
-            2 hrs/day of Math &amp; Applied STEM, individualized: problem-solving foundations
+            Math &amp; Applied STEM with problem-solving foundations
             for ages 6–12, Algebra through Precalculus plus physics/engineering math for 13+.
             Part of the full-day Homeschool cohort.
           </p>
@@ -251,7 +254,7 @@
             <strong>Ages 13+:</strong> {{ $hsODays }} · {{ $hsO.time }}
           </p>
           <p class="classes-hs-card__desc">
-            2 hrs/day of Engineering &amp; Robotics: VEX Robotics, LEGO SPIKE Prime,
+            Engineering &amp; Robotics with VEX Robotics, LEGO SPIKE Prime,
             Arduino &amp; Electronics, Python / C++, 3D CAD &amp; printing. Part of
             the full-day Homeschool cohort.
           </p>
@@ -724,6 +727,7 @@
 #classes-member-signin { align-self: flex-start; }
 
 /* ── Homeschool first-class cards (not in Ecwid) ─────────────────── */
+#classes-wednesday-schedule { grid-column: 1 / -1; }
 .classes-hs-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1032,6 +1036,7 @@
 
   function applyHomeschoolVisibility(pillKey) {
     var allow = HS_VISIBLE[pillKey] || [];
+    document.getElementById('classes-wednesday-schedule').hidden = pillKey !== 'homeschool';
     hsCards.forEach(function (card) {
       var key = card.getAttribute('data-hs-show');
       card.hidden = allow.indexOf(key) === -1;
@@ -1041,7 +1046,25 @@
     if (hsGrid) hsGrid.hidden = allow.length === 0;
   }
 
+  // Ecwid can scroll past the timetable to its own grid after loading the category.
+  // Correct that jump only until the parent starts navigating the page.
+  function keepScheduleVisible() {
+    var controller = new AbortController();
+    var options = { passive: true, signal: controller.signal };
+    var stop = function () { controller.abort(); };
+    ['wheel','touchstart','pointerdown','keydown','pagehide'].forEach(function (event) {
+      window.addEventListener(event, stop, options);
+    });
+    window.addEventListener('scroll', function () {
+      if (Math.abs(grid.getBoundingClientRect().top) < 2) {
+        stop();
+        document.getElementById('january-wednesdays').scrollIntoView({behavior: 'instant'});
+      }
+    }, options);
+  }
+
   function activate(pillKey, categoryId) {
+    if (pillKey === 'homeschool') keepScheduleVisible();
     setActive(pillKey);
     applyHomeschoolVisibility(pillKey);
 
@@ -1064,7 +1087,8 @@
       if (!openEcwidCategory(categoryId) && window.Ecwid && Ecwid.OnAPILoaded) {
         Ecwid.OnAPILoaded.add(function () { openEcwidCategory(categoryId); });
       }
-      grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var target = pillKey === 'homeschool' ? document.getElementById('january-wednesdays') : grid;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
@@ -1093,12 +1117,19 @@
         return;
       }
       var match = document.querySelector('.classes-filter__pill[data-pill="' + key + '"]');
-      if (match) match.click();
+      if (match) {
+        if (key === 'homeschool') e.preventDefault();
+        match.click();
+      }
     });
   });
 
-  // Initialize HS visibility to match the default 'all' pill.
-  applyHomeschoolVisibility('all');
+  // Direct schedule links need the same filter as Browse Homeschool.
+  if (location.hash === "#january-wednesdays") {
+    document.querySelector(".classes-filter__pill[data-pill=homeschool]").click();
+  } else {
+    applyHomeschoolVisibility("all");
+  }
 
   // ── "Buy Now" → "Enroll" relabel ────────────────────────────────
   //    Ecwid product cards render their CTA inside a button whose

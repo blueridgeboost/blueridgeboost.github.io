@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ $hsDays := hugo.Data.pricing.subscriptions.homeschool.cohorts }}
 
 {{/* NOTE: baseof.html already wraps this block in <main>, so the top-
      level element here is a <div>. Do not put another <main> here.
@@ -137,7 +138,7 @@
                 <input type="radio" name="q7_chooseAn" value="Homeschool STEM Academy">
                 <span class="trial-pill-card__inner">
                   <strong>Homeschool STEM</strong>
-                  <small>Ages 6–18 · Daytime</small>
+                  <small>{{ delimit $hsDays.younger.days " & " }} · Ages 6–12<br>{{ delimit $hsDays.older.days " & " }} · Ages 13+</small>
                 </span>
               </label>
             </div>
@@ -180,7 +181,7 @@
                      for-character; visible labels keep the full studio hours. */}}
                 <select name="q12_preferredDay" id="trial-time-window" required>
                   <option value="" disabled selected>Select one…</option>
-                  <option value="Weekday daytime">Weekday daytime — Homeschool (Mon–Thu, 8:00 AM – 2:00 PM)</option>
+                  <option value="Weekday daytime">Homeschool — {{ delimit $hsDays.older.days " & " }} &amp; {{ delimit $hsDays.younger.days " & " }}, 8 AM–2 PM</option>
                   <option value="Weekday after school">Weekday after school (Mon–Fri, 3:45 PM – 6:45 PM)</option>
                   <option value="Saturday afternoon">Saturday afternoon (1:00 PM – 4:00 PM)</option>
                   <option value="Sunday afternoon">Sunday afternoon (1:00 PM – 4:00 PM)</option>

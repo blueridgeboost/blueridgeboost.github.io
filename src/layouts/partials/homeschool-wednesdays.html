@@ -1,0 +1,119 @@
+{{- $plan := hugo.Data.pricing.subscriptions.homeschool -}}
+{{- $wed := $plan.january_wednesdays -}}
+<style>
+  #january-wednesdays { scroll-margin-top: 1rem; margin: 1.25rem 0; color: #132849; }
+  #january-wednesdays h3 { margin: 0 0 .35rem; font-size: 1.35rem; font-weight: 800; color: inherit; }
+  #january-wednesdays p { font-size: .96rem; margin: .35rem 0; line-height: 1.5; }
+  #january-wednesdays dl { margin: 1rem 0; border: 1px solid #d6e1ee; border-radius: .9rem; overflow: hidden; }
+  #january-wednesdays dl > div { display: grid; grid-template-columns: 10.5rem 1fr; padding: .6rem 1rem; gap: .25rem 1rem; align-items: center; background: white; font-size: .93rem; }
+  #january-wednesdays dl > div + div { border-top: 1px solid #d6e1ee; }
+  #january-wednesdays dl > div.hs-lesson { background: #eff5ff; padding-block: .85rem; }
+  #january-wednesdays dt { font-weight: 600; font-variant-numeric: tabular-nums; }
+  #january-wednesdays dd { display: flex; flex-wrap: wrap; gap: .25rem .6rem; justify-content: space-between; align-items: center; margin: 0; }
+  #january-wednesdays dd small { display: block; font-size: .86rem; color: #445b77; }
+  #january-wednesdays .hs-included { background: #e5f6f1; border-left: .25rem solid #157361; border-radius: .55rem; padding: .8rem 1rem; margin: .9rem 0; }
+  #january-wednesdays .hs-included p { margin: 0; color: #143f3b; }
+  #january-wednesdays .hs-included p + p { margin-top: .2rem; }
+  #january-wednesdays .hs-rate { text-align: right; white-space: nowrap; color: #1e4bb2; }
+  #january-wednesdays .hs-rate small { font-size: .78rem; font-weight: 600; }
+  #january-wednesdays .hs-rate b { font-size: 1rem; }
+  .hs-other-days { margin: 1rem 0 1.25rem; }
+  .hs-other-days summary { cursor: pointer; font-weight: 700; color: #214ba4; padding-block: .6rem; }
+  #january-wednesdays .hs-subject { flex: 1 1 11rem; min-width: 0; }
+  #january-wednesdays .hs-purchase { display: flex; align-items: center; gap: .9rem; margin-left: auto; }
+  #january-wednesdays .hs-add { background: #2652bd; color: white; border: 0; border-radius: .55rem; padding: .65rem 1rem; min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; }
+  #january-wednesdays .hs-add:hover { background: #173d96; }
+  #january-wednesdays .hs-details { display: inline-block; padding-block: .2rem; color: #1e4bb2; font-size: .86rem; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+  #january-wednesdays .hs-details:hover { color: #132849; }
+  #january-wednesdays .hs-details:focus-visible,
+  #january-wednesdays .hs-add:focus-visible { outline: 3px solid #132849; outline-offset: 3px; }
+  #january-wednesdays .hs-add:disabled { opacity: .65; cursor: wait; }
+  #january-wednesdays .hs-feedback { flex-basis: 100%; font-size: .88rem; }
+  #january-wednesdays .hs-feedback:not(:empty) { margin-top: .35rem; }
+  #january-wednesdays .hs-feedback a { color: #173d96; text-decoration: underline; font-weight: 700; }
+  @media(max-width: 620px) {
+    #january-wednesdays dl > div { grid-template-columns: 1fr; padding-inline: .8rem; }
+    #january-wednesdays dt { font-size: .84rem; }
+    #january-wednesdays .hs-purchase { width: 100%; margin: .45rem 0 0; justify-content: space-between; }
+    #january-wednesdays .hs-rate { text-align: left; }
+  }
+</style>
+<section id="january-wednesdays" aria-labelledby="hs-wednesday-title">
+  <h3 id="hs-wednesday-title">Wednesday homeschool schedule</h3>
+  <p><strong>{{ $wed.dates }}</strong> · {{ $plan.cohorts.younger.age_range }}</p>
+  <div class="hs-included">
+    <p><strong>Homeschool subscription · ${{ $plan.monthly }} per student per month</strong></p>
+    <p>The full Wednesday program (8 AM–2 PM) includes all three classes, Open Lab and breaks. If you’re enrolled for Wednesdays, there’s no extra charge or separate sign-up.</p>
+  </div>
+  <p><strong>Prefer just one class?</strong> The à la carte prices below cover one student for all four Wednesdays in that subject. Students join the full-day group for their class.</p>
+  <dl>
+    {{ range $wed.schedule }}
+    <div{{ if .price }} class="hs-lesson"{{ end }}>
+      <dt>{{ .time }}</dt>
+      <dd>
+        {{ if .price }}
+          <span class="hs-subject">
+            <strong>{{ .activity }}</strong>
+            <small>{{ .project }}</small>
+            <a class="hs-details" href="/account/#!/~/product/id={{ .ecwid_product_id }}" aria-label="View class details for {{ .activity }}">View class details</a>
+          </span>
+          <span class="hs-purchase">
+            <span class="hs-rate"><small>À la carte</small><b>${{ .price }}</b></span>
+            <button class="hs-add" type="button" data-product="{{ .ecwid_product_id }}" aria-label="Add {{ .activity }} to cart for all four Wednesdays, ${{ .price }}">Add to cart</button>
+          </span>
+          <span class="hs-feedback" role="status"></span>
+        {{ else }}{{ .activity }}{{ end }}
+      </dd>
+    </div>
+    {{ end }}
+  </dl>
+</section>
+<script>
+(() => {
+  const schedule = document.getElementById("january-wednesdays");
+  const buttons = schedule.querySelectorAll(".hs-add");
+  const cartUrl = "/account/#!/~/cart";
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const row = button.closest("dd");
+      const feedback = row.querySelector(".hs-feedback");
+      const subject = row.querySelector("strong").textContent;
+
+      function message(text, url, label) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.textContent = label;
+        feedback.replaceChildren(text + " ", link);
+      }
+      const cart = window.Ecwid?.Cart;
+      if (!cart?.addProduct) {
+        feedback.textContent = "The store is still loading. Please try again in a moment.";
+        return;
+      }
+      for (const item of buttons) item.disabled = true;
+      feedback.textContent = "Adding " + subject + "…";
+      let finished = false;
+      const timer = setTimeout(() => finish(), 12000);
+      function finish(success, product, updatedCart, error) {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        for (const item of buttons) item.disabled = false;
+        if (success) {
+          message(subject + " added.", cartUrl, "View cart");
+          window.location.assign(cartUrl);
+        } else if (success === false) {
+          message(error || ("We couldn't add " + subject + " to your cart."), cartUrl, "Review cart");
+        } else {
+          message("We couldn’t confirm the addition.", cartUrl, "Check your cart before trying again.");
+        }
+      }
+      try {
+        cart.addProduct({ id: Number(button.dataset.product), quantity: 1, callback: finish });
+      } catch {
+        finish();
+      }
+    });
+  }
+})();
+</script>
