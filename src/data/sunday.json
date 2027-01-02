@@ -1,0 +1,28 @@
+{
+  "subjects": {"coding": "Minecraft", "robotics": "Robotics & Arduino", "math": "Math", "printing": "3D printing"},
+  "blocks": {
+    "jan": {"start":"2027-01-24", "dates":"Jan 24, 31", "count":2},
+    "feb": {"start":"2027-02-07", "dates":"Feb 7, 14, 21, 28", "count":4},
+    "spring": {"start":"2027-03-21", "dates":"Mar 21, Apr 11, 18, 25", "count":4},
+    "winterPrint": {"start":"2027-01-24", "dates":"Jan 24, 31, Feb 7, 14, 21, 28", "count":6},
+    "springPrint": {"start":"2027-03-21", "dates":"Mar 21, Apr 4, 11, 18, 25, May 2", "count":6}
+  },
+  "rates": {
+    "minecraft": {"jan":6450, "feb":12900, "spring":12900},
+    "elementary": {"jan":7999, "feb":12900, "spring":12900},
+    "extended": {"jan":8950, "feb":17900, "spring":17900},
+    "printing": {"winterPrint":19500, "springPrint":19500}
+  },
+  "courses": [
+    {"id":"770296997","subject":"coding","title":"Minecraft Coding","slug":"Code-Craft-Minecraft-Coding","grades":"1–2","ages":"6–7","time":"4–5","rate":"minecraft"},
+    {"id":"864975667","subject":"robotics","title":"Robotics with VEX IQ","slug":"Robotics-with-VEX-IQ","grades":"3–5","ages":"9–12","time":"5–7","rate":"extended"},
+    {"id":"836469781","subject":"math","title":"Competition Math","slug":"Competition-Math-Grades-1-and-2","grades":"1–2","ages":"6–7","time":"1–2","rate":"elementary"},
+    {"id":"770313511","subject":"coding","title":"Minecraft Coding","slug":"Code-Craft-Minecraft-Coding","grades":"3–4","ages":"8–10","time":"5–6","rate":"minecraft"},
+    {"id":"864944235","subject":"robotics","title":"Electrical Foundations with Arduino","slug":"Electrical-Foundations-with-Arduino","grades":"6–8","ages":"11–14","time":"3–5","rate":"extended"},
+    {"id":"863848571","subject":"printing","title":"3D Printing with TinkerCAD","slug":"3D-Printing-with-TinkerCAD","grades":"3–4","ages":"8–10","time":"2–3","rate":"printing"},
+    {"id":"770395015","subject":"math","title":"Competition Math","slug":"Competition-Math-Grades-3-and-4","grades":"3–4","ages":"8–10","time":"2–3","rate":"elementary"},
+    {"id":"770334986","subject":"math","title":"Competition Math","slug":"Competition-Math-Grades-5-and-6","grades":"5–6","ages":"11–12","time":"1–3","rate":"extended"},
+    {"id":"770373650","subject":"math","title":"Competition Math · Geometry & AMC 8","slug":"Competition-Math-Geometry-AMC8","grades":"7–8","ages":"12–14","time":"3–5","rate":"extended"},
+    {"id":"837534129","subject":"math","title":"Competition Math · Precalculus","slug":"Competition-Math-Precalculus","grades":"8–12","ages":"13–18","time":"5–7","rate":"extended"}
+  ]
+}
