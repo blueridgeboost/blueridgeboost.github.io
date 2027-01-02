@@ -80,7 +80,7 @@ member_class_claim_note = "Sign in to Ecwid with the same email you used for Str
 
   [subscriptions.homeschool]
   name              = "Homeschool Plan"
-  description       = "Choose one weekly drop-off day with classes and staffed Open Lab, 8 AM–2 PM. Ages 6–12 meet Monday or Wednesday. Ages 13+ meet Tuesday or Thursday. Confirm your preferred group with us."
+  description       = "Weekly drop-off classes and staffed Open Lab run from 8 AM to 2 PM. Ages 6–12 meet on Wednesdays. Ages 13+ meet on Tuesdays."
   monthly           = 299
   lab_hours         = 8
   instruction_hours = 16
@@ -91,19 +91,31 @@ member_class_claim_note = "Sign in to Ecwid with the same email you used for Str
   # curriculum, tools, or challenges always gets them, in either cohort.
   cohort_split_rationale = "Our cohorts are grouped by age for peer socializing — not to cap what a student can learn or build. Instruction is fully individualized across both cohorts, so any student can access curriculum, tools, and challenges designed for older or more advanced ages the moment they're ready."
 
+    [subscriptions.homeschool.january_wednesdays]
+    dates = "January 6, 13, 20 and 27, 2027"
+    schedule = [
+      { time = "8:00–8:30 AM", activity = "Arrival and independent building" },
+      { time = "8:30–10:00 AM", activity = "Coding", project = "Minecraft Education", price = 179, ecwid_product_id = 885629332 },
+      { time = "10:00–10:15 AM", activity = "Snack and movement" },
+      { time = "10:15–11:15 AM", activity = "Math & Puzzles", project = "Tangrams, maps and logic puzzles", price = 129, ecwid_product_id = 885606807 },
+      { time = "11:15–11:45 AM", activity = "Lunch and free play" },
+      { time = "11:45 AM–1:15 PM", activity = "Robotics", project = "LEGO SPIKE Prime and 3D design", price = 179, ecwid_product_id = 885606808 },
+      { time = "1:15–2:00 PM", activity = "Open Lab and project testing" }
+    ]
+
     [subscriptions.homeschool.cohorts.younger]
     label     = "Homeschool Cohort · Ages 6-12"
     age_range = "Ages 6-12"
     age_min   = 6
     age_max   = 12
-    days      = ["Monday", "Wednesday"]
+    days      = ["Wednesday"]
     time      = "8:00 AM - 2:00 PM"
 
     [subscriptions.homeschool.cohorts.older]
     label     = "Homeschool Cohort · Ages 13+"
     age_range = "Ages 13+"
     age_min   = 13
-    days      = ["Tuesday", "Thursday"]
+    days      = ["Tuesday"]
     time      = "8:00 AM - 2:00 PM"
 
 # ─────────────────────────────────────────────────────────────────────────────

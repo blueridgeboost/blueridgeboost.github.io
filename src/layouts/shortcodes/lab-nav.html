@@ -7,10 +7,11 @@
     {{ end }}
   {{ end }}
 </nav>
-{{ if not .Page.Params.lab_topic }}
+{{ if or (not .Page.Params.lab_topic) (eq .Page.Params.lab_topic "homeschool") }}
 <script>
   (() => {
     const links = Array.from(document.querySelectorAll('.studio-nav a'));
+    {{ if not .Page.Params.lab_topic }}
     function markSection() {
       const current = links.find(link => link.hash && link.hash === location.hash) || links[0];
       for (const link of links) {
@@ -21,15 +22,18 @@
     markSection();
     window.addEventListener('hashchange', markSection);
 
+    {{ end }}
     // Late storefront styles can resize the content above a deep link.
     // Keep the heading in place until the visitor starts interacting.
     const initial = location.hash;
-    if (initial && links.some(link => link.hash === initial)) {
+    if (initial && (links.some(link => link.hash === initial) || (initial === "#january-wednesdays" && {{ eq .Page.Params.lab_topic "homeschool" }}))) {
       const controller = new AbortController();
-      const observer = new ResizeObserver(() => {
+      const alignTarget = () => {
         const target = document.getElementById(initial.slice(1));
         if (target && location.hash === initial) target.scrollIntoView({behavior: 'instant'});
-      });
+      };
+      const observer = new ResizeObserver(alignTarget);
+      window.addEventListener('pageshow', alignTarget, {once: true, signal: controller.signal});
       observer.observe(document.querySelector('.lab-page'));
       const stop = () => {
         observer.disconnect();

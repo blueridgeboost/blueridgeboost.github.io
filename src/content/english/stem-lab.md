@@ -86,11 +86,11 @@ robots: "index, follow"
 </dl>
 {{< lab-checkout plan="plus_robotics" label="Plus" >}}
 </article>
-<article>
+<article id="homeschool-plan" style="scroll-margin-top: 7rem">
 <div class="studio-plan-top"><h3>Homeschool</h3><span>Daytime drop-off</span></div>
 <p class="studio-rate"><strong>{{< price "subscriptions.homeschool.monthly" >}}</strong> per student per month</p>
-<p>Spend one day a week in a group of up to six students. The day includes two hours each of engineering and robotics, math, and staffed Open Lab time with a lunch break.</p>
-<p class="studio-tip"><strong>Which day works for your family?</strong> Ages 6–12 meet Monday or Wednesday. Ages 13+ meet Tuesday or Thursday. All groups run 8 AM–2 PM. <a href="/stem-lab/homeschool/">See the daily schedule</a>.</p>
+<p>Spend one day a week in a group of up to six students. Each day includes four hours of instruction and two hours of staffed Open Lab time, including breaks and lunch. <a href="/stem-lab/homeschool/#january-wednesdays">See the January Wednesday classes</a>.</p>
+<p class="studio-tip"><strong>Weekly schedule · 8 AM–2 PM</strong><br>{{< data "subscriptions.homeschool.cohorts.younger.days" >}} · Ages 6–12<br>{{< data "subscriptions.homeschool.cohorts.older.days" >}} · Ages 13+</p>
 <dl>
 <div><dt>Instruction</dt><dd>{{< price path="subscriptions.homeschool.instruction_hours" plain="true" suffix=" hrs" >}}</dd></div>
 <div><dt>Staffed Open Lab</dt><dd>{{< price path="subscriptions.homeschool.lab_hours" plain="true" suffix=" hrs" >}}</dd></div>
