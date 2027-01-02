@@ -1,7 +1,7 @@
 ---
 title: "STEM Classes | Blue Ridge Boost"
 page_title: "STEM Classes at Blue Ridge Boost"
-description: "Weekly robotics, coding, engineering, and competition classes in Charlottesville — small cohorts, pro-grade hardware included, and flexible month-to-month billing. Ages 6–18."
+description: "Compare Sunday STEM classes in Charlottesville by grade, age, time and total price. Find Minecraft coding, robotics, math, 3D printing and weekday homeschool options."
 section: classes
 # Ecwid parent category for all current STEM classes (confirmed by Nora).
 category: 210068751
